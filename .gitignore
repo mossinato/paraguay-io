@@ -20,8 +20,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -140,3 +140,24 @@ celerybeat-schedule
 *.pot
 *.pyc
 *.pyd
+
+# Copied from maplibre-gl on install so the bundler can load the map worker.
+/public/maplibre/
+
+# Node / Next.js
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+/coverage
+/.next/
+/out/
+.pnpm-debug.log*
+*.pem
+.vercel
+*.tsbuildinfo
+next-env.d.ts
