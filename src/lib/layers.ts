@@ -1,0 +1,25 @@
+export type MapLayerKind = "fill" | "line" | "circle";
+
+export type MapLayerDefinition = {
+  id: string;
+  label: string;
+  kind: MapLayerKind;
+};
+
+export const MAP_LAYERS: readonly MapLayerDefinition[] = [
+  { id: "city-boundary", label: "City boundary", kind: "line" },
+  { id: "neighborhoods", label: "Neighborhoods", kind: "fill" },
+  { id: "population", label: "Population", kind: "fill" },
+  { id: "poi-commercial", label: "Commercial POIs", kind: "circle" },
+  { id: "competitors", label: "Competitors", kind: "circle" },
+  { id: "road-network", label: "Road network", kind: "line" },
+  { id: "accessibility", label: "Accessibility", kind: "fill" },
+  { id: "opportunity-score", label: "Opportunity score", kind: "fill" },
+] as const;
+
+export type LayerVisibility = Record<string, boolean>;
+
+export function defaultLayerVisibility(): LayerVisibility {
+  return Object.fromEntries(MAP_LAYERS.map((layer) => [layer.id, false]));
+}
+
