@@ -1,11 +1,30 @@
-## Paraguay-IO
+# Paraguay-io
 
-In this repo you will find all the infrastructure for the website paraguay.io. The mais objective is to consolidate all information regarding paraguay on a single place. Aiming to solve all the problems I currently strugling with my migration process
+Interactive geospatial intelligence web platform for choosing commercial locations in Paraguay, starting with Asunción.
 
-# Geodata
-My first desire is to implement geospacial analisis with all the information of the paraguay National Institue of Statistics (INE).
+Project architecture, stack, pipeline, layers, and conventions are defined in [`.cursor/rules/project.mdc`](.cursor/rules/project.mdc). Follow that rule for all repository work.
 
-# Shoppings and Stores
-Genral information regarding shopping and stores
+The application and production pipeline are not scaffolded in this repository yet.
 
-# 
+## Earlier explorations
+
+Historical notebooks and helpers live in [`analyses/`](analyses/). Those files are the earlier explorations, not the production pipeline. See [`analyses/README.md`](analyses/README.md).
+
+## Canonical commands
+
+```bash
+uv sync --frozen
+pnpm install --frozen-lockfile
+pnpm dev
+uv run paraguay-geo all --city asuncion
+```
+
+## Verify
+
+```bash
+uv run ruff check .
+uv run pyright
+uv run pytest
+pnpm exec tsc --noEmit
+pnpm lint
+```

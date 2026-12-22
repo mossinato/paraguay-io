@@ -1,0 +1,65 @@
+---
+description: Architecture and conventions for the Paraguay commercial-location intelligence platform
+alwaysApply: true
+---
+
+# Paraguay-io project rules
+
+Paraguay-io is an interactive geospatial intelligence web platform for choosing commercial locations in Paraguay. Work starts with Asunción. The product is inspired by Great Spaces.
+
+All repository content stays in English: code, comments, identifiers, commit messages, README files, and Cursor rules.
+
+Keep prior explorations. Do not delete historical work. Do not rewrite published Git history. Do not force-push `main`.
+
+## Stack
+
+Use this stack so agents can automate the project:
+
+- Web app: Next.js App Router, TypeScript strict, Tailwind CSS, MapLibre GL JS, Zod, and pnpm
+- Geospatial pipeline: Python 3.12 with uv, osmnx, networkx, rasterio, geopandas, Pydantic, Typer, pytest, ruff, and pyright
+
+Do not scaffold the application unless a task explicitly asks for that work.
+
+## Pipeline and published data
+
+The production pipeline lives in `scripts/paraguay_geo/`. Its steps are `fetch`, `prepare`, `network`, `raster`, `layers`, `export`, and `validate`.
+
+Published GeoJSON and `manifest.json` go in `public/data/<city_id>/`.
+
+Publication CRS is EPSG:4326. Metric work for Asunción uses EPSG:32721.
+
+Pipeline layers:
+
+- `city-boundary`
+- `neighborhoods`
+- `population`
+- `poi-commercial`
+- `competitors`
+- `road-network`
+- `accessibility`
+- `opportunity-score`
+
+Keep raw pipeline inputs under `data/raw/` and intermediate outputs under `data/interim/`. Those directories are gitignored.
+
+## Prior analyses
+
+Notebooks and helpers from the earlier explorations live under `analyses/`. They are historical work, not the production pipeline. Do not treat them as the source of published map layers.
+
+## Code and commits
+
+Write modular code. Prefer small, focused commits with English messages.
+
+## Canonical commands
+
+- `uv sync --frozen`
+- `pnpm install --frozen-lockfile`
+- `pnpm dev`
+- `uv run paraguay-geo all --city asuncion`
+
+Verify with:
+
+- `uv run ruff check .`
+- `uv run pyright`
+- `uv run pytest`
+- `pnpm exec tsc --noEmit`
+- `pnpm lint`
