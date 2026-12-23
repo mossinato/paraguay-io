@@ -1,0 +1,21 @@
+{
+  "region_id": "paraguay",
+  "crs": "EPSG:4326",
+  "layers": [
+    {
+      "id": "population-departments",
+      "label": "Population by department",
+      "path": "population_departments.geojson",
+      "kind": "fill",
+      "meta_path": "population.meta.json"
+    },
+    {
+      "id": "population-districts",
+      "label": "Population by district",
+      "path": "population_districts.geojson",
+      "kind": "fill",
+      "meta_path": "population.meta.json"
+    }
+  ],
+  "updated_at": "2026-12-23T00:00:00Z"
+}

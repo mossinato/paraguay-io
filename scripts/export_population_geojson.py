@@ -11,6 +11,7 @@ Writes committed artifacts under ``public/data/paraguay/``:
 - ``population_departments.geojson``
 - ``population_districts.geojson``
 - ``population.meta.json``
+- ``manifest.json``
 
 Reproduce::
 
@@ -24,7 +25,7 @@ import json
 import math
 import re
 import unicodedata
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, cast
 
@@ -50,6 +51,7 @@ CARTO_SOURCES_PATH = CARTO_DIR / "sources.json"
 OUT_DEPARTMENTS = OUT_DIR / "population_departments.geojson"
 OUT_DISTRICTS = OUT_DIR / "population_districts.geojson"
 OUT_META = OUT_DIR / "population.meta.json"
+OUT_MANIFEST = OUT_DIR / "manifest.json"
 
 METRIC_CRS = "EPSG:32721"
 PUBLICATION_CRS = "EPSG:4326"
@@ -646,6 +648,41 @@ def build_metadata(
     }
 
 
+def manifest_updated_at_from_retrieved(retrieved_at: str) -> str:
+    if "T" in retrieved_at:
+        if retrieved_at.endswith("Z") or "+" in retrieved_at:
+            return retrieved_at
+        return f"{retrieved_at}Z"
+    return f"{retrieved_at}T00:00:00Z"
+
+
+def build_manifest(*, retrieved_at: str | None = None) -> dict[str, Any]:
+    stamp = manifest_updated_at_from_retrieved(
+        retrieved_at or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    )
+    return {
+        "region_id": "paraguay",
+        "crs": PUBLICATION_CRS,
+        "layers": [
+            {
+                "id": "population-departments",
+                "label": "Population by department",
+                "path": OUT_DEPARTMENTS.name,
+                "kind": "fill",
+                "meta_path": OUT_META.name,
+            },
+            {
+                "id": "population-districts",
+                "label": "Population by district",
+                "path": OUT_DISTRICTS.name,
+                "kind": "fill",
+                "meta_path": OUT_META.name,
+            },
+        ],
+        "updated_at": stamp,
+    }
+
+
 def export_population(
     *,
     simplify_tolerance_m: float = DEFAULT_SIMPLIFY_TOLERANCE_M,
@@ -696,10 +733,17 @@ def export_population(
     )
     OUT_META.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    manifest = build_manifest(retrieved_at=str(meta.get("retrieved_at", "")))
+    OUT_MANIFEST.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
     return {
         "departments": str(OUT_DEPARTMENTS.relative_to(ROOT)),
         "districts": str(OUT_DISTRICTS.relative_to(ROOT)),
         "metadata": str(OUT_META.relative_to(ROOT)),
+        "manifest": str(OUT_MANIFEST.relative_to(ROOT)),
         "department_feature_count": len(dept_frame),
         "district_feature_count": len(dist_frame),
         "national_population_total": national_from_census,
