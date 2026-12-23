@@ -1,0 +1,272 @@
+{
+  "source_urls": [
+    "https://www.ine.gov.py/publicacion/2/poblacion",
+    "https://www.ine.gov.py/assets/documento/257/Cuadro A1. Paraguay. Población total por área urbana-rural, según departamento y distrito, 2022.xlsx",
+    "https://www.ine.gov.py/microdatos/cartografia-digital-2022.php"
+  ],
+  "retrieved_at": "2026-12-23",
+  "census_sources_path": "data/interim/ine-census/sources.json",
+  "cartography_sources_path": "data/interim/ine-cartography/sources.json",
+  "census_year": 2022,
+  "data_source": "INE CNPV 2022, Cuadro A1",
+  "coordinate_reference_system": "EPSG:4326",
+  "coordinate_decimal_places": 5,
+  "simplification": {
+    "metric_crs": "EPSG:32721",
+    "preserve_topology": true,
+    "tolerance_m_departments": 250.0,
+    "tolerance_m_districts": 250.0
+  },
+  "expected_national_population_total": 6109903,
+  "census_department_population_sum": 6109903,
+  "published_department_feature_count": 18,
+  "published_department_population_sum": 6109903,
+  "published_district_feature_count": 257,
+  "published_district_population_sum": 6072930,
+  "population_in_census_districts_without_geometry": 36973,
+  "published_district_population_gap_vs_national": 36973,
+  "published_district_population_gap_percent": 0.6051,
+  "files": {
+    "population_departments.geojson": {
+      "bytes": 188733,
+      "feature_count": 18
+    },
+    "population_districts.geojson": {
+      "bytes": 642705,
+      "feature_count": 257
+    }
+  },
+  "join_statistics": {
+    "departments": {
+      "matched_by_code": 18,
+      "matched_by_name": 0,
+      "unmatched_boundaries": [],
+      "unmatched_population": [],
+      "name_fallback_matches": []
+    },
+    "districts": {
+      "matched_by_code": 241,
+      "matched_by_name": 16,
+      "code_match_name_mismatch_fallback": 12,
+      "unmatched_boundaries": [],
+      "unmatched_population": [
+        {
+          "department_code": "01",
+          "district_code": "12",
+          "district_name": "Arroyito",
+          "population_total": 8292,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "01",
+          "district_code": "13",
+          "district_name": "Paso Horqueta",
+          "population_total": 7646,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "01",
+          "district_code": "14",
+          "district_name": "Itacuá",
+          "population_total": 2377,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "02",
+          "district_code": "21",
+          "district_name": "San Vicente Pancholo",
+          "population_total": 11571,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "02",
+          "district_code": "22",
+          "district_name": "San José del Rosario",
+          "population_total": 4119,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "09",
+          "district_code": "18",
+          "district_name": "María Antonia",
+          "population_total": 2968,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        }
+      ],
+      "name_fallback_matches": [
+        {
+          "department_code": "15",
+          "district_code_boundary": "02",
+          "district_code_census": "01",
+          "district_name_boundary": "BENJAMÍN ACEVAL",
+          "district_name_census": "Benjamín Aceval",
+          "match_method": "name"
+        },
+        {
+          "department_code": "15",
+          "district_code_boundary": "03",
+          "district_code_census": "02",
+          "district_name_boundary": "PUERTO PINASCO",
+          "district_name_census": "Puerto Pinasco",
+          "match_method": "name"
+        },
+        {
+          "department_code": "15",
+          "district_code_boundary": "04",
+          "district_code_census": "03",
+          "district_name_boundary": "VILLA HAYES",
+          "district_name_census": "Villa Hayes",
+          "match_method": "name"
+        },
+        {
+          "department_code": "15",
+          "district_code_boundary": "05",
+          "district_code_census": "04",
+          "district_name_boundary": "NANAWA",
+          "district_name_census": "Nanawa",
+          "match_method": "name"
+        },
+        {
+          "department_code": "15",
+          "district_code_boundary": "06",
+          "district_code_census": "05",
+          "district_name_boundary": "JOSÉ FALCÓN",
+          "district_name_census": "José Falcón",
+          "match_method": "name"
+        },
+        {
+          "department_code": "15",
+          "district_code_boundary": "07",
+          "district_code_census": "06",
+          "district_name_boundary": "TTE. 1° MANUEL IRALA FERNÁNDEZ",
+          "district_name_census": "Tte. 1° Manuel Irala Fernández",
+          "match_method": "name"
+        },
+        {
+          "department_code": "15",
+          "district_code_boundary": "08",
+          "district_code_census": "07",
+          "district_name_boundary": "TENIENTE ESTEBAN MARTÍNEZ",
+          "district_name_census": "Teniente Esteban Martínez",
+          "match_method": "name"
+        },
+        {
+          "department_code": "15",
+          "district_code_boundary": "09",
+          "district_code_census": "08",
+          "district_name_boundary": "GENERAL JOSÉ MARÍA BRUGUEZ",
+          "district_name_census": "General José María Bruguez",
+          "match_method": "name"
+        },
+        {
+          "department_code": "15",
+          "district_code_boundary": "10",
+          "district_code_census": "09",
+          "district_name_boundary": "CAMPO ACEVAL",
+          "district_name_census": "Campo Aceval",
+          "match_method": "name"
+        },
+        {
+          "department_code": "15",
+          "district_code_boundary": "11",
+          "district_code_census": "10",
+          "district_name_boundary": "NUEVA ASUNCIÓN",
+          "district_name_census": "Nueva Asunción",
+          "match_method": "name"
+        },
+        {
+          "department_code": "16",
+          "district_code_boundary": "02",
+          "district_code_census": "01",
+          "district_name_boundary": "MARISCAL JOSÉ FÉLIX ESTIGARRIBIA",
+          "district_name_census": "Mariscal José Félix Estigarribia",
+          "match_method": "name"
+        },
+        {
+          "department_code": "16",
+          "district_code_boundary": "04",
+          "district_code_census": "02",
+          "district_name_boundary": "FILADELFIA",
+          "district_name_census": "Filadelfia",
+          "match_method": "name"
+        },
+        {
+          "department_code": "16",
+          "district_code_boundary": "05",
+          "district_code_census": "03",
+          "district_name_boundary": "LOMA PLATA",
+          "district_name_census": "Loma Plata",
+          "match_method": "name"
+        },
+        {
+          "department_code": "16",
+          "district_code_boundary": "06",
+          "district_code_census": "04",
+          "district_name_boundary": "BOQUERÓN",
+          "district_name_census": "Boquerón",
+          "match_method": "name"
+        },
+        {
+          "department_code": "17",
+          "district_code_boundary": "04",
+          "district_code_census": "03",
+          "district_name_boundary": "BAHÍA NEGRA",
+          "district_name_census": "Bahía Negra",
+          "match_method": "name"
+        },
+        {
+          "department_code": "17",
+          "district_code_boundary": "05",
+          "district_code_census": "04",
+          "district_name_boundary": "CARMELO PERALTA",
+          "district_name_census": "Carmelo Peralta",
+          "match_method": "name"
+        }
+      ],
+      "census_districts_without_geometry": [
+        {
+          "department_code": "01",
+          "district_code": "12",
+          "district_name": "Arroyito",
+          "population_total": 8292,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "01",
+          "district_code": "13",
+          "district_name": "Paso Horqueta",
+          "population_total": 7646,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "01",
+          "district_code": "14",
+          "district_name": "Itacuá",
+          "population_total": 2377,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "02",
+          "district_code": "21",
+          "district_name": "San Vicente Pancholo",
+          "population_total": 11571,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "02",
+          "district_code": "22",
+          "district_name": "San José del Rosario",
+          "population_total": 4119,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        },
+        {
+          "department_code": "09",
+          "district_code": "18",
+          "district_name": "María Antonia",
+          "population_total": 2968,
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+        }
+      ]
+    }
+  }
+}
