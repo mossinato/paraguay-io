@@ -21,19 +21,21 @@
   "census_department_population_sum": 6109903,
   "published_department_feature_count": 18,
   "published_department_population_sum": 6109903,
-  "published_district_feature_count": 257,
-  "published_district_population_sum": 6072930,
+  "published_district_feature_count": 263,
+  "published_district_population_sum": 6109903,
+  "published_district_point_placeholder_count": 6,
   "population_in_census_districts_without_geometry": 36973,
-  "published_district_population_gap_vs_national": 36973,
-  "published_district_population_gap_percent": 0.6051,
+  "published_district_population_gap_vs_national": 0,
+  "published_district_population_gap_percent": 0.0,
+  "district_population_sum_tolerance_percent": 0.1,
   "files": {
     "population_departments.geojson": {
       "bytes": 188733,
       "feature_count": 18
     },
     "population_districts.geojson": {
-      "bytes": 642705,
-      "feature_count": 257
+      "bytes": 645029,
+      "feature_count": 263
     }
   },
   "join_statistics": {
@@ -229,44 +231,51 @@
           "district_code": "12",
           "district_name": "Arroyito",
           "population_total": 8292,
-          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison). Published as a point placeholder inside the department boundary so district population totals match the national census.",
+          "geometry_type": "point_placeholder"
         },
         {
           "department_code": "01",
           "district_code": "13",
           "district_name": "Paso Horqueta",
           "population_total": 7646,
-          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison). Published as a point placeholder inside the department boundary so district population totals match the national census.",
+          "geometry_type": "point_placeholder"
         },
         {
           "department_code": "01",
           "district_code": "14",
           "district_name": "Itacuá",
           "population_total": 2377,
-          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison). Published as a point placeholder inside the department boundary so district population totals match the national census.",
+          "geometry_type": "point_placeholder"
         },
         {
           "department_code": "02",
           "district_code": "21",
           "district_name": "San Vicente Pancholo",
           "population_total": 11571,
-          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison). Published as a point placeholder inside the department boundary so district population totals match the national census.",
+          "geometry_type": "point_placeholder"
         },
         {
           "department_code": "02",
           "district_code": "22",
           "district_name": "San José del Rosario",
           "population_total": 4119,
-          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison). Published as a point placeholder inside the department boundary so district population totals match the national census.",
+          "geometry_type": "point_placeholder"
         },
         {
           "department_code": "09",
           "district_code": "18",
           "district_name": "María Antonia",
           "population_total": 2968,
-          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
+          "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison). Published as a point placeholder inside the department boundary so district population totals match the national census.",
+          "geometry_type": "point_placeholder"
         }
-      ]
+      ],
+      "published_point_placeholder_count": 6
     }
   }
 }
