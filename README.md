@@ -12,6 +12,8 @@ Layer toggles are wired for the planned overlays. Published GeoJSON will live in
 
 The December 2026 flood overlay is published at `public/data/flood_2026_12.geojson`. Rebuild it with `python scripts/export_flood_geojson.py`. The map draws that layer as translucent blue and the left sidebar can turn it on or off.
 
+National INE 2022 population layers (department and district choropleths) are published under `public/data/paraguay/` with an index in `public/data/paraguay/manifest.json`. Regenerate GeoJSON, metadata, and the manifest with `python scripts/export_population_geojson.py` after refreshing interim census tables and cartography (see below).
+
 The production geospatial pipeline is not scaffolded yet.
 
 ## INE Cartografía 2022 boundaries (interim GeoJSON)
@@ -67,6 +69,7 @@ uv sync --frozen
 pnpm install --frozen-lockfile
 pnpm dev
 python scripts/export_flood_geojson.py
+python scripts/export_population_geojson.py
 python3 scripts/prepare_ine_boundaries.py
 python scripts/fetch_ine_census_population.py
 uv run paraguay-geo all --city asuncion
