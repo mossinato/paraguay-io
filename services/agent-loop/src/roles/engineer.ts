@@ -26,22 +26,32 @@ export async function engineerTick(config: Config, github: GitHub, workspace: Wo
     return true;
   }
 
-  const ready = (await github.listOpen(LABELS.readyEngineering.name)).find(
-    (item) => !item.isPullRequest && !item.labels.includes(LABELS.needsHuman.name),
-  );
-  if (ready) {
-    await implementIssue(config, github, workspace, ready);
-    return true;
-  }
-
-  return promoteNextBacklogIssue(github, agentPulls);
-}
-
-/** Starts the next queued issue only when no agent pull request is waiting, so merging a PR releases the next one. */
-async function promoteNextBacklogIssue(github: GitHub, agentPulls: Item[]): Promise<boolean> {
   if (agentPulls.length > 0) {
     return false;
   }
+
+  const readyIssues = (await github.listOpen(LABELS.readyEngineering.name)).filter(
+    (item) => !item.isPullRequest && !item.labels.includes(LABELS.needsHuman.name),
+  );
+  const ready = readyIssues.sort((a, b) => a.number - b.number)[0];
+  if (ready) {
+    const current = await github.getItem(ready.number);
+    if (current.labels.includes(LABELS.readyEngineering.name)) {
+      await implementIssue(config, github, workspace, current);
+      return true;
+    }
+    return false;
+  }
+
+  await promoteNextBacklogIssue(github);
+  return false;
+}
+
+/**
+ * Starts the next queued issue only when no agent pull request is open, so merging a PR releases the next one.
+ * GitHub's label-filtered lists lag behind label changes, so the caller waits a poll interval after promoting.
+ */
+async function promoteNextBacklogIssue(github: GitHub): Promise<void> {
   const inProgress = (await github.listOpen(LABELS.inProgress.name)).filter(
     (item) => !item.isPullRequest && !item.labels.includes(LABELS.idea.name),
   );
@@ -49,15 +59,16 @@ async function promoteNextBacklogIssue(github: GitHub, agentPulls: Item[]): Prom
     (item) => !item.labels.includes(LABELS.idea.name),
   );
   if (inProgress.length > 0 || blocked.length > 0) {
-    return false;
+    return;
   }
-  const next = (await github.listOpen(LABELS.backlog.name)).find((item) => !item.isPullRequest);
-  if (!next) {
-    return false;
+  const next = (await github.listOpen(LABELS.backlog.name))
+    .filter((item) => !item.isPullRequest)
+    .sort((a, b) => a.number - b.number)[0];
+  if (!next || !(await github.getItem(next.number)).labels.includes(LABELS.backlog.name)) {
+    return;
   }
   log(`Promoting backlog issue #${next.number} to ${LABELS.readyEngineering.name}`);
   await github.swapLabels(next.number, [LABELS.backlog.name], [LABELS.readyEngineering.name]);
-  return true;
 }
 
 async function implementIssue(config: Config, github: GitHub, workspace: Workspace, issue: Item): Promise<void> {
