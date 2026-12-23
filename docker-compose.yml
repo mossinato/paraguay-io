@@ -1,0 +1,109 @@
+name: paraguay-io
+
+x-agent-worker: &agent-worker
+  build:
+    context: ./services/agent-loop
+  image: paraguay-io/agent-loop:local
+  profiles: ["agents"]
+  restart: unless-stopped
+  stop_grace_period: 30s
+  env_file:
+    - path: .env
+      required: false
+
+services:
+  db:
+    build:
+      context: ./deploy/postgres
+    image: paraguay-io/db:local
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-paraguay_io}
+      POSTGRES_USER: ${POSTGRES_USER:-paraguay_io}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1g
+
+  web:
+    build:
+      context: .
+    image: paraguay-io/web:local
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-paraguay_io}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-paraguay_io}
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1g
+
+  proxy:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./deploy/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256m
+
+  agent-pm:
+    <<: *agent-worker
+    command: ["pm"]
+    volumes:
+      - pm-workspace:/workspace
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2g
+
+  agent-engineer:
+    <<: *agent-worker
+    command: ["engineer"]
+    volumes:
+      - engineer-workspace:/workspace
+      - ${RAW_DATA_DIR:-./raw_data}:/data/raw:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 6g
+
+  agent-qa:
+    <<: *agent-worker
+    command: ["qa"]
+    volumes:
+      - qa-workspace:/workspace
+      - ${RAW_DATA_DIR:-./raw_data}:/data/raw:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 6g
+
+volumes:
+  pgdata:
+  pm-workspace:
+  engineer-workspace:
+  qa-workspace:

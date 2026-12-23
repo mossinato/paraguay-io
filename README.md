@@ -14,6 +14,26 @@ The December 2026 flood overlay is published at `public/data/flood_2026_12.geojs
 
 The production geospatial pipeline is not scaffolded yet.
 
+## Docker
+
+The website runs like production in Docker Compose: the Next.js standalone server (`web`), PostgreSQL with PostGIS (`db`), and an nginx reverse proxy (`proxy`). Each container has CPU and memory limits.
+
+```bash
+cp .env.example .env               # then set POSTGRES_PASSWORD
+docker compose up -d --build       # start the website stack
+docker compose ps                  # status and health
+docker compose logs -f web         # follow logs
+docker stats                       # live CPU and memory per container
+docker compose down                # stop, keep the database volume
+docker compose down -v             # stop and delete the database volume
+```
+
+Open [http://localhost:8080](http://localhost:8080). [`/api/health`](http://localhost:8080/api/health) reports database and PostGIS status.
+
+## Agent loop
+
+Product manager, engineer, and QA agents can build the site through GitHub issues and draft pull requests, with at most 4 iterations per PR and a human merge as the approval. They run as three more containers under the `agents` Compose profile. See [`docs/AGENT_LOOP.md`](docs/AGENT_LOOP.md).
+
 ## Earlier explorations
 
 Historical notebooks and helpers live in [`analyses/`](analyses/). Those files are the earlier explorations, not the production pipeline. See [`analyses/README.md`](analyses/README.md).
