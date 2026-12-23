@@ -14,6 +14,17 @@ The December 2026 flood overlay is published at `public/data/flood_2026_12.geojs
 
 The production geospatial pipeline is not scaffolded yet.
 
+## INE Censo 2022 population (interim tables)
+
+Fetch official Cuadro A1 population by department and district into `data/interim/ine-census/` (gitignored):
+
+```bash
+uv pip install pandas pyarrow openpyxl requests
+python scripts/fetch_ine_census_population.py
+```
+
+Optional: set `SIEPY_API_KEY` (free at [SIEPY Open API](https://siepy.ine.gov.py/portal/open-api)) to prefer the INE API when the census table is listed there.
+
 ## Docker
 
 The website runs like production in Docker Compose: the Next.js standalone server (`web`), PostgreSQL with PostGIS (`db`), and an nginx reverse proxy (`proxy`). Each container has CPU and memory limits.
@@ -45,6 +56,7 @@ uv sync --frozen
 pnpm install --frozen-lockfile
 pnpm dev
 python scripts/export_flood_geojson.py
+python scripts/fetch_ine_census_population.py
 uv run paraguay-geo all --city asuncion
 ```
 
