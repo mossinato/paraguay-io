@@ -4,7 +4,13 @@ Interactive geospatial intelligence web platform for choosing commercial locatio
 
 Project architecture, stack, pipeline, layers, and conventions are defined in [`.cursor/rules/project.mdc`](.cursor/rules/project.mdc). Follow that rule for all repository work.
 
-The application and production pipeline are not scaffolded in this repository yet.
+## Web app
+
+The Next.js app lives at the repository root. The main page is a full-screen map of Asunción with a left sidebar for layer toggles. MapLibre GL JS loads only in the browser.
+
+Layer toggles are wired for the planned overlays. Published GeoJSON will live in `public/data/asuncion/` once the pipeline exports those files.
+
+The production geospatial pipeline is not scaffolded yet.
 
 ## Earlier explorations
 
@@ -18,6 +24,8 @@ pnpm install --frozen-lockfile
 pnpm dev
 uv run paraguay-geo all --city asuncion
 ```
+
+Open [http://localhost:3000](http://localhost:3000) after `pnpm dev`.
 
 ## Verify
 
