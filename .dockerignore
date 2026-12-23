@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+public/maplibre
+raw_data
+data
+analyses
+services
+docs
+.cursor
+.env
+.env.*
+*.zip
+.DS_Store

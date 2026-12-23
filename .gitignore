@@ -131,6 +131,7 @@ dmypy.json
 # dotenv
 .env
 .env.*
+!.env.example
 
 # celerybeat
 celerybeat-schedule
@@ -146,6 +147,7 @@ celerybeat-schedule
 
 # Node / Next.js
 /node_modules
+/services/*/node_modules
 /.pnp
 .pnp.*
 .yarn/*
