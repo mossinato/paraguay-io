@@ -97,8 +97,16 @@ export class GitHub {
       (await this.paginate<RestLabel>(`repos/${this.repo}/labels?per_page=100`)).map((label) => label.name),
     );
     for (const label of Object.values(LABELS)) {
-      if (!existing.has(label.name)) {
+      if (existing.has(label.name)) {
+        continue;
+      }
+      try {
         await this.api("POST", `repos/${this.repo}/labels`, label);
+      } catch (error) {
+        // Another worker may have created it first; GitHub answers 422 for an existing label.
+        if (!String(error).includes("HTTP 422")) {
+          throw error;
+        }
       }
     }
   }
