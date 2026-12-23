@@ -28,6 +28,21 @@ const EMPTY_COLLECTION: GeoJSON.FeatureCollection = {
   features: [],
 };
 
+async function loadLayerData(
+  layer: MapLayerDefinition,
+): Promise<GeoJSON.FeatureCollection> {
+  if (!layer.dataUrl) {
+    return EMPTY_COLLECTION;
+  }
+
+  const response = await fetch(layer.dataUrl);
+  if (!response.ok) {
+    throw new Error(`Failed to load ${layer.dataUrl}: ${response.status}`);
+  }
+
+  return (await response.json()) as GeoJSON.FeatureCollection;
+}
+
 function addOverlayLayer(map: MapLibreMap, layer: MapLayerDefinition): void {
   if (layer.kind === "fill") {
     map.addLayer({
@@ -35,9 +50,9 @@ function addOverlayLayer(map: MapLibreMap, layer: MapLayerDefinition): void {
       type: "fill",
       source: layer.id,
       paint: {
-        "fill-color": "#2563eb",
-        "fill-opacity": 0.28,
-        "fill-outline-color": "#1d4ed8",
+        "fill-color": layer.fillColor ?? "#2563eb",
+        "fill-opacity": layer.fillOpacity ?? 0.28,
+        "fill-outline-color": layer.fillColor ?? "#1d4ed8",
       },
     });
     return;
@@ -126,6 +141,21 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         }
       }
       applyVisibility(map, visibilityRef.current);
+
+      void Promise.all(
+        MAP_LAYERS.map(async (layer) => {
+          const data = await loadLayerData(layer);
+          if (mapRef.current !== map) {
+            return;
+          }
+          const source = map.getSource(layer.id);
+          if (source) {
+            (source as GeoJSONSource).setData(data);
+          }
+        }),
+      ).catch((error: unknown) => {
+        console.error(error);
+      });
     });
 
     return () => {
