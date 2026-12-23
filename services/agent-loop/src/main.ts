@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { cancelActiveRun } from "./agent.ts";
-import { loadConfig, parseRole, type Config } from "./config.ts";
+import { ConfigError, loadConfig, parseRole, type Config } from "./config.ts";
 import { GitHub, LABELS } from "./github.ts";
 import { log, logError, setLogPrefix } from "./log.ts";
 import { engineerTick, recoverEngineerWork } from "./roles/engineer.ts";
@@ -66,6 +66,10 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
+  if (error instanceof ConfigError) {
+    log(`Configuration error: ${error.message}`);
+    process.exit(78);
+  }
   logError("Fatal", error);
   process.exit(1);
 });

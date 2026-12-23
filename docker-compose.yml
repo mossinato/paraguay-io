@@ -5,7 +5,7 @@ x-agent-worker: &agent-worker
     context: ./services/agent-loop
   image: paraguay-io/agent-loop:local
   profiles: ["agents"]
-  restart: unless-stopped
+  restart: on-failure:5
   stop_grace_period: 30s
   env_file:
     - path: .env
