@@ -14,6 +14,17 @@ The December 2026 flood overlay is published at `public/data/flood_2026_12.geojs
 
 The production geospatial pipeline is not scaffolded yet.
 
+## INE Cartografía 2022 boundaries (interim GeoJSON)
+
+Build national department and district polygons from INE *Cartografía Digital 2022* into `data/interim/ine-cartography/` (gitignored). Departments `00`–`09` use read-only archives under `data/raw/`; `10`–`17` are downloaded into `data/interim/ine-cartography/downloads/`.
+
+```bash
+uv pip install geopandas pyogrio shapely requests rarfile
+python3 scripts/prepare_ine_boundaries.py
+```
+
+RAR departmental packages require an `unrar` binary on `PATH` or `UNRAR_TOOL` pointing to it.
+
 ## INE Censo 2022 population (interim tables)
 
 Fetch official Cuadro A1 population by department and district into `data/interim/ine-census/` (gitignored):
@@ -36,6 +47,7 @@ uv sync --frozen
 pnpm install --frozen-lockfile
 pnpm dev
 python scripts/export_flood_geojson.py
+python3 scripts/prepare_ine_boundaries.py
 python scripts/fetch_ine_census_population.py
 uv run paraguay-geo all --city asuncion
 ```
