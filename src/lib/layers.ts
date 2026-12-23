@@ -4,9 +4,22 @@ export type MapLayerDefinition = {
   id: string;
   label: string;
   kind: MapLayerKind;
+  dataUrl?: string;
+  fillColor?: string;
+  fillOpacity?: number;
+  defaultVisible?: boolean;
 };
 
 export const MAP_LAYERS: readonly MapLayerDefinition[] = [
+  {
+    id: "flood-2026-12",
+    label: "December 2026 flood",
+    kind: "fill",
+    dataUrl: "/data/flood_2026_12.geojson",
+    fillColor: "#1d4ed8",
+    fillOpacity: 0.4,
+    defaultVisible: true,
+  },
   { id: "city-boundary", label: "City boundary", kind: "line" },
   { id: "neighborhoods", label: "Neighborhoods", kind: "fill" },
   { id: "population", label: "Population", kind: "fill" },
@@ -20,6 +33,8 @@ export const MAP_LAYERS: readonly MapLayerDefinition[] = [
 export type LayerVisibility = Record<string, boolean>;
 
 export function defaultLayerVisibility(): LayerVisibility {
-  return Object.fromEntries(MAP_LAYERS.map((layer) => [layer.id, false]));
+  return Object.fromEntries(
+    MAP_LAYERS.map((layer) => [layer.id, Boolean(layer.defaultVisible)]),
+  );
 }
 

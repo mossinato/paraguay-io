@@ -10,6 +10,8 @@ The Next.js app lives at the repository root. The main page is a full-screen map
 
 Layer toggles are wired for the planned overlays. Published GeoJSON will live in `public/data/asuncion/` once the pipeline exports those files.
 
+The December 2026 flood overlay is published at `public/data/flood_2026_12.geojson`. Rebuild it with `python scripts/export_flood_geojson.py`. The map draws that layer as translucent blue and the left sidebar can turn it on or off.
+
 The production geospatial pipeline is not scaffolded yet.
 
 ## Earlier explorations
@@ -22,6 +24,7 @@ Historical notebooks and helpers live in [`analyses/`](analyses/). Those files a
 uv sync --frozen
 pnpm install --frozen-lockfile
 pnpm dev
+python scripts/export_flood_geojson.py
 uv run paraguay-geo all --city asuncion
 ```
 
