@@ -196,7 +196,10 @@ export function featureCollectionBounds(
   };
 
   for (const feature of collection.features) {
-    extendCoords(feature.geometry);
+    const geometry = feature.geometry;
+    if (geometry && "coordinates" in geometry) {
+      extendCoords(geometry.coordinates);
+    }
   }
 
   if (!Number.isFinite(minLng)) {

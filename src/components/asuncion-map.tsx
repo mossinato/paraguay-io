@@ -21,6 +21,7 @@ import {
 import {
   ASUNCION_CENTER,
   ASUNCION_ZOOM,
+  BASEMAP_LABEL_LAYER_ID,
   BASEMAP_STYLE_URL,
   MAPLIBRE_WORKER_URL,
 } from "@/lib/map-config";
@@ -70,86 +71,112 @@ async function loadLayerData(
   return (await response.json()) as GeoJSON.FeatureCollection;
 }
 
-function addSimpleOverlayLayer(map: MapLibreMap, layer: MapLayerDefinition): void {
+function addSimpleOverlayLayer(
+  map: MapLibreMap,
+  layer: MapLayerDefinition,
+  beforeId?: string,
+): void {
   if (layer.kind === "fill") {
-    map.addLayer({
-      id: layer.id,
-      type: "fill",
-      source: layer.id,
-      paint: {
-        "fill-color": layer.fillColor ?? "#2563eb",
-        "fill-opacity": layer.fillOpacity ?? 0.28,
-        "fill-outline-color": layer.fillColor ?? "#1d4ed8",
+    map.addLayer(
+      {
+        id: layer.id,
+        type: "fill",
+        source: layer.id,
+        paint: {
+          "fill-color": layer.fillColor ?? "#2563eb",
+          "fill-opacity": layer.fillOpacity ?? 0.28,
+          "fill-outline-color": layer.fillColor ?? "#1d4ed8",
+        },
       },
-    });
+      beforeId,
+    );
     return;
   }
 
   if (layer.kind === "line") {
-    map.addLayer({
-      id: layer.id,
-      type: "line",
-      source: layer.id,
-      paint: {
-        "line-color": "#1e3a8a",
-        "line-width": 2,
+    map.addLayer(
+      {
+        id: layer.id,
+        type: "line",
+        source: layer.id,
+        paint: {
+          "line-color": "#1e3a8a",
+          "line-width": 2,
+        },
       },
-    });
+      beforeId,
+    );
     return;
   }
 
-  map.addLayer({
-    id: layer.id,
-    type: "circle",
-    source: layer.id,
-    paint: {
-      "circle-color": "#b45309",
-      "circle-radius": 5,
-      "circle-stroke-color": "#ffffff",
-      "circle-stroke-width": 1,
+  map.addLayer(
+    {
+      id: layer.id,
+      type: "circle",
+      source: layer.id,
+      paint: {
+        "circle-color": "#b45309",
+        "circle-radius": 5,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 1,
+      },
     },
-  });
+    beforeId,
+  );
 }
 
-function addPopulationLayers(map: MapLibreMap, layerId: string): void {
+function addPopulationLayers(
+  map: MapLibreMap,
+  layerId: string,
+  beforeId?: string,
+): void {
   const fillId = `${layerId}-fill`;
   const outlineId = `${layerId}-outline`;
 
-  map.addLayer({
-    id: fillId,
-    type: "fill",
-    source: layerId,
-    filter: POLYGON_GEOMETRY_FILTER,
-    paint: {
-      "fill-color": densityFillColorExpression(),
-      "fill-opacity": 0.72,
+  map.addLayer(
+    {
+      id: fillId,
+      type: "fill",
+      source: layerId,
+      filter: POLYGON_GEOMETRY_FILTER,
+      paint: {
+        "fill-color": densityFillColorExpression(),
+        "fill-opacity": 0.42,
+      },
     },
-  });
+    beforeId,
+  );
 
-  map.addLayer({
-    id: outlineId,
-    type: "line",
-    source: layerId,
-    filter: POLYGON_GEOMETRY_FILTER,
-    paint: {
-      "line-color": "#334155",
-      "line-width": layerId === POPULATION_DEPARTMENTS_LAYER_ID ? 1.25 : 0.75,
+  map.addLayer(
+    {
+      id: outlineId,
+      type: "line",
+      source: layerId,
+      filter: POLYGON_GEOMETRY_FILTER,
+      paint: {
+        "line-color": "#334155",
+        "line-width": layerId === POPULATION_DEPARTMENTS_LAYER_ID ? 1.25 : 0.75,
+      },
     },
-  });
+    beforeId,
+  );
 
   if (layerId === POPULATION_DISTRICTS_LAYER_ID) {
-    map.addLayer({
-      id: `${layerId}-points`,
-      type: "circle",
-      source: layerId,
-      filter: POINT_GEOMETRY_FILTER,
-      paint: {
-        "circle-color": pointPopulationColorExpression(),
-        "circle-radius": pointPopulationRadiusExpression(),
-        "circle-stroke-color": "#334155",
-        "circle-stroke-width": 1.5,
+    map.addLayer(
+      {
+        id: `${layerId}-points`,
+        type: "circle",
+        source: layerId,
+        filter: POINT_GEOMETRY_FILTER,
+        paint: {
+          "circle-color": pointPopulationColorExpression(),
+          "circle-radius": pointPopulationRadiusExpression(),
+          "circle-stroke-color": "#334155",
+          "circle-stroke-width": 1.5,
+        },
       },
-    });
+      beforeId,
+    );
   }
 }
 
@@ -189,6 +216,10 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const visibilityRef = useRef(visibility);
+  const populationVisibilityRef = useRef({
+    departments: visibility[POPULATION_DEPARTMENTS_LAYER_ID],
+    districts: visibility[POPULATION_DISTRICTS_LAYER_ID],
+  });
   const layerDataRef = useRef<Record<string, GeoJSON.FeatureCollection>>({});
   const popupRef = useRef<Popup | null>(null);
 
@@ -280,6 +311,10 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
     };
 
     map.on("load", () => {
+      const labelLayerId = map.getLayer(BASEMAP_LABEL_LAYER_ID)
+        ? BASEMAP_LABEL_LAYER_ID
+        : undefined;
+
       for (const layer of MAP_LAYERS) {
         const existing = map.getSource(layer.id);
         if (!existing) {
@@ -290,11 +325,23 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         } else {
           (existing as GeoJSONSource).setData(EMPTY_COLLECTION);
         }
-        if (!map.getLayer(layer.id) && !isPopulationLayerId(layer.id)) {
-          addSimpleOverlayLayer(map, layer);
+      }
+
+      const populationLayers = MAP_LAYERS.filter((layer) =>
+        isPopulationLayerId(layer.id),
+      );
+      const otherLayers = MAP_LAYERS.filter(
+        (layer) => !isPopulationLayerId(layer.id),
+      );
+
+      for (const layer of populationLayers) {
+        if (!map.getLayer(`${layer.id}-fill`)) {
+          addPopulationLayers(map, layer.id, labelLayerId);
         }
-        if (isPopulationLayerId(layer.id) && !map.getLayer(`${layer.id}-fill`)) {
-          addPopulationLayers(map, layer.id);
+      }
+      for (const layer of otherLayers) {
+        if (!map.getLayer(layer.id)) {
+          addSimpleOverlayLayer(map, layer, labelLayerId);
         }
       }
       applyVisibility(map, visibilityRef.current);
@@ -340,6 +387,22 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
       return;
     }
     applyVisibility(map, visibility);
+
+    const departmentsOn = Boolean(visibility[POPULATION_DEPARTMENTS_LAYER_ID]);
+    const districtsOn = Boolean(visibility[POPULATION_DISTRICTS_LAYER_ID]);
+    const prev = populationVisibilityRef.current;
+    if (
+      (prev.departments && !departmentsOn) ||
+      (prev.districts && !districtsOn) ||
+      (!departmentsOn && !districtsOn)
+    ) {
+      popupRef.current?.remove();
+      popupRef.current = null;
+    }
+    populationVisibilityRef.current = {
+      departments: departmentsOn,
+      districts: districtsOn,
+    };
   }, [visibility]);
 
   return (
