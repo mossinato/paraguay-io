@@ -423,5 +423,10 @@
     "00001068": 2.3727
    }
   }
- ]
+ ],
+ "reliability": {
+  "detail": "not-reported",
+  "limit": 10,
+  "label": "More than 10% did not answer"
+ }
 }

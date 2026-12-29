@@ -2343,8 +2343,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-brick-floors.json"
   },
@@ -2394,8 +2394,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-cement-floors.json"
   },
@@ -2445,8 +2445,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-dirt-floors.json"
   },
@@ -2496,8 +2496,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-porcelain-stone-floors.json"
   },
@@ -2547,8 +2547,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-tile-floors.json"
   },
@@ -2599,8 +2599,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-on-owned-lot.json"
   },
@@ -2651,8 +2651,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-on-public-land.json"
   },
@@ -2703,8 +2703,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-on-rented-lot.json"
   },
@@ -2754,8 +2754,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-clay-tile-roof.json"
   },
@@ -2805,8 +2805,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-concrete-roof.json"
   },
@@ -2856,8 +2856,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-fiber-cement-roof.json"
   },
@@ -2907,8 +2907,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-zinc-roof.json"
   },
@@ -3557,8 +3557,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-brick-walls.json"
   },
@@ -3608,8 +3608,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-cement-block-walls.json"
   },
@@ -3659,8 +3659,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-wood-walls.json"
   },
@@ -8417,8 +8417,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-brick-floors.json"
   },
@@ -8466,8 +8466,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-cement-floors.json"
   },
@@ -8515,8 +8515,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-dirt-floors.json"
   },
@@ -8564,8 +8564,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-porcelain-stone-floors.json"
   },
@@ -8613,8 +8613,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-tile-floors.json"
   },
@@ -8747,8 +8747,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-on-owned-lot.json"
   },
@@ -8797,8 +8797,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-on-public-land.json"
   },
@@ -8847,8 +8847,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-on-rented-lot.json"
   },
@@ -8896,8 +8896,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-clay-tile-roof.json"
   },
@@ -8945,8 +8945,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-concrete-roof.json"
   },
@@ -8994,8 +8994,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-fiber-cement-roof.json"
   },
@@ -9043,8 +9043,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-zinc-roof.json"
   },
@@ -9676,8 +9676,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-brick-walls.json"
   },
@@ -9725,8 +9725,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-cement-block-walls.json"
   },
@@ -9774,8 +9774,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 20,
-    "label": "Not reported by over 20% of homes"
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/district/dwellings-with-wood-walls.json"
   },

@@ -57,6 +57,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from asuncion_manifest import upsert_manifest_layer  # noqa: E402
 from indicator_format import (  # noqa: E402
     MIN_RATE_BASE,
+    NOT_REPORTED_LIMIT,
     area_codes,
     build_indicator,
     indicators_dir,
@@ -311,9 +312,6 @@ INTENSITY_FLAG: dict[str, Any] = {
     "flag_when": "below",
     "label": f"Low reliability: fewer than {MIN_RATE_BASE} poor residents (our estimate)",
 }
-
-# Share of an age group without an answer, in percent, that gets a warning.
-NOT_REPORTED_LIMIT = 10
 
 
 class SourceTableError(ValueError):

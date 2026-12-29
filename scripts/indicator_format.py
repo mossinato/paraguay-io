@@ -91,6 +91,8 @@ MISSING_REASONS: dict[str, str] = {
 
 # Rates and means over fewer people, households, or dwellings are hidden.
 MIN_RATE_BASE = 50
+# Percentage without an answer above which an area gets a caution.
+NOT_REPORTED_LIMIT = 10
 
 # ``area_names`` is an optional file under ``scripts/crosswalks/`` whose labels
 # replace the boundary names in the UI. The index publishes them by code.

@@ -68,6 +68,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from indicator_format import (  # noqa: E402
     MIN_RATE_BASE,
+    NOT_REPORTED_LIMIT,
     area_codes,
     build_indicator,
     indicators_dir,
@@ -768,8 +769,6 @@ class Region:
     check_asuncion_tables: bool = False
     # Publish the shares that have no printed district table for these areas too.
     district_geography: str | None = None
-    # Flag areas where more than this percentage of homes did not answer.
-    unreported_limit: int | None = None
     layer_codes_without_boundary: frozenset[str] = frozenset()
     districts_with_other_totals: frozenset[str] = frozenset()
     # Single empty cells, as (seven-digit code, column).
@@ -804,8 +803,6 @@ REGIONS: dict[str, Region] = {
         label="Paraguay",
         departments=None,
         district_geography="paraguay-district",
-        # Same limit as the REDATAM indicators of these areas.
-        unreported_limit=20,
         **NATIONAL_DIFFERENCES,
     ),
 }
@@ -1254,14 +1251,15 @@ def build_indicators(
                 base = add_up(row, s.base)
                 return percent(base - add_up(row, s.answers), base)
 
-            details.append(
-                detail("not-reported", share.unreported_label, "percent", unreported)
-            )
-            if share.answered_only and region.unreported_limit is not None:
+            gaps = detail("not-reported", share.unreported_label, "percent", unreported)
+            details.append(gaps)
+            if share.answered_only and any(
+                (value or 0) > NOT_REPORTED_LIMIT for value in gaps["values"].values()
+            ):
                 reliability = {
                     "detail": "not-reported",
-                    "limit": region.unreported_limit,
-                    "label": f"Not reported by over {region.unreported_limit}% of homes",
+                    "limit": NOT_REPORTED_LIMIT,
+                    "label": f"More than {NOT_REPORTED_LIMIT}% did not answer",
                 }
         values = series(
             lambda row, s=share: percent(row[s.column], add_up(row, s.denominator)), missing

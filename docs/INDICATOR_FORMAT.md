@@ -95,7 +95,7 @@ Never publish zero for missing data. Use `null` and one reason:
 
 Use the denominator the source publishes for that table, and publish the numerator and denominator as `details`. If the table counts people or homes that did not answer, leave them out of the denominator, publish their share as a detail, and use `reliability` to flag areas where it is high. Otherwise the map mostly shows where answers are missing. When non-answers cannot be told apart from a "no", say so in `notes`. If a table has counts but no denominator, say in `label` and `description` which other denominator is used.
 
-State the cases without an answer that are left out of the denominator, even when they are few. Give each area's share as a detail. Where it is above 20% in any area, add `reliability` so that the caution shows without opening the notes.
+State the cases without an answer that are left out of the denominator, even when they are few. Give each area's share as a detail. Where it is above 10% in any area (`NOT_REPORTED_LIMIT`), add `reliability` so that the caution shows without opening the notes.
 
 ## Small numbers
 

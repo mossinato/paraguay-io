@@ -1398,7 +1398,7 @@
  ],
  "reliability": {
   "detail": "not-reported",
-  "limit": 20,
-  "label": "Not reported by over 20% of homes"
+  "limit": 10,
+  "label": "More than 10% did not answer"
  }
 }

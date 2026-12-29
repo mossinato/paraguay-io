@@ -411,6 +411,22 @@ def test_every_visible_national_rate_has_a_large_enough_base(
         assert country_report["hidden_areas"][share.id] == len(hidden_in(indicator))
 
 
+def test_areas_with_many_missing_answers_get_the_shared_caution(
+    national: dict[str, dict[str, Any]],
+) -> None:
+    for share in export.SHARES:
+        for indicator in (national[share.id], published(share.id)):
+            gaps = details_of(indicator).get("not-reported", {})
+            high = [value for value in gaps.values() if (value or 0) > export.NOT_REPORTED_LIMIT]
+            expected = {
+                "detail": "not-reported",
+                "limit": export.NOT_REPORTED_LIMIT,
+                "label": "More than 10% did not answer",
+            }
+            flagged = share.answered_only and bool(high)
+            assert indicator.get("reliability") == (expected if flagged else None)
+
+
 def test_no_national_file_shows_the_size_that_another_hides(
     national: dict[str, dict[str, Any]],
 ) -> None:

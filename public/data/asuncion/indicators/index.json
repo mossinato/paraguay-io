@@ -3348,6 +3348,11 @@
     "value": 6.3408,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
+   },
    "path": "values/neighborhood/dwellings-with-brick-floors.json"
   },
   {
@@ -3391,6 +3396,11 @@
     "label": "Asunción",
     "value": 12.8743,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-cement-floors.json"
   },
@@ -3436,6 +3446,11 @@
     "value": 3.9874,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
+   },
    "path": "values/neighborhood/dwellings-with-dirt-floors.json"
   },
   {
@@ -3480,6 +3495,11 @@
     "value": 10.3948,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
+   },
    "path": "values/neighborhood/dwellings-with-porcelain-stone-floors.json"
   },
   {
@@ -3523,6 +3543,11 @@
     "label": "Asunción",
     "value": 64.0034,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-tile-floors.json"
   },
@@ -3569,6 +3594,11 @@
     "value": 54.4392,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
+   },
    "path": "values/neighborhood/dwellings-on-owned-lot.json"
   },
   {
@@ -3613,6 +3643,11 @@
     "label": "Asunción",
     "value": 11.3235,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-on-public-land.json"
   },
@@ -3659,6 +3694,11 @@
     "value": 27.1615,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
+   },
    "path": "values/neighborhood/dwellings-on-rented-lot.json"
   },
   {
@@ -3702,6 +3742,11 @@
     "label": "Asunción",
     "value": 64.7733,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-clay-tile-roof.json"
   },
@@ -3747,6 +3792,11 @@
     "value": 16.5144,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
+   },
    "path": "values/neighborhood/dwellings-with-concrete-roof.json"
   },
   {
@@ -3791,6 +3841,11 @@
     "value": 4.0926,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
+   },
    "path": "values/neighborhood/dwellings-with-fiber-cement-roof.json"
   },
   {
@@ -3834,6 +3889,11 @@
     "label": "Asunción",
     "value": 11.5656,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-zinc-roof.json"
   },
@@ -4442,6 +4502,11 @@
     "value": 92.3778,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
+   },
    "path": "values/neighborhood/dwellings-with-brick-walls.json"
   },
   {
@@ -4486,6 +4551,11 @@
     "value": 3.6249,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
+   },
    "path": "values/neighborhood/dwellings-with-cement-block-walls.json"
   },
   {
@@ -4529,6 +4599,11 @@
     "label": "Asunción",
     "value": 3.2027,
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "More than 10% did not answer"
    },
    "path": "values/neighborhood/dwellings-with-wood-walls.json"
   },
