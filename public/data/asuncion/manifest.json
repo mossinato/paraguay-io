@@ -8,7 +8,14 @@
       "path": "city-boundary.geojson",
       "kind": "line",
       "meta_path": "city-boundary.meta.json"
+    },
+    {
+      "id": "neighborhoods",
+      "label": "Neighborhoods",
+      "path": "neighborhoods.geojson",
+      "kind": "fill",
+      "meta_path": "neighborhoods.meta.json"
     }
   ],
-  "updated_at": "2026-12-29T01:30:40Z"
+  "updated_at": "2026-12-29T01:49:05Z"
 }

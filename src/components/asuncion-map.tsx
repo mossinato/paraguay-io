@@ -56,6 +56,10 @@ const POINT_GEOMETRY_FILTER: FilterSpecification = [
   "Point",
 ];
 
+const NEIGHBORHOODS_LAYER_ID = "neighborhoods";
+const NEIGHBORHOODS_OUTLINE_LAYER_ID = "neighborhoods-outline";
+const CITY_BOUNDARY_LAYER_ID = "city-boundary";
+
 async function loadLayerData(
   layer: MapLayerDefinition,
 ): Promise<GeoJSON.FeatureCollection> {
@@ -85,11 +89,28 @@ function addSimpleOverlayLayer(
         paint: {
           "fill-color": layer.fillColor ?? "#2563eb",
           "fill-opacity": layer.fillOpacity ?? 0.28,
-          "fill-outline-color": layer.fillColor ?? "#1d4ed8",
+          "fill-outline-color":
+            layer.id === NEIGHBORHOODS_LAYER_ID
+              ? "#115e59"
+              : (layer.fillColor ?? "#1d4ed8"),
         },
       },
       beforeId,
     );
+    if (layer.id === NEIGHBORHOODS_LAYER_ID) {
+      map.addLayer(
+        {
+          id: NEIGHBORHOODS_OUTLINE_LAYER_ID,
+          type: "line",
+          source: layer.id,
+          paint: {
+            "line-color": "#115e59",
+            "line-width": 1.15,
+          },
+        },
+        beforeId,
+      );
+    }
     return;
   }
 
@@ -188,7 +209,9 @@ function setLayerGroupVisibility(
   const visibility = visible ? "visible" : "none";
   const ids = isPopulationLayerId(layerId)
     ? populationSubLayerIds(layerId)
-    : [layerId];
+    : layerId === NEIGHBORHOODS_LAYER_ID
+      ? [layerId, NEIGHBORHOODS_OUTLINE_LAYER_ID]
+      : [layerId];
   for (const id of ids) {
     if (map.getLayer(id)) {
       map.setLayoutProperty(id, "visibility", visibility);
@@ -343,6 +366,9 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         if (!map.getLayer(layer.id)) {
           addSimpleOverlayLayer(map, layer, labelLayerId);
         }
+      }
+      if (map.getLayer(CITY_BOUNDARY_LAYER_ID)) {
+        map.moveLayer(CITY_BOUNDARY_LAYER_ID, labelLayerId);
       }
       applyVisibility(map, visibilityRef.current);
 
