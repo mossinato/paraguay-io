@@ -1,0 +1,380 @@
+"""Tests for the REDATAM census extraction. They need no network and no census files."""
+
+from __future__ import annotations
+
+import http.client
+import io
+import json
+import re
+import sys
+import urllib.error
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import indicator_format
+from scripts.redatam import (
+    areas,
+    catalog,
+    client,
+    extract,
+    geoportal,
+    indicators,
+    tables,
+    tidy,
+    validate,
+)
+
+
+def frequency(name: str, dimensions: list[tuple[str, dict[int, str]]], data: list[int | None]):
+    return {
+        "name": name,
+        "metadata": {
+            "dimensions": [
+                {
+                    "name": label,
+                    "total": len(values),
+                    "values": list(values),
+                    "labels": list(values.values()),
+                }
+                for label, values in dimensions
+            ]
+        },
+        "data": data,
+    }
+
+
+ANSWERS = {1: "Sí", 6: "No", 9: "No especificado"}
+
+
+# Client
+
+
+class FakeService:
+    def __init__(self, answers: list[Any]) -> None:
+        self.answers = answers
+        self.requests: list[Any] = []
+
+    def __call__(self, request: Any, timeout: float) -> io.BytesIO:
+        self.requests.append(request)
+        answer = self.answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return io.BytesIO(json.dumps(answer).encode())
+
+
+def test_client_sends_the_portal_request_and_waits_between_programs() -> None:
+    executed = {"redsessionid": "abc", "outputs": [{"name": "T0", "file": "t0.json"}]}
+    service = FakeService([executed, {"data": [1]}, executed, {"data": [2]}])
+    waits: list[float] = []
+    redatam = client.RedatamClient(pause_seconds=4, opener=service, sleep=waits.append)
+
+    assert redatam.run("RUNDEF Job\n  TABLE T0") == {"T0": {"data": [1]}}
+    assert 4 not in waits
+    redatam.run("RUNDEF Job")
+    assert 4 in waits
+    body = json.loads(service.requests[0].data)
+    assert body == {"alias": "cen22", "display": False, "spc": "RUNDEF Job TABLE T0"}
+    assert service.requests[1].full_url.endswith("/files/abc/t0.json")
+
+
+def test_client_does_not_repeat_a_rejected_program() -> None:
+    error = urllib.error.HTTPError("url", 500, "error", {}, io.BytesIO(b"SE_0206"))  # type: ignore[arg-type]
+    service = FakeService([error])
+    with pytest.raises(client.RedatamError, match="SE_0206"):
+        client.RedatamClient(opener=service, sleep=lambda _: None).run("bad")
+    assert len(service.requests) == 1
+
+
+def test_client_retries_a_lost_connection() -> None:
+    lost = http.client.IncompleteRead(b"", 10)
+    service = FakeService([lost, urllib.error.URLError("down"), {"redsessionid": "a", "outputs": []}])
+    assert client.RedatamClient(opener=service, sleep=lambda _: None).run("x") == {}
+
+
+# Catalog
+
+
+def test_catalog_is_consistent() -> None:
+    assert len(catalog.TABLES_BY_ID) == len(catalog.TABLES)
+    themes = {theme["id"] for theme in indicator_format.THEMES}
+    for table in catalog.TABLES:
+        assert indicator_format.ID_PATTERN.match(table.id)
+        assert table.theme in themes
+        assert table.entity in catalog.ENTITIES
+        assert table.universe
+        for variable in table.labels:
+            assert any(f"DEFINE {variable} AS" in define for define in table.defines)
+        assert table.min_age is None or table.min_age in catalog.AGE_BAND_STARTS
+        program = catalog.table_program(table)
+        assert "SELECTION" not in program
+        assert program.count("TABLE ") == 3
+
+
+@pytest.mark.parametrize(
+    ("label", "status"),
+    [
+        ("No", catalog.VALID),
+        ("No tiene baño", catalog.VALID),
+        ("No cocina", catalog.VALID),
+        ("No especificado", catalog.NOT_REPORTED),
+        ("No informó cantidad de hijos", catalog.NOT_REPORTED),
+        ("Condición de actividad no informada", catalog.NOT_REPORTED),
+        ("IGNORADO", catalog.NOT_REPORTED),
+        ("No investigado censo indígena", catalog.NOT_INVESTIGATED),
+        ("Not asked in the indigenous census", catalog.NOT_INVESTIGATED),
+    ],
+)
+def test_category_status(label: str, status: str) -> None:
+    assert catalog.category_status(label) == status
+
+
+# Areas
+
+
+def test_crosswalk_drops_only_the_area_digit() -> None:
+    assert areas.redatam_code(1) == "0000001"
+    assert areas.build_crosswalk(["00001001", "01026410"]) == {
+        "0000001": "00001001",
+        "0102410": "01026410",
+    }
+
+
+def test_crosswalk_refuses_ambiguous_codes() -> None:
+    with pytest.raises(areas.CrosswalkError, match="matches both"):
+        areas.build_crosswalk(["01021410", "01026410"])
+    with pytest.raises(areas.CrosswalkError, match="8 digits"):
+        areas.build_crosswalk(["0102410"])
+
+
+def test_places_that_redatam_lacks_use_the_geoportal_population() -> None:
+    assert areas.area_status(True, 3) == "populated"
+    assert areas.area_status(False, 0, 0) == "no_residents"
+    assert areas.area_status(False, 0, None) == "not_in_redatam"
+
+
+def test_geoportal_codes_recover_their_leading_zeros() -> None:
+    row = {"cod_dep": "05", "cod_dis": "1", "cod_bar_lo": "10"}
+    assert geoportal.layer_code(row) == "0501010"
+    assert geoportal.number("") is None
+    assert geoportal.number("0.0") == 0
+
+
+def test_geoportal_themes_are_only_queried_for_asuncion() -> None:
+    national = extract.programs_for("national")
+    assert "education-level" in national
+    assert "has-internet" not in national
+    assert "has-internet" in extract.programs_for("asuncion")
+    assert not any(
+        catalog.TABLES_BY_ID[item.table].in_geoportal for item in indicators.DEFINITIONS
+    )
+
+
+# Tables
+
+
+def test_marginals_reveal_withheld_cells() -> None:
+    barrios = {1: "A", 2: "B"}
+    by_area = frequency("B", [("REDCODEN", barrios), ("P17", ANSWERS)], [5, 1, None, 7, 2, None])
+    assert tables.check_marginals(by_area, frequency("O", [("P17", ANSWERS)], [12, 3, None])) == []
+    problems = tables.check_marginals(by_area, frequency("O", [("P17", ANSWERS)], [12, 4, None]))
+    assert len(problems) == 1
+
+
+# Tidy
+
+
+LABELS = {1: "Sí", 6: "No", 8: "No investigado censo indígena", 9: "No especificado"}
+
+
+@pytest.mark.parametrize(
+    ("counts", "status", "persons", "reason"),
+    [
+        ({(1,): 3}, "populated", 9, ""),
+        ({}, "not_in_redatam", 0, "not_published"),
+        ({}, "no_residents", 0, "uninhabited"),
+        ({}, "populated", 9, "not_applicable"),
+        ({(8,): 4}, "populated", 9, "not_investigated"),
+        ({(9,): 4}, "populated", 9, "not_reported"),
+        ({(1,): 1, (8,): 4}, "populated", 9, ""),
+    ],
+)
+def test_missing_reasons(
+    counts: dict[tuple[int, ...], int], status: str, persons: int, reason: str
+) -> None:
+    summary = tidy.summarize(counts, LABELS, status=status, persons=persons, entity_total=9)
+    assert summary.missing_reason == reason
+
+
+def test_zero_is_written_only_where_the_question_was_answered() -> None:
+    counts = {"answered": Counter({(1,): 3}), "not_asked": Counter({(8,): 4})}
+    summaries = {
+        code: tidy.summarize(item, LABELS, status="populated", persons=9, entity_total=9)
+        for code, item in counts.items()
+    }
+    rows = {
+        (area, code): (count, reason)
+        for area, code, count, reason in tidy.tidy_rows(counts, counts, [LABELS], summaries)
+    }
+    assert rows["answered", 6] == (0, "")
+    assert rows["not_asked", 6] == ("", "not_investigated")
+    assert rows["not_asked", 8] == (4, "")
+
+
+def test_language_non_speakers_come_from_the_census_that_asked() -> None:
+    ages = {
+        "0000001": Counter({(1, 2): 5, (1, 40): 10, (2, 40): 3}),
+        "0000002": Counter({(2, 40): 6}),
+    }
+    counts = {"0000001": Counter({(1,): 7})}
+    assert tidy.add_implicit_no(counts, tidy.persons_from(ages, 3, 1)) == []
+    tidy.add_not_asked(counts, tidy.persons_from(ages, 3, 2))
+    assert counts["0000001"] == {(1,): 7, (0,): 3, (tidy.NOT_ASKED_CODE,): 3}
+    assert counts["0000002"] == {(tidy.NOT_ASKED_CODE,): 6}
+
+
+def test_implicit_no_reports_a_wrong_universe() -> None:
+    assert tidy.add_implicit_no({"a": Counter({(1,): 7})}, {"a": 5})
+
+
+def test_load_table_separates_codes_without_official_barrio(tmp_path: Path) -> None:
+    table = catalog.TABLES_BY_ID["household-deaths"]
+    barrios = {1: "A", 112000: ""}
+    extract.write_gzip_json(
+        tmp_path / "national" / "household-deaths.json.gz",
+        {
+            "tables": {
+                "BYBARRIO": frequency(
+                    "B", [("REDCODEN", barrios), ("V17A", ANSWERS)], [5, 1, None, 2, None, None]
+                ),
+                "OVERALL": frequency("O", [("V17A", ANSWERS)], [7, 1, None]),
+                "UNIVERSE": frequency(
+                    "U",
+                    [("TIPO", {1: "N"}), ("V01", {11: "Casa"}), ("V02", {1: "P"}),
+                     ("V17A", ANSWERS)],
+                    [7, 1, None],
+                ),
+            }
+        },
+    )
+    result = tidy.load_table(tmp_path, table, {"0000001": "00001001"}, None)
+    assert result.problems == []
+    assert result.counts == {"00001001": {(1,): 5, (6,): 1}}
+    assert result.unmatched == {"0112000": {(1,): 2}}
+    assert result.observed_universe["cases_by_v01"] == {11: 8}
+
+
+def test_raw_files_are_reproducible(tmp_path: Path) -> None:
+    for name in ("a", "b"):
+        extract.write_gzip_json(tmp_path / name, {"ñ": [1, None]})
+    assert (tmp_path / "a").read_bytes() == (tmp_path / "b").read_bytes()
+    assert extract.read_gzip_json(tmp_path / "a") == {"ñ": [1, None]}
+
+
+# Published tables
+
+
+def test_published_rows_match_district_names_without_accents() -> None:
+    rows = [
+        (None, "Distrito", "Total"),
+        (None, "Total", 12),
+        (None, "Yby Yaú", 7),
+        (None, "Azote'y", "-"),
+        (None, "Fuente: INE.", None),
+    ]
+    names = {areas.plain("YBY YAÚ"): "0107", areas.plain("AZOTE'Y"): "0108"}
+    assert validate.published_rows(rows, names, (2,)) == {"0107": [7.0], "0108": [0.0]}
+    with pytest.raises(validate.PublishedTableError, match="official district"):
+        validate.published_rows([*rows[:3], (None, "Otro", 1)], names, (2,))
+    with pytest.raises(validate.PublishedTableError, match="absent"):
+        validate.published_rows(rows[:3], names, (2,))
+
+
+# Indicators
+
+
+def test_definitions_use_known_tables_themes_and_units() -> None:
+    ids = [definition.id for definition in indicators.DEFINITIONS]
+    assert len(ids) == len(set(ids))
+    for definition in indicators.DEFINITIONS:
+        assert indicator_format.ID_PATTERN.match(definition.id)
+        assert definition.unit in indicator_format.UNITS
+        positions = {*definition.part, *(definition.base or {})}
+        assert max(positions, default=0) < len(catalog.TABLES_BY_ID[definition.table].variables)
+
+
+def test_new_indicators_do_not_replace_published_ones() -> None:
+    folder = indicator_format.indicators_dir("asuncion") / "values"
+    published = {path.stem for path in folder.rglob("*.json")}
+    assert not published & {definition.id for definition in indicators.DEFINITIONS}
+
+
+def test_non_answers_are_left_out_of_the_base() -> None:
+    definition = next(item for item in indicators.DEFINITIONS if item.id == "households-with-death-2021")
+    statuses = {code: catalog.category_status(label) for code, label in LABELS.items()}
+    item = indicators.estimate(definition, {(1,): 30, (6,): 10, (9,): 60}, statuses)
+    assert (item.value, item.base, item.cases, item.not_reported) == (75, 40, 30, 60)
+    assert indicators.estimate(definition, {(9,): 60}, statuses).value is None
+
+
+def test_unemployment_uses_the_adult_labor_force() -> None:
+    definition = next(item for item in indicators.DEFINITIONS if item.id == "unemployment-rate")
+    statuses = {code: catalog.VALID for code in (1, 2, 3)}
+    counts = {(1, 2): 90, (2, 2): 10, (3, 2): 500, (2, 1): 50}
+    assert indicators.estimate(definition, counts, statuses).value == 10
+
+
+@pytest.mark.parametrize(
+    ("base", "cases", "sensitive", "reason"),
+    [
+        (49, 20, False, "small_base"),
+        (50, 1, False, None),
+        (99, 50, True, "small_base"),
+        (100, 4, True, "few_cases"),
+        (100, 0, True, None),
+        (100, 5, True, None),
+    ],
+)
+def test_minimum_count_rule(base: int, cases: int, sensitive: bool, reason: str | None) -> None:
+    item = indicators.Estimate(1.0, base, cases, 0)
+    assert indicators.disclosure_reason(item, sensitive) == reason
+
+
+def test_payload_passes_the_shared_format_unchanged() -> None:
+    codes = indicator_format.area_codes("asuncion-neighborhood")
+    definition = next(item for item in indicators.DEFINITIONS if item.id == "indigenous-residents")
+    counts = {
+        code: Counter({(1,): index % 7, (2,): 90 + index}) for index, code in enumerate(codes)
+    }
+    counts[codes[0]] = Counter()
+    payload = indicators.build_payload(
+        definition,
+        "asuncion-neighborhood",
+        counts,
+        {codes[0]: "uninhabited"},
+        {1: catalog.VALID, 2: catalog.VALID},
+        {
+            "name": "INE", "table": "REDATAM", "url": indicators.QUERY_URL,
+            "publication_url": client.PORTAL_URL, "last_modified": "2026-12-29", "sha256": "0",
+        },
+        {"label": "Asunción", "value": 1.0},
+    )
+    built = indicator_format.build_indicator(**payload["build_indicator"])
+    assert built["values"][codes[0]] is None
+    assert built["missing"] == {codes[0]: "uninhabited"}
+
+    flagged = payload["disclosure"]["flagged"]
+    assert flagged
+    masked = indicators.apply_minimum_count(payload, "suppressed")
+    built = indicator_format.build_indicator(**masked)
+    assert all(built["values"][code] is None for code in flagged)
+
+
+def test_proposed_geography_has_the_registry_fields() -> None:
+    registered = indicator_format.GEOGRAPHIES["paraguay-district"]
+    assert set(indicators.PROPOSED_GEOGRAPHY) == set(registered)
+    assert re.fullmatch(r"[a-z-]+", str(indicators.PROPOSED_GEOGRAPHY["id"]))
