@@ -1,0 +1,178 @@
+{
+ "format_version": 1,
+ "id": "employment-rate",
+ "label": "Employment rate",
+ "description": "Residents aged 15 and over who work, as a share of all residents in that age group.",
+ "theme": "employment",
+ "group": "Labor market, 2019",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "percent",
+ "unit_suffix": "%",
+ "decimals": 1,
+ "year": 2019,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Cuadro 1",
+  "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/44d4_PRINCIPALES%20RESULTADOS%20DEPARTAMENTAL%20EPHC%202017-2019_1%20AL%2019.xls",
+  "publication_url": "https://www.ine.gov.py/publication-single.php?codec=141",
+  "last_modified": "2020-10-01",
+  "sha256": "4431b3ad80c02d5ca56ad1a46f48d98eb3bdb818259139c5740ae6ed4f93e7a3"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "2019 is the latest year INE publishes by department.",
+  "INE leaves people whose labor status was not reported out of the rate.",
+  "Annual average. INE prints no national figure in this table.",
+  "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+ ],
+ "classification": {
+  "breaks": [
+   66.1,
+   67.6,
+   68,
+   70.1
+  ]
+ },
+ "reference": null,
+ "values": {
+  "00": 67.7404,
+  "01": 66.078,
+  "02": 67.8431,
+  "03": 65.6376,
+  "04": 68.4436,
+  "05": 68.8703,
+  "06": 71.5214,
+  "07": 70.0973,
+  "08": 66.6029,
+  "09": 66.8481,
+  "10": 65.3543,
+  "11": 67.5633,
+  "12": 70.7703,
+  "13": 68,
+  "14": 72.0127,
+  "15": 65.3092,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "details": [
+  {
+   "id": "employed",
+   "label": "Employed",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 275083,
+    "01": 110037,
+    "02": 198129,
+    "03": 143298,
+    "04": 111563,
+    "05": 263971,
+    "06": 93992,
+    "07": 299861,
+    "08": 60975,
+    "09": 122344,
+    "10": 362562,
+    "11": 1059949,
+    "12": 49041,
+    "13": 75342,
+    "14": 109015,
+    "15": 55616,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "working_age",
+   "label": "Aged 15 and over",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 406185,
+    "01": 166526,
+    "02": 292040,
+    "03": 218317,
+    "04": 163000,
+    "05": 383287,
+    "06": 131418,
+    "07": 427778,
+    "08": 91550,
+    "09": 183018,
+    "10": 554764,
+    "11": 1568824,
+    "12": 69296,
+    "13": 110797,
+    "14": 151383,
+    "15": 85158,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2018",
+   "label": "In 2018",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 67.1673,
+    "01": 67.4934,
+    "02": 70.0591,
+    "03": 64.4352,
+    "04": 71.3041,
+    "05": 65.3876,
+    "06": 72.8076,
+    "07": 70.7258,
+    "08": 69.3036,
+    "09": 64.0792,
+    "10": 66.2775,
+    "11": 66.413,
+    "12": 70.4425,
+    "13": 67.8295,
+    "14": 71.5982,
+    "15": 64.2207,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2017",
+   "label": "In 2017",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 65.5207,
+    "01": 64.5577,
+    "02": 70.6548,
+    "03": 63.4628,
+    "04": 70.0422,
+    "05": 66.9232,
+    "06": 68.7355,
+    "07": 68.7278,
+    "08": 68.4696,
+    "09": 63.8059,
+    "10": 64.8379,
+    "11": 66.2091,
+    "12": 68.9832,
+    "13": 68.772,
+    "14": 70.3231,
+    "15": 64.0393,
+    "16": null,
+    "17": null
+   }
+  }
+ ],
+ "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights."
+}

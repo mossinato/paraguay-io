@@ -1,0 +1,154 @@
+{
+ "format_version": 1,
+ "id": "poverty-severity",
+ "label": "Poverty severity",
+ "description": "Poverty measure that counts all residents and gives more weight to those furthest below the total poverty line.",
+ "theme": "income-poverty",
+ "group": "Monetary poverty",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "percent",
+ "unit_suffix": "%",
+ "decimals": 2,
+ "year": 2025,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Severidad de la pobreza total",
+  "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_severidad%20de%20la%20pobreza%20total_dpto_EPHC%202022-2025.xls",
+  "publication_url": "https://www.ine.gov.py/publicacion/4/pobreza",
+  "last_modified": "2026-08-27",
+  "sha256": "2cc0e48db010e973db67003db181c9c6ee56e2b6df0634608e94270d68e86f65"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "This is an index, not a share of people. Higher means deeper, more unequal poverty.",
+  "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+  "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+  "Live-in domestic workers are also left out."
+ ],
+ "classification": {
+  "breaks": [
+   1.3,
+   1.7,
+   2.8,
+   3.1
+  ]
+ },
+ "reference": {
+  "label": "Paraguay",
+  "value": 1.7559,
+  "note": "The national figure has the same coverage as the survey."
+ },
+ "values": {
+  "00": 0.4001,
+  "01": 4.1446,
+  "02": 3.4552,
+  "03": 1.6648,
+  "04": 2.559,
+  "05": 2.7579,
+  "06": 2.8309,
+  "07": 3.0638,
+  "08": 1.9486,
+  "09": 2.7963,
+  "10": 1.2659,
+  "11": 0.794,
+  "12": 1.6308,
+  "13": 1.4231,
+  "14": 3.3983,
+  "15": 1.254,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "details": [
+  {
+   "id": "year-2024",
+   "label": "In 2024",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 2,
+   "values": {
+    "00": 0.9045,
+    "01": 5.9655,
+    "02": 4.4172,
+    "03": 2.4491,
+    "04": 3.3515,
+    "05": 5.164,
+    "06": 4.9261,
+    "07": 4.8656,
+    "08": 3.678,
+    "09": 3.4819,
+    "10": 2.2629,
+    "11": 1.21,
+    "12": 2.054,
+    "13": 1.8607,
+    "14": 4.9485,
+    "15": 1.6475,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2023",
+   "label": "In 2023",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 2,
+   "values": {
+    "00": 0.9099,
+    "01": 6.758,
+    "02": 5.8637,
+    "03": 3.3923,
+    "04": 5.6648,
+    "05": 5.1401,
+    "06": 5.9915,
+    "07": 4.5185,
+    "08": 3.8534,
+    "09": 5.3313,
+    "10": 3.1067,
+    "11": 1.2218,
+    "12": 3.5473,
+    "13": 2.2903,
+    "14": 7.1868,
+    "15": 2.0056,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2022",
+   "label": "In 2022",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 2,
+   "values": {
+    "00": 0.7986,
+    "01": 7.5702,
+    "02": 6.8753,
+    "03": 3.4792,
+    "04": 5.9883,
+    "05": 7.1106,
+    "06": 7.338,
+    "07": 4.9089,
+    "08": 4.018,
+    "09": 6.1352,
+    "10": 4.733,
+    "11": 1.6818,
+    "12": 3.4982,
+    "13": 2.8402,
+    "14": 6.6025,
+    "15": 2.5554,
+    "16": null,
+    "17": null
+   }
+  }
+ ]
+}
