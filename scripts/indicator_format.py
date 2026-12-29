@@ -124,6 +124,21 @@ GEOGRAPHIES: dict[str, dict[str, Any]] = {
     },
 }
 
+# Text for areas the boundary file draws as points. The index adds their codes, and
+# leaves the note out once every area is a polygon.
+POINT_NOTES: dict[str, dict[str, str]] = {
+    "paraguay-district": {
+        "legend": (
+            "Circles are newer districts. Their position is approximate, and their area is "
+            "colored as the district they were split from."
+        ),
+        "popup": (
+            "The circle's position is approximate. On this map, the district's area is "
+            "colored as the district it was split from."
+        ),
+    },
+}
+
 REQUIRED_FIELDS = (
     "format_version",
     "id",
@@ -146,10 +161,17 @@ REQUIRED_FIELDS = (
     "values",
     "missing",
 )
-OPTIONAL_FIELDS = ("intervals", "interval_label", "details", "reliability", "warning")
+OPTIONAL_FIELDS = (
+    "intervals",
+    "interval_label",
+    "details",
+    "reliability",
+    "warning",
+    "area_notes",
+)
 SOURCE_FIELDS = ("name", "table", "url", "publication_url", "last_modified", "sha256")
 # Dropped from index.json; the picker loads them with the indicator file.
-VALUE_FIELDS = ("values", "missing", "intervals", "details")
+VALUE_FIELDS = ("values", "missing", "intervals", "details", "area_notes")
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_CLASSES = 7
@@ -187,6 +209,16 @@ def area_codes(geography_id: str) -> list[str]:
         )
         raise IndicatorFormatError(msg)
     return codes
+
+
+def point_area_codes(geography_id: str) -> list[str]:
+    """Areas the boundary file draws as a point, because it has no polygon for them."""
+    payload = json.loads(boundary_path(geography_id).read_text(encoding="utf-8"))
+    return [
+        code
+        for code, feature in zip(area_codes(geography_id), payload["features"], strict=True)
+        if feature["geometry"]["type"] == "Point"
+    ]
 
 
 def rounded(value: float, places: int = 4) -> float | int:
@@ -243,6 +275,7 @@ def build_indicator(
     details: Iterable[Mapping[str, Any]] = (),
     reliability: Mapping[str, Any] | None = None,
     warning: str | None = None,
+    area_notes: Mapping[str, str] | None = None,
     license_info: Mapping[str, str] = INE_LICENSE,
 ) -> dict[str, Any]:
     """Assemble one indicator in field order and validate it."""
@@ -292,6 +325,8 @@ def build_indicator(
         indicator["reliability"] = dict(reliability)
     if warning is not None:
         indicator["warning"] = warning
+    if area_notes:
+        indicator["area_notes"] = {code: area_notes[code] for code in sorted(area_notes)}
     validate_indicator(indicator)
     return indicator
 
@@ -420,6 +455,11 @@ def validate_indicator(
         problems.extend(_reliability_problems(indicator))
     if "warning" in indicator and not str(indicator["warning"]).strip():
         problems.append("warning is empty")
+    for code, note in indicator.get("area_notes", {}).items():
+        if code not in values:
+            problems.append(f"area_notes lists unknown area {code}")
+        if not str(note).strip():
+            problems.append(f"area note of {code} is empty")
 
     if problems:
         raise IndicatorFormatError(f"{name}: " + "; ".join(problems))
@@ -477,6 +517,10 @@ def _published_geography(geography: Mapping[str, Any]) -> dict[str, Any]:
         published["area_names"] = {
             item["code"]: item["label"] for item in payload["neighborhoods"]
         }
+    if note := POINT_NOTES.get(geography["id"]):
+        codes = point_area_codes(geography["id"])
+        if codes:
+            published["point_areas"] = {**note, "codes": codes}
     return published
 
 

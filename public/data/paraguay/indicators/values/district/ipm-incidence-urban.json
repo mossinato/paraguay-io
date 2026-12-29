@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "ipm-incidence-urban",
  "label": "Multidimensional poverty rate (H), urban areas",
- "description": "Share of residents of urban areas whose household is deprived in at least 26% of the weighted census indicators.",
+ "description": "Share of the people covered by INE's IPM in urban areas whose household is deprived in at least 26% of the weighted census indicators.",
  "theme": "income-poverty",
  "group": "Multidimensional poverty (IPM)",
  "geography": "paraguay-district",
@@ -25,9 +25,9 @@
   "url": "https://www.ine.gov.py/microdatos/license.php"
  },
  "notes": [
+  "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
   "Census measure. It is not comparable with the yearly IPM from the household survey.",
   "INE's district tables have no row for Asunción.",
-  "No data where INE prints no urban rate because the district has no urban area.",
   "Same classes as the map of the whole district."
  ],
  "classification": {

@@ -38,6 +38,14 @@ export const geographySchema = z.object({
   area_count: z.number().int().positive(),
   /** Display names by code. Areas not listed use the boundary name. */
   area_names: z.record(areaCode, z.string()).nullable(),
+  /** Areas drawn as points because the boundary file has no polygon for them. */
+  point_areas: z
+    .object({
+      codes: z.array(areaCode).min(1),
+      legend: z.string(),
+      popup: z.string(),
+    })
+    .optional(),
 });
 
 export const basisSchema = z.enum([
@@ -101,6 +109,8 @@ const areaValues = z.record(areaCode, z.number().nullable());
 export const indicatorSchema = metadataSchema.extend({
   values: areaValues,
   missing: z.record(areaCode, z.string()),
+  /** One sentence for the popup of a single area. */
+  area_notes: z.record(areaCode, z.string()).optional(),
   intervals: z.record(areaCode, z.tuple([z.number(), z.number()])).optional(),
   details: z
     .array(

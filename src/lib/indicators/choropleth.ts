@@ -27,7 +27,13 @@ export const BASIS_LABELS: Record<IndicatorBasis, string> = {
   projection: "Projection",
 };
 
-export type Area = { code: string; name: string; parent: string | null };
+export type Area = {
+  code: string;
+  name: string;
+  parent: string | null;
+  /** Said about the area in every indicator, such as an approximate position. */
+  note?: string;
+};
 
 /** Area codes in each class, in legend order, and the codes without a value. */
 export type IndicatorClasses = { byClass: string[][]; noData: string[] };
@@ -122,6 +128,7 @@ export function areaFromProperties(
 ): Area {
   const text = (key: string) => String(properties?.[key] ?? "");
   const code = geography.code_properties.map(text).join("");
+  const points = geography.point_areas;
   return {
     code,
     name:
@@ -129,6 +136,7 @@ export function areaFromProperties(
     parent: geography.parent_name_property
       ? text(geography.parent_name_property)
       : null,
+    ...(points?.codes.includes(code) ? { note: points.popup } : {}),
   };
 }
 
@@ -262,6 +270,13 @@ export function indicatorPopupHtml(
         formatValue(indicator.reference.value, indicator),
       ),
     );
+  }
+  for (const note of [indicator.area_notes?.[area.code], area.note]) {
+    if (note) {
+      rows.push(
+        `<p style="margin:0.35rem 0 0;font-size:0.75rem;line-height:1.35;color:#3f3f46">${escapeHtml(note)}</p>`,
+      );
+    }
   }
   rows.push(
     `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(`${BASIS_LABELS[indicator.basis]}, ${indicator.year}. ${indicator.source.name}, ${indicator.source.table}.`)}</p>`,

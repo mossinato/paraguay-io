@@ -45,6 +45,7 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `details` | Extra popup rows, each with `id`, `label`, `unit`, `unit_suffix`, `decimals`, and `values`. Use them for numerators, denominators, and companion figures. |
 | `reliability` | Optional. `detail` (id of the detail that measures precision, such as a coefficient of variation), `limit`, and `label`. The popup shows `label` for each area above `limit`, and the legend counts those areas. Every area with a value needs the measure. |
 | `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared. The legend shows it without opening the notes. |
+| `area_notes` | Optional. Official code to one sentence about that area only, such as a figure the source misprints. The popup shows it. |
 
 ## Official codes
 
@@ -64,6 +65,7 @@ Each entry in `GEOGRAPHIES` names the boundary file, the properties that form th
 
 - `bounds`: west, south, east, north of the boundaries. The map uses it to zoom.
 - `area_names`: display names by code, read from the reviewed crosswalk named in the registry, or `null` to use the names in the boundary file.
+- `point_areas`: codes of the areas the boundary file draws as a point, with a sentence for the legend and one for the popup. The sentences come from `POINT_NOTES`. The index leaves the entry out when every area is a polygon.
 
 The map joins values to boundaries by code in the map style, so the page never needs the features themselves. To serve a geography as vector tiles, keep the code properties in the tiles and return a vector source from `boundarySource` in [`src/lib/indicators/map-layers.ts`](../src/lib/indicators/map-layers.ts). The picker, legend, popup, and colors stay the same. `area_codes` and `boundary_bounds` in `indicator_format.py` read GeoJSON, so a tiled geography also needs its code list and bounds there.
 
@@ -84,7 +86,7 @@ Never publish zero for missing data. Use `null` and one reason:
 
 ## Rates
 
-Use the denominator the source publishes for that table, and publish the numerator and denominator as `details`. If a table has counts but no denominator, say in `label` and `description` which other denominator is used.
+Use the denominator the source publishes for that table, and publish the numerator and denominator as `details`. If the table counts people or homes that did not answer, leave them out of the denominator, publish their share as a detail, and use `reliability` to flag areas where it is high. Otherwise the map mostly shows where answers are missing. When non-answers cannot be told apart from a "no", say so in `notes`. If a table has counts but no denominator, say in `label` and `description` which other denominator is used.
 
 ## Small numbers
 
@@ -99,6 +101,7 @@ A hidden value must not be recoverable:
 - Leave every `details` entry of that area `null`. Validation rejects the file otherwise.
 - Round `reference` to the displayed decimals. The exact total minus the visible counts would give the sum of the hidden ones.
 - Compute the class breaks from the visible values only.
+- Check the other indicators. If a hidden count is a total minus groups that stay visible, hide one more group. In `export_district_indicators.py`, ages 18 and over is hidden wherever ages 15 to 17 is.
 - Do not write the hidden numbers, or a total that gives them, in a report or note.
 
 [`scripts/redatam/indicators.py`](../scripts/redatam/indicators.py) applies the rule to the REDATAM tables.

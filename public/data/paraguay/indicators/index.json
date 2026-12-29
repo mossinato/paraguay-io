@@ -89,7 +89,19 @@
     -27.592,
     -54.258,
     -19.287
-   ]
+   ],
+   "point_areas": {
+    "legend": "Circles are newer districts. Their position is approximate, and their area is colored as the district they were split from.",
+    "popup": "The circle's position is approximate. On this map, the district's area is colored as the district it was split from.",
+    "codes": [
+     "0112",
+     "0113",
+     "0114",
+     "0221",
+     "0222",
+     "0918"
+    ]
+   }
   },
   {
    "id": "paraguay-department",
@@ -738,7 +750,8 @@
    },
    "notes": [
     "Projection, not a census count. INE's estimate in this series for mid-2022 is 6,284,020 residents, and the 2022 census counted 6,109,903. Do not subtract one from the other.",
-    "Below zero means that INE projects fewer residents."
+    "Below zero means that INE projects fewer residents.",
+    "The class that contains zero holds districts that gain residents and districts that lose them."
    ],
    "classification": {
     "breaks": [
@@ -837,7 +850,7 @@
    "format_version": 1,
    "id": "deprivation-delayed-schooling",
    "label": "Delayed schooling",
-   "description": "Share of residents living in a household with a student aged 8 to 19 who is two or more years behind the expected grade.",
+   "description": "Share of the people covered by INE's IPM who live in a household with a student aged 8 to 19 who is two or more years behind the expected grade.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Education",
    "geography": "paraguay-district",
@@ -860,7 +873,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -879,7 +892,7 @@
    "format_version": 1,
    "id": "deprivation-incomplete-schooling",
    "label": "Incomplete compulsory schooling or illiteracy",
-   "description": "Share of residents living in a household where no member has reached the minimum schooling INE sets for their age.",
+   "description": "Share of the people covered by INE's IPM who live in a household where no member has reached the minimum schooling INE sets for their age.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Education",
    "geography": "paraguay-district",
@@ -902,7 +915,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -921,7 +934,7 @@
    "format_version": 1,
    "id": "deprivation-school-non-attendance",
    "label": "Children out of school",
-   "description": "Share of residents living in a household with at least one child aged 6 to 17 who is not enrolled in school.",
+   "description": "Share of the people covered by INE's IPM who live in a household with at least one child aged 6 to 17 who is not enrolled in school.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Education",
    "geography": "paraguay-district",
@@ -944,7 +957,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -963,7 +976,7 @@
    "format_version": 1,
    "id": "deprivation-improved-sanitation",
    "label": "No improved sanitation",
-   "description": "Share of residents living in a household without a toilet connected to a sewer, septic tank, or cesspit.",
+   "description": "Share of the people covered by INE's IPM who live in a household without a toilet connected to a sewer, septic tank, or cesspit.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Environment",
    "geography": "paraguay-district",
@@ -986,7 +999,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -1005,7 +1018,7 @@
    "format_version": 1,
    "id": "deprivation-improved-water",
    "label": "No improved water",
-   "description": "Share of residents living in a household without water from a network or an artesian well.",
+   "description": "Share of the people covered by INE's IPM who live in a household without water from a network or an artesian well.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Environment",
    "geography": "paraguay-district",
@@ -1028,7 +1041,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -1047,7 +1060,7 @@
    "format_version": 1,
    "id": "deprivation-solid-cooking-fuel",
    "label": "Charcoal or firewood for cooking",
-   "description": "Share of residents living in a household that cooks with charcoal or firewood.",
+   "description": "Share of the people covered by INE's IPM who live in a household that cooks with charcoal or firewood.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Environment",
    "geography": "paraguay-district",
@@ -1070,7 +1083,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -1089,7 +1102,7 @@
    "format_version": 1,
    "id": "deprivation-dwelling-materials",
    "label": "Inadequate dwelling materials",
-   "description": "Share of residents living in a household with inadequate walls or roof, or a dirt floor.",
+   "description": "Share of the people covered by INE's IPM who live in a household with inadequate walls or roof, or a dirt floor.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Housing and services",
    "geography": "paraguay-district",
@@ -1112,9 +1125,10 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
-    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none.",
+    "INE does not state how missing answers are treated."
    ],
    "classification": {
     "breaks": [
@@ -1131,7 +1145,7 @@
    "format_version": 1,
    "id": "deprivation-overcrowding",
    "label": "Overcrowding",
-   "description": "Share of residents living in a household with more than three people per bedroom.",
+   "description": "Share of the people covered by INE's IPM who live in a household with more than three people per bedroom.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Housing and services",
    "geography": "paraguay-district",
@@ -1154,7 +1168,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -1173,7 +1187,7 @@
    "format_version": 1,
    "id": "deprivation-waste-disposal",
    "label": "Inadequate garbage disposal",
-   "description": "Share of residents living in a household that burns, buries, or dumps its garbage.",
+   "description": "Share of the people covered by INE's IPM who live in a household that burns, buries, or dumps its garbage.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Housing and services",
    "geography": "paraguay-district",
@@ -1196,7 +1210,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -1215,7 +1229,7 @@
    "format_version": 1,
    "id": "deprivation-child-work",
    "label": "Work by people aged 10 to 17",
-   "description": "Share of residents living in a household where a child aged 10 to 13 works, or one aged 14 to 17 works and does not study.",
+   "description": "Share of the people covered by INE's IPM who live in a household where a child aged 10 to 13 works, or one aged 14 to 17 works and does not study.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Work and social security",
    "geography": "paraguay-district",
@@ -1238,7 +1252,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -1257,7 +1271,7 @@
    "format_version": 1,
    "id": "deprivation-dependency-per-earner",
    "label": "High dependency per income earner",
-   "description": "Share of residents living in a household with more than three people for each income earner.",
+   "description": "Share of the people covered by INE's IPM who live in a household with more than three people for each income earner.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Work and social security",
    "geography": "paraguay-district",
@@ -1280,7 +1294,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -1299,7 +1313,7 @@
    "format_version": 1,
    "id": "deprivation-no-income-earner",
    "label": "No income earner in the household",
-   "description": "Share of residents living in a household with no member who works or receives a pension or property income.",
+   "description": "Share of the people covered by INE's IPM who live in a household with no member who works or receives a pension or property income.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Work and social security",
    "geography": "paraguay-district",
@@ -1322,7 +1336,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
    ],
@@ -1341,7 +1355,7 @@
    "format_version": 1,
    "id": "deprivation-no-pension",
    "label": "Member aged 65 or over without a pension",
-   "description": "Share of residents living in a household with a member aged 65 or over who has no retirement pension.",
+   "description": "Share of the people covered by INE's IPM who live in a household with a member aged 65 or over who has no retirement pension.",
    "theme": "income-poverty",
    "group": "IPM deprivations: Work and social security",
    "geography": "paraguay-district",
@@ -1364,7 +1378,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "INE's district tables have no row for Asunción.",
     "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none.",
     "The census does not record non-contributory pensions, so people who receive only those count as without a pension."
@@ -1409,7 +1423,7 @@
    "notes": [
     "Estimate, not a count. INE models it from the 2022 census and the 2023 household survey (EPHC). Classes are the ranges INE publishes.",
     "INE calls the rates of all eight districts of Boquerón and Alto Paraguay synthetic. It publishes no coefficient of variation for any district.",
-    "Compare the confidence limits before ranking districts. INE publishes some lower limits below zero; read those as zero.",
+    "Compare the confidence limits before ranking districts.",
     "Excludes the indigenous population."
    ],
    "classification": {
@@ -1434,7 +1448,7 @@
    "format_version": 1,
    "id": "ipm-incidence",
    "label": "Multidimensional poverty rate (H)",
-   "description": "Share of residents whose household is deprived in at least 26% of the weighted census indicators.",
+   "description": "Share of the people covered by INE's IPM whose household is deprived in at least 26% of the weighted census indicators.",
    "theme": "income-poverty",
    "group": "Multidimensional poverty (IPM)",
    "geography": "paraguay-district",
@@ -1457,6 +1471,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "Census measure. It is not comparable with the yearly IPM from the household survey.",
     "INE's district tables have no row for Asunción. Its 2.5% is the rounded figure in INE's methodology report (Tabla 3), for the same measure."
    ],
@@ -1475,7 +1490,7 @@
    "format_version": 1,
    "id": "ipm-incidence-rural",
    "label": "Multidimensional poverty rate (H), rural areas",
-   "description": "Share of residents of rural areas whose household is deprived in at least 26% of the weighted census indicators.",
+   "description": "Share of the people covered by INE's IPM in rural areas whose household is deprived in at least 26% of the weighted census indicators.",
    "theme": "income-poverty",
    "group": "Multidimensional poverty (IPM)",
    "geography": "paraguay-district",
@@ -1498,6 +1513,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "Census measure. It is not comparable with the yearly IPM from the household survey.",
     "INE's district tables have no row for Asunción.",
     "No data where INE prints no rural rate because the district has no rural area.",
@@ -1518,7 +1534,7 @@
    "format_version": 1,
    "id": "ipm-incidence-urban",
    "label": "Multidimensional poverty rate (H), urban areas",
-   "description": "Share of residents of urban areas whose household is deprived in at least 26% of the weighted census indicators.",
+   "description": "Share of the people covered by INE's IPM in urban areas whose household is deprived in at least 26% of the weighted census indicators.",
    "theme": "income-poverty",
    "group": "Multidimensional poverty (IPM)",
    "geography": "paraguay-district",
@@ -1541,9 +1557,9 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "Census measure. It is not comparable with the yearly IPM from the household survey.",
     "INE's district tables have no row for Asunción.",
-    "No data where INE prints no urban rate because the district has no urban area.",
     "Same classes as the map of the whole district."
    ],
    "classification": {
@@ -1584,6 +1600,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "Census measure. It is not comparable with the yearly IPM from the household survey.",
     "INE's district tables have no row for Asunción."
    ],
@@ -1625,6 +1642,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "Census measure. It is not comparable with the yearly IPM from the household survey.",
     "INE's district tables have no row for Asunción.",
     "Based on few residents where the poverty rate (H) is low."
@@ -1750,7 +1768,9 @@
     "name": "INE Licencia de Uso de la Información Pública",
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
-   "notes": [],
+   "notes": [
+    "INE does not state how missing answers are treated."
+   ],
    "classification": {
     "breaks": [
      4.2,
@@ -1892,7 +1912,7 @@
    "format_version": 1,
    "id": "education-level-none",
    "label": "Education level: No schooling",
-   "description": "Residents aged 5 and over with no level of education, as a share of all residents of that age.",
+   "description": "Residents aged 5 and over with no level of education, as a share of those whose level was reported.",
    "theme": "education",
    "group": "Education level, ages 5 and over",
    "geography": "paraguay-district",
@@ -1915,27 +1935,34 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
     "Includes children and young people still in school, so districts with many children show lower levels."
    ],
    "classification": {
     "breaks": [
-     2.7,
-     3.4,
-     4.4,
-     5.7
+     2.8,
+     3.7,
+     4.7,
+     6.1
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 3.1101
+    "value": 3.3969
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
    "path": "values/district/education-level-none.json"
   },
   {
    "format_version": 1,
    "id": "education-level-primary-cycle-3",
    "label": "Education level: Primary, 3rd cycle",
-   "description": "Residents aged 5 and over whose education level is the 3rd cycle of primary (grades 7 to 9), as a share of all residents of that age.",
+   "description": "Residents aged 5 and over whose education level is the 3rd cycle of primary (grades 7 to 9), as a share of those whose level was reported.",
    "theme": "education",
    "group": "Education level, ages 5 and over",
    "geography": "paraguay-district",
@@ -1958,27 +1985,34 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
     "Includes children and young people still in school, so districts with many children show lower levels."
    ],
    "classification": {
     "breaks": [
-     11.7,
-     12.6,
-     13.6,
-     14.6
+     12.1,
+     13.4,
+     14.5,
+     15.8
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 12.5859
+    "value": 13.7465
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
    "path": "values/district/education-level-primary-cycle-3.json"
   },
   {
    "format_version": 1,
    "id": "education-level-primary-cycles-1-2",
    "label": "Education level: Primary, 1st and 2nd cycle",
-   "description": "Residents aged 5 and over whose education level is the 1st or 2nd cycle of primary (grades 1 to 6), as a share of all residents of that age.",
+   "description": "Residents aged 5 and over whose education level is the 1st or 2nd cycle of primary (grades 1 to 6), as a share of those whose level was reported.",
    "theme": "education",
    "group": "Education level, ages 5 and over",
    "geography": "paraguay-district",
@@ -2001,27 +2035,34 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
     "Includes children and young people still in school, so districts with many children show lower levels."
    ],
    "classification": {
     "breaks": [
-     35.1,
-     41.5,
-     45.1,
-     48.5
+     38.5,
+     44.1,
+     47.4,
+     50.6
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 32.3199
+    "value": 35.3003
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
    "path": "values/district/education-level-primary-cycles-1-2.json"
   },
   {
    "format_version": 1,
    "id": "education-level-secondary",
    "label": "Education level: Secondary",
-   "description": "Residents aged 5 and over whose education level is secondary, as a share of all residents of that age.",
+   "description": "Residents aged 5 and over whose education level is secondary, as a share of those whose level was reported.",
    "theme": "education",
    "group": "Education level, ages 5 and over",
    "geography": "paraguay-district",
@@ -2044,27 +2085,34 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
     "Includes children and young people still in school, so districts with many children show lower levels."
    ],
    "classification": {
     "breaks": [
-     15.7,
-     17.8,
-     19.7,
-     22.6
+     16.6,
+     18.9,
+     20.9,
+     24.5
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 22.5502
+    "value": 24.6296
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
    "path": "values/district/education-level-secondary.json"
   },
   {
    "format_version": 1,
    "id": "education-level-tertiary",
    "label": "Education level: Tertiary",
-   "description": "Residents aged 5 and over whose education level is tertiary, at a university or elsewhere, as a share of all residents of that age.",
+   "description": "Residents aged 5 and over whose education level is tertiary, at a university or elsewhere, as a share of those whose level was reported.",
    "theme": "education",
    "group": "Education level, ages 5 and over",
    "geography": "paraguay-district",
@@ -2087,20 +2135,27 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
     "Includes children and young people still in school, so districts with many children show lower levels."
    ],
    "classification": {
     "breaks": [
-     7.5,
-     10.1,
-     12.2,
-     15.2
+     8,
+     10.8,
+     12.9,
+     16.4
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 17.6513
+    "value": 19.279
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
    "path": "values/district/education-level-tertiary.json"
   },
   {
@@ -2148,7 +2203,7 @@
    "format_version": 1,
    "id": "illiteracy-rate",
    "label": "Illiteracy, ages 15 and over",
-   "description": "Residents aged 15 and over who cannot read and write, as a share of all residents of that age.",
+   "description": "Residents aged 15 and over who cannot read and write, as a share of those whose literacy was reported.",
    "theme": "education",
    "group": "Literacy and years of schooling",
    "geography": "paraguay-district",
@@ -2171,28 +2226,34 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "The denominator includes people whose literacy was not reported.",
+    "Where many people did not report literacy, the rate describes only the others, who may differ.",
     "This is INE's count of people who cannot read and write. INE also publishes a different measure, adults who did not complete the second grade."
    ],
    "classification": {
     "breaks": [
-     3.6,
-     5.1,
-     6.3,
-     7.8
+     3.9,
+     5.3,
+     6.5,
+     8.2
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 3.6534
+    "value": 3.8908
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Literacy not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 6.1% of the country's age group whose literacy was not reported.",
    "path": "values/district/illiteracy-rate.json"
   },
   {
    "format_version": 1,
    "id": "school-attendance-15-17",
    "label": "School attendance, ages 15 to 17",
-   "description": "Residents aged 15 to 17 who attend a formal school or university, as a share of all residents in that age group.",
+   "description": "Residents aged 15 to 17 who attend a formal school or university, as a share of those whose attendance was reported.",
    "theme": "education",
    "group": "School attendance",
    "geography": "paraguay-district",
@@ -2215,27 +2276,34 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "The denominator is the published total, which includes people whose attendance was not reported. A high not-reported share lowers the rate."
+    "Where many people did not report attendance, the rate describes only the others, who may differ.",
+    "Hidden where fewer than 50 people answered."
    ],
    "classification": {
     "breaks": [
-     75.8,
-     82.3,
-     87.2,
-     90.3
+     81,
+     86.5,
+     90.3,
+     93.3
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 83.9269
+    "value": 89.4
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 6.2% of the country's age group whose attendance was not reported.",
    "path": "values/district/school-attendance-15-17.json"
   },
   {
    "format_version": 1,
    "id": "school-attendance-18-plus",
    "label": "School attendance, ages 18 and over",
-   "description": "Residents aged 18 and over who attend a formal school or university, as a share of all residents in that age group.",
+   "description": "Residents aged 18 and over who attend a formal school or university, as a share of those whose attendance was reported.",
    "theme": "education",
    "group": "School attendance",
    "geography": "paraguay-district",
@@ -2258,27 +2326,34 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "The denominator is the published total, which includes people whose attendance was not reported. A high not-reported share lowers the rate."
+    "Where many people did not report attendance, the rate describes only the others, who may differ.",
+    "Hidden in the districts where ages 15 to 17 is hidden for small numbers. Otherwise those could be worked out by subtraction."
    ],
    "classification": {
     "breaks": [
-     6.6,
-     7.6,
-     8.6,
-     10
+     6.9,
+     8,
+     9,
+     10.4
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 10.3861
+    "value": 11.1
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 6.3% of the country's age group whose attendance was not reported.",
    "path": "values/district/school-attendance-18-plus.json"
   },
   {
    "format_version": 1,
    "id": "school-attendance-6-14",
    "label": "School attendance, ages 6 to 14",
-   "description": "Residents aged 6 to 14 who attend a formal school or university, as a share of all residents in that age group.",
+   "description": "Residents aged 6 to 14 who attend a formal school or university, as a share of those whose attendance was reported.",
    "theme": "education",
    "group": "School attendance",
    "geography": "paraguay-district",
@@ -2301,27 +2376,33 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "The denominator is the published total, which includes people whose attendance was not reported. A high not-reported share lowers the rate."
+    "Where many people did not report attendance, the rate describes only the others, who may differ."
    ],
    "classification": {
     "breaks": [
-     91.3,
-     94.1,
-     96.2,
-     97.5
+     96.5,
+     98,
+     98.6,
+     99
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 92.2799
+    "value": 97.6467
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 5.5% of the country's age group whose attendance was not reported.",
    "path": "values/district/school-attendance-6-14.json"
   },
   {
    "format_version": 1,
    "id": "school-attendance-6-plus",
    "label": "School attendance, ages 6 and over",
-   "description": "Residents aged 6 and over who attend a formal school or university, as a share of all residents in that age group.",
+   "description": "Residents aged 6 and over who attend a formal school or university, as a share of those whose attendance was reported.",
    "theme": "education",
    "group": "School attendance",
    "geography": "paraguay-district",
@@ -2344,20 +2425,26 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "The denominator is the published total, which includes people whose attendance was not reported. A high not-reported share lowers the rate."
+    "Where many people did not report attendance, the rate describes only the others, who may differ."
    ],
    "classification": {
     "breaks": [
-     26.1,
-     27.9,
+     27,
      29.1,
-     30.4
+     30.4,
+     32.1
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 28.6251
+    "value": 30.4991
    },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 6.1% of the country's age group whose attendance was not reported.",
    "path": "values/district/school-attendance-6-plus.json"
   },
   {
@@ -2431,7 +2518,8 @@
    },
    "notes": [
     "The denominator is residents aged 5 and over (education workbook, Cuadros 3 to 20.2). The Asunción neighborhood maps divide by residents of all ages, so their rates are lower and not comparable.",
-    "One person can have more than one type of disability."
+    "One person can have more than one type of disability.",
+    "Hidden where there are 1 to 4 cases, or fewer than 100 residents of that age."
    ],
    "classification": {
     "breaks": [
@@ -2513,7 +2601,8 @@
    },
    "notes": [
     "The denominator is residents aged 5 and over (education workbook, Cuadros 3 to 20.2). The Asunción neighborhood maps divide by residents of all ages, so their rates are lower and not comparable.",
-    "One person can have more than one type of disability."
+    "One person can have more than one type of disability.",
+    "Hidden where there are 1 to 4 cases, or fewer than 100 residents of that age."
    ],
    "classification": {
     "breaks": [
@@ -3589,7 +3678,8 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included."
+    "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included.",
+    "Leaves out 793,888 of the country's 5,644,232 residents aged 5 and over (14.1%), who lived abroad in 2017 or whose residence was not reported."
    ],
    "classification": {
     "breaks": [
@@ -3632,7 +3722,8 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included."
+    "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included.",
+    "Leaves out 793,888 of the country's 5,644,232 residents aged 5 and over (14.1%), who lived abroad in 2017 or whose residence was not reported."
    ],
    "classification": {
     "breaks": [
@@ -3676,7 +3767,9 @@
    },
    "notes": [
     "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included.",
-    "Below zero means that more people left than arrived."
+    "Leaves out 793,888 of the country's 5,644,232 residents aged 5 and over (14.1%), who lived abroad in 2017 or whose residence was not reported.",
+    "Below zero means that more people left than arrived.",
+    "The class that contains zero holds districts that gain residents and districts that lose them."
    ],
    "classification": {
     "breaks": [
@@ -3693,7 +3786,7 @@
    "format_version": 1,
    "id": "born-abroad",
    "label": "Born abroad",
-   "description": "Residents born in another country, as a share of residents in INE's birthplace table.",
+   "description": "Residents born in another country, as a share of those whose birthplace was reported.",
    "theme": "migration",
    "group": "Place of birth",
    "geography": "paraguay-district",
@@ -3716,24 +3809,31 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "The table leaves out people whose district of residence was not reported, so its totals are slightly lower than the census population."
+    "Where many people did not report birthplace, the rate describes only the others, who may differ.",
+    "The totals of INE's birthplace table differ from the census population: from 12.8% lower to 1.7% higher, depending on the district."
    ],
    "classification": {
     "breaks": [
-     1,
+     1.1,
      1.5,
-     2,
-     3.1
+     2.1,
+     3.3
     ]
    },
    "reference": null,
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Birthplace not reported for over 10% of residents"
+   },
+   "warning": "Leaves out the 4.9% of the country's residents whose birthplace was not reported.",
    "path": "values/district/born-abroad.json"
   },
   {
    "format_version": 1,
    "id": "born-in-another-district",
    "label": "Born in another district",
-   "description": "Residents born in another district of Paraguay, as a share of residents in INE's birthplace table.",
+   "description": "Residents born in another district of Paraguay, as a share of those whose birthplace was reported.",
    "theme": "migration",
    "group": "Place of birth",
    "geography": "paraguay-district",
@@ -3756,24 +3856,31 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "The table leaves out people whose district of residence was not reported, so its totals are slightly lower than the census population."
+    "Where many people did not report birthplace, the rate describes only the others, who may differ.",
+    "The totals of INE's birthplace table differ from the census population: from 12.8% lower to 1.7% higher, depending on the district."
    ],
    "classification": {
     "breaks": [
-     16.4,
-     21,
-     27.5,
-     34.1
+     16.8,
+     21.8,
+     28.5,
+     35.3
     ]
    },
    "reference": null,
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Birthplace not reported for over 10% of residents"
+   },
+   "warning": "Leaves out the 4.9% of the country's residents whose birthplace was not reported.",
    "path": "values/district/born-in-another-district.json"
   },
   {
    "format_version": 1,
    "id": "born-in-district",
    "label": "Born in this district",
-   "description": "Residents born in the district, as a share of residents in INE's birthplace table.",
+   "description": "Residents born in the district, as a share of those whose birthplace was reported.",
    "theme": "migration",
    "group": "Place of birth",
    "geography": "paraguay-district",
@@ -3796,17 +3903,24 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "The table leaves out people whose district of residence was not reported, so its totals are slightly lower than the census population."
+    "Where many people did not report birthplace, the rate describes only the others, who may differ.",
+    "The totals of INE's birthplace table differ from the census population: from 12.8% lower to 1.7% higher, depending on the district."
    ],
    "classification": {
     "breaks": [
-     58.1,
-     66.4,
-     73.5,
-     79.2
+     60.3,
+     69.2,
+     76.4,
+     81.1
     ]
    },
    "reference": null,
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Birthplace not reported for over 10% of residents"
+   },
+   "warning": "Leaves out the 4.9% of the country's residents whose birthplace was not reported.",
    "path": "values/district/born-in-district.json"
   },
   {

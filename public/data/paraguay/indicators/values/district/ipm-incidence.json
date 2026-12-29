@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "ipm-incidence",
  "label": "Multidimensional poverty rate (H)",
- "description": "Share of residents whose household is deprived in at least 26% of the weighted census indicators.",
+ "description": "Share of the people covered by INE's IPM whose household is deprived in at least 26% of the weighted census indicators.",
  "theme": "income-poverty",
  "group": "Multidimensional poverty (IPM)",
  "geography": "paraguay-district",
@@ -25,6 +25,7 @@
   "url": "https://www.ine.gov.py/microdatos/license.php"
  },
  "notes": [
+  "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
   "Census measure. It is not comparable with the yearly IPM from the household survey.",
   "INE's district tables have no row for Asunción. Its 2.5% is the rounded figure in INE's methodology report (Tabla 3), for the same measure."
  ],

@@ -26,7 +26,9 @@
  },
  "notes": [
   "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included.",
-  "Below zero means that more people left than arrived."
+  "Leaves out 793,888 of the country's 5,644,232 residents aged 5 and over (14.1%), who lived abroad in 2017 or whose residence was not reported.",
+  "Below zero means that more people left than arrived.",
+  "The class that contains zero holds districts that gain residents and districts that lose them."
  ],
  "classification": {
   "breaks": [
@@ -1120,5 +1122,8 @@
     "1705": 91
    }
   }
- ]
+ ],
+ "area_notes": {
+  "1210": "INE counts 1,445 departures from this district, against 4,037 residents in 2017. No other district comes close. We show the figure as INE prints it."
+ }
 }

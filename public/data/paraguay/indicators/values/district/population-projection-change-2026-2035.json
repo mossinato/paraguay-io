@@ -26,7 +26,8 @@
  },
  "notes": [
   "Projection, not a census count. INE's estimate in this series for mid-2022 is 6,284,020 residents, and the 2022 census counted 6,109,903. Do not subtract one from the other.",
-  "Below zero means that INE projects fewer residents."
+  "Below zero means that INE projects fewer residents.",
+  "The class that contains zero holds districts that gain residents and districts that lose them."
  ],
  "classification": {
   "breaks": [

@@ -342,6 +342,54 @@
    "reason": "not_applicable"
   },
   {
+   "code": "0105",
+   "name": "San Carlos del Apa",
+   "indicator": "school-attendance-15-17",
+   "reason": "small_count"
+  },
+  {
+   "code": "1204",
+   "name": "Desmochados",
+   "indicator": "school-attendance-15-17",
+   "reason": "small_count"
+  },
+  {
+   "code": "1206",
+   "name": "Guazú-Cuá",
+   "indicator": "school-attendance-15-17",
+   "reason": "small_count"
+  },
+  {
+   "code": "1214",
+   "name": "Villa Franca",
+   "indicator": "school-attendance-15-17",
+   "reason": "small_count"
+  },
+  {
+   "code": "0105",
+   "name": "San Carlos del Apa",
+   "indicator": "school-attendance-18-plus",
+   "reason": "small_count"
+  },
+  {
+   "code": "1204",
+   "name": "Desmochados",
+   "indicator": "school-attendance-18-plus",
+   "reason": "small_count"
+  },
+  {
+   "code": "1206",
+   "name": "Guazú-Cuá",
+   "indicator": "school-attendance-18-plus",
+   "reason": "small_count"
+  },
+  {
+   "code": "1214",
+   "name": "Villa Franca",
+   "indicator": "school-attendance-18-plus",
+   "reason": "small_count"
+  },
+  {
    "code": "0000",
    "name": "Asunción",
    "indicator": "labor-force-participation-rate-rural",
@@ -430,6 +478,18 @@
    "name": "J. Augusto Saldívar",
    "indicator": "labor-force-participation-rate-rural",
    "reason": "not_applicable"
+  },
+  {
+   "code": "1415",
+   "name": "Puerto Adela",
+   "indicator": "disability-hearing-5-plus",
+   "reason": "small_count"
+  },
+  {
+   "code": "1415",
+   "name": "Puerto Adela",
+   "indicator": "disability-self-care-5-plus",
+   "reason": "small_count"
   },
   {
    "code": "0000",
@@ -1801,9 +1861,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 15-17:total, sum of departments and national total",
-   "computed": 310332.0,
-   "published": 310332.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 15-17:attending, departments equal to the sum of their districts",
@@ -1813,9 +1874,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 15-17:attending, sum of departments and national total",
-   "computed": 260452.0,
-   "published": 260452.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 15-17:before, departments equal to the sum of their districts",
@@ -1825,9 +1887,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 15-17:before, sum of departments and national total",
-   "computed": 29152.0,
-   "published": 29152.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 15-17:never, departments equal to the sum of their districts",
@@ -1837,9 +1900,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 15-17:never, sum of departments and national total",
-   "computed": 1633.0,
-   "published": 1633.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 15-17:unknown, departments equal to the sum of their districts",
@@ -1849,9 +1913,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 15-17:unknown, sum of departments and national total",
-   "computed": 19095.0,
-   "published": 19095.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:total, departments equal to the sum of their districts",
@@ -1861,9 +1926,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:total, sum of departments and national total",
-   "computed": 4270541.0,
-   "published": 4270541.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:attending, departments equal to the sum of their districts",
@@ -1873,9 +1939,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:attending, sum of departments and national total",
-   "computed": 443544.0,
-   "published": 443544.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:before, departments equal to the sum of their districts",
@@ -1885,9 +1952,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:before, sum of departments and national total",
-   "computed": 3440369.0,
-   "published": 3440369.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:never, departments equal to the sum of their districts",
@@ -1897,9 +1965,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:never, sum of departments and national total",
-   "computed": 118077.0,
-   "published": 118077.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:unknown, departments equal to the sum of their districts",
@@ -1909,9 +1978,10 @@
   },
   {
    "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:unknown, sum of departments and national total",
-   "computed": 268551.0,
-   "published": 268551.0,
-   "ok": true
+   "computed": null,
+   "published": null,
+   "ok": true,
+   "withheld": "small_count"
   },
   {
    "check": "Education level, Cuadros 3 to 20.2: total, departments equal to the sum of their districts",
