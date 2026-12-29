@@ -7,6 +7,11 @@ import { escapeHtml } from "@/lib/indicators/choropleth";
 
 export const POPULATION_DEPARTMENTS_LAYER_ID = "population-departments";
 export const POPULATION_DISTRICTS_LAYER_ID = "population-districts";
+export const POPULATION_CLICK_LAYER_IDS = [
+  `${POPULATION_DEPARTMENTS_LAYER_ID}-fill`,
+  `${POPULATION_DISTRICTS_LAYER_ID}-fill`,
+  `${POPULATION_DISTRICTS_LAYER_ID}-points`,
+] as const;
 
 /** Stepped breaks (residents per km²) from rural departments to Asunción. */
 export const DENSITY_BREAKS = [1, 5, 15, 50, 150, 400, 1000, 2500, 6000] as const;
