@@ -1,0 +1,29 @@
+{
+  "scene_id": "S2C_21JVN_20261213_0_L2A",
+  "acquisition_datetime_utc": "2026-12-13T13:59:30.664000Z",
+  "earth_search_item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_21JVN_20261213_0_L2A",
+  "tci_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/J/VN/2026/12/S2C_21JVN_20261213_0_L2A/TCI.tif",
+  "scl_url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/21/J/VN/2026/12/S2C_21JVN_20261213_0_L2A/SCL.tif",
+  "flood_bbox_scl_cloud_shadow_percent": 0.0108,
+  "flood_bbox_scl_water_percent": 9.3944,
+  "flood_bbox_scl_nodata_percent": 0.0,
+  "publication_bounds": [
+    -57.75054,
+    -25.400722,
+    -57.483114,
+    -25.179278
+  ],
+  "publication_crs": "EPSG:4326",
+  "tile_crs": "EPSG:3857",
+  "metric_crs": "EPSG:32721",
+  "minzoom": 10,
+  "maxzoom": 14,
+  "tile_size": 256,
+  "tile_count": 216,
+  "jpeg_quality": 82,
+  "tiles_bytes": 3813597,
+  "license_notice": "Contains modified Copernicus Sentinel data 2026",
+  "source": "Copernicus Sentinel-2 L2A true color",
+  "mgrs_tile": "21JVN",
+  "total_bytes": 3814714
+}

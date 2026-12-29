@@ -1,4 +1,4 @@
-export type MapLayerKind = "fill" | "line" | "circle";
+export type MapLayerKind = "fill" | "line" | "circle" | "raster";
 
 export type MapLayerDefinition = {
   id: string;
@@ -19,6 +19,12 @@ export const MAP_LAYERS: readonly MapLayerDefinition[] = [
     fillColor: "#1d4ed8",
     fillOpacity: 0.4,
     defaultVisible: true,
+  },
+  {
+    id: "satellite-imagery",
+    label: "Satellite imagery",
+    kind: "raster",
+    defaultVisible: false,
   },
   {
     id: "city-boundary",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Map as MapLibreMap,
   NavigationControl,
@@ -24,6 +24,13 @@ import {
   BASEMAP_LABEL_LAYER_ID,
   BASEMAP_STYLE_URL,
   MAPLIBRE_WORKER_URL,
+  SATELLITE_BOUNDS,
+  SATELLITE_FALLBACK_CAPTURE_DATE,
+  SATELLITE_LICENSE_NOTICE,
+  SATELLITE_MAX_ZOOM,
+  SATELLITE_META_URL,
+  SATELLITE_MIN_ZOOM,
+  SATELLITE_TILE_URL,
 } from "@/lib/map-config";
 import {
   POPULATION_DEPARTMENTS_LAYER_ID,
@@ -60,11 +67,29 @@ const NEIGHBORHOODS_LAYER_ID = "neighborhoods";
 const NEIGHBORHOODS_OUTLINE_LAYER_ID = "neighborhoods-outline";
 const CITY_BOUNDARY_LAYER_ID = "city-boundary";
 const ROAD_NETWORK_LAYER_ID = "road-network";
+const SATELLITE_LAYER_ID = "satellite-imagery";
+
+type SatelliteMeta = {
+  acquisition_datetime_utc?: string;
+  license_notice?: string;
+};
+
+function captureDateFromMeta(meta: SatelliteMeta): string {
+  const raw = meta.acquisition_datetime_utc;
+  if (!raw) {
+    return SATELLITE_FALLBACK_CAPTURE_DATE;
+  }
+  return raw.slice(0, 10);
+}
+
+function isRasterLayer(layer: MapLayerDefinition): boolean {
+  return layer.kind === "raster";
+}
 
 async function loadLayerData(
   layer: MapLayerDefinition,
 ): Promise<GeoJSON.FeatureCollection> {
-  if (!layer.dataUrl) {
+  if (!layer.dataUrl || isRasterLayer(layer)) {
     return EMPTY_COLLECTION;
   }
 
@@ -76,11 +101,42 @@ async function loadLayerData(
   return (await response.json()) as GeoJSON.FeatureCollection;
 }
 
+function addSatelliteRasterLayer(map: MapLibreMap, beforeId?: string): void {
+  if (!map.getSource(SATELLITE_LAYER_ID)) {
+    map.addSource(SATELLITE_LAYER_ID, {
+      type: "raster",
+      tiles: [SATELLITE_TILE_URL],
+      tileSize: 256,
+      minzoom: SATELLITE_MIN_ZOOM,
+      maxzoom: SATELLITE_MAX_ZOOM,
+      bounds: SATELLITE_BOUNDS,
+    });
+  }
+  if (!map.getLayer(SATELLITE_LAYER_ID)) {
+    map.addLayer(
+      {
+        id: SATELLITE_LAYER_ID,
+        type: "raster",
+        source: SATELLITE_LAYER_ID,
+        paint: {
+          "raster-opacity": 1,
+          "raster-fade-duration": 0,
+        },
+      },
+      beforeId,
+    );
+  }
+}
+
 function addSimpleOverlayLayer(
   map: MapLibreMap,
   layer: MapLayerDefinition,
   beforeId?: string,
 ): void {
+  if (isRasterLayer(layer)) {
+    return;
+  }
+
   if (layer.kind === "fill") {
     map.addLayer(
       {
@@ -267,6 +323,10 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
   });
   const layerDataRef = useRef<Record<string, GeoJSON.FeatureCollection>>({});
   const popupRef = useRef<Popup | null>(null);
+  const [satelliteCaptureDate, setSatelliteCaptureDate] = useState(
+    SATELLITE_FALLBACK_CAPTURE_DATE,
+  );
+  const satelliteOn = Boolean(visibility[SATELLITE_LAYER_ID]);
 
   useEffect(() => {
     visibilityRef.current = visibility;
@@ -360,7 +420,15 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         ? BASEMAP_LABEL_LAYER_ID
         : undefined;
 
-      for (const layer of MAP_LAYERS) {
+      try {
+        addSatelliteRasterLayer(map, labelLayerId);
+      } catch (error: unknown) {
+        console.error(error);
+      }
+
+      const overlayLayers = MAP_LAYERS.filter((layer) => !isRasterLayer(layer));
+
+      for (const layer of overlayLayers) {
         const existing = map.getSource(layer.id);
         if (!existing) {
           map.addSource(layer.id, {
@@ -372,10 +440,10 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         }
       }
 
-      const populationLayers = MAP_LAYERS.filter((layer) =>
+      const populationLayers = overlayLayers.filter((layer) =>
         isPopulationLayerId(layer.id),
       );
-      const otherLayers = MAP_LAYERS.filter(
+      const otherLayers = overlayLayers.filter(
         (layer) => !isPopulationLayerId(layer.id),
       );
 
@@ -401,7 +469,7 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
       }
 
       void Promise.all(
-        MAP_LAYERS.map(async (layer) => {
+        overlayLayers.map(async (layer) => {
           try {
             const data = await loadLayerData(layer);
             if (mapRef.current !== map) {
@@ -417,6 +485,25 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
           }
         }),
       );
+
+      void fetch(SATELLITE_META_URL)
+        .then(async (response) => {
+          if (!response.ok) {
+            throw new Error(
+              `Failed to load ${SATELLITE_META_URL}: ${response.status}`,
+            );
+          }
+          return (await response.json()) as SatelliteMeta;
+        })
+        .then((meta) => {
+          if (mapRef.current !== map) {
+            return;
+          }
+          setSatelliteCaptureDate(captureDateFromMeta(meta));
+        })
+        .catch((error: unknown) => {
+          console.error(error);
+        });
     });
 
     return () => {
@@ -462,6 +549,12 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         visibility={visibility}
         onShowAllParaguay={showAllParaguay}
       />
+      {satelliteOn ? (
+        <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
+          <p>Capture date {satelliteCaptureDate}</p>
+          <p>{SATELLITE_LICENSE_NOTICE}</p>
+        </div>
+      ) : null}
     </div>
   );
 }

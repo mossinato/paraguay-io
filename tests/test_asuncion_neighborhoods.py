@@ -231,10 +231,12 @@ def test_asuncion_neighborhoods_meta_and_manifest() -> None:
 
     for layer in layers:
         assert REQUIRED_LAYER_KEYS <= layer.keys()
-        layer_path = DATA_DIR / layer["path"]
         meta_path = DATA_DIR / layer["meta_path"]
-        assert layer_path.is_file(), f"Layer file not found: {layer_path}"
         assert meta_path.is_file(), f"Meta file not found: {meta_path}"
+        if layer.get("kind") == "raster":
+            continue
+        layer_path = DATA_DIR / layer["path"]
+        assert layer_path.is_file(), f"Layer file not found: {layer_path}"
 
     city_layer = next(layer for layer in layers if layer["id"] == "city-boundary")
     assert city_layer["kind"] == "line"
