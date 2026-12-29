@@ -64,7 +64,8 @@ Known limits of the source, all counted in `cartography.meta.json`:
 
 - INE describes the boundaries as referential.
 - Blocks have no census counts. Draw outlines only, never a demographic fill.
-- 214 blocks and 2 road segments have no visible shape: the source row is empty or degenerate, or measures less than about 1 m. They are listed under `undrawn_features`.
+- 214 blocks and 2 road segments are not drawn, and are listed under `undrawn_features`. 75 of the blocks are empty rows in the source. The other 139 are slivers of at most 0.12 m², though some are hundreds of meters long. The road segments are about 1 m long.
+- 546 drawn blocks lie in a different barrio from the one in their INE code, 105 of them in a different district. INE's code is kept, so `clave_bar` says how INE coded a block, not always where it is. Place blocks by geometry before counting them by barrio. The largest groups are 254 blocks coded 10011001 (11 A 13 Acaray) that lie in 10011049 (11 A 13 Acaray Fondo), and 95 coded in Horqueta (0103) that lie about 155 km away in Capitán Bado (1303). `blocks_outside_their_barrio` lists every pair of codes.
 - 352 block codes appear more than once, on 733 rows. Most are exact copies; 49 codes are shared by different shapes. All rows are kept.
 - Every block says area 1, even inside barrios coded as area 3. `clave_bar` on blocks therefore comes from the barrio layer, matched by department, district, and barrio number. San Joaquín's 103 CENTRO blocks use barrio number 001 where the barrio layer has 002, and are corrected.
 

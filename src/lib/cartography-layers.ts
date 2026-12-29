@@ -3,13 +3,14 @@ import {
   type LayerSpecification,
   type Map as MapLibreMap,
 } from "maplibre-gl";
-import { Protocol } from "pmtiles";
+import { PMTiles, Protocol } from "pmtiles";
 
 import {
   CARTOGRAPHY_LAYERS,
   type CartographyLayerId,
   type LayerVisibility,
 } from "@/lib/layers";
+import { SharedRangeSource } from "@/lib/pmtiles-source";
 
 export const INE_CARTOGRAPHY_ATTRIBUTION =
   '<a href="https://www.ine.gov.py/microdatos/cartografia-digital-2022.php" target="_blank" rel="noreferrer">INE Cartografía Digital 2022</a>';
@@ -142,14 +143,23 @@ const DRAW_ORDER: readonly CartographyLayerId[] = [
   "ine-district-cities",
 ];
 
-let protocolRegistered = false;
+let protocol: Protocol | undefined;
 
-export function registerPmtilesProtocol(): void {
-  if (protocolRegistered) {
-    return;
+function pmtilesProtocol(): Protocol {
+  if (!protocol) {
+    protocol = new Protocol();
+    addProtocol("pmtiles", protocol.tile);
   }
-  addProtocol("pmtiles", new Protocol().tile);
-  protocolRegistered = true;
+  return protocol;
+}
+
+/** Source URL of a PMTiles file. Every map source of one file shares its requests. */
+export function pmtilesUrl(path: string): string {
+  const url = `${window.location.origin}${path}`;
+  if (!pmtilesProtocol().get(url)) {
+    pmtilesProtocol().add(new PMTiles(new SharedRangeSource(url)));
+  }
+  return `pmtiles://${url}`;
 }
 
 /**
@@ -158,7 +168,6 @@ export function registerPmtilesProtocol(): void {
  * until someone turns a layer on.
  */
 export function addCartographyLayers(map: MapLibreMap, beforeId?: string): void {
-  registerPmtilesProtocol();
   for (const { id, dataUrl } of CARTOGRAPHY_LAYERS) {
     if (map.getSource(id)) {
       continue;
@@ -166,7 +175,7 @@ export function addCartographyLayers(map: MapLibreMap, beforeId?: string): void 
     if (dataUrl.endsWith(".pmtiles")) {
       map.addSource(id, {
         type: "vector",
-        url: `pmtiles://${window.location.origin}${dataUrl}`,
+        url: pmtilesUrl(dataUrl),
         attribution: INE_CARTOGRAPHY_ATTRIBUTION,
         ...(JOIN_KEYS[id] ? { promoteId: JOIN_KEYS[id] } : {}),
       });

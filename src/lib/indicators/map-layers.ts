@@ -8,7 +8,7 @@ import type {
 
 import {
   INE_CARTOGRAPHY_ATTRIBUTION,
-  registerPmtilesProtocol,
+  pmtilesUrl,
 } from "@/lib/cartography-layers";
 
 import { areaColorExpression, areaOpacityExpression } from "./choropleth";
@@ -34,11 +34,10 @@ type BoundarySource = { source: SourceSpecification; sourceLayer?: string };
 /** The only place that knows how boundaries are delivered. */
 function boundarySource(geography: IndicatorGeography): BoundarySource {
   if (geography.vector_tiles) {
-    registerPmtilesProtocol();
     return {
       source: {
         type: "vector",
-        url: `pmtiles://${window.location.origin}${geography.boundary_url}`,
+        url: pmtilesUrl(geography.boundary_url),
         attribution: INE_CARTOGRAPHY_ATTRIBUTION,
       },
       sourceLayer: geography.vector_tiles.source_layer,
