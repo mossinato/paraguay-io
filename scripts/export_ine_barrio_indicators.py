@@ -222,7 +222,7 @@ def household_share(
         group,
         column,
         HOUSEHOLDS,
-        "Households counted",
+        "Count",
     )
 
 
@@ -250,7 +250,7 @@ def material_share(id_: str, label: str, what: str, column: str) -> Share:
         group,
         column,
         DWELLINGS,
-        "Dwellings counted",
+        "Count",
         notes=(NO_ANSWER_NOTE,),
         answers=answers,
     )
@@ -266,7 +266,7 @@ def fuel_share(fuel: str, column: str) -> Share:
         "Cooking fuel",
         column,
         DWELLINGS,
-        "Dwellings counted",
+        "Count",
         notes=(
             "Homes that do not cook or did not answer stay in the denominator.",
             "Charcoal and firewood are mapped under Income and poverty.",
@@ -287,7 +287,7 @@ def tenure_share(suffix: str, label: str, what: str, column: str) -> Share:
         "Lot tenure",
         column,
         DWELLINGS,
-        "Dwellings counted",
+        "Count",
         notes=("The census asks about the lot, not the building.", NO_ANSWER_NOTE),
         answers=TENURE,
     )
@@ -313,7 +313,7 @@ def dwelling_share(
         group,
         column,
         DWELLINGS,
-        "Dwellings counted",
+        "Count",
         notes=(*notes, YES_NO_NOTE),
         companions=companions,
         published=published,

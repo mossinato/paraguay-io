@@ -114,7 +114,7 @@
  "details": [
   {
    "id": "count",
-   "label": "Households counted",
+   "label": "Count",
    "unit": "households",
    "unit_suffix": " households",
    "decimals": 0,

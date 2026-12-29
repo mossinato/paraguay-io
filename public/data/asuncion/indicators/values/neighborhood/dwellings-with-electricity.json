@@ -114,7 +114,7 @@
  "details": [
   {
    "id": "count",
-   "label": "Dwellings counted",
+   "label": "Count",
    "unit": "dwellings",
    "unit_suffix": " dwellings",
    "decimals": 0,
