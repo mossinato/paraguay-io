@@ -20,6 +20,9 @@ import {
   type MapLayerDefinition,
 } from "@/lib/layers";
 import {
+  ROAD_CASING_WIDTH,
+  ROAD_LINE_WIDTH,
+  ROAD_NETWORK_CASING_LAYER_ID,
   ROAD_NETWORK_LAYER_ID,
   roadSurfaceColorExpression,
   roadSurfaceDashExpression,
@@ -181,13 +184,30 @@ function addSimpleOverlayLayer(
     if (isRoadNetwork) {
       map.addLayer(
         {
+          id: ROAD_NETWORK_CASING_LAYER_ID,
+          type: "line",
+          source: layer.id,
+          paint: {
+            "line-color": "#ffffff",
+            "line-width": ROAD_CASING_WIDTH,
+            "line-opacity": 0.8,
+          },
+          layout: {
+            "line-cap": "round",
+            "line-join": "round",
+          },
+        },
+        beforeId,
+      );
+      map.addLayer(
+        {
           id: layer.id,
           type: "line",
           source: layer.id,
           paint: {
             "line-color": roadSurfaceColorExpression(),
             "line-dasharray": roadSurfaceDashExpression(),
-            "line-width": 1.7,
+            "line-width": ROAD_LINE_WIDTH,
             "line-opacity": 0.94,
           },
           layout: {
@@ -307,6 +327,12 @@ function applyVisibility(map: MapLibreMap, visibility: LayerVisibility): void {
   for (const layer of MAP_LAYERS) {
     setLayerGroupVisibility(map, layer.id, Boolean(visibility[layer.id]));
   }
+  // The light casing separates roads from imagery; the pale basemap needs none.
+  setLayerGroupVisibility(
+    map,
+    ROAD_NETWORK_CASING_LAYER_ID,
+    Boolean(visibility[ROAD_NETWORK_LAYER_ID] && visibility[SATELLITE_LAYER_ID]),
+  );
 }
 
 const POPULATION_INTERACTIVE_LAYERS = [

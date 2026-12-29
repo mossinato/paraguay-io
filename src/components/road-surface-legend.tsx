@@ -25,11 +25,13 @@ export function RoadSurfaceLegend({ visibility }: RoadSurfaceLegendProps) {
   }
 
   return (
-    <div className="pointer-events-none absolute bottom-4 right-4 z-10 max-w-xs rounded-lg border border-zinc-200 bg-white/95 p-3 text-xs text-zinc-800 shadow-md backdrop-blur-sm">
+    // Sits under the zoom controls: the bottom corners hold the map attribution
+    // and the choropleth legends.
+    <div className="pointer-events-none absolute right-2.5 top-27 z-10 rounded-lg border border-zinc-200 bg-white/95 p-3 text-xs text-zinc-800 shadow-md backdrop-blur-sm">
       <p className="font-medium text-zinc-900">Road surface</p>
       <ul className="mt-2 space-y-1.5">
         {ROAD_SURFACE_LEGEND_ITEMS.map((item) => (
-          <li key={item.surface} className="flex items-center gap-2">
+          <li key={item.label} className="flex items-center gap-2">
             <svg
               className="h-2 w-8 shrink-0"
               viewBox="0 0 32 8"
