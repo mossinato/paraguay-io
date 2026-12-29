@@ -29,11 +29,15 @@ export const geographySchema = z.object({
   level: z.enum(["neighborhood", "district", "department"]),
   label: z.string(),
   boundary_url: z.string().startsWith("/data/"),
+  /** West, south, east, north of the whole boundary set. */
+  bounds: z.tuple([z.number(), z.number(), z.number(), z.number()]),
   /** Joined in order to form the official area code. */
   code_properties: z.array(z.string()).min(1),
   name_property: z.string(),
   parent_name_property: z.string().nullable(),
   area_count: z.number().int().positive(),
+  /** Display names by code. Areas not listed use the boundary name. */
+  area_names: z.record(areaCode, z.string()).nullable(),
 });
 
 export const basisSchema = z.enum([

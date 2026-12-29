@@ -1,15 +1,19 @@
 "use client";
 
+import { IndicatorPicker } from "@/components/indicator-picker";
+import type { IndicatorSelection } from "@/lib/indicators/use-indicator-selection";
 import { MAP_LAYERS, type LayerVisibility } from "@/lib/layers";
 
 type LayerSidebarProps = {
   visibility: LayerVisibility;
+  indicators: IndicatorSelection;
   onToggle: (layerId: string) => void;
   onClose: () => void;
 };
 
 export function LayerSidebar({
   visibility,
+  indicators,
   onToggle,
   onClose,
 }: LayerSidebarProps) {
@@ -36,6 +40,7 @@ export function LayerSidebar({
         </p>
       </div>
       <nav className="flex-1 overflow-y-auto px-3 py-3" aria-label="Map layers">
+        <h2 className="px-2 pb-1 text-xs font-semibold text-zinc-600">Layers</h2>
         <ul className="space-y-1">
           {MAP_LAYERS.map((layer) => {
             const checked = Boolean(visibility[layer.id]);
@@ -54,6 +59,10 @@ export function LayerSidebar({
             );
           })}
         </ul>
+        <h2 className="mt-4 border-t border-zinc-200 px-2 pb-2 pt-4 text-xs font-semibold text-zinc-600">
+          Indicators
+        </h2>
+        <IndicatorPicker selection={indicators} />
       </nav>
     </aside>
   );

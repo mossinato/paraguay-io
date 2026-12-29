@@ -18,12 +18,13 @@ import itertools
 import json
 import math
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_DATA_DIR = ROOT / "public" / "data"
+CROSSWALK_DIR = ROOT / "scripts" / "crosswalks"
 
 FORMAT_VERSION = 1
 
@@ -78,6 +79,8 @@ MISSING_REASONS: dict[str, str] = {
     "unmatched": "Source row could not be matched to this area",
 }
 
+# ``area_names`` is an optional file under ``scripts/crosswalks/`` whose labels
+# replace the boundary names in the UI. The index publishes them by code.
 GEOGRAPHIES: dict[str, dict[str, Any]] = {
     "asuncion-neighborhood": {
         "id": "asuncion-neighborhood",
@@ -89,6 +92,7 @@ GEOGRAPHIES: dict[str, dict[str, Any]] = {
         "name_property": "name",
         "parent_name_property": None,
         "area_count": 68,
+        "area_names": "asuncion_neighborhoods.json",
     },
     "paraguay-district": {
         "id": "paraguay-district",
@@ -100,6 +104,7 @@ GEOGRAPHIES: dict[str, dict[str, Any]] = {
         "name_property": "district_name",
         "parent_name_property": "department_name",
         "area_count": 263,
+        "area_names": None,
     },
     "paraguay-department": {
         "id": "paraguay-department",
@@ -111,6 +116,7 @@ GEOGRAPHIES: dict[str, dict[str, Any]] = {
         "name_property": "department_name",
         "parent_name_property": None,
         "area_count": 18,
+        "area_names": None,
     },
 }
 
@@ -398,6 +404,43 @@ def _theme_rank(theme_id: str) -> int:
     return [theme["id"] for theme in THEMES].index(theme_id)
 
 
+def _positions(coordinates: Any) -> Iterator[tuple[float, float]]:
+    if isinstance(coordinates[0], (int, float)):
+        yield coordinates[0], coordinates[1]
+        return
+    for part in coordinates:
+        yield from _positions(part)
+
+
+def boundary_bounds(geography_id: str) -> list[float]:
+    """West, south, east, north of the boundary file, rounded outward."""
+    payload = json.loads(boundary_path(geography_id).read_text(encoding="utf-8"))
+    positions = [
+        position
+        for feature in payload["features"]
+        for position in _positions(feature["geometry"]["coordinates"])
+    ]
+    west, south = (min(position[axis] for position in positions) for axis in (0, 1))
+    east, north = (max(position[axis] for position in positions) for axis in (0, 1))
+    return [
+        math.floor(west * 1000) / 1000,
+        math.floor(south * 1000) / 1000,
+        math.ceil(east * 1000) / 1000,
+        math.ceil(north * 1000) / 1000,
+    ]
+
+
+def _published_geography(geography: Mapping[str, Any]) -> dict[str, Any]:
+    published = {**geography, "bounds": boundary_bounds(geography["id"])}
+    if geography["area_names"]:
+        path = CROSSWALK_DIR / geography["area_names"]
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        published["area_names"] = {
+            item["code"]: item["label"] for item in payload["neighborhoods"]
+        }
+    return published
+
+
 def build_index(region_id: str, *, base_dir: Path | None = None) -> dict[str, Any]:
     """Build ``index.json`` from the indicator files on disk.
 
@@ -432,7 +475,7 @@ def build_index(region_id: str, *, base_dir: Path | None = None) -> dict[str, An
         "bases": dict(BASES),
         "missing_reasons": dict(MISSING_REASONS),
         "geographies": [
-            dict(geography)
+            _published_geography(geography)
             for geography_id, geography in GEOGRAPHIES.items()
             if geography_id in used_geographies
         ],

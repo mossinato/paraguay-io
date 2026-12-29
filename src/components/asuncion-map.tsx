@@ -12,7 +12,9 @@ import {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
+import { IndicatorOverlay } from "@/components/indicator-overlay";
 import { PopulationLegend } from "@/components/population-legend";
+import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 import {
   MAP_LAYERS,
   type LayerVisibility,
@@ -64,7 +66,10 @@ const POINT_GEOMETRY_FILTER: FilterSpecification = [
 ];
 
 const NEIGHBORHOODS_LAYER_ID = "neighborhoods";
+const NEIGHBORHOODS_FILL_OPACITY =
+  MAP_LAYERS.find(({ id }) => id === NEIGHBORHOODS_LAYER_ID)?.fillOpacity ?? 0.28;
 const NEIGHBORHOODS_OUTLINE_LAYER_ID = "neighborhoods-outline";
+const FLOOD_LAYER_ID = "flood-2026-12";
 const CITY_BOUNDARY_LAYER_ID = "city-boundary";
 const ROAD_NETWORK_LAYER_ID = "road-network";
 const SATELLITE_LAYER_ID = "satellite-imagery";
@@ -311,9 +316,17 @@ const POPULATION_INTERACTIVE_LAYERS = [
 
 type AsuncionMapProps = {
   visibility: LayerVisibility;
+  activeIndicator: ActiveIndicator | null;
+  onClearIndicator: () => void;
+  onIndicatorError: () => void;
 };
 
-export function AsuncionMap({ visibility }: AsuncionMapProps) {
+export function AsuncionMap({
+  visibility,
+  activeIndicator,
+  onClearIndicator,
+  onIndicatorError,
+}: AsuncionMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const visibilityRef = useRef(visibility);
@@ -326,6 +339,8 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
   const [satelliteCaptureDate, setSatelliteCaptureDate] = useState(
     SATELLITE_FALLBACK_CAPTURE_DATE,
   );
+  const [loadedMap, setLoadedMap] = useState<MapLibreMap | null>(null);
+  const roadsOn = Boolean(visibility[ROAD_NETWORK_LAYER_ID]);
   const satelliteOn = Boolean(visibility[SATELLITE_LAYER_ID]);
 
   useEffect(() => {
@@ -461,6 +476,7 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         map.moveLayer(CITY_BOUNDARY_LAYER_ID, labelLayerId);
       }
       applyVisibility(map, visibilityRef.current);
+      setLoadedMap(map);
 
       for (const layerId of POPULATION_INTERACTIVE_LAYERS) {
         map.on("click", layerId, onPopulationClick);
@@ -513,6 +529,7 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         map.off("mouseleave", layerId, clearPointerCursor);
       }
       popupRef.current?.remove();
+      setLoadedMap(null);
       map.remove();
       mapRef.current = null;
     };
@@ -542,13 +559,36 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
     };
   }, [visibility]);
 
+  // The neighborhoods tint would change the indicator colors, so keep only the
+  // outline while an indicator is shown.
+  const indicatorShown = activeIndicator !== null;
+  useEffect(() => {
+    loadedMap?.setPaintProperty(
+      NEIGHBORHOODS_LAYER_ID,
+      "fill-opacity",
+      indicatorShown ? 0 : NEIGHBORHOODS_FILL_OPACITY,
+    );
+  }, [loadedMap, indicatorShown]);
+
   return (
     <div className="relative h-full w-full">
       <div ref={containerRef} className="h-full w-full" />
       <PopulationLegend
         visibility={visibility}
+        besideRoadLegend={roadsOn}
         onShowAllParaguay={showAllParaguay}
       />
+      {loadedMap && activeIndicator ? (
+        <IndicatorOverlay
+          key={activeIndicator.key}
+          map={loadedMap}
+          active={activeIndicator}
+          beforeLayerId={FLOOD_LAYER_ID}
+          besideRoadLegend={roadsOn}
+          onClear={onClearIndicator}
+          onBoundaryError={onIndicatorError}
+        />
+      ) : null}
       {satelliteOn ? (
         <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
           <p>Capture date {satelliteCaptureDate}</p>
