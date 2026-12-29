@@ -23,6 +23,7 @@ import {
   zoomToGeography,
 } from "@/lib/indicators/map-layers";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
+import { popupMaxWidth } from "@/lib/popup-width";
 
 type IndicatorOverlayProps = {
   map: MapLibreMap;
@@ -56,7 +57,7 @@ export function IndicatorOverlay({
       const area = areaFromProperties(feature.properties, geography);
       // An open popup closes itself on every map click, so it cannot be reused.
       popup?.remove();
-      popup = new Popup({ closeButton: true, maxWidth: "280px" })
+      popup = new Popup({ closeButton: true, maxWidth: popupMaxWidth(map.getContainer()) })
         .setLngLat(event.lngLat)
         .setHTML(
           indicatorPopupHtml(area, active.indicator, active.missingReasons),

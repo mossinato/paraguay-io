@@ -22,3 +22,15 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* A popup answers the latest click, so it lies above the legends (z-index 10) and
+   below the open sidebar (20). At most half the map height always fits above or below the
+   point; longer text scrolls. */
+.maplibregl-map .maplibregl-popup {
+  z-index: 15;
+}
+
+.maplibregl-map .maplibregl-popup-content {
+  max-height: 46dvh;
+  overflow-y: auto;
+}

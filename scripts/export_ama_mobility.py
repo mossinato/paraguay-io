@@ -262,11 +262,12 @@ def check_source(
 
 
 WARNING = (
-    "One working day (Tuesday to Saturday) in September to November 2021, during the "
-    "recovery from the pandemic. "
-    "Only trips by residents of these 11 districts are counted."
+    "One working day in late 2021, during the recovery from the pandemic. Counts only "
+    "residents of these 11 districts."
 )
 NOTES = (
+    "Each household was asked about one day, Tuesday to Saturday, from September to "
+    "November 2021.",
     "Residents aged 4 and over of the urban areas of the 11 districts were asked. Trips by "
     "people who live elsewhere, such as commuters from Itauguá, are missing.",
     "A trip counts at its destination. Going back home is left out, because it says where "

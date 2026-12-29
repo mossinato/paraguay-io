@@ -29,6 +29,7 @@ import {
   type LayerVisibility,
   type MapLayerDefinition,
 } from "@/lib/layers";
+import { popupMaxWidth } from "@/lib/popup-width";
 import {
   FACILITY_LAYER_IDS,
   formatFacilityPopupHtml,
@@ -470,8 +471,7 @@ export function AsuncionMap({
       const html = format(feature.properties);
       popupRef.current = new Popup({
         closeButton: true,
-        // MapLibre picks the side that fits only if the popup is under two thirds of the map.
-        maxWidth: `${Math.min(280, Math.floor(container.clientWidth * 0.6))}px`,
+        maxWidth: popupMaxWidth(container),
       })
         .setLngLat(event.lngLat)
         .setHTML(html)

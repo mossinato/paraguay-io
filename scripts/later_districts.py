@@ -99,7 +99,7 @@ def census_area_notes(later: LaterDistricts, labels: Mapping[str, str]) -> dict[
     for code, parents in later.origins.items():
         names = join_words([labels[parent] for parent in parents])
         notes.setdefault(code, []).append(
-            f"Not a separate district in this census. Its area was counted in {names}."
+            f"Its area was counted in {names}."
         )
     for parent, heirs in later.heirs().items():
         names = join_words([labels[heir] for heir in heirs])
