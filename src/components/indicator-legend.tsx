@@ -48,9 +48,9 @@ export function IndicatorLegend({
   const countInView = (codes: string[]): number =>
     inView ? codes.filter((code) => inView.has(code)).length : codes.length;
   // A flag on one popup row says nothing about the colors on the map.
-  const unreliableCount = indicator.reliability?.applies_to
-    ? 0
-    : countInView(unreliableAreas(indicator));
+  const unreliable = indicator.reliability?.applies_to
+    ? []
+    : unreliableAreas(indicator);
   const valueCount = countInView(classes.byClass.flat());
   const rows = classLabels(
     indicator.classification.breaks,
@@ -130,10 +130,13 @@ export function IndicatorLegend({
             {BASIS_LABELS[indicator.basis]}, {indicator.year}. {geography.label}
             {unit && unit !== "%" ? `, ${unit}` : ""}.
           </p>
-          {indicator.reliability && unreliableCount > 0 ? (
+          {/* Stays at zero too: on phones a new line would shrink the map under a popup. */}
+          {indicator.reliability && unreliable.length > 0 && !tooFarOut ? (
             <p className="mt-1 font-medium text-amber-800">
-              {indicator.reliability.label}: {unreliableCount.toLocaleString("en-US")}{" "}
-              of {valueCount.toLocaleString("en-US")} areas{inView ? " in view" : ""}
+              {indicator.reliability.label}:{" "}
+              {countInView(unreliable).toLocaleString("en-US")}
+              {" of "}
+              {valueCount.toLocaleString("en-US")} areas{inView ? " in view" : ""}
             </p>
           ) : null}
           {indicator.warning ? (
