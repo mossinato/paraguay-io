@@ -71,7 +71,7 @@ Known limits of the source, all counted in `cartography.meta.json`:
 python scripts/export_indigenous_communities.py
 ```
 
-The **Indigenous communities** checkbox draws 782 outlines from INE's public dataset [Comunidades indígenas](https://geonode.ine.gov.py/catalogue/#/dataset/458), made for the 2022 census. The layer starts off. Clicking an outline shows its name, codes, source, and INE's terms. It holds no personal, census, or poverty data, and the export stops if INE adds a column.
+The **Indigenous communities** checkbox draws 781 of the 782 outlines in INE's public dataset [Comunidades indígenas](https://geonode.ine.gov.py/catalogue/#/dataset/458), made for the 2022 census. The other one has no area. The layer starts off. Clicking an outline shows its name, codes, source, and INE's terms. It holds no personal, census, or poverty data, and the export stops if INE adds a column.
 
 **Terms.** INE marks the dataset as public domain, but its description says: "Los límites son aproximados, no tienen alcance legal y su uso es exclusivo para fines estadísticos" (approximate limits, no legal standing, statistical use only). Keep that note with the layer, and use the layer only for statistics.
 
