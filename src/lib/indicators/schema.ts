@@ -113,6 +113,8 @@ const metadataSchema = z.object({
     .optional(),
   /** Shown in the legend without opening the notes. */
   warning: z.string().optional(),
+  /** Short limits shown in the legend and in every popup, without a warning color. */
+  key_notes: z.array(z.string()).optional(),
 });
 
 export const indicatorSummarySchema = metadataSchema.extend({
@@ -126,6 +128,8 @@ export const indicatorSchema = metadataSchema.extend({
   values: areaValues,
   missing: z.record(areaCode, z.string()),
   intervals: z.record(areaCode, z.tuple([z.number(), z.number()])).optional(),
+  /** Shown only in the popup of that area. */
+  area_notes: z.record(areaCode, z.string()).optional(),
   details: z
     .array(
       z.object({

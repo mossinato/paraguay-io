@@ -46,6 +46,8 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `details` | Extra popup rows, each with `id`, `label`, `unit`, `unit_suffix`, `decimals`, and `values`. Use them for numerators, denominators, and companion figures. |
 | `reliability` | Optional. `detail` (id of the detail that measures precision, such as a coefficient of variation), `limit`, and `label`. The popup shows `label` for each area above `limit`, and the legend counts those areas. Every area with a value needs the measure. Two optional keys: `flag_when: "below"` flags areas under `limit` instead, such as a number of cases, and `applies_to` names the detail the flag is about when that is not the mapped value. The popup then shows `label` under that row, and the legend leaves it out. |
 | `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared. The legend shows it without opening the notes, and the popup repeats it. |
+| `key_notes` | Optional. Short limits that always show in the legend and in every popup, in plain text. Use it for a limit of the data, such as approximate locations, and `warning` for a comparison the reader must not make. |
+| `area_notes` | Optional. A sentence by area code, shown only in the popup of that area. Use it to explain something missing there. Every code must be in `values`. |
 
 ## Area codes
 

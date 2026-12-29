@@ -178,6 +178,25 @@ def test_reliability_of_a_detail_needs_a_measure_where_that_detail_has_a_value()
         make_indicator(details=[detail("mean", CODES[2]), detail("cases", gap)], reliability=rule)
 
 
+def test_key_notes_reach_the_index_and_area_notes_do_not(tmp_path: Path) -> None:
+    indicator = make_indicator(key_notes=["Approximate."], area_notes={CODES[0]: "Why."})
+    entry = fmt.publish_indicators("paraguay", [indicator], base_dir=tmp_path)["indicators"][0]
+    assert entry["key_notes"] == ["Approximate."]
+    assert "area_notes" not in entry
+
+
+@pytest.mark.parametrize(
+    ("fields", "problem"),
+    [
+        ({"key_notes": [" "]}, "a key note is empty"),
+        ({"area_notes": {"nowhere": "Why."}}, "area_notes has unknown area nowhere"),
+    ],
+)
+def test_bad_notes_are_rejected(fields: dict[str, Any], problem: str) -> None:
+    with pytest.raises(fmt.IndicatorFormatError, match=problem):
+        make_indicator(**fields)
+
+
 def test_empty_warning_is_rejected() -> None:
     with pytest.raises(fmt.IndicatorFormatError, match="warning is empty"):
         make_indicator(warning="")

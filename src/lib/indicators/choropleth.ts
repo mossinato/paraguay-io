@@ -339,8 +339,11 @@ export function indicatorPopupHtml(
   }
   const small = (text: string) =>
     `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(text)}</p>`;
-  if (indicator.warning) {
-    rows.push(small(indicator.warning));
+  const areaNote = indicator.area_notes?.[area.code];
+  for (const note of [areaNote, indicator.warning, ...(indicator.key_notes ?? [])]) {
+    if (note) {
+      rows.push(small(note));
+    }
   }
   rows.push(
     small(

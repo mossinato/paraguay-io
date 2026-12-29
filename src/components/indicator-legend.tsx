@@ -161,6 +161,11 @@ export function IndicatorLegend({
                 : null}
             </p>
           ) : null}
+          {indicator.key_notes?.map((note) => (
+            <p key={note} className="mt-1">
+              {note}
+            </p>
+          ))}
           <p className="mt-1 text-[11px] leading-snug text-zinc-600">
             Source:{" "}
             <a

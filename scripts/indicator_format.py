@@ -177,10 +177,18 @@ REQUIRED_FIELDS = (
     "values",
     "missing",
 )
-OPTIONAL_FIELDS = ("intervals", "interval_label", "details", "reliability", "warning")
+OPTIONAL_FIELDS = (
+    "intervals",
+    "interval_label",
+    "details",
+    "reliability",
+    "warning",
+    "key_notes",
+    "area_notes",
+)
 SOURCE_FIELDS = ("name", "table", "url", "publication_url", "last_modified", "sha256")
 # Dropped from index.json; the picker loads them with the indicator file.
-VALUE_FIELDS = ("values", "missing", "intervals", "details")
+VALUE_FIELDS = ("values", "missing", "intervals", "details", "area_notes")
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_CLASSES = 7
@@ -339,6 +347,8 @@ def build_indicator(
     details: Iterable[Mapping[str, Any]] = (),
     reliability: Mapping[str, Any] | None = None,
     warning: str | None = None,
+    key_notes: Iterable[str] = (),
+    area_notes: Mapping[str, str] | None = None,
     license_info: Mapping[str, str] = INE_LICENSE,
 ) -> dict[str, Any]:
     """Assemble one indicator in field order and validate it."""
@@ -390,6 +400,11 @@ def build_indicator(
         indicator["reliability"] = dict(reliability)
     if warning is not None:
         indicator["warning"] = warning
+    key_note_list = list(key_notes)
+    if key_note_list:
+        indicator["key_notes"] = key_note_list
+    if area_notes:
+        indicator["area_notes"] = dict(area_notes)
     validate_indicator(indicator)
     return indicator
 
@@ -530,6 +545,13 @@ def validate_indicator(
         problems.extend(_reliability_problems(indicator))
     if "warning" in indicator and not str(indicator["warning"]).strip():
         problems.append("warning is empty")
+    if not all(str(note).strip() for note in indicator.get("key_notes", [])):
+        problems.append("a key note is empty")
+    for code, note in indicator.get("area_notes", {}).items():
+        if code not in indicator["values"]:
+            problems.append(f"area_notes has unknown area {code}")
+        if not str(note).strip():
+            problems.append(f"the note of area {code} is empty")
 
     if problems:
         raise IndicatorFormatError(f"{name}: " + "; ".join(problems))
