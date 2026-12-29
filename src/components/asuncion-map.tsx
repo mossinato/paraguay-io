@@ -12,7 +12,9 @@ import {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
+import { IndicatorOverlay } from "@/components/indicator-overlay";
 import { PopulationLegend } from "@/components/population-legend";
+import { RoadSurfaceLegend } from "@/components/road-surface-legend";
 import {
   addCartographyLayers,
   applyCartographyVisibility,
@@ -22,6 +24,14 @@ import {
   type LayerVisibility,
   type MapLayerDefinition,
 } from "@/lib/layers";
+import {
+  ROAD_CASING_WIDTH,
+  ROAD_LINE_WIDTH,
+  ROAD_NETWORK_CASING_LAYER_ID,
+  ROAD_NETWORK_LAYER_ID,
+  roadSurfaceColorExpression,
+  roadSurfaceDashExpression,
+} from "@/lib/road-surface";
 import {
   ASUNCION_CENTER,
   ASUNCION_ZOOM,
@@ -47,6 +57,7 @@ import {
   pointPopulationRadiusExpression,
   populationSubLayerIds,
 } from "@/lib/population-choropleth";
+import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 
 setWorkerUrl(MAPLIBRE_WORKER_URL);
 
@@ -68,9 +79,11 @@ const POINT_GEOMETRY_FILTER: FilterSpecification = [
 ];
 
 const NEIGHBORHOODS_LAYER_ID = "neighborhoods";
+const NEIGHBORHOODS_FILL_OPACITY =
+  MAP_LAYERS.find(({ id }) => id === NEIGHBORHOODS_LAYER_ID)?.fillOpacity ?? 0.28;
 const NEIGHBORHOODS_OUTLINE_LAYER_ID = "neighborhoods-outline";
+const FLOOD_LAYER_ID = "flood-2026-12";
 const CITY_BOUNDARY_LAYER_ID = "city-boundary";
-const ROAD_NETWORK_LAYER_ID = "road-network";
 const SATELLITE_LAYER_ID = "satellite-imagery";
 
 type SatelliteMeta = {
@@ -180,16 +193,34 @@ function addSimpleOverlayLayer(
     if (isRoadNetwork) {
       map.addLayer(
         {
+          id: ROAD_NETWORK_CASING_LAYER_ID,
+          type: "line",
+          source: layer.id,
+          paint: {
+            "line-color": "#ffffff",
+            "line-width": ROAD_CASING_WIDTH,
+            "line-opacity": 0.8,
+          },
+          layout: {
+            "line-cap": "round",
+            "line-join": "round",
+          },
+        },
+        beforeId,
+      );
+      map.addLayer(
+        {
           id: layer.id,
           type: "line",
           source: layer.id,
           paint: {
-            "line-color": "#57534e",
-            "line-width": 1.05,
-            "line-opacity": 0.88,
+            "line-color": roadSurfaceColorExpression(),
+            "line-dasharray": roadSurfaceDashExpression(),
+            "line-width": ROAD_LINE_WIDTH,
+            "line-opacity": 0.94,
           },
           layout: {
-            "line-cap": "round",
+            "line-cap": "butt",
             "line-join": "round",
           },
         },
@@ -305,6 +336,12 @@ function applyVisibility(map: MapLibreMap, visibility: LayerVisibility): void {
   for (const layer of MAP_LAYERS) {
     setLayerGroupVisibility(map, layer.id, Boolean(visibility[layer.id]));
   }
+  // The light casing separates roads from imagery; the pale basemap needs none.
+  setLayerGroupVisibility(
+    map,
+    ROAD_NETWORK_CASING_LAYER_ID,
+    Boolean(visibility[ROAD_NETWORK_LAYER_ID] && visibility[SATELLITE_LAYER_ID]),
+  );
   applyCartographyVisibility(map, visibility);
 }
 
@@ -316,9 +353,17 @@ const POPULATION_INTERACTIVE_LAYERS = [
 
 type AsuncionMapProps = {
   visibility: LayerVisibility;
+  activeIndicator: ActiveIndicator | null;
+  onClearIndicator: () => void;
+  onIndicatorError: () => void;
 };
 
-export function AsuncionMap({ visibility }: AsuncionMapProps) {
+export function AsuncionMap({
+  visibility,
+  activeIndicator,
+  onClearIndicator,
+  onIndicatorError,
+}: AsuncionMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const visibilityRef = useRef(visibility);
@@ -331,6 +376,8 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
   const [satelliteCaptureDate, setSatelliteCaptureDate] = useState(
     SATELLITE_FALLBACK_CAPTURE_DATE,
   );
+  const [loadedMap, setLoadedMap] = useState<MapLibreMap | null>(null);
+  const roadsOn = Boolean(visibility[ROAD_NETWORK_LAYER_ID]);
   const satelliteOn = Boolean(visibility[SATELLITE_LAYER_ID]);
 
   useEffect(() => {
@@ -473,6 +520,7 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         map.moveLayer(CITY_BOUNDARY_LAYER_ID, labelLayerId);
       }
       applyVisibility(map, visibilityRef.current);
+      setLoadedMap(map);
 
       for (const layerId of POPULATION_INTERACTIVE_LAYERS) {
         map.on("click", layerId, onPopulationClick);
@@ -525,6 +573,7 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
         map.off("mouseleave", layerId, clearPointerCursor);
       }
       popupRef.current?.remove();
+      setLoadedMap(null);
       map.remove();
       mapRef.current = null;
     };
@@ -554,18 +603,42 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
     };
   }, [visibility]);
 
+  // The neighborhoods tint would change the indicator colors, so keep only the
+  // outline while an indicator is shown.
+  const indicatorShown = activeIndicator !== null;
+  useEffect(() => {
+    loadedMap?.setPaintProperty(
+      NEIGHBORHOODS_LAYER_ID,
+      "fill-opacity",
+      indicatorShown ? 0 : NEIGHBORHOODS_FILL_OPACITY,
+    );
+  }, [loadedMap, indicatorShown]);
+
   return (
     <div className="relative h-full w-full">
       <div ref={containerRef} className="h-full w-full" />
       <PopulationLegend
         visibility={visibility}
+        besideRoadLegend={roadsOn}
         onShowAllParaguay={showAllParaguay}
       />
+      <RoadSurfaceLegend visibility={visibility} />
       {satelliteOn ? (
         <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
           <p>Capture date {satelliteCaptureDate}</p>
           <p>{SATELLITE_LICENSE_NOTICE}</p>
         </div>
+      ) : null}
+      {loadedMap && activeIndicator ? (
+        <IndicatorOverlay
+          key={activeIndicator.key}
+          map={loadedMap}
+          active={activeIndicator}
+          beforeLayerId={FLOOD_LAYER_ID}
+          besideRoadLegend={roadsOn}
+          onClear={onClearIndicator}
+          onBoundaryError={onIndicatorError}
+        />
       ) : null}
     </div>
   );

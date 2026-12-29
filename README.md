@@ -14,13 +14,19 @@ The Asunción city boundary is published at `public/data/asuncion/city-boundary.
 
 Asunción neighborhood polygons are published at `public/data/asuncion/neighborhoods.geojson`, with metadata in `neighborhoods.meta.json`. Rebuild them with `python scripts/export_asuncion_neighborhoods.py`. The export reads INE *Cartografía Digital 2022* layer `Barrios Localidades_Asuncion` (68 polygons; not the district, city point, or city-block layers), caches downloads under `data/interim/asuncion-neighborhoods/`, and requires `unrar` on `PATH` (or `UNRAR_TOOL`) to extract the official RAR packages. Re-running that export keeps `road-network` in `manifest.json`. Neighborhoods start off. The left sidebar **Neighborhoods** checkbox turns the polygons on or off. The city outline stays visible above the neighborhood fill.
 
-The Asunción road network is published at `public/data/asuncion/road-network.geojson`, with metadata in `road-network.meta.json`. Rebuild it with `python scripts/export_asuncion_road_network.py`. The export reads INE *Cartografía Digital 2022* layer `Vías_Asuncion` (14,791 street lines; not the 412-feature `Vías Principales_Asuncion` subset), caches downloads under `data/interim/asuncion-road-network/`, and requires `unrar` on `PATH` (or `UNRAR_TOOL`) to extract the official RAR packages. Street names may be null. The published GeoJSON is compact so it stays under 10 MB. Re-running the city-boundary or neighborhoods export keeps `road-network` in `manifest.json`. Roads start off. The left sidebar **Road network** checkbox turns the street lines on or off. The city outline stays visible above the streets.
+The Asunción road network is published at `public/data/asuncion/road-network.geojson`, with metadata in `road-network.meta.json`. Rebuild it with `python scripts/export_asuncion_road_network.py`. The export reads INE *Cartografía Digital 2022* layer `Vías_Asuncion` (14,791 street lines; not the 412-feature `Vías Principales_Asuncion` subset), caches downloads under `data/interim/asuncion-road-network/`, and requires `unrar` on `PATH` (or `UNRAR_TOOL`) to extract the official RAR packages. Street names may be null. Each published feature keeps INE surface values in the `surface` property (`Asfalto`, `Empedrado`, `Tierra`, and the other checked `DesRodaVia` labels). The published GeoJSON is compact so it stays under 10 MB. Re-running the city-boundary or neighborhoods export keeps `road-network` in `manifest.json`. Roads start off. The left sidebar **Road network** checkbox turns the street lines on or off. When roads are on, the map draws dirt (`Tierra`), cobblestone (`Empedrado`), and asphalt (`Asfalto`) with distinct line styles and shows a **Road surface** legend. The remaining surfaces (`Hormigón`, `Ripio`, `Vía Férrea`, and `Adoquinado`; 435 lines) are gray and appear in the legend as **Other surfaces**. Over satellite imagery the lines get a thin white casing. The city outline stays visible above the streets.
 
 The December 2026 flood overlay is published at `public/data/flood_2026_12.geojson`. Rebuild it with `python scripts/export_flood_geojson.py`. The map draws that layer as translucent blue and the left sidebar can turn it on or off.
+
+INE 2022 indicators for the 68 Asunción neighborhoods are published under `public/data/asuncion/indicators/`: monetary poverty, multidimensional poverty (IPM) with its 13 deprivation rates, sex and median age, school attendance by age group, and disability. Rebuild them with `python scripts/export_asuncion_indicators.py` after `uv pip install openpyxl requests`. The export reads five official INE workbooks, caches them under `data/interim/ine-indicators/downloads/`, joins their neighborhood names to official codes through the reviewed `scripts/crosswalks/asuncion_neighborhoods.json`, and stops if a name, header, or city total does not match. `reports/ine-asuncion-tables.json` records the join and every check. Ñu Guasú has no residents and shows as "No data". Monetary poverty is an INE model estimate, so the popup shows its confidence limits.
+
+The sidebar **Indicators** section lists every indicator by theme and shows one at a time. It reads one shared format for neighborhoods, districts, and departments. See [`docs/INDICATOR_FORMAT.md`](docs/INDICATOR_FORMAT.md) to add more.
 
 Sentinel-2 true-color imagery for the December 2026 flood window is published as JPEG tiles under `public/data/asuncion/satellite/{z}/{x}/{y}.jpg` for zooms 10–14, with metadata in `satellite.meta.json`. Rebuild it with `python scripts/export_asuncion_satellite.py` after `uv pip install rasterio numpy requests pillow`. The export queries Earth Search, reads the public TCI and SCL Cloud Optimized GeoTIFFs, and writes only the clipped tile pyramid. The published scene is `S2C_21JVN_20261213_0_L2A`, acquired 2026-12-13, unless a later `21JVN` scene has flood-bbox SCL cloud or shadow of at most 5%. Raw COGs stay out of git. Re-running the city-boundary, neighborhoods, or road-network export keeps the satellite entry in `manifest.json`. Satellite imagery starts off. The left sidebar **Satellite imagery** checkbox draws the local tiles as a MapLibre raster below the GeoJSON overlays. While the layer is on, the map shows the capture date and `Contains modified Copernicus Sentinel data 2026`.
 
 National INE 2022 population layers (department and district choropleths) are published under `public/data/paraguay/` with an index in `public/data/paraguay/manifest.json`. Regenerate GeoJSON, metadata, and the manifest with `python scripts/export_population_geojson.py` after refreshing interim census tables and cartography (see below).
+
+Income, poverty, inequality, and labor indicators by department are published under `public/data/paraguay/indicators/` in the [shared indicator format](docs/INDICATOR_FORMAT.md). Rebuild them with `python scripts/export_department_survey_indicators.py`. The export reads tables INE publishes from its household survey (EPHC): 2025 with 2022 to 2024 where INE states the years are comparable, and 2019 for labor force, employment, and unemployment rates, the latest year INE publishes by department. The survey does not cover Boquerón or Alto Paraguay, so both stay without data.
 
 National reference layers from INE *Cartografía Digital 2022* are published under `public/data/paraguay/cartography/`: district boundaries (263), district city points (263), barrios and localities (7,994), census blocks (106,535 source rows), and main roads (17,529 segments). They start off, and each has a sidebar checkbox. They do not replace the Asunción layers. See [National INE cartography](#national-ine-cartography).
 
@@ -113,8 +119,10 @@ python scripts/export_asuncion_city_boundary.py
 python scripts/export_asuncion_neighborhoods.py
 python scripts/export_asuncion_road_network.py
 python scripts/export_asuncion_satellite.py
+python scripts/export_asuncion_indicators.py
 python scripts/export_population_geojson.py
 python scripts/export_paraguay_cartography.py
+python scripts/export_department_survey_indicators.py
 python3 scripts/prepare_ine_boundaries.py
 python scripts/fetch_ine_census_population.py
 uv run paraguay-geo all --city asuncion
@@ -128,6 +136,7 @@ Open [http://localhost:3000](http://localhost:3000) after `pnpm dev`.
 uv run ruff check .
 uv run pyright
 uv run pytest
+pnpm test
 pnpm exec tsc --noEmit
 pnpm lint
 ```
