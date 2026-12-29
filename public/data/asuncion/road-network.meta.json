@@ -1,0 +1,31 @@
+{
+  "source_url": "https://www.ine.gov.py/microdatos/register/CARTOGRAFIA%20CENSAL%202022/CARTOGRAFIA%20CENSAL_GeoJSON/00%20ASUNCION.rar",
+  "publication_url": "https://www.ine.gov.py/microdatos/cartografia-digital-2022.php",
+  "capture_date": "2026-12-29",
+  "source_layer": "Vías_Asuncion",
+  "source_package": "geojson",
+  "source_archive_member": "00 ASUNCION/Vías_Asuncion.geojson",
+  "source_origin": "download",
+  "source_crs": "EPSG:4674",
+  "metric_crs": "EPSG:32721",
+  "publication_crs": "EPSG:4326",
+  "coordinate_decimal_places": 6,
+  "feature_count": 14791,
+  "null_name_count": 3004,
+  "geometry_type": "MultiLineString",
+  "bbox": [
+    -57.670729,
+    -25.367573,
+    -57.52492,
+    -25.226065
+  ],
+  "simplification": null,
+  "json_encoding": "compact",
+  "files": {
+    "road-network.geojson": {
+      "bytes": 6305966,
+      "feature_count": 14791,
+      "json_encoding": "compact"
+    }
+  }
+}

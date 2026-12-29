@@ -15,7 +15,14 @@
       "path": "neighborhoods.geojson",
       "kind": "fill",
       "meta_path": "neighborhoods.meta.json"
+    },
+    {
+      "id": "road-network",
+      "label": "Road network",
+      "path": "road-network.geojson",
+      "kind": "line",
+      "meta_path": "road-network.meta.json"
     }
   ],
-  "updated_at": "2026-12-29T01:49:05Z"
+  "updated_at": "2026-12-29T02:08:53Z"
 }

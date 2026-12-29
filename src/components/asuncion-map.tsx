@@ -59,6 +59,7 @@ const POINT_GEOMETRY_FILTER: FilterSpecification = [
 const NEIGHBORHOODS_LAYER_ID = "neighborhoods";
 const NEIGHBORHOODS_OUTLINE_LAYER_ID = "neighborhoods-outline";
 const CITY_BOUNDARY_LAYER_ID = "city-boundary";
+const ROAD_NETWORK_LAYER_ID = "road-network";
 
 async function loadLayerData(
   layer: MapLayerDefinition,
@@ -115,6 +116,27 @@ function addSimpleOverlayLayer(
   }
 
   if (layer.kind === "line") {
+    const isRoadNetwork = layer.id === ROAD_NETWORK_LAYER_ID;
+    if (isRoadNetwork) {
+      map.addLayer(
+        {
+          id: layer.id,
+          type: "line",
+          source: layer.id,
+          paint: {
+            "line-color": "#57534e",
+            "line-width": 1.05,
+            "line-opacity": 0.88,
+          },
+          layout: {
+            "line-cap": "round",
+            "line-join": "round",
+          },
+        },
+        beforeId,
+      );
+      return;
+    }
     map.addLayer(
       {
         id: layer.id,
