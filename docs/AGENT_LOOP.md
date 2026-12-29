@@ -18,7 +18,7 @@ This local loop replaces the Cursor Automations setup in `AUTOMATIONS_SETUP.md`.
 2. The product manager agent writes a plan, creates the issues in execution order with `agent:backlog`, comments the plan on the idea, and labels the idea `pm:planned`.
 3. When no agent PR is open, nothing is `in-progress`, and nothing is waiting on `needs:human`, the engineer worker promotes the oldest backlog issue to `ready:engineering`.
 4. The engineer agent implements it on `agent/issue-<n>-<slug>`, and the orchestrator opens a **draft** PR with `Closes #<n>`.
-5. The QA agent checks out the PR, runs the acceptance criteria, lint, typecheck, build, a production server smoke test, and GeoJSON validation, then posts a report.
+5. The QA agent checks out the PR, runs the acceptance criteria, lint, typecheck, build, a production server smoke test, a headless Chromium check of the map, and GeoJSON validation, then posts a report.
    - PASS: the PR is marked ready for review and labeled `qa:passed`.
    - FAIL with iterations left: labeled `changes:requested`, and the engineer agent fixes it on the same branch.
    - FAIL on iteration 4 (`AGENT_MAX_ITERATIONS`): the PR stays a draft and gets `needs:human`.

@@ -123,6 +123,7 @@ Testing rules:
 - Verify every acceptance criterion one by one, using the commands it names.
 - Run \`pnpm install --frozen-lockfile\`, \`pnpm lint\`, \`pnpm exec tsc --noEmit\`, and \`pnpm build\`. Run the Python checks from the project rules when the pipeline changed.
 - For web changes, start the production server on port 3100 (\`pnpm start -p 3100\`), request the page and every data file it loads with \`curl\`, check for HTTP errors, then stop the server.
+- For web changes, also drive a real browser. Chromium is installed at \`$CHROMIUM_PATH\` (\`/usr/bin/chromium\`). Launch it headless with \`--no-sandbox --disable-gpu\`, open \`http://127.0.0.1:3100\`, and check: the map starts on Asunción, layer toggles do not move the camera, population popups show the clicked area's numbers and close when their layer is turned off, "Show all of Paraguay" fits the country, the flood layer and place labels stay visible under the population fill, and the console has no errors. Save screenshots under \`${SCRATCH_DIR}/\` and name them in the report. A browser check that could not run is a failed check, not a skipped one.
 - For GeoJSON changes, parse every changed file and check: valid JSON, EPSG:4326 with [longitude, latitude] order inside Paraguay (longitude -63 to -54, latitude -28 to -19), no NaN or Infinity, required properties present, and file size under 10 MB.
 - Do not change tracked files. You are testing, not fixing.
 
