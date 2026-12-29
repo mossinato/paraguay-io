@@ -15,6 +15,8 @@ type IndicatorLegendProps = {
   active: ActiveIndicator;
   /** Leave room for the road surface legend in the opposite corner. */
   besideRoadLegend: boolean;
+  /** The areas are not drawn at the current zoom. */
+  tooFarOut: boolean;
   selectedClass: number | null;
   onSelectClass: (classIndex: number | null) => void;
   onZoomToAreas: () => void;
@@ -24,6 +26,7 @@ type IndicatorLegendProps = {
 export function IndicatorLegend({
   active,
   besideRoadLegend,
+  tooFarOut,
   selectedClass,
   onSelectClass,
   onZoomToAreas,
@@ -89,6 +92,11 @@ export function IndicatorLegend({
       ) : null}
       {indicator.warning ? (
         <p className="mt-1 font-medium text-amber-800">{indicator.warning}</p>
+      ) : null}
+      {tooFarOut ? (
+        <p className="mt-1 font-medium text-zinc-900" role="status">
+          Zoom in to see the areas.
+        </p>
       ) : null}
       <ul className="mt-2" aria-label="Filter by class">
         {rows.map((row) => {

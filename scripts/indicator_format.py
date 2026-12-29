@@ -85,6 +85,9 @@ MISSING_REASONS: dict[str, str] = {
 
 # ``area_names`` is an optional file under ``scripts/crosswalks/`` whose labels
 # replace the boundary names in the UI. The index publishes them by code.
+#
+# Areas drawn from vector tiles add ``area_index``, a file under
+# ``public/`` with the tile layer, the codes, the district names, and the bounds.
 GEOGRAPHIES: dict[str, dict[str, Any]] = {
     "asuncion-neighborhood": {
         "id": "asuncion-neighborhood",
@@ -97,6 +100,20 @@ GEOGRAPHIES: dict[str, dict[str, Any]] = {
         "parent_name_property": None,
         "area_count": 68,
         "area_names": "asuncion_neighborhoods.json",
+    },
+    "paraguay-neighborhood": {
+        "id": "paraguay-neighborhood",
+        "region_id": "paraguay",
+        "level": "neighborhood",
+        "label": "Neighborhoods and localities of Paraguay",
+        "boundary_url": "/data/paraguay/cartography/barrios.pmtiles",
+        "code_properties": ["clave_bar"],
+        "name_property": "name",
+        "parent_name_property": None,
+        "parent_code_property": "clave_dist",
+        "area_count": 7994,
+        "area_names": None,
+        "area_index": "/data/paraguay/cartography/barrios.index.json",
     },
     "paraguay-district": {
         "id": "paraguay-district",
@@ -148,6 +165,7 @@ REQUIRED_FIELDS = (
 )
 OPTIONAL_FIELDS = ("intervals", "interval_label", "details", "reliability", "warning")
 SOURCE_FIELDS = ("name", "table", "url", "publication_url", "last_modified", "sha256")
+COMPACT_FROM_AREAS = 1000
 # Dropped from index.json; the picker loads them with the indicator file.
 VALUE_FIELDS = ("values", "missing", "intervals", "details")
 
@@ -172,14 +190,23 @@ def boundary_path(geography_id: str) -> Path:
     return ROOT / "public" / url.lstrip("/")
 
 
+def _area_index(geography: Mapping[str, Any]) -> dict[str, Any]:
+    path = ROOT / "public" / geography["area_index"].lstrip("/")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def area_codes(geography_id: str) -> list[str]:
     """Official codes of every published area, in boundary-file order."""
     geography = GEOGRAPHIES[geography_id]
-    payload = json.loads(boundary_path(geography_id).read_text(encoding="utf-8"))
-    codes = [
-        "".join(str(feature["properties"][key]) for key in geography["code_properties"])
-        for feature in payload["features"]
-    ]
+    if "area_index" in geography:
+        [key] = geography["code_properties"]
+        codes = [area[key] for area in _area_index(geography)["areas"]]
+    else:
+        payload = json.loads(boundary_path(geography_id).read_text(encoding="utf-8"))
+        codes = [
+            "".join(str(feature["properties"][key]) for key in geography["code_properties"])
+            for feature in payload["features"]
+        ]
     if len(set(codes)) != geography["area_count"] or len(codes) != len(set(codes)):
         msg = (
             f"{geography['boundary_url']} has {len(set(codes))} distinct codes in "
@@ -433,6 +460,20 @@ def values_path(indicator: Mapping[str, Any], base_dir: Path) -> Path:
     return base_dir / "values" / indicator["geography_level"] / f"{indicator['id']}.json"
 
 
+def write_indicator(path: Path, indicator: Mapping[str, Any]) -> None:
+    """Write one indicator. Thousands of areas go on one line per field, at half the size."""
+    if len(indicator["values"]) < COMPACT_FROM_AREAS:
+        write_json(path, indicator)
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fields = (
+        json.dumps(key) + ":"
+        + json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        for key, value in indicator.items()
+    )
+    path.write_text("{\n" + ",\n".join(fields) + "\n}\n", encoding="utf-8")
+
+
 def write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, indent=1, ensure_ascii=False, allow_nan=False)
@@ -470,6 +511,16 @@ def boundary_bounds(geography_id: str) -> list[float]:
 
 
 def _published_geography(geography: Mapping[str, Any]) -> dict[str, Any]:
+    if "area_index" in geography:
+        # The browser reads names from the tiles, so it never loads the area index.
+        index = _area_index(geography)
+        published = {key: value for key, value in geography.items() if key != "area_index"}
+        return {
+            **published,
+            "bounds": index["bounds"],
+            "parent_names": index["district_names"],
+            "vector_tiles": {key: index["tiles"][key] for key in ("source_layer", "min_zoom")},
+        }
     published = {**geography, "bounds": boundary_bounds(geography["id"])}
     if geography["area_names"]:
         path = CROSSWALK_DIR / geography["area_names"]
@@ -532,7 +583,7 @@ def publish_indicators(
     base = base_dir or indicators_dir(region_id)
     for indicator in indicators:
         validate_indicator(indicator)
-        write_json(values_path(indicator, base), indicator)
+        write_indicator(values_path(indicator, base), indicator)
     index = build_index(region_id, base_dir=base)
     write_json(base / "index.json", index)
     return index

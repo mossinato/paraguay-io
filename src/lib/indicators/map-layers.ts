@@ -1,9 +1,15 @@
 import type {
+  ExpressionSpecification,
   FilterSpecification,
   LayerSpecification,
   Map as MapLibreMap,
   SourceSpecification,
 } from "maplibre-gl";
+
+import {
+  INE_CARTOGRAPHY_ATTRIBUTION,
+  registerPmtilesProtocol,
+} from "@/lib/cartography-layers";
 
 import { areaColorExpression, areaOpacityExpression } from "./choropleth";
 import type { IndicatorGeography } from "./schema";
@@ -25,11 +31,19 @@ const POINTS: FilterSpecification = ["==", ["geometry-type"], "Point"];
 
 type BoundarySource = { source: SourceSpecification; sourceLayer?: string };
 
-/**
- * The only place that knows how boundaries are delivered. To add vector tiles,
- * return a vector source and its `sourceLayer` here.
- */
+/** The only place that knows how boundaries are delivered. */
 function boundarySource(geography: IndicatorGeography): BoundarySource {
+  if (geography.vector_tiles) {
+    registerPmtilesProtocol();
+    return {
+      source: {
+        type: "vector",
+        url: `pmtiles://${window.location.origin}${geography.boundary_url}`,
+        attribution: INE_CARTOGRAPHY_ATTRIBUTION,
+      },
+      sourceLayer: geography.vector_tiles.source_layer,
+    };
+  }
   return { source: { type: "geojson", data: geography.boundary_url } };
 }
 
@@ -55,6 +69,10 @@ export function addIndicatorLayers(
   };
   const color = areaColorExpression(geography, classes, colors);
   const opacity = areaOpacityExpression(geography, classes, null);
+  // Thousands of small areas would turn into solid lines at country zoom.
+  const lineWidth: ExpressionSpecification | number = geography.vector_tiles
+    ? ["interpolate", ["linear"], ["zoom"], 6, 0.05, 9, 0.25, 12, 0.75]
+    : 0.75;
   const layers: LayerSpecification[] = [
     {
       ...shared,
@@ -68,7 +86,7 @@ export function addIndicatorLayers(
       id: OUTLINE_LAYER_ID,
       type: "line",
       filter: POLYGONS,
-      paint: { "line-color": "#3f3f46", "line-width": 0.75 },
+      paint: { "line-color": "#3f3f46", "line-width": lineWidth },
     },
     {
       ...shared,
@@ -114,9 +132,15 @@ export function highlightClass(
 
 export function zoomToGeography(
   map: MapLibreMap,
-  { bounds }: IndicatorGeography,
+  { bounds, vector_tiles: tiles }: IndicatorGeography,
 ): void {
-  map.fitBounds(bounds, { padding: 40, duration: 800 });
+  const camera = map.cameraForBounds(bounds, { padding: 40 });
+  if (!camera) {
+    return;
+  }
+  // Below the first tile zoom nothing is drawn, so a small screen shows a part.
+  const zoom = Math.max(camera.zoom ?? 0, tiles?.min_zoom ?? 0);
+  map.easeTo({ ...camera, zoom, duration: 800 });
 }
 
 /**
@@ -134,6 +158,16 @@ export function zoomIfFarOff(
     view.getWest() > east ||
     view.getNorth() < south ||
     view.getSouth() > north;
+  const minZoom = geography.vector_tiles?.min_zoom;
+  if (minZoom !== undefined) {
+    // Neighborhoods are most useful at city zoom, so a close view stays.
+    if (apart) {
+      zoomToGeography(map, geography);
+    } else if (map.getZoom() < minZoom) {
+      map.easeTo({ zoom: minZoom, duration: 800 });
+    }
+    return;
+  }
   const fittedZoom = map.cameraForBounds(geography.bounds)?.zoom;
   const zoomGap =
     fittedZoom === undefined ? 0 : Math.abs(fittedZoom - map.getZoom());

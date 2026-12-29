@@ -53,6 +53,7 @@ Keys are strings with leading zeros.
 | Geography id | Key | Example |
 | --- | --- | --- |
 | `asuncion-neighborhood` | INE `CLAVE_BAR`: department, district, area, neighborhood | `00001001` |
+| `paraguay-neighborhood` | INE `CLAVE_BAR`, for the 7,994 neighborhoods and localities of the country | `01012001` |
 | `paraguay-district` | department and district | `0101` |
 | `paraguay-department` | department | `01` |
 
@@ -65,7 +66,15 @@ Each entry in `GEOGRAPHIES` names the boundary file, the properties that form th
 - `bounds`: west, south, east, north of the boundaries. The map uses it to zoom.
 - `area_names`: display names by code, read from the reviewed crosswalk named in the registry, or `null` to use the names in the boundary file.
 
-The map joins values to boundaries by code in the map style, so the page never needs the features themselves. To serve a geography as vector tiles, keep the code properties in the tiles and return a vector source from `boundarySource` in [`src/lib/indicators/map-layers.ts`](../src/lib/indicators/map-layers.ts). The picker, legend, popup, and colors stay the same. `area_codes` and `boundary_bounds` in `indicator_format.py` read GeoJSON, so a tiled geography also needs its code list and bounds there.
+The map joins values to boundaries by code in the map style, so the page never needs the features themselves.
+
+A geography with thousands of areas, such as `paraguay-neighborhood`, is drawn from vector tiles:
+
+- `boundary_url` is a PMTiles file whose features carry the code and name properties.
+- `area_index` in the registry names the JSON file written with the tiles. The Python side reads the codes, bounds, tile layer, and district names there. The browser never loads it, so it is not in the index.
+- The index gets `vector_tiles` (`source_layer` and `min_zoom`) and `parent_names` by code. `parent_code_property` names the tile property with the parent code.
+- Nothing is drawn below `min_zoom`, and the legend then asks the reader to zoom in.
+- Indicator files with 1,000 areas or more are written with one line per field, at about half the size.
 
 ## Missing values
 
@@ -100,6 +109,8 @@ A hidden value must not be recoverable:
 - Round `reference` to the displayed decimals. The exact total minus the visible counts would give the sum of the hidden ones.
 - Compute the class breaks from the visible values only.
 - Do not write the hidden numbers, or a total that gives them, in a report or note.
+- Where the total of the parent area is also published, one hidden area could be found by subtraction. The next smallest areas of that district are hidden too, until the hidden ones have at least 50 answers together and, for the sensitive topics, their cases could be split in more than one way. A hidden zero needs no cover, because it points to nobody.
+- District rates of the sensitive topics are rounded to the displayed decimals and published without the number of cases when neighborhoods show the same measure.
 
 [`scripts/redatam/indicators.py`](../scripts/redatam/indicators.py) applies the rule to the REDATAM tables.
 

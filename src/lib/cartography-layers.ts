@@ -11,7 +11,7 @@ import {
   type LayerVisibility,
 } from "@/lib/layers";
 
-const ATTRIBUTION =
+export const INE_CARTOGRAPHY_ATTRIBUTION =
   '<a href="https://www.ine.gov.py/microdatos/cartografia-digital-2022.php" target="_blank" rel="noreferrer">INE Cartografía Digital 2022</a>';
 
 /** Property that identifies a feature, for joining indicators by official code. */
@@ -144,7 +144,7 @@ const DRAW_ORDER: readonly CartographyLayerId[] = [
 
 let protocolRegistered = false;
 
-function registerPmtilesProtocol(): void {
+export function registerPmtilesProtocol(): void {
   if (protocolRegistered) {
     return;
   }
@@ -167,14 +167,14 @@ export function addCartographyLayers(map: MapLibreMap, beforeId?: string): void 
       map.addSource(id, {
         type: "vector",
         url: `pmtiles://${window.location.origin}${dataUrl}`,
-        attribution: ATTRIBUTION,
+        attribution: INE_CARTOGRAPHY_ATTRIBUTION,
         ...(JOIN_KEYS[id] ? { promoteId: JOIN_KEYS[id] } : {}),
       });
     } else {
       map.addSource(id, {
         type: "geojson",
         data: dataUrl,
-        attribution: ATTRIBUTION,
+        attribution: INE_CARTOGRAPHY_ATTRIBUTION,
       });
     }
   }

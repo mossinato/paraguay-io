@@ -35,9 +35,16 @@ export const geographySchema = z.object({
   code_properties: z.array(z.string()).min(1),
   name_property: z.string(),
   parent_name_property: z.string().nullable(),
+  /** Used instead when features carry only the code of the parent area. */
+  parent_code_property: z.string().optional(),
+  parent_names: z.record(areaCode, z.string()).optional(),
   area_count: z.number().int().positive(),
   /** Display names by code. Areas not listed use the boundary name. */
   area_names: z.record(areaCode, z.string()).nullable(),
+  /** Set when `boundary_url` is a PMTiles file. */
+  vector_tiles: z
+    .object({ source_layer: z.string(), min_zoom: z.number() })
+    .optional(),
 });
 
 export const basisSchema = z.enum([
