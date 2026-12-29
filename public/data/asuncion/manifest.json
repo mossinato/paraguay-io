@@ -1,0 +1,14 @@
+{
+  "region_id": "asuncion",
+  "crs": "EPSG:4326",
+  "layers": [
+    {
+      "id": "city-boundary",
+      "label": "City boundary",
+      "path": "city-boundary.geojson",
+      "kind": "line",
+      "meta_path": "city-boundary.meta.json"
+    }
+  ],
+  "updated_at": "2026-12-29T01:30:40Z"
+}

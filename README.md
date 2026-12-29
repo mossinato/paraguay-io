@@ -8,7 +8,9 @@ Project architecture, stack, pipeline, layers, and conventions are defined in [`
 
 The Next.js app lives at the repository root. The main page is a full-screen map of Asunción with a left sidebar for layer toggles. MapLibre GL JS loads only in the browser.
 
-Layer toggles are wired for the planned overlays. Published GeoJSON will live in `public/data/asuncion/` once the pipeline exports those files.
+Layer toggles are wired for the planned overlays. Published city GeoJSON lives in `public/data/asuncion/`.
+
+The Asunción city boundary is published at `public/data/asuncion/city-boundary.geojson`, with metadata in `city-boundary.meta.json` and an index in `manifest.json`. Rebuild it with `python scripts/export_asuncion_city_boundary.py`. The export reads INE *Cartografía Digital 2022* layer `Distrito_Asuncion` (not the `Ciudades_Asuncion` point), caches downloads under `data/interim/asuncion-city-boundary/`, and requires `unrar` on `PATH` (or `UNRAR_TOOL`) to extract the official RAR packages. The map draws the outline by default, and the left sidebar **City boundary** checkbox turns it on or off. Each overlay loads independently, so one failed GeoJSON request does not blank the other layers.
 
 The December 2026 flood overlay is published at `public/data/flood_2026_12.geojson`. Rebuild it with `python scripts/export_flood_geojson.py`. The map draws that layer as translucent blue and the left sidebar can turn it on or off.
 
@@ -69,6 +71,7 @@ uv sync --frozen
 pnpm install --frozen-lockfile
 pnpm dev
 python scripts/export_flood_geojson.py
+python scripts/export_asuncion_city_boundary.py
 python scripts/export_population_geojson.py
 python3 scripts/prepare_ine_boundaries.py
 python scripts/fetch_ine_census_population.py
