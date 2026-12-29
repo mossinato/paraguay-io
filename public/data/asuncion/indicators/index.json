@@ -163,6 +163,51 @@
  "indicators": [
   {
    "format_version": 1,
+   "id": "households-with-death-2021",
+   "label": "Households with a death in 2021",
+   "description": "Households that reported a member's death between January and December 2021, as a share of households in occupied private dwellings.",
+   "theme": "population",
+   "group": null,
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, HOGAR.V17A",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "95bba597a86f33cd4f9367ae0953cf6feb1603465c8a2408aefdebbd3042610a"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: households in occupied private dwellings.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     3.5,
+     4,
+     4.6,
+     5.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 4.5272,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/households-with-death-2021.json"
+  },
+  {
+   "format_version": 1,
    "id": "median-age",
    "label": "Median age",
    "description": "Age that splits the residents into two halves of equal size.",
@@ -411,6 +456,411 @@
   },
   {
    "format_version": 1,
+   "id": "share-aged-00-04",
+   "label": "Residents aged 0 to 4",
+   "description": "Residents aged 0 to 4, as a share of all residents.",
+   "theme": "population",
+   "group": "Detailed age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.GEDAD80, PERSONA.P03",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "b827df4da1526af24ab750d2d23734a6649250c5d2b0adb9305b9b6a30764b12"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     4.2,
+     4.7,
+     5.3,
+     6.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 5.6144,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/share-aged-00-04.json"
+  },
+  {
+   "format_version": 1,
+   "id": "share-aged-05-09",
+   "label": "Residents aged 5 to 9",
+   "description": "Residents aged 5 to 9, as a share of all residents.",
+   "theme": "population",
+   "group": "Detailed age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.GEDAD80, PERSONA.P03",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "b827df4da1526af24ab750d2d23734a6649250c5d2b0adb9305b9b6a30764b12"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     5.4,
+     6,
+     6.4,
+     7.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 6.886,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/share-aged-05-09.json"
+  },
+  {
+   "format_version": 1,
+   "id": "share-aged-10-14",
+   "label": "Residents aged 10 to 14",
+   "description": "Residents aged 10 to 14, as a share of all residents.",
+   "theme": "population",
+   "group": "Detailed age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.GEDAD80, PERSONA.P03",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "b827df4da1526af24ab750d2d23734a6649250c5d2b0adb9305b9b6a30764b12"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     5.4,
+     6,
+     6.4,
+     7.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 6.6734,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/share-aged-10-14.json"
+  },
+  {
+   "format_version": 1,
+   "id": "share-aged-15-19",
+   "label": "Residents aged 15 to 19",
+   "description": "Residents aged 15 to 19, as a share of all residents.",
+   "theme": "population",
+   "group": "Detailed age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.GEDAD80, PERSONA.P03",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "b827df4da1526af24ab750d2d23734a6649250c5d2b0adb9305b9b6a30764b12"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     6.1,
+     6.5,
+     6.9,
+     7.6
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 6.9762,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/share-aged-15-19.json"
+  },
+  {
+   "format_version": 1,
+   "id": "share-aged-20-29",
+   "label": "Residents aged 20 to 29",
+   "description": "Residents aged 20 to 29, as a share of all residents.",
+   "theme": "population",
+   "group": "Detailed age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.GEDAD80, PERSONA.P03",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "b827df4da1526af24ab750d2d23734a6649250c5d2b0adb9305b9b6a30764b12"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     16.4,
+     17,
+     17.7,
+     18.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 17.7066,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/share-aged-20-29.json"
+  },
+  {
+   "format_version": 1,
+   "id": "share-aged-30-44",
+   "label": "Residents aged 30 to 44",
+   "description": "Residents aged 30 to 44, as a share of all residents.",
+   "theme": "population",
+   "group": "Detailed age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.GEDAD80, PERSONA.P03",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "b827df4da1526af24ab750d2d23734a6649250c5d2b0adb9305b9b6a30764b12"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     22.3,
+     22.9,
+     23.7,
+     24.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 23.4717,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/share-aged-30-44.json"
+  },
+  {
+   "format_version": 1,
+   "id": "share-aged-45-64",
+   "label": "Residents aged 45 to 64",
+   "description": "Residents aged 45 to 64, as a share of all residents.",
+   "theme": "population",
+   "group": "Detailed age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.GEDAD80, PERSONA.P03",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "b827df4da1526af24ab750d2d23734a6649250c5d2b0adb9305b9b6a30764b12"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     19.7,
+     20.6,
+     21.6,
+     22.7
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 20.538,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/share-aged-45-64.json"
+  },
+  {
+   "format_version": 1,
+   "id": "share-aged-65-79",
+   "label": "Residents aged 65 to 79",
+   "description": "Residents aged 65 to 79, as a share of all residents.",
+   "theme": "population",
+   "group": "Detailed age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.GEDAD80, PERSONA.P03",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "b827df4da1526af24ab750d2d23734a6649250c5d2b0adb9305b9b6a30764b12"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     8.4,
+     9.8,
+     10.3,
+     11
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 9.2209,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/share-aged-65-79.json"
+  },
+  {
+   "format_version": 1,
+   "id": "share-aged-80-plus",
+   "label": "Residents aged 80 and over",
+   "description": "Residents aged 80 and over, as a share of all residents.",
+   "theme": "population",
+   "group": "Detailed age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.GEDAD80, PERSONA.P03",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "b827df4da1526af24ab750d2d23734a6649250c5d2b0adb9305b9b6a30764b12"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     2,
+     2.9,
+     3.5,
+     4.1
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 2.9128,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/share-aged-80-plus.json"
+  },
+  {
+   "format_version": 1,
    "id": "households-headed-by-women",
    "label": "Households headed by women",
    "description": "Households whose head is a woman, as a share of private households. The head is the person aged 14 or over whom the household names.",
@@ -449,6 +899,51 @@
     "value": 44.054
    },
    "path": "values/neighborhood/households-headed-by-women.json"
+  },
+  {
+   "format_version": 1,
+   "id": "households-6-plus-members",
+   "label": "Households with 6 or more members",
+   "description": "Households with at least six members, as a share of all households, including those in collective dwellings.",
+   "theme": "households",
+   "group": "Household size",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, HOGAR.SIZEG",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "205b475721fd0873607b6da71dabac49fe7710631d369fb90199284784cef777"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all households, including those in collective dwellings.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     10.2,
+     11.6,
+     13.9,
+     16
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 13.1807,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/households-6-plus-members.json"
   },
   {
    "format_version": 1,
@@ -659,6 +1154,189 @@
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
    "path": "values/neighborhood/one-person-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "grandchildren-of-head",
+   "label": "Under 18, grandchildren of the household head",
+   "description": "Residents under 18 who are grandchildren of the household head, as a share of residents under 18.",
+   "theme": "households",
+   "group": "Households with children",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P02, PERSONA.GEDAD0A17",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "7adc9459b95f558c540e25164cf0d64c6147bc8dd84722a8ef895a00c0c2dbc8"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents under 18.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     14.8,
+     16.8,
+     20.5,
+     24.3
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 20.1958,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/grandchildren-of-head.json"
+  },
+  {
+   "format_version": 1,
+   "id": "households-with-3-plus-children",
+   "label": "Households with 3 or more under 18",
+   "description": "Households with at least three members under 18, as a share of all households, including those in collective dwellings.",
+   "theme": "households",
+   "group": "Households with children",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, HOGAR.NCHILDG",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "ff5a64d278a31d5ad57f46cc949dc598cdb75cfdaa3a6ef637196ab87cd6f559"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all households, including those in collective dwellings.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     5.3,
+     6.2,
+     7.6,
+     10.7
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 8.3724,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/households-with-3-plus-children.json"
+  },
+  {
+   "format_version": 1,
+   "id": "households-with-children",
+   "label": "Households with someone under 18",
+   "description": "Households with at least one member under 18, as a share of all households, including those in collective dwellings.",
+   "theme": "households",
+   "group": "Households with children",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, HOGAR.NCHILDG",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "ff5a64d278a31d5ad57f46cc949dc598cdb75cfdaa3a6ef637196ab87cd6f559"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all households, including those in collective dwellings.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     35.4,
+     39.5,
+     44.5,
+     50.6
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 44.4146,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/households-with-children.json"
+  },
+  {
+   "format_version": 1,
+   "id": "mean-children-ever-born",
+   "label": "Children ever born per woman",
+   "description": "Average number of children ever born alive to women aged 12 and over.",
+   "theme": "households",
+   "group": "Households with children",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "children_per_woman",
+   "unit_suffix": " children per woman",
+   "decimals": 2,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P32",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "2a36e00b85bf936720d5ae7f00fece43b38c2c3c9298376c4fe3751c8558c5e4"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: women aged 12 and over.",
+    "The 7.2% of people who did not answer are left out.",
+    "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
+    "The average rises with the age of the women, so read it together with the age groups.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     1.5,
+     1.55,
+     1.62,
+     1.79
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 1.6542,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/mean-children-ever-born.json"
   },
   {
    "format_version": 1,
@@ -1384,6 +2062,233 @@
   },
   {
    "format_version": 1,
+   "id": "nbi-any",
+   "label": "At least one unmet basic need",
+   "description": "Households with at least one of INE's four unmet basic needs, as a share of households in occupied private dwellings.",
+   "theme": "income-poverty",
+   "group": "Unmet basic needs (NBI)",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, HOGAR.NBI1",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "a46ed9e8c7d866bafb54a05c97201d4e5e878cc21174e8e4366f9ffc637b9e18"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: households in occupied private dwellings.",
+    "INE's published table is up to 0.05 percentage points higher for Asunción.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     10.3,
+     13.2,
+     15.2,
+     22.5
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 17.3975,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/nbi-any.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nbi-dwelling-quality",
+   "label": "Unmet need: dwelling quality",
+   "description": "Households with an unmet need in dwelling quality, as a share of households in occupied private dwellings.",
+   "theme": "income-poverty",
+   "group": "Unmet basic needs (NBI)",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, HOGAR.NBICAL",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "04e14c2ed8e4c86cb0927d82c2f4f53d8283839d56817d02571b82b73907af1a"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: households in occupied private dwellings.",
+    "INE's published table is up to 0.05 percentage points higher for Asunción.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     1.2,
+     2.4,
+     3.5,
+     6.1
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 4.2882,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/nbi-dwelling-quality.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nbi-education",
+   "label": "Unmet need: access to education",
+   "description": "Households with an unmet need in access to education, as a share of households in occupied private dwellings.",
+   "theme": "income-poverty",
+   "group": "Unmet basic needs (NBI)",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, HOGAR.NBIAC",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "9d73c8c4688471e8f7827ec24f437395f9c19e0522e66a6a55e90d5dd57cb209"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: households in occupied private dwellings.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     2.4,
+     3.1,
+     4.4,
+     7.2
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 4.9573,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/nbi-education.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nbi-sanitation",
+   "label": "Unmet need: sanitary infrastructure",
+   "description": "Households with an unmet need in sanitary infrastructure, as a share of households in occupied private dwellings.",
+   "theme": "income-poverty",
+   "group": "Unmet basic needs (NBI)",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, HOGAR.NBINS",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "32b2ec763c3a86f295d22bdab4eca09696eba1cff5e15716997c250c0fa80b3f"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: households in occupied private dwellings.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     2.3,
+     3.3,
+     5,
+     8.3
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 5.5262,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/nbi-sanitation.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nbi-subsistence",
+   "label": "Unmet need: subsistence capacity",
+   "description": "Households with an unmet need in subsistence capacity, as a share of households in occupied private dwellings.",
+   "theme": "income-poverty",
+   "group": "Unmet basic needs (NBI)",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, HOGAR.NBICS",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "974b6efcc5c6beec1ba41bb9088f64ea1f6695ce77c487bf696e8649d85b8522"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: households in occupied private dwellings.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     3.7,
+     4.3,
+     4.9,
+     5.8
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 5.0494,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/nbi-subsistence.json"
+  },
+  {
+   "format_version": 1,
    "id": "school-attendance-15-17",
    "label": "School attendance, ages 15 to 17",
    "description": "Residents aged 15 to 17 who attend a formal school or university, as a share of those whose attendance was reported.",
@@ -1618,6 +2523,194 @@
     "value": 7.4833
    },
    "path": "values/neighborhood/school-attendance-not-reported.json"
+  },
+  {
+   "format_version": 1,
+   "id": "illiteracy-15-plus",
+   "label": "Cannot read and write, ages 15 and over",
+   "description": "Residents who cannot read and write, as a share of residents aged 15 and over.",
+   "theme": "education",
+   "group": "Education level",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P17, PERSONA.EDAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "d6286592e9437c16447d97829e4b313ecf80fad1beddd62d38dbca5d7c8930b0"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 15 and over.",
+    "The 7.0% of people who did not answer are left out.",
+    "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     0.5,
+     0.8,
+     1,
+     1.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 1.3103,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/illiteracy-15-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "mean-years-of-study",
+   "label": "Years of study, ages 15 and over",
+   "description": "Average completed years of study of residents aged 15 and over.",
+   "theme": "education",
+   "group": "Education level",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "years",
+   "unit_suffix": " years",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.ANOESTUD, PERSONA.EDAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "f0ce1558d78b33094fe6055607b630511a4ded85da9ff0fc0cac4a1bfba3fd39"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 15 and over.",
+    "The 10.9% of people who did not answer are left out.",
+    "More than 20% did not answer in 2 of 67 neighborhoods. The popup shows the share.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     11.4,
+     12.7,
+     13.5,
+     14.2
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 12.5639,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/mean-years-of-study.json"
+  },
+  {
+   "format_version": 1,
+   "id": "tertiary-education-25-plus",
+   "label": "Tertiary education, ages 25 and over",
+   "description": "Residents whose highest level is university or other tertiary education, as a share of residents aged 25 and over.",
+   "theme": "education",
+   "group": "Education level",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.NIVEDU, PERSONA.EDAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "f09c750a058dfdf736bcfa298003ba08bbd0b7641119d1f55db80781e1d0fbc5"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 25 and over.",
+    "The 10.9% of people who did not answer are left out.",
+    "More than 20% did not answer in 2 of 67 neighborhoods. The popup shows the share.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     37.1,
+     48.9,
+     59,
+     67.7
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 49.39,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/tertiary-education-25-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "up-to-primary-25-plus",
+   "label": "Primary education or less, ages 25 and over",
+   "description": "Residents with no schooling, initial, or primary education (including the third cycle), as a share of residents aged 25 and over.",
+   "theme": "education",
+   "group": "Education level",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.NIVEDU, PERSONA.EDAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "f09c750a058dfdf736bcfa298003ba08bbd0b7641119d1f55db80781e1d0fbc5"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 25 and over.",
+    "The 10.9% of people who did not answer are left out.",
+    "More than 20% did not answer in 2 of 67 neighborhoods. The popup shows the share.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     11.9,
+     16.5,
+     21.9,
+     33.1
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 23.2408,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/up-to-primary-25-plus.json"
   },
   {
    "format_version": 1,
@@ -3412,6 +4505,758 @@
     "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
    },
    "path": "values/neighborhood/dwellings-with-wood-walls.json"
+  },
+  {
+   "format_version": 1,
+   "id": "labor-force-participation",
+   "label": "Labor force participation, ages 15 and over",
+   "description": "Residents who work or look for work, as a share of residents aged 15 and over.",
+   "theme": "employment",
+   "group": "Employment status",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.CONACT, PERSONA.WORKAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "1456db2e59db2816b649d883a169c11b275a8c80f32b574f3791bbe6108831a0"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 15 and over.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     71.1,
+     72.3,
+     73,
+     74.2
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 72.1268,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/labor-force-participation.json"
+  },
+  {
+   "format_version": 1,
+   "id": "public-employees",
+   "label": "Public employees",
+   "description": "Residents who work for the public sector, as a share of employed residents aged 15 and over.",
+   "theme": "employment",
+   "group": "Employment status",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P31, PERSONA.WORKAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "cd5caad3192860338f6f1921d10c536fda2996b1c45ca4a8617c254d5348b6ad"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: employed residents aged 15 and over.",
+    "The 13.9% of people who did not answer are left out.",
+    "More than 20% did not answer in 9 of 67 neighborhoods. The popup shows the share.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     11.8,
+     14,
+     17,
+     18.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 16.2311,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/public-employees.json"
+  },
+  {
+   "format_version": 1,
+   "id": "self-employed",
+   "label": "Self-employed workers",
+   "description": "Residents who work on their own account, as a share of employed residents aged 15 and over.",
+   "theme": "employment",
+   "group": "Employment status",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P31, PERSONA.WORKAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "cd5caad3192860338f6f1921d10c536fda2996b1c45ca4a8617c254d5348b6ad"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: employed residents aged 15 and over.",
+    "The 13.9% of people who did not answer are left out.",
+    "More than 20% did not answer in 9 of 67 neighborhoods. The popup shows the share.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     27.1,
+     28.4,
+     29.7,
+     32.3
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 29.9737,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/self-employed.json"
+  },
+  {
+   "format_version": 1,
+   "id": "unemployment-rate",
+   "label": "Unemployment rate, ages 15 and over",
+   "description": "Unemployed residents, as a share of the labor force aged 15 and over.",
+   "theme": "employment",
+   "group": "Employment status",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.CONACT, PERSONA.WORKAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "1456db2e59db2816b649d883a169c11b275a8c80f32b574f3791bbe6108831a0"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: the labor force aged 15 and over.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     1.3,
+     1.6,
+     1.9,
+     2.1
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 1.8061,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/unemployment-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "elementary-occupations",
+   "label": "Elementary occupations",
+   "description": "Workers in elementary occupations, as a share of employed residents aged 15 and over.",
+   "theme": "employment",
+   "group": "Occupation and industry",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.RECOCUP, PERSONA.WORKAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "087c109b30014ea8c2cfb59fb8efde8a0282289a40fad2f9f343eb2ea8189e04"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: employed residents aged 15 and over.",
+    "The 21.8% of people who did not answer are left out.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     7.6,
+     8.6,
+     9.7,
+     14.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 11.2744,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "warning": "22% of employed residents aged 15 and over did not answer, and more than 20% in 41 of 67 neighborhoods. Compare with care.",
+   "path": "values/neighborhood/elementary-occupations.json"
+  },
+  {
+   "format_version": 1,
+   "id": "professionals-and-managers",
+   "label": "Managers and professionals",
+   "description": "Managers, and science and intellectual professionals, as a share of employed residents aged 15 and over.",
+   "theme": "employment",
+   "group": "Occupation and industry",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.RECOCUP, PERSONA.WORKAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "087c109b30014ea8c2cfb59fb8efde8a0282289a40fad2f9f343eb2ea8189e04"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: employed residents aged 15 and over.",
+    "The 21.8% of people who did not answer are left out.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     23,
+     30.6,
+     37.9,
+     47
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 31.7014,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "warning": "22% of employed residents aged 15 and over did not answer, and more than 20% in 41 of 67 neighborhoods. Compare with care.",
+   "path": "values/neighborhood/professionals-and-managers.json"
+  },
+  {
+   "format_version": 1,
+   "id": "works-in-agriculture",
+   "label": "Work in agriculture",
+   "description": "Workers in agriculture, livestock, forestry, or fishing, as a share of employed residents aged 15 and over.",
+   "theme": "employment",
+   "group": "Occupation and industry",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.RECRAMA, PERSONA.WORKAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "820bf965f55de0b1c70ece0185c41092d24083c5eab062d85df9927e170169cd"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: employed residents aged 15 and over.",
+    "The 22.7% of people who did not answer are left out.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     0.7,
+     0.9,
+     1.5,
+     2.8
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 1.3669,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "warning": "23% of employed residents aged 15 and over did not answer, and more than 20% in 48 of 67 neighborhoods. Compare with care.",
+   "path": "values/neighborhood/works-in-agriculture.json"
+  },
+  {
+   "format_version": 1,
+   "id": "works-in-commerce",
+   "label": "Work in commerce",
+   "description": "Workers in wholesale or retail trade and vehicle repair, as a share of employed residents aged 15 and over.",
+   "theme": "employment",
+   "group": "Occupation and industry",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.RECRAMA, PERSONA.WORKAGE",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "820bf965f55de0b1c70ece0185c41092d24083c5eab062d85df9927e170169cd"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: employed residents aged 15 and over.",
+    "The 22.7% of people who did not answer are left out.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     17.1,
+     18.6,
+     21.5,
+     23.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 21.2046,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "warning": "23% of employed residents aged 15 and over did not answer, and more than 20% in 48 of 67 neighborhoods. Compare with care.",
+   "path": "values/neighborhood/works-in-commerce.json"
+  },
+  {
+   "format_version": 1,
+   "id": "born-abroad",
+   "label": "Born abroad",
+   "description": "Residents born in another country, as a share of all residents.",
+   "theme": "migration",
+   "group": null,
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P11",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "759f049b44000a935b405200c5f7530b661e6d014128e88f27b1428b9400f02b"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "The 8.3% of people who did not answer are left out.",
+    "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
+    "People are counted where the census found them, not where they usually live.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     1.8,
+     3.2,
+     5.9,
+     9.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 4.7994,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/born-abroad.json"
+  },
+  {
+   "format_version": 1,
+   "id": "born-in-other-district",
+   "label": "Born in another district",
+   "description": "Residents born in another district of Paraguay, as a share of all residents.",
+   "theme": "migration",
+   "group": null,
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P11",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "759f049b44000a935b405200c5f7530b661e6d014128e88f27b1428b9400f02b"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "The 8.3% of people who did not answer are left out.",
+    "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
+    "People are counted where the census found them, not where they usually live.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     19.7,
+     21.1,
+     24.1,
+     27.6
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 23.3358,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/born-in-other-district.json"
+  },
+  {
+   "format_version": 1,
+   "id": "moved-since-2017",
+   "label": "Lived elsewhere in 2017",
+   "description": "Residents who lived in another district or country in 2017, as a share of residents aged 5 and over.",
+   "theme": "migration",
+   "group": null,
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P20",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "da4a6be3564483f6923203efe7afc4a1fd713f1f938aeffd559be8544699ead3"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 5 and over.",
+    "The 13.4% of people who did not answer are left out.",
+    "More than 20% did not answer in 6 of 67 neighborhoods. The popup shows the share.",
+    "People are counted where the census found them, not where they usually live.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     7.5,
+     11.1,
+     12.8,
+     15.7
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 11.0563,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/moved-since-2017.json"
+  },
+  {
+   "format_version": 1,
+   "id": "indigenous-residents",
+   "label": "Indigenous residents",
+   "description": "Residents who belong to an indigenous people, as a share of all residents.",
+   "theme": "language-ethnicity",
+   "group": null,
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.PERINDI",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "ce27a0b823ed254fc566f2dba95f92eb2694ba8e1c21b6ab1cfd75a23d48183a"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: all residents.",
+    "Hidden where fewer than 100 people answered or where there are 1 to 4 cases.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     0.2
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 0.1,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/indigenous-residents.json"
+  },
+  {
+   "format_version": 1,
+   "id": "speaks-english",
+   "label": "Speaks English",
+   "description": "Residents who speak English, as a share of residents aged 3 and over counted with the national census form.",
+   "theme": "language-ethnicity",
+   "group": "Languages spoken",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P1606A",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "e6ea0884e293dc6303ef19c2b524b405aa47fede99e4c7f019273df8f68365d2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 3 and over counted with the national census form.",
+    "The 7.6% of people who did not answer are left out.",
+    "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
+    "The indigenous census form did not ask which languages a person speaks.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     9.9,
+     16.7,
+     23.5,
+     35.6
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 18.7929,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/speaks-english.json"
+  },
+  {
+   "format_version": 1,
+   "id": "speaks-guarani",
+   "label": "Speaks Guaraní",
+   "description": "Residents who speak Guaraní, as a share of residents aged 3 and over counted with the national census form.",
+   "theme": "language-ethnicity",
+   "group": "Languages spoken",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P1601A",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "49f0f6045f4e02981dd3b3843d3826258e3cb8a635d8efa213c836c17ee6e221"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 3 and over counted with the national census form.",
+    "The 7.6% of people who did not answer are left out.",
+    "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
+    "The indigenous census form did not ask which languages a person speaks.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     56.7,
+     65.9,
+     73.6,
+     81.6
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 71.879,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/speaks-guarani.json"
+  },
+  {
+   "format_version": 1,
+   "id": "speaks-portuguese",
+   "label": "Speaks Portuguese",
+   "description": "Residents who speak Portuguese, as a share of residents aged 3 and over counted with the national census form.",
+   "theme": "language-ethnicity",
+   "group": "Languages spoken",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P1604A",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "e6dc931d934bfe0260fb05c72105cd6f44199d8c1df85d3f54100183160b1740"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 3 and over counted with the national census form.",
+    "The 7.6% of people who did not answer are left out.",
+    "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
+    "The indigenous census form did not ask which languages a person speaks.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     4.9,
+     6.9,
+     9.9,
+     13.1
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 7.6775,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/speaks-portuguese.json"
+  },
+  {
+   "format_version": 1,
+   "id": "speaks-spanish",
+   "label": "Speaks Spanish",
+   "description": "Residents who speak Spanish, as a share of residents aged 3 and over counted with the national census form.",
+   "theme": "language-ethnicity",
+   "group": "Languages spoken",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "REDATAM database cen22, PERSONA.P1602A",
+    "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
+    "publication_url": "https://redatam.ine.gov.py/",
+    "last_modified": "",
+    "sha256": "faae52d24b048060e459cd471862276fc9e6e70380cc0100e4f9baf1746659b1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Universe: residents aged 3 and over counted with the national census form.",
+    "The 7.6% of people who did not answer are left out.",
+    "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
+    "The indigenous census form did not ask which languages a person speaks.",
+    "Counted with INE's public REDATAM service on 2026-12-29."
+   ],
+   "classification": {
+    "breaks": [
+     98.2,
+     98.6,
+     99,
+     99.1
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 98.4407,
+    "note": "The Asunción figure is computed from the same table."
+   },
+   "path": "values/neighborhood/speaks-spanish.json"
   }
  ]
 }

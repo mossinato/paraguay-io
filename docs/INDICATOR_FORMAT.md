@@ -104,6 +104,23 @@ INE does not publish the number of poor residents, so the UI calls it our estima
 
 Do not extend this exception to figures INE does not publish.
 
+## Small numbers
+
+INE publishes counts of any size. Hiding small numbers is our own rule, for reliability and privacy. Use the reason `small_count`:
+
+- Hide every rate or mean whose denominator is under 50 people, households, or dwellings.
+- For deaths, indigenous belonging, and disability, hide it when the denominator is under 100 or when there are 1 to 4 cases. Zero stays visible.
+- Map deaths only by district and by Asunción neighborhood.
+
+A hidden value must not be recoverable:
+
+- Leave every `details` entry of that area `null`. Validation rejects the file otherwise.
+- Round `reference` to the displayed decimals. The exact total minus the visible counts would give the sum of the hidden ones.
+- Compute the class breaks from the visible values only.
+- Do not write the hidden numbers, or a total that gives them, in a report or note.
+
+[`scripts/redatam/indicators.py`](../scripts/redatam/indicators.py) applies the rule to the REDATAM tables.
+
 ## Add indicators
 
 ```python
