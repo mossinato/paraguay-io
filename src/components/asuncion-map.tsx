@@ -14,7 +14,6 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 import { IndicatorOverlay } from "@/components/indicator-overlay";
 import { PopulationLegend } from "@/components/population-legend";
-import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 import {
   MAP_LAYERS,
   type LayerVisibility,
@@ -45,6 +44,7 @@ import {
   pointPopulationRadiusExpression,
   populationSubLayerIds,
 } from "@/lib/population-choropleth";
+import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 
 setWorkerUrl(MAPLIBRE_WORKER_URL);
 
@@ -578,6 +578,12 @@ export function AsuncionMap({
         besideRoadLegend={roadsOn}
         onShowAllParaguay={showAllParaguay}
       />
+      {satelliteOn ? (
+        <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
+          <p>Capture date {satelliteCaptureDate}</p>
+          <p>{SATELLITE_LICENSE_NOTICE}</p>
+        </div>
+      ) : null}
       {loadedMap && activeIndicator ? (
         <IndicatorOverlay
           key={activeIndicator.key}
@@ -588,12 +594,6 @@ export function AsuncionMap({
           onClear={onClearIndicator}
           onBoundaryError={onIndicatorError}
         />
-      ) : null}
-      {satelliteOn ? (
-        <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
-          <p>Capture date {satelliteCaptureDate}</p>
-          <p>{SATELLITE_LICENSE_NOTICE}</p>
-        </div>
       ) : null}
     </div>
   );
