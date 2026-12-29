@@ -689,6 +689,15 @@ def build_manifest(*, retrieved_at: str | None = None) -> dict[str, Any]:
     }
 
 
+def layers_of_other_exports(own: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Manifest layers published by other scripts, which a rebuild must keep."""
+    if not OUT_MANIFEST.is_file():
+        return []
+    own_ids = {layer["id"] for layer in own}
+    published = json.loads(OUT_MANIFEST.read_text(encoding="utf-8"))["layers"]
+    return [layer for layer in published if layer["id"] not in own_ids]
+
+
 def export_population(
     *,
     simplify_tolerance_m_departments: float = DEFAULT_SIMPLIFY_TOLERANCE_M_DEPARTMENTS,
@@ -741,6 +750,7 @@ def export_population(
     OUT_META.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     manifest = build_manifest(retrieved_at=str(meta.get("retrieved_at", "")))
+    manifest["layers"].extend(layers_of_other_exports(manifest["layers"]))
     OUT_MANIFEST.write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

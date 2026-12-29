@@ -64,6 +64,7 @@
   "not_published": "Not published by the source",
   "suppressed": "Withheld by the source for confidentiality",
   "not_investigated": "Question not asked in this area",
+  "outside_sample": "Not covered by the survey sample",
   "not_applicable": "Not defined for this area",
   "unmatched": "Source row could not be matched to this area"
  },

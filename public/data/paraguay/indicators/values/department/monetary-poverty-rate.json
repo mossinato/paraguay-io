@@ -1,0 +1,284 @@
+{
+ "format_version": 1,
+ "id": "monetary-poverty-rate",
+ "label": "Monetary poverty rate",
+ "description": "Share of residents whose household income per person is below the total poverty line, the cost of a basic basket of food and other goods.",
+ "theme": "income-poverty",
+ "group": "Monetary poverty",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "percent",
+ "unit_suffix": "%",
+ "decimals": 1,
+ "year": 2025,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Indicadores de precisión, pobreza total",
+  "url": "https://www.ine.gov.py/assets/documento/308/Pobreza_Indicadores%20de%20precision%20en%20%28porcentaje%20y%20absoluto%29%2C%20segun%20indicador%20de%20pobreza%20y%20dpto_EPHC%202025.xlsx",
+  "publication_url": "https://www.ine.gov.py/publication-single.php?codec=308",
+  "last_modified": "2026-08-27",
+  "sha256": "436de2ec0d8b141be88307341a3e37a427dc890de6d3ba692218bd0053cb3582"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "INE calls an estimate unreliable when its coefficient of variation is above 20%. Above that in 2025: Ñeembucú.",
+  "INE publishes the margin of error by department only for 2025. Compare the intervals before ranking departments.",
+  "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+  "Live-in domestic workers are also left out."
+ ],
+ "classification": {
+  "breaks": [
+   14.1,
+   16.8,
+   22.3,
+   24.3
+  ]
+ },
+ "reference": {
+  "label": "Paraguay",
+  "value": 16.0024,
+  "note": "The national figure has the same coverage as the survey.",
+  "interval": [
+   15.0095,
+   17.0479
+  ]
+ },
+ "values": {
+  "00": 5.9862,
+  "01": 28.7256,
+  "02": 24.8289,
+  "03": 16.2486,
+  "04": 24.2551,
+  "05": 22.8996,
+  "06": 25.0931,
+  "07": 22.3155,
+  "08": 20.4732,
+  "09": 22.9695,
+  "10": 15.0716,
+  "11": 9.9258,
+  "12": 16.8193,
+  "13": 14.0876,
+  "14": 21.7001,
+  "15": 12.5648,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "interval_label": "95% confidence interval",
+ "intervals": {
+  "00": [
+   4.3746,
+   8.141
+  ],
+  "01": [
+   21.6404,
+   37.0343
+  ],
+  "02": [
+   20.928,
+   29.1885
+  ],
+  "03": [
+   13.1084,
+   19.9682
+  ],
+  "04": [
+   19.7796,
+   29.3725
+  ],
+  "05": [
+   18.9771,
+   27.3591
+  ],
+  "06": [
+   20.4793,
+   30.3496
+  ],
+  "07": [
+   18.6546,
+   26.4612
+  ],
+  "08": [
+   15.0816,
+   27.1754
+  ],
+  "09": [
+   17.3442,
+   29.7623
+  ],
+  "10": [
+   11.9604,
+   18.8193
+  ],
+  "11": [
+   8.2419,
+   11.9091
+  ],
+  "12": [
+   10.4481,
+   25.9499
+  ],
+  "13": [
+   10.3154,
+   18.9478
+  ],
+  "14": [
+   17.3075,
+   26.8455
+  ],
+  "15": [
+   9.5415,
+   16.3726
+  ]
+ },
+ "details": [
+  {
+   "id": "variation",
+   "label": "Coefficient of variation",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 15.8484,
+    "01": 13.7364,
+    "02": 8.4897,
+    "03": 10.7419,
+    "04": 10.0943,
+    "05": 9.3364,
+    "06": 10.0425,
+    "07": 8.9213,
+    "08": 15.0526,
+    "09": 13.8007,
+    "10": 11.5699,
+    "11": 9.3884,
+    "12": 23.3217,
+    "13": 15.5336,
+    "14": 11.2082,
+    "15": 13.7856,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "people",
+   "label": "People below the line",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 26648,
+    "01": 62166,
+    "02": 92314,
+    "03": 44794,
+    "04": 43925,
+    "05": 101843,
+    "06": 36321,
+    "07": 101714,
+    "08": 22794,
+    "09": 47446,
+    "10": 117652,
+    "11": 197746,
+    "12": 13091,
+    "13": 22836,
+    "14": 41333,
+    "15": 12503,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2024",
+   "label": "In 2024",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 6.647,
+    "01": 35.7261,
+    "02": 28.4184,
+    "03": 21.1021,
+    "04": 25.3892,
+    "05": 30.938,
+    "06": 30.5552,
+    "07": 29.2414,
+    "08": 26.678,
+    "09": 23.5436,
+    "10": 17.9352,
+    "11": 12.3227,
+    "12": 20.5562,
+    "13": 14.3629,
+    "14": 27.5002,
+    "15": 19.0343,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2023",
+   "label": "In 2023",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 8.8567,
+    "01": 34.6252,
+    "02": 30.4934,
+    "03": 23.6277,
+    "04": 33.149,
+    "05": 30.5724,
+    "06": 34.6338,
+    "07": 28.2073,
+    "08": 25.199,
+    "09": 29.2504,
+    "10": 22.599,
+    "11": 13.2687,
+    "12": 24.2835,
+    "13": 19.5849,
+    "14": 33.7713,
+    "15": 19.0342,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2022",
+   "label": "In 2022",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 10.3816,
+    "01": 41.0204,
+    "02": 34.9976,
+    "03": 21.3072,
+    "04": 35.137,
+    "05": 39.7444,
+    "06": 38.5995,
+    "07": 32.0135,
+    "08": 30.1444,
+    "09": 30.5483,
+    "10": 26.0537,
+    "11": 15.1073,
+    "12": 25.2638,
+    "13": 23.1251,
+    "14": 34.5794,
+    "15": 16.7439,
+    "16": null,
+    "17": null
+   }
+  }
+ ],
+ "reliability": {
+  "detail": "variation",
+  "limit": 20,
+  "label": "Low reliability (INE limit: 20%)"
+ }
+}

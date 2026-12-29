@@ -17,6 +17,7 @@ import {
   classifyAreas,
   formatValue,
   indicatorPopupHtml,
+  unreliableAreas,
 } from "../src/lib/indicators/choropleth.ts";
 import {
   indicatorIndexSchema,
@@ -180,6 +181,33 @@ test("the popup of an area without a value gives the reason, not zero", () => {
   assert.match(html, /No data/);
   assert.match(html, /No resident population/);
   assert.doesNotMatch(html, /<strong/);
+});
+
+test("areas above the reliability limit are flagged", () => {
+  const measure = (values: Indicator["values"]) => [
+    {
+      id: "cv",
+      label: "Coefficient of variation",
+      unit: "percent",
+      unit_suffix: "%",
+      decimals: 1,
+      values,
+    },
+  ];
+  const survey: Indicator = {
+    ...districtIndicator,
+    basis: "survey_estimate",
+    reliability: { detail: "cv", limit: 20, label: "Low reliability <20%" },
+    details: measure({ "0101": 20, "0102": 20.1, "0103": null, "1101": 92 }),
+  };
+  assert.deepEqual(unreliableAreas(survey).sort(), ["0102", "1101"]);
+  assert.deepEqual(unreliableAreas(districtIndicator), []);
+
+  const html = (code: string) =>
+    indicatorPopupHtml({ code, name: "A", parent: null }, survey, {});
+  assert.match(html("0102"), /Low reliability &lt;20%/);
+  assert.doesNotMatch(html("0101"), /Low reliability/);
+  assert.doesNotMatch(html("0103"), /Low reliability/);
 });
 
 test("the popup escapes names and shows the parent area", () => {
