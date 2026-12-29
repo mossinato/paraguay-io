@@ -24,6 +24,7 @@ import {
 } from "@/lib/indicators/map-layers";
 import { businessAt } from "@/lib/point-layers";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
+import { showPointerCursor, updateCursorOnLeave } from "@/lib/map-cursor";
 
 type IndicatorOverlayProps = {
   map: MapLibreMap;
@@ -50,7 +51,8 @@ export function IndicatorOverlay({
     let popup: Popup | null = null;
     const onClick = (event: MapLayerMouseEvent): void => {
       const feature = event.features?.[0];
-      if (!feature || businessAt(map, event.point)) {
+      // A layer drawn above the areas answers this click instead.
+      if (!feature || event.defaultPrevented || businessAt(map, event.point)) {
         return;
       }
       const area = areaFromProperties(feature.properties, geography);
@@ -68,22 +70,16 @@ export function IndicatorOverlay({
         )
         .addTo(map);
     };
-    const onEnter = (): void => {
-      map.getCanvas().style.cursor = "pointer";
-    };
-    const onLeave = (): void => {
-      map.getCanvas().style.cursor = "";
-    };
 
     addIndicatorLayers(map, active, beforeLayerId);
     map.on("click", INDICATOR_CLICK_LAYER_IDS, onClick);
-    map.on("mouseenter", INDICATOR_CLICK_LAYER_IDS, onEnter);
-    map.on("mouseleave", INDICATOR_CLICK_LAYER_IDS, onLeave);
+    map.on("mouseenter", INDICATOR_CLICK_LAYER_IDS, showPointerCursor);
+    map.on("mouseleave", INDICATOR_CLICK_LAYER_IDS, updateCursorOnLeave);
     return () => {
       map.off("click", INDICATOR_CLICK_LAYER_IDS, onClick);
-      map.off("mouseenter", INDICATOR_CLICK_LAYER_IDS, onEnter);
-      map.off("mouseleave", INDICATOR_CLICK_LAYER_IDS, onLeave);
-      onLeave();
+      map.off("mouseenter", INDICATOR_CLICK_LAYER_IDS, showPointerCursor);
+      map.off("mouseleave", INDICATOR_CLICK_LAYER_IDS, updateCursorOnLeave);
+      map.getCanvas().style.cursor = "";
       popup?.remove();
       removeIndicatorLayers(map);
     };

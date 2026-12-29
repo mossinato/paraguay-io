@@ -17,6 +17,14 @@ import { PointOverlay } from "@/components/point-overlay";
 import { PopulationLegend } from "@/components/population-legend";
 import { RoadSurfaceLegend } from "@/components/road-surface-legend";
 import {
+  addCartographyLayers,
+  applyCartographyVisibility,
+} from "@/lib/cartography-layers";
+import {
+  INDIGENOUS_COMMUNITIES_FILL_ID,
+  formatIndigenousCommunityPopupHtml,
+} from "@/lib/indigenous-communities";
+import {
   MAP_LAYERS,
   type LayerVisibility,
   type MapLayerDefinition,
@@ -43,7 +51,9 @@ import {
   SATELLITE_MIN_ZOOM,
   SATELLITE_TILE_URL,
 } from "@/lib/map-config";
+import { showPointerCursor, updateCursorOnLeave } from "@/lib/map-cursor";
 import {
+  POPULATION_CLICK_LAYER_IDS,
   POPULATION_DEPARTMENTS_LAYER_ID,
   POPULATION_DISTRICTS_LAYER_ID,
   densityFillColorExpression,
@@ -346,13 +356,8 @@ function applyVisibility(map: MapLibreMap, visibility: LayerVisibility): void {
     ROAD_NETWORK_CASING_LAYER_ID,
     Boolean(visibility[ROAD_NETWORK_LAYER_ID] && visibility[SATELLITE_LAYER_ID]),
   );
+  applyCartographyVisibility(map, visibility);
 }
-
-const POPULATION_INTERACTIVE_LAYERS = [
-  `${POPULATION_DEPARTMENTS_LAYER_ID}-fill`,
-  `${POPULATION_DISTRICTS_LAYER_ID}-fill`,
-  `${POPULATION_DISTRICTS_LAYER_ID}-points`,
-] as const;
 
 type AsuncionMapProps = {
   visibility: LayerVisibility;
@@ -377,12 +382,9 @@ export function AsuncionMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const visibilityRef = useRef(visibility);
-  const populationVisibilityRef = useRef({
-    departments: visibility[POPULATION_DEPARTMENTS_LAYER_ID],
-    districts: visibility[POPULATION_DISTRICTS_LAYER_ID],
-  });
   const layerDataRef = useRef<Record<string, GeoJSON.FeatureCollection>>({});
   const popupRef = useRef<Popup | null>(null);
+  const popupLayerIdRef = useRef<string | null>(null);
   const [satelliteCaptureDate, setSatelliteCaptureDate] = useState(
     SATELLITE_FALLBACK_CAPTURE_DATE,
   );
@@ -453,28 +455,32 @@ export function AsuncionMap({
     map.addControl(new NavigationControl(), "top-right");
     mapRef.current = map;
 
-    const onPopulationClick = (event: MapLayerMouseEvent): void => {
+    const showPopup = (
+      event: MapLayerMouseEvent,
+      format: (properties: GeoJSON.GeoJsonProperties) => string,
+    ): void => {
       const feature = event.features?.[0];
       if (!feature?.properties || businessAt(map, event.point)) {
         return;
       }
 
       popupRef.current?.remove();
-      const html = formatPopulationPopupHtml(feature.properties);
+      popupLayerIdRef.current = feature.source;
+      const html = format(feature.properties);
       popupRef.current = new Popup({
         closeButton: true,
-        maxWidth: "280px",
+        // MapLibre picks the side that fits only if the popup is under two thirds of the map.
+        maxWidth: `${Math.min(280, Math.floor(container.clientWidth * 0.6))}px`,
       })
         .setLngLat(event.lngLat)
         .setHTML(html)
         .addTo(map);
     };
-
-    const setPointerCursor = (): void => {
-      map.getCanvas().style.cursor = "pointer";
-    };
-    const clearPointerCursor = (): void => {
-      map.getCanvas().style.cursor = "";
+    const onPopulationClick = (event: MapLayerMouseEvent): void =>
+      showPopup(event, formatPopulationPopupHtml);
+    const onCommunityClick = (event: MapLayerMouseEvent): void => {
+      event.preventDefault();
+      showPopup(event, formatIndigenousCommunityPopupHtml);
     };
 
     map.on("load", () => {
@@ -521,17 +527,26 @@ export function AsuncionMap({
           addSimpleOverlayLayer(map, layer, labelLayerId);
         }
       }
+      try {
+        addCartographyLayers(map, labelLayerId);
+      } catch (error: unknown) {
+        console.error(error);
+      }
       if (map.getLayer(CITY_BOUNDARY_LAYER_ID)) {
         map.moveLayer(CITY_BOUNDARY_LAYER_ID, labelLayerId);
       }
       applyVisibility(map, visibilityRef.current);
       setLoadedMap(map);
 
-      for (const layerId of POPULATION_INTERACTIVE_LAYERS) {
+      for (const layerId of POPULATION_CLICK_LAYER_IDS) {
         map.on("click", layerId, onPopulationClick);
-        map.on("mouseenter", layerId, setPointerCursor);
-        map.on("mouseleave", layerId, clearPointerCursor);
+        map.on("mouseenter", layerId, showPointerCursor);
+        map.on("mouseleave", layerId, updateCursorOnLeave);
       }
+      // Registered last, so a community wins over the population layer below it.
+      map.on("click", INDIGENOUS_COMMUNITIES_FILL_ID, onCommunityClick);
+      map.on("mouseenter", INDIGENOUS_COMMUNITIES_FILL_ID, showPointerCursor);
+      map.on("mouseleave", INDIGENOUS_COMMUNITIES_FILL_ID, updateCursorOnLeave);
 
       void Promise.all(
         overlayLayers.map(async (layer) => {
@@ -572,11 +587,14 @@ export function AsuncionMap({
     });
 
     return () => {
-      for (const layerId of POPULATION_INTERACTIVE_LAYERS) {
+      for (const layerId of POPULATION_CLICK_LAYER_IDS) {
         map.off("click", layerId, onPopulationClick);
-        map.off("mouseenter", layerId, setPointerCursor);
-        map.off("mouseleave", layerId, clearPointerCursor);
+        map.off("mouseenter", layerId, showPointerCursor);
+        map.off("mouseleave", layerId, updateCursorOnLeave);
       }
+      map.off("click", INDIGENOUS_COMMUNITIES_FILL_ID, onCommunityClick);
+      map.off("mouseenter", INDIGENOUS_COMMUNITIES_FILL_ID, showPointerCursor);
+      map.off("mouseleave", INDIGENOUS_COMMUNITIES_FILL_ID, updateCursorOnLeave);
       popupRef.current?.remove();
       setLoadedMap(null);
       map.remove();
@@ -591,21 +609,13 @@ export function AsuncionMap({
     }
     applyVisibility(map, visibility);
 
-    const departmentsOn = Boolean(visibility[POPULATION_DEPARTMENTS_LAYER_ID]);
-    const districtsOn = Boolean(visibility[POPULATION_DISTRICTS_LAYER_ID]);
-    const prev = populationVisibilityRef.current;
-    if (
-      (prev.departments && !departmentsOn) ||
-      (prev.districts && !districtsOn) ||
-      (!departmentsOn && !districtsOn)
-    ) {
+    // Close the popup only when the layer it describes is turned off.
+    const popupLayerId = popupLayerIdRef.current;
+    if (popupLayerId && !visibility[popupLayerId]) {
       popupRef.current?.remove();
       popupRef.current = null;
+      popupLayerIdRef.current = null;
     }
-    populationVisibilityRef.current = {
-      departments: departmentsOn,
-      districts: districtsOn,
-    };
   }, [visibility]);
 
   // The neighborhoods tint would change the indicator colors, so keep only the
