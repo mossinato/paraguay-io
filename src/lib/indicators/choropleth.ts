@@ -144,6 +144,19 @@ export function unreliableAreas({
   });
 }
 
+function parentName(
+  properties: GeoJSON.GeoJsonProperties,
+  geography: IndicatorGeography,
+): string | null {
+  const { parent_name_property: name, parent_code_property: code } = geography;
+  if (name) {
+    return String(properties?.[name] ?? "");
+  }
+  return code
+    ? (geography.parent_names?.[String(properties?.[code])] ?? null)
+    : null;
+}
+
 /** Identify a clicked boundary feature by its official code. */
 export function areaFromProperties(
   properties: GeoJSON.GeoJsonProperties,
@@ -155,9 +168,7 @@ export function areaFromProperties(
     code,
     name:
       geography.area_names?.[code] ?? (text(geography.name_property) || code),
-    parent: geography.parent_name_property
-      ? text(geography.parent_name_property)
-      : null,
+    parent: parentName(properties, geography),
   };
 }
 

@@ -49,20 +49,6 @@ GEOGRAPHY_LEVELS = {
     "paraguay-neighborhood": "barrio",
     "paraguay-district": "district",
 }
-# Suggested registry entry: the shared format has no national barrio geography yet.
-PROPOSED_GEOGRAPHY = {
-    "id": "paraguay-neighborhood",
-    "region_id": "paraguay",
-    "level": "neighborhood",
-    "label": "Neighborhoods and localities of Paraguay",
-    "boundary_url": "/data/paraguay/neighborhoods.geojson",
-    "code_properties": ["clave_bar"],
-    "name_property": "name",
-    "parent_name_property": "district_name",
-    "area_count": 7994,
-    "area_names": None,
-}
-
 # INE releases counts of any size, so this rule is ours. It is documented in
 # docs/INDICATOR_FORMAT.md under "Small numbers".
 MIN_BASE = 50
@@ -121,6 +107,7 @@ LABOR = "Employment status"
 WORK = "Occupation and industry"
 LANGUAGES = "Languages spoken"
 NBI = "Unmet basic needs (NBI)"
+DEATHS = "households-with-death-2021"
 
 ADULTS = {1: AGE_15_PLUS}
 ADULTS_25 = {1: AGE_25_PLUS}
@@ -236,7 +223,7 @@ DEFINITIONS: tuple[Definition, ...] = (
     share("nbi-subsistence", "Unmet need: subsistence capacity",
           "Households with an unmet need in subsistence capacity", PRIVATE, "nbi-subsistence",
           (1,), NBI),
-    share("households-with-death-2021", "Households with a death in 2021",
+    share(DEATHS, "Households with a death in 2021",
           "Households that reported a member's death between January and December 2021",
           PRIVATE, "household-deaths", (1,)),
 )
@@ -258,8 +245,19 @@ READER_NOTES: dict[str, str] = {
     "nbi-any": NBI_NOTE,
     "nbi-dwelling-quality": NBI_NOTE,
 }
-# The rule would hide two thirds of the country's neighborhoods for deaths.
-NOT_MAPPED: dict[str, Collection[str]] = {"paraguay-neighborhood": ("household-deaths",)}
+# Indicators left out of a geography.
+NOT_MAPPED: dict[str, Collection[str]] = {
+    # The rule would hide two thirds of the country's neighborhoods.
+    "paraguay-neighborhood": (DEATHS,),
+    # ``scripts/export_district_indicators.py`` publishes these measures from INE's workbooks.
+    "paraguay-district": (
+        "born-abroad", "born-in-other-district", "illiteracy-15-plus",
+        "labor-force-participation", "mean-years-of-study", "nbi-any", "nbi-dwelling-quality",
+        "nbi-education", "nbi-sanitation", "nbi-subsistence", "tertiary-education-25-plus",
+        "up-to-primary-25-plus",
+    ),
+}
+DEFICIT_IDS = ("housing-deficit-new-dwellings", "housing-deficit-to-improve")
 AREA_NOUNS = {"barrio": "neighborhoods", "district": "districts"}
 
 
@@ -316,6 +314,80 @@ def disclosure_reason(item: Estimate, sensitive: bool) -> str | None:
     return None
 
 
+def cover_hidden(
+    hidden: Collection[str],
+    sizes: Mapping[str, int],
+    parents: Mapping[str, str],
+    enough: Callable[[list[int]], bool],
+) -> set[str]:
+    """More areas to hide, so that no district total gives a hidden count away.
+
+    A district total minus the visible neighborhoods is the sum of the hidden
+    ones. ``enough`` says whether the hidden ``sizes`` of one district are safe
+    together. Until they are, the next smallest area is hidden too, and areas with
+    zero come last. Hidden zeros need no cover: they point to nobody.
+    """
+    families: dict[str, list[str]] = {}
+    for area, parent in parents.items():
+        if area in sizes:
+            families.setdefault(parent, []).append(area)
+    extra: set[str] = set()
+    for members in families.values():
+        taken = [sizes[area] for area in members if area in hidden]
+        rest = sorted(
+            (area for area in members if area not in hidden),
+            key=lambda area: (not sizes[area], sizes[area], area),
+        )
+        while any(taken) and rest and not enough(taken):
+            taken.append(sizes[rest[0]])
+            extra.add(rest.pop(0))
+    return extra
+
+
+def enough_answers(sizes: list[int]) -> bool:
+    return len(sizes) >= 2 and sum(sizes) >= MIN_BASE
+
+
+def enough_cases(sizes: list[int]) -> bool:
+    """Hidden cases are safe when their sum fits more than one split.
+
+    Without a zero among them, every hidden area could be read as one case, or
+    every one as the most the rule hides.
+    """
+    if len(sizes) < 2:
+        return False
+    return 0 in sizes or len(sizes) < sum(sizes) != len(sizes) * (MIN_CASES_SENSITIVE - 1)
+
+
+def small_populations(totals: Mapping[str, int], parents: Mapping[str, str]) -> set[str]:
+    """Areas hidden in every indicator of one unit, whatever share of them answered.
+
+    Without this, one file could show the size of an area another file hides.
+    """
+    hidden = {area for area, total in totals.items() if 0 < total < MIN_BASE}
+    return hidden | cover_hidden(hidden, totals, parents, enough_answers)
+
+
+def hidden_areas(
+    estimates: Mapping[str, Estimate], sensitive: bool, parents: Mapping[str, str],
+    always: Collection[str] = (),
+) -> dict[str, str]:
+    """Areas without a published value, and why: the rule itself, or cover for another area."""
+    hidden = {
+        area: reason for area, item in estimates.items()
+        if (reason := disclosure_reason(item, sensitive))
+    }
+    bases = {area: item.base for area, item in estimates.items() if item.value is not None}
+    hidden |= {area: "cover" for area in always if area in bases and area not in hidden}
+    small = {area for area in hidden if bases[area] < MIN_BASE or hidden[area] == "cover"}
+    for area in cover_hidden(small, bases, parents, enough_answers):
+        hidden.setdefault(area, "cover")
+    if sensitive:
+        cases = {area: estimates[area].cases for area in bases}
+        hidden |= dict.fromkeys(cover_hidden(hidden, cases, parents, enough_cases), "cover")
+    return hidden
+
+
 def read_tidy(path: Path) -> dict[str, Counter[Key]]:
     areas: dict[str, Counter[Key]] = {}
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
@@ -343,7 +415,7 @@ def capitalized(text: str) -> str:
 
 def count_details(
     definition: Definition, estimates: Mapping[str, Estimate], hidden: Collection[str],
-    *, answers_missing: bool,
+    *, answers_missing: bool, show_cases: bool = True,
 ) -> list[dict[str, Any]]:
     """Counts behind the value. A hidden area has none, or its value could be recomputed."""
     unit = "households" if TABLES_BY_ID[definition.table].entity == "HOGAR" else "people"
@@ -360,7 +432,7 @@ def count_details(
         }
 
     details = []
-    if not definition.mean:
+    if show_cases and not definition.mean:
         details.append(detail("cases", definition.who, lambda item: item.cases))
     answered = " who answered" if answers_missing else ""
     details.append(
@@ -383,23 +455,28 @@ def build_payload(
     reference_label: str,
     overall: Estimate,
     retrieved: str,
+    parents: Mapping[str, str] | None = None,
+    always: Collection[str] = (),
 ) -> dict[str, Any]:
+    """Arguments of ``build_indicator``, with the minimum-count rule applied.
+
+    ``parents`` gives the district of each area when district totals are public.
+    """
     table = TABLES_BY_ID[definition.table]
     estimates = {area: estimate(definition, item, statuses) for area, item in counts.items()}
     values: dict[str, float | int | None] = {}
     missing: dict[str, str] = {}
-    hidden: dict[str, str] = {}
+    hidden = hidden_areas(estimates, table.sensitive, parents or {}, always)
+    # A district rate next to hidden neighborhoods must not give their exact sum.
+    coarse = geography == "paraguay-district" and table.sensitive and definition.id != DEATHS
     high_non_response: dict[str, float] = {}
     for area, item in estimates.items():
-        problem = disclosure_reason(item, table.sensitive)
-        if item.value is None or problem:
-            reason = SMALL_COUNT if problem else reasons.get(area, "not_applicable")
+        if item.value is None or area in hidden:
+            reason = SMALL_COUNT if area in hidden else reasons.get(area, "not_applicable")
             values[area] = None
             missing[area] = FORMAT_REASONS.get(reason, reason)
-            if problem:
-                hidden[area] = problem
             continue
-        values[area] = rounded(item.value)
+        values[area] = rounded(item.value, definition.decimals if coarse else 4)
         if item.non_response > HIGH_NON_RESPONSE:
             high_non_response[area] = rounded(item.non_response * 100, 1)
 
@@ -417,11 +494,11 @@ def build_payload(
     if overall.non_response > HIGH_NON_RESPONSE:
         warning = (
             f"{overall.non_response:.0%} of {definition.whole} did not answer, and more than "
-            f"{limit} in {len(high_non_response)} of {shown} {nouns}. Compare with care."
+            f"{limit} in {len(high_non_response):,} of {shown:,} {nouns}. Compare with care."
         )
     elif high_non_response:
         notes.append(
-            f"More than {limit} did not answer in {len(high_non_response)} of {shown} {nouns}. "
+            f"More than {limit} did not answer in {len(high_non_response):,} of {shown:,} {nouns}. "
             "The popup shows the share."
         )
     if table.id in READER_NOTES:
@@ -433,7 +510,14 @@ def build_payload(
             + (f" or where there are 1 to {MIN_CASES_SENSITIVE - 1} cases." if table.sensitive
                else ".")
         )
-    notes.append(f"Counted with INE's public REDATAM service on {retrieved}.")
+    if "cover" in hidden.values():
+        notes.append(
+            "A few larger neighborhoods are also hidden where the district total would "
+            "give a hidden number away."
+        )
+    if coarse:
+        notes.append("Rates are rounded and the number of cases is not shown.")
+    notes.append(query_note(retrieved))
     return {
         "build_indicator": {
             "indicator_id": definition.id,
@@ -458,7 +542,8 @@ def build_payload(
                 "note": f"The {reference_label} figure is computed from the same table.",
             },
             "details": count_details(
-                definition, estimates, hidden, answers_missing=answers_missing
+                definition, estimates, hidden, answers_missing=answers_missing,
+                show_cases=not coarse,
             ),
             "warning": warning,
         },
@@ -487,9 +572,9 @@ def deficit_payloads(raw: Path, districts: Iterable[str]) -> dict[str, dict[str,
     }
     source = source_for(path, ", ".join(DEFICIT_FIELDS))
     labels = {
-        "DCUANV": ("housing-deficit-new-dwellings", "Housing deficit: new dwellings needed",
+        "DCUANV": (DEFICIT_IDS[0], "Housing deficit: new dwellings needed",
                    "Estimated number of new dwellings needed (quantitative deficit)."),
-        "DCUALT": ("housing-deficit-to-improve", "Housing deficit: dwellings to improve or expand",
+        "DCUALT": (DEFICIT_IDS[1], "Housing deficit: dwellings to improve or expand",
                    ("Occupied dwellings that need expansion, improvement, or both (qualitative "
                    "deficit).")),
     }
@@ -506,9 +591,12 @@ def deficit_payloads(raw: Path, districts: Iterable[str]) -> dict[str, dict[str,
                 "unit": "dwellings", "decimals": 0, "year": YEAR, "basis": "census",
                 "source": source, "values": values, "missing": {},
                 "breaks": quantile_breaks(values.values(), decimals=0),
-                "notes": [("Universe: Occupied private dwellings, without those that did not report "
-                          "their materials."),
-                          "Counts, not rates: large districts have more dwellings."],
+                "notes": [
+                    ("Universe: occupied private dwellings, without those that did not report "
+                     "their materials."),
+                    "Counts, not rates: large districts have more dwellings.",
+                    query_note(raw_payload["retrieved_at"][:10]),
+                ],
                 "reference": None,
             },
             "disclosure": {"sensitive": False, "minimum_base": None, "minimum_cases": None,
@@ -516,6 +604,10 @@ def deficit_payloads(raw: Path, districts: Iterable[str]) -> dict[str, dict[str,
             "quality": {"non_response_percent": 0, "high_non_response_percent": {}},
         }
     return payloads
+
+
+def query_note(day: str) -> str:
+    return f"Counted with INE's public REDATAM service on {day}."
 
 
 def source_for(path: Path, variables: str) -> dict[str, str]:
@@ -545,6 +637,7 @@ def main(argv: list[str] | None = None) -> int:
     raw = args.output / "raw"
     codebook = json.loads((tidy / "codebook.json").read_text(encoding="utf-8"))
     areas = read_areas(args.output)
+    parents = {area["area_code"]: area["district_code"] for area in areas}
     asuncion = {area["area_code"] for area in areas if area["district_code"] == "0000"}
     keep: dict[str, Callable[[str], bool]] = {
         "asuncion-neighborhood": asuncion.__contains__,
@@ -575,6 +668,17 @@ def main(argv: list[str] | None = None) -> int:
             }
         )
 
+    small = {
+        entity: small_populations(
+            {
+                area: counts.total()
+                for area, counts in read_tidy(tidy / "barrio" / f"{table}.csv.gz").items()
+            },
+            parents,
+        )
+        for entity, table in (("PERSONA", "age-sex"), ("HOGAR", "households-by-children"))
+    }
+
     by_table: dict[str, list[Definition]] = {}
     for definition in DEFINITIONS:
         by_table.setdefault(definition.table, []).append(definition)
@@ -600,7 +704,7 @@ def main(argv: list[str] | None = None) -> int:
         city = levels["district"][0]["0000"]
         for definition in definitions:
             for geography, level in GEOGRAPHY_LEVELS.items():
-                if table_id in NOT_MAPPED.get(geography, ()):
+                if definition.id in NOT_MAPPED.get(geography, ()):
                     continue
                 counts, reasons = levels[level]
                 selected = {code: item for code, item in counts.items() if keep[geography](code)}
@@ -612,6 +716,8 @@ def main(argv: list[str] | None = None) -> int:
                         "Asunción" if is_city else "Paraguay",
                         estimate(definition, city if is_city else country, statuses),
                         retrieved,
+                        parents if level == "barrio" else None,
+                        small[TABLES_BY_ID[table_id].entity] if level == "barrio" else (),
                     ),
                 )
         print(table_id, flush=True)
@@ -619,8 +725,6 @@ def main(argv: list[str] | None = None) -> int:
     for payload in deficit_payloads(raw, sorted({area["district_code"] for area in areas})).values():
         save("paraguay-district", payload)
     write_csv(args.output / "indicators" / "coverage.csv", summary[0], summary)
-    path = args.output / "indicators" / "proposed-geography.json"
-    path.write_text(json.dumps(PROPOSED_GEOGRAPHY, indent=1, ensure_ascii=False) + "\n", "utf-8")
     return 0
 
 

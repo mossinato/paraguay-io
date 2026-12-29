@@ -17,7 +17,7 @@ import {
 } from "@/lib/layers";
 import { SharedRangeSource } from "@/lib/pmtiles-source";
 
-const ATTRIBUTION =
+export const INE_CARTOGRAPHY_ATTRIBUTION =
   '<a href="https://www.ine.gov.py/microdatos/cartografia-digital-2022.php" target="_blank" rel="noreferrer">INE Cartografía Digital 2022</a>';
 
 /** Property that identifies a feature, for joining indicators by official code. */
@@ -200,6 +200,15 @@ function pmtilesProtocol(): Protocol {
   return protocol;
 }
 
+/** Source URL of a PMTiles file. Every map source of one file shares its requests. */
+export function pmtilesUrl(path: string): string {
+  const url = `${window.location.origin}${path}`;
+  if (!pmtilesProtocol().get(url)) {
+    pmtilesProtocol().add(new PMTiles(new SharedRangeSource(url)));
+  }
+  return `pmtiles://${url}`;
+}
+
 /**
  * Add the national INE layers, all hidden. MapLibre requests tiles only while a
  * layer of that source is visible and in its zoom range, so nothing large loads
@@ -211,19 +220,17 @@ export function addCartographyLayers(map: MapLibreMap, beforeId?: string): void 
       continue;
     }
     if (dataUrl.endsWith(".pmtiles")) {
-      const url = `${window.location.origin}${dataUrl}`;
-      pmtilesProtocol().add(new PMTiles(new SharedRangeSource(url)));
       map.addSource(id, {
         type: "vector",
-        url: `pmtiles://${url}`,
-        attribution: OTHER_ATTRIBUTIONS[id] ?? ATTRIBUTION,
+        url: pmtilesUrl(dataUrl),
+        attribution: OTHER_ATTRIBUTIONS[id] ?? INE_CARTOGRAPHY_ATTRIBUTION,
         ...(JOIN_KEYS[id] ? { promoteId: JOIN_KEYS[id] } : {}),
       });
     } else {
       map.addSource(id, {
         type: "geojson",
         data: dataUrl,
-        attribution: ATTRIBUTION,
+        attribution: INE_CARTOGRAPHY_ATTRIBUTION,
       });
     }
   }

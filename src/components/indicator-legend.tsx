@@ -20,6 +20,8 @@ type IndicatorLegendProps = {
   ref?: Ref<HTMLElement>;
   open: boolean;
   onToggleOpen: () => void;
+  /** The areas are not drawn at the current zoom. */
+  tooFarOut: boolean;
   selectedClass: number | null;
   onSelectClass: (classIndex: number | null) => void;
   onZoomToAreas: () => void;
@@ -31,6 +33,7 @@ export function IndicatorLegend({
   ref,
   open,
   onToggleOpen,
+  tooFarOut,
   selectedClass,
   onSelectClass,
   onZoomToAreas,
@@ -111,6 +114,11 @@ export function IndicatorLegend({
           </svg>
         </button>
       </div>
+      {tooFarOut ? (
+        <p className="mt-1 font-medium text-zinc-900" role="status">
+          Zoom in to see the areas.
+        </p>
+      ) : null}
       {open ? (
         <>
           <p className="mt-0.5 text-zinc-600">

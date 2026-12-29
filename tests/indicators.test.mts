@@ -139,6 +139,39 @@ test("every neighborhood boundary gets the color of its value", () => {
   assert.deepEqual(classes.noData, ["00001064"]);
 });
 
+test("tiled neighborhoods join on their code and name their district", () => {
+  const paraguay = join(DATA, "paraguay/indicators");
+  const geography = indicatorIndexSchema
+    .parse(readJson(join(paraguay, "index.json")))
+    .geographies.find(({ id }) => id === "paraguay-neighborhood")!;
+  const indicator = indicatorSchema.parse(
+    readJson(join(paraguay, "values/neighborhood/share-aged-05-09.json")),
+  );
+  const { breaks } = indicator.classification;
+  const colors = classColors("blue", breaks.length + 1);
+  const paint = areaColorExpression(
+    geography,
+    classifyAreas(indicator),
+    colors,
+  );
+  const entries = Object.entries(indicator.values);
+  assert.equal(entries.length, geography.area_count);
+  for (const [clave_bar, value] of entries.filter((_, i) => i % 50 === 0)) {
+    assert.equal(
+      evaluate(paint, { clave_bar }),
+      value === null ? NO_DATA_COLOR : colors[classIndexOf(value, breaks)],
+    );
+  }
+
+  const area = areaFromProperties(
+    { clave_bar: "00001026", name: "BANCO SAN MIGUEL", clave_dist: "0000" },
+    geography,
+  );
+  assert.equal(area.code, "00001026");
+  assert.ok(area.parent);
+  assert.equal(area.parent, geography.parent_names?.["0000"]);
+});
+
 test("the legend filter dims the other classes", () => {
   const classes = classifyAreas(districtIndicator);
   const opacity = areaOpacityExpression(districts, classes, NO_DATA_CLASS);

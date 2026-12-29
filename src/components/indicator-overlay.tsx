@@ -48,6 +48,17 @@ export function IndicatorOverlay({
   const [selectedClass, setSelectedClass] = useState<number | null>(null);
   const legendRef = useRef<HTMLElement | null>(null);
   const { geography } = active;
+  const minZoom = geography.vector_tiles?.min_zoom ?? 0;
+  const [tooFarOut, setTooFarOut] = useState(false);
+
+  useEffect(() => {
+    const onZoom = (): void => setTooFarOut(map.getZoom() < minZoom);
+    onZoom();
+    map.on("zoomend", onZoom);
+    return () => {
+      map.off("zoomend", onZoom);
+    };
+  }, [map, minZoom]);
 
   useEffect(() => {
     let popup: Popup | null = null;
@@ -125,6 +136,7 @@ export function IndicatorOverlay({
       active={active}
       open={legendOpen}
       onToggleOpen={onToggleLegend}
+      tooFarOut={tooFarOut}
       selectedClass={selectedClass}
       onSelectClass={setSelectedClass}
       onZoomToAreas={zoomToAreas}
