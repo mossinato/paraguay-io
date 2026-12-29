@@ -1,0 +1,504 @@
+{
+ "geography": "asuncion-neighborhood",
+ "areas": 68,
+ "indicators": [
+  "median-age",
+  "population-total",
+  "sex-ratio",
+  "monetary-poverty-rate",
+  "ipm-incidence",
+  "ipm-intensity",
+  "ipm-index",
+  "deprivation-school-non-attendance",
+  "deprivation-delayed-schooling",
+  "deprivation-incomplete-schooling",
+  "deprivation-improved-water",
+  "deprivation-improved-sanitation",
+  "deprivation-solid-cooking-fuel",
+  "deprivation-no-income-earner",
+  "deprivation-dependency-per-earner",
+  "deprivation-child-work",
+  "deprivation-no-pension",
+  "deprivation-dwelling-materials",
+  "deprivation-overcrowding",
+  "deprivation-waste-disposal",
+  "school-attendance-6-14",
+  "school-attendance-15-17",
+  "school-attendance-18-plus",
+  "school-attendance-6-plus",
+  "school-attendance-not-reported",
+  "disability-any",
+  "disability-motor",
+  "disability-visual",
+  "disability-hearing",
+  "disability-self-care"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/295/Cuadro-Incidencia-Pobreza_Monetaria_Distrital.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-11-24",
+   "sha256": "f0c5d0e7bab62f470de535fc0845f2b28201f8bdf1b6659ec171d480859cbff9"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-08-10",
+   "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+  },
+  {
+   "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2024-09-03",
+   "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-07-21",
+   "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/263/CUADROS%20DE%20DISCAPACIDAD_2022.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-07-21",
+   "sha256": "da08c8953668107fe5f42efe7ddf5aa9f8d1768be9fac16e7e1f4dd2c2e3af45"
+  }
+ ],
+ "neighborhoods_without_data": [
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "median-age",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "population-total",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "sex-ratio",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "monetary-poverty-rate",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "ipm-incidence",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001058",
+   "name": "Manorá",
+   "indicator": "ipm-intensity",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "ipm-intensity",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "ipm-index",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-school-non-attendance",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-delayed-schooling",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-incomplete-schooling",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-improved-water",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-improved-sanitation",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-solid-cooking-fuel",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-no-income-earner",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-dependency-per-earner",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-child-work",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-no-pension",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-dwelling-materials",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-overcrowding",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "deprivation-waste-disposal",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "school-attendance-6-14",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "school-attendance-15-17",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "school-attendance-18-plus",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "school-attendance-6-plus",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "school-attendance-not-reported",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "disability-any",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "disability-motor",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "disability-visual",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "disability-hearing",
+   "reason": "uninhabited"
+  },
+  {
+   "code": "00001064",
+   "name": "Ñu Guasú",
+   "indicator": "disability-self-care",
+   "reason": "uninhabited"
+  }
+ ],
+ "source_corrections": [
+  {
+   "code": "00001001",
+   "name": "Sajonia",
+   "table": "Deprivation rates, Cuadro 6",
+   "correction": "INE prints the censored rates of this neighborhood as fractions. They are multiplied by 100, which reproduces its published IPM."
+  }
+ ],
+ "joins": [
+  {
+   "table": "Monetary poverty, Cuadro 2",
+   "rows": 68,
+   "matched": 68,
+   "unmatched_table_names": [],
+   "neighborhoods_without_row": []
+  },
+  {
+   "table": "Multidimensional poverty, Cuadro 4",
+   "rows": 68,
+   "matched": 68,
+   "unmatched_table_names": [],
+   "neighborhoods_without_row": []
+  },
+  {
+   "table": "Deprivation rates, Cuadro 6",
+   "rows": 67,
+   "matched": 67,
+   "unmatched_table_names": [],
+   "neighborhoods_without_row": [
+    "00001064"
+   ]
+  },
+  {
+   "table": "Population, Cuadro 1.1",
+   "rows": 67,
+   "matched": 67,
+   "unmatched_table_names": [],
+   "neighborhoods_without_row": [
+    "00001064"
+   ]
+  },
+  {
+   "table": "School attendance, Cuadro A04",
+   "rows": 67,
+   "matched": 67,
+   "unmatched_table_names": [],
+   "neighborhoods_without_row": [
+    "00001064"
+   ]
+  },
+  {
+   "table": "Disability, Cuadro 2",
+   "rows": 67,
+   "matched": 67,
+   "unmatched_table_names": [],
+   "neighborhoods_without_row": [
+    "00001064"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "check": "Monetary poverty, Cuadro 2: rates that fall in the published range",
+   "computed": 67,
+   "published": 67,
+   "ok": true
+  },
+  {
+   "check": "Deprivation rates: largest gap between the weighted censored rates and the published IPM, in points",
+   "computed": 2e-06,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Population, Cuadro 1.1: residents, sum of neighborhoods and city",
+   "computed": 462241,
+   "published": 462241,
+   "ok": true
+  },
+  {
+   "check": "Population, Cuadro 1.1: men, sum of neighborhoods and city",
+   "computed": 221222,
+   "published": 221222,
+   "ok": true
+  },
+  {
+   "check": "Population, Cuadro 1.1: women, sum of neighborhoods and city",
+   "computed": 241019,
+   "published": 241019,
+   "ok": true
+  },
+  {
+   "check": "Population: city total and Cuadro A1",
+   "computed": 462241,
+   "published": 462241,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: population aged 6-plus, sum of neighborhoods and city",
+   "computed": 429959,
+   "published": 429959,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: attending aged 6-plus, sum of neighborhoods and city",
+   "computed": 111806,
+   "published": 111806,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: not reported aged 6-plus, sum of neighborhoods and city",
+   "computed": 32175,
+   "published": 32175,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: population aged 6-14, sum of neighborhoods and city",
+   "computed": 56347,
+   "published": 56347,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: attending aged 6-14, sum of neighborhoods and city",
+   "computed": 51243,
+   "published": 51243,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: not reported aged 6-14, sum of neighborhoods and city",
+   "computed": 4127,
+   "published": 4127,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: population aged 15-17, sum of neighborhoods and city",
+   "computed": 18230,
+   "published": 18230,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: attending aged 15-17, sum of neighborhoods and city",
+   "computed": 15940,
+   "published": 15940,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: not reported aged 15-17, sum of neighborhoods and city",
+   "computed": 1516,
+   "published": 1516,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: population aged 18-plus, sum of neighborhoods and city",
+   "computed": 355382,
+   "published": 355382,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: attending aged 18-plus, sum of neighborhoods and city",
+   "computed": 44623,
+   "published": 44623,
+   "ok": true
+  },
+  {
+   "check": "School attendance, Cuadro A04: not reported aged 18-plus, sum of neighborhoods and city",
+   "computed": 26532,
+   "published": 26532,
+   "ok": true
+  },
+  {
+   "check": "Disability, Cuadro 2: any type, sum of neighborhoods and city",
+   "computed": 24171,
+   "published": 24171,
+   "ok": true
+  },
+  {
+   "check": "Disability, Cuadro 2: motor, sum of neighborhoods and city",
+   "computed": 13388,
+   "published": 13388,
+   "ok": true
+  },
+  {
+   "check": "Disability, Cuadro 2: visual, sum of neighborhoods and city",
+   "computed": 13406,
+   "published": 13406,
+   "ok": true
+  },
+  {
+   "check": "Disability, Cuadro 2: hearing, sum of neighborhoods and city",
+   "computed": 5483,
+   "published": 5483,
+   "ok": true
+  },
+  {
+   "check": "Disability, Cuadro 2: self-care, sum of neighborhoods and city",
+   "computed": 7530,
+   "published": 7530,
+   "ok": true
+  },
+  {
+   "check": "Multidimensional poverty: resident-weighted incidence and city rate",
+   "computed": 2.52,
+   "published": 2.5,
+   "ok": true
+  },
+  {
+   "check": "Monetary poverty: resident-weighted rate and city rate",
+   "computed": 7.21,
+   "published": 7.28,
+   "ok": true
+  },
+  {
+   "check": "Neighborhoods with data: monetary poverty",
+   "computed": 67,
+   "published": 67,
+   "ok": true
+  },
+  {
+   "check": "Neighborhoods with data: multidimensional poverty",
+   "computed": 67,
+   "published": 67,
+   "ok": true
+  },
+  {
+   "check": "Neighborhoods with data: deprivation rates",
+   "computed": 67,
+   "published": 67,
+   "ok": true
+  },
+  {
+   "check": "Neighborhoods with data: population",
+   "computed": 67,
+   "published": 67,
+   "ok": true
+  },
+  {
+   "check": "Neighborhoods with data: school attendance",
+   "computed": 67,
+   "published": 67,
+   "ok": true
+  },
+  {
+   "check": "Neighborhoods with data: disability",
+   "computed": 67,
+   "published": 67,
+   "ok": true
+  }
+ ]
+}

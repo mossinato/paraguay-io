@@ -3,7 +3,7 @@ import {
   type LayerSpecification,
   type Map as MapLibreMap,
 } from "maplibre-gl";
-import { Protocol } from "pmtiles";
+import { PMTiles, Protocol } from "pmtiles";
 
 import {
   INDIGENOUS_COMMUNITIES_ATTRIBUTION,
@@ -15,6 +15,7 @@ import {
   type CartographyLayerId,
   type LayerVisibility,
 } from "@/lib/layers";
+import { SharedRangeSource } from "@/lib/pmtiles-source";
 
 const ATTRIBUTION =
   '<a href="https://www.ine.gov.py/microdatos/cartografia-digital-2022.php" target="_blank" rel="noreferrer">INE Cartografía Digital 2022</a>';
@@ -126,7 +127,8 @@ const STYLE_LAYERS: Record<CartographyLayerId, readonly StyleLayer[]> = {
       paint: {
         "line-color": "#7c3aed",
         "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 10, 1.6, 15, 2.6],
-        "line-dasharray": [3, 1.5],
+        // Dash-dot, because cobblestone roads are purple dashes.
+        "line-dasharray": [5, 1.5, 1, 1.5],
       },
     },
     {
@@ -188,14 +190,14 @@ const DRAW_ORDER: readonly CartographyLayerId[] = [
   "ine-district-cities",
 ];
 
-let protocolRegistered = false;
+let protocol: Protocol | undefined;
 
-function registerPmtilesProtocol(): void {
-  if (protocolRegistered) {
-    return;
+function pmtilesProtocol(): Protocol {
+  if (!protocol) {
+    protocol = new Protocol();
+    addProtocol("pmtiles", protocol.tile);
   }
-  addProtocol("pmtiles", new Protocol().tile);
-  protocolRegistered = true;
+  return protocol;
 }
 
 /**
@@ -204,15 +206,16 @@ function registerPmtilesProtocol(): void {
  * until someone turns a layer on.
  */
 export function addCartographyLayers(map: MapLibreMap, beforeId?: string): void {
-  registerPmtilesProtocol();
   for (const { id, dataUrl } of CARTOGRAPHY_LAYERS) {
     if (map.getSource(id)) {
       continue;
     }
     if (dataUrl.endsWith(".pmtiles")) {
+      const url = `${window.location.origin}${dataUrl}`;
+      pmtilesProtocol().add(new PMTiles(new SharedRangeSource(url)));
       map.addSource(id, {
         type: "vector",
-        url: `pmtiles://${window.location.origin}${dataUrl}`,
+        url: `pmtiles://${url}`,
         attribution: OTHER_ATTRIBUTIONS[id] ?? ATTRIBUTION,
         ...(JOIN_KEYS[id] ? { promoteId: JOIN_KEYS[id] } : {}),
       });

@@ -119,6 +119,21 @@ def test_repeated_block_codes_match_the_documented_source_problem() -> None:
     assert sum(repeated.values()) == documented["features"] == 733
 
 
+def test_blocks_outside_their_barrio_are_documented() -> None:
+    documented = META["layers"]["ine-census-blocks"]["blocks_outside_their_barrio"]
+    pairs = {(item["clave_bar"], item["located_in"]): item["features"] for item in documented["pairs"]}
+    barrios = {row["clave_bar"] for row in published("ine-barrios").values()}
+
+    assert documented["features"] == sum(pairs.values()) == 546
+    assert documented["in_another_district"] == sum(
+        count for (code, location), count in pairs.items() if code[:4] != location[:4]
+    )
+    assert all(code != location and {code, location} <= barrios for code, location in pairs)
+    # The two largest groups of the source problem.
+    assert pairs["10011001", "10011049"] == 254
+    assert pairs["01031005", "13031005"] + pairs["01031007", "13031007"] == 95
+
+
 def test_blocks_carry_no_census_counts() -> None:
     allowed = {"department_code", "district_code", "clave_dist", "clave_bar", "clave_manz"}
     for row in published("ine-census-blocks").values():

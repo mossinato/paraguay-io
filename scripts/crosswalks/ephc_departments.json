@@ -1,0 +1,131 @@
+{
+  "description": "Reviewed crosswalk from the department names printed in INE household survey (EPHC) tables to the official 2-digit department code. The tables carry no codes. Matching is exact after trimming and collapsing spaces; a spelling that is not listed here fails the export. The survey sample leaves out the departments under outside_sample.",
+  "geography": "paraguay-department",
+  "reviewed": "2026-12-29",
+  "departments": [
+    {
+      "code": "00",
+      "label": "Asunción",
+      "table_names": [
+        "Asunción"
+      ]
+    },
+    {
+      "code": "01",
+      "label": "Concepción",
+      "table_names": [
+        "Concepción"
+      ]
+    },
+    {
+      "code": "02",
+      "label": "San Pedro",
+      "table_names": [
+        "San Pedro"
+      ]
+    },
+    {
+      "code": "03",
+      "label": "Cordillera",
+      "table_names": [
+        "Cordillera"
+      ]
+    },
+    {
+      "code": "04",
+      "label": "Guairá",
+      "table_names": [
+        "Guairá"
+      ]
+    },
+    {
+      "code": "05",
+      "label": "Caaguazú",
+      "table_names": [
+        "Caaguazú"
+      ]
+    },
+    {
+      "code": "06",
+      "label": "Caazapá",
+      "table_names": [
+        "Caazapá"
+      ]
+    },
+    {
+      "code": "07",
+      "label": "Itapúa",
+      "table_names": [
+        "Itapúa"
+      ]
+    },
+    {
+      "code": "08",
+      "label": "Misiones",
+      "table_names": [
+        "Misiones"
+      ]
+    },
+    {
+      "code": "09",
+      "label": "Paraguarí",
+      "table_names": [
+        "Paraguarí"
+      ]
+    },
+    {
+      "code": "10",
+      "label": "Alto Paraná",
+      "table_names": [
+        "Alto Paraná"
+      ]
+    },
+    {
+      "code": "11",
+      "label": "Central",
+      "table_names": [
+        "Central"
+      ]
+    },
+    {
+      "code": "12",
+      "label": "Ñeembucú",
+      "table_names": [
+        "Ñeembucú"
+      ]
+    },
+    {
+      "code": "13",
+      "label": "Amambay",
+      "table_names": [
+        "Amambay"
+      ]
+    },
+    {
+      "code": "14",
+      "label": "Canindeyú",
+      "table_names": [
+        "Canindeyú"
+      ]
+    },
+    {
+      "code": "15",
+      "label": "Presidente Hayes",
+      "table_names": [
+        "Presidente Hayes",
+        "Pdte. Hayes",
+        "Pte. Hayes"
+      ]
+    }
+  ],
+  "outside_sample": [
+    {
+      "code": "16",
+      "label": "Boquerón"
+    },
+    {
+      "code": "17",
+      "label": "Alto Paraguay"
+    }
+  ]
+}

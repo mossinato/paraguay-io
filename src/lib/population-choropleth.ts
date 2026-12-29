@@ -3,6 +3,8 @@ import type {
   ExpressionSpecification,
 } from "maplibre-gl";
 
+import { escapeHtml } from "@/lib/indicators/choropleth";
+
 export const POPULATION_DEPARTMENTS_LAYER_ID = "population-departments";
 export const POPULATION_DISTRICTS_LAYER_ID = "population-districts";
 
@@ -159,14 +161,6 @@ export function formatPopulationPopupHtml(
   }
 
   return rows.join("");
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 }
 
 export function featureCollectionBounds(

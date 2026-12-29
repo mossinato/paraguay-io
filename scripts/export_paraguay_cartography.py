@@ -452,6 +452,38 @@ def prepare_blocks(
     }
 
 
+def blocks_outside_their_barrio(
+    blocks: gpd.GeoDataFrame, barrios: gpd.GeoDataFrame
+) -> dict[str, Any]:
+    """Count blocks drawn in a different barrio from the one in their INE code.
+
+    Each block is placed by a point inside its shape. The codes stay as INE
+    published them, so counts by ``clave_bar`` and counts by location differ.
+    """
+    points = blocks[["clave_bar"]].set_geometry(
+        blocks.to_crs(METRIC_CRS).representative_point()
+    )
+    areas = barrios[["clave_bar", "geometry"]].rename(columns={"clave_bar": "location"})
+    placed = gpd.sjoin(points, areas.to_crs(METRIC_CRS), predicate="within")
+    matches = placed["clave_bar"] == placed["location"]
+    in_own_barrio = placed.index[matches]
+    outside = placed[~placed.index.isin(in_own_barrio)]
+    outside = outside[~outside.index.duplicated()]
+    pairs = Counter(zip(outside["clave_bar"], outside["location"], strict=True))
+    return {
+        "features": len(outside),
+        "in_another_district": int(
+            (outside["clave_bar"].str[:4] != outside["location"].str[:4]).sum()
+        ),
+        "pairs": [
+            {"clave_bar": code, "located_in": location, "features": count}
+            for (code, location), count in sorted(
+                pairs.items(), key=lambda item: (-item[1], item[0])
+            )
+        ],
+    }
+
+
 def prepare_main_roads(
     frame: gpd.GeoDataFrame, district_codes: set[str]
 ) -> tuple[gpd.GeoDataFrame, dict[str, Any]]:
@@ -750,6 +782,9 @@ def export_cartography(work_dir: Path, *, allow_network: bool) -> dict[str, Any]
             inputs["barrio_labels"] = labels_path
         tiles = build_tiles(layer, work_dir, inputs)
         undrawn = find_undrawn(frame, layer, tiles, code)
+        if layer is BLOCKS:
+            drawn = frame[~frame.index.isin([item["id"] for item in undrawn])]
+            checks["blocks_outside_their_barrio"] = blocks_outside_their_barrio(drawn, barrios)
         if undrawn and layer in (DISTRICTS, BARRIOS):
             raise ValueError(f"{layer.file_name}: {len(undrawn)} features are missing from tiles.")
         shutil.copyfile(tiles, OUT_DIR / layer.file_name)

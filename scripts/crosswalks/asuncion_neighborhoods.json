@@ -1,0 +1,564 @@
+{
+  "description": "Reviewed crosswalk from the Asunción neighborhood names printed in INE tables to the official CLAVE_BAR code in INE Cartografía Digital 2022. The tables carry no codes. Matching is exact after trimming and collapsing spaces; a spelling that is not listed here fails the export.",
+  "geography": "asuncion-neighborhood",
+  "reviewed": "2026-12-29",
+  "neighborhoods": [
+    {
+      "code": "00001001",
+      "boundary_name": "SAJONIA",
+      "label": "Sajonia",
+      "table_names": [
+        "Sajonia"
+      ]
+    },
+    {
+      "code": "00001002",
+      "boundary_name": "SAN ANTONIO",
+      "label": "San Antonio",
+      "table_names": [
+        "San Antonio"
+      ]
+    },
+    {
+      "code": "00001003",
+      "boundary_name": "DR. GASPAR RODRIGUEZ DE FRANCIA",
+      "label": "Dr. Gaspar Rodríguez de Francia",
+      "table_names": [
+        "Dr. Gaspar Rodriguez de Francia",
+        "Dr. Gaspar Rodríguez de Francia"
+      ]
+    },
+    {
+      "code": "00001004",
+      "boundary_name": "ITA PYTA PUNTA",
+      "label": "Itá Pytã Punta",
+      "table_names": [
+        "Itá Pyta Punta",
+        "Itá Pytã Punta"
+      ]
+    },
+    {
+      "code": "00001005",
+      "boundary_name": "LA ENCARNACION",
+      "label": "La Encarnación",
+      "table_names": [
+        "La Encarnación"
+      ]
+    },
+    {
+      "code": "00001006",
+      "boundary_name": "TACUMBU",
+      "label": "Tacumbú",
+      "table_names": [
+        "Tacumbu",
+        "Tacumbú"
+      ]
+    },
+    {
+      "code": "00001007",
+      "boundary_name": "JUKYTY",
+      "label": "Jukyty",
+      "table_names": [
+        "Jukyty"
+      ]
+    },
+    {
+      "code": "00001008",
+      "boundary_name": "LA CATEDRAL",
+      "label": "La Catedral",
+      "table_names": [
+        "La Catedral"
+      ]
+    },
+    {
+      "code": "00001009",
+      "boundary_name": "GENERAL JOSE EDUVIGIS DIAZ",
+      "label": "General José Eduvigis Díaz",
+      "table_names": [
+        "General José Eduvigis Díaz"
+      ]
+    },
+    {
+      "code": "00001010",
+      "boundary_name": "OBRERO INTENDENTE B. GUGGIARI",
+      "label": "Obrero Intendente B. Guggiari",
+      "table_names": [
+        "Obrero Intendente B. Guggiari"
+      ]
+    },
+    {
+      "code": "00001011",
+      "boundary_name": "ROBERTO L. PETIT",
+      "label": "Roberto L. Petit",
+      "table_names": [
+        "Roberto L. Petit"
+      ]
+    },
+    {
+      "code": "00001012",
+      "boundary_name": "RICARDO BRUGADA",
+      "label": "Ricardo Brugada",
+      "table_names": [
+        "Ricardo Brugada"
+      ]
+    },
+    {
+      "code": "00001013",
+      "boundary_name": "SAN ROQUE",
+      "label": "San Roque",
+      "table_names": [
+        "San Roque"
+      ]
+    },
+    {
+      "code": "00001014",
+      "boundary_name": "TTE. SILVIO PETTIROSSI",
+      "label": "Tte. Silvio Pettirossi",
+      "table_names": [
+        "Tte. Silvio Pettirossi"
+      ]
+    },
+    {
+      "code": "00001015",
+      "boundary_name": "SAN VICENTE",
+      "label": "San Vicente",
+      "table_names": [
+        "San Vicente"
+      ]
+    },
+    {
+      "code": "00001016",
+      "boundary_name": "PINOZA",
+      "label": "Pinozá",
+      "table_names": [
+        "Pinoza",
+        "Pinozá"
+      ]
+    },
+    {
+      "code": "00001017",
+      "boundary_name": "VISTA ALEGRE",
+      "label": "Vista Alegre",
+      "table_names": [
+        "Vista Alegre"
+      ]
+    },
+    {
+      "code": "00001018",
+      "boundary_name": "MBURICAO",
+      "label": "Mburicaó",
+      "table_names": [
+        "Mburicao",
+        "Mburicaó"
+      ]
+    },
+    {
+      "code": "00001019",
+      "boundary_name": "GENERAL BERNARDINO CABALLERO",
+      "label": "General Bernardino Caballero",
+      "table_names": [
+        "General Bernardino Caballero"
+      ]
+    },
+    {
+      "code": "00001020",
+      "boundary_name": "CIUDAD NUEVA",
+      "label": "Ciudad Nueva",
+      "table_names": [
+        "Ciudad Nueva"
+      ]
+    },
+    {
+      "code": "00001021",
+      "boundary_name": "LAS MERCEDES",
+      "label": "Las Mercedes",
+      "table_names": [
+        "Las Mercedes"
+      ]
+    },
+    {
+      "code": "00001022",
+      "boundary_name": "BAÑADO CARA CARA",
+      "label": "Bañado Cara Cara",
+      "table_names": [
+        "Bañado Cara Cara"
+      ]
+    },
+    {
+      "code": "00001023",
+      "boundary_name": "JARA",
+      "label": "Jara",
+      "table_names": [
+        "Jara"
+      ]
+    },
+    {
+      "code": "00001024",
+      "boundary_name": "MARISCAL FRANCISCO SOLANO LOPEZ",
+      "label": "Mariscal Francisco Solano López",
+      "table_names": [
+        "Mariscal Francisco Solano López"
+      ]
+    },
+    {
+      "code": "00001025",
+      "boundary_name": "VIRGEN DEL HUERTO",
+      "label": "Virgen del Huerto",
+      "table_names": [
+        "Virgen del Huerto"
+      ]
+    },
+    {
+      "code": "00001026",
+      "boundary_name": "BANCO SAN MIGUEL",
+      "label": "Banco San Miguel",
+      "table_names": [
+        "Banco San Miguel"
+      ]
+    },
+    {
+      "code": "00001027",
+      "boundary_name": "SAN CAYETANO",
+      "label": "San Cayetano",
+      "table_names": [
+        "San Cayetano"
+      ]
+    },
+    {
+      "code": "00001028",
+      "boundary_name": "REPUBLICANO",
+      "label": "Republicano",
+      "table_names": [
+        "Republicano"
+      ]
+    },
+    {
+      "code": "00001029",
+      "boundary_name": "SANTA ANA",
+      "label": "Santa Ana",
+      "table_names": [
+        "Santa Ana"
+      ]
+    },
+    {
+      "code": "00001030",
+      "boundary_name": "ITA ENRAMADA",
+      "label": "Itá Enramada",
+      "table_names": [
+        "Itá Enramada"
+      ]
+    },
+    {
+      "code": "00001031",
+      "boundary_name": "SANTA LIBRADA",
+      "label": "Santa Librada",
+      "table_names": [
+        "Santa Librada"
+      ]
+    },
+    {
+      "code": "00001032",
+      "boundary_name": "SAN JUAN",
+      "label": "San Juan",
+      "table_names": [
+        "San Juan"
+      ]
+    },
+    {
+      "code": "00001033",
+      "boundary_name": "PRESIDENTE CARLOS ANTONIO LOPEZ",
+      "label": "Presidente Carlos Antonio López",
+      "table_names": [
+        "Presidente Carlos Antonio López"
+      ]
+    },
+    {
+      "code": "00001034",
+      "boundary_name": "NAZARETH",
+      "label": "Nazareth",
+      "table_names": [
+        "Nazareth"
+      ]
+    },
+    {
+      "code": "00001035",
+      "boundary_name": "TERMINAL",
+      "label": "Terminal",
+      "table_names": [
+        "Terminal"
+      ]
+    },
+    {
+      "code": "00001036",
+      "boundary_name": "HIPODROMO",
+      "label": "Hipódromo",
+      "table_names": [
+        "Hipódromo"
+      ]
+    },
+    {
+      "code": "00001037",
+      "boundary_name": "SAN PABLO",
+      "label": "San Pablo",
+      "table_names": [
+        "San Pablo"
+      ]
+    },
+    {
+      "code": "00001038",
+      "boundary_name": "VILLA AURELIA",
+      "label": "Villa Aurelia",
+      "table_names": [
+        "Villa Aurelia"
+      ]
+    },
+    {
+      "code": "00001039",
+      "boundary_name": "LOS LAURELES",
+      "label": "Los Laureles",
+      "table_names": [
+        "Los Laureles"
+      ]
+    },
+    {
+      "code": "00001040",
+      "boundary_name": "TEMBETARY",
+      "label": "Tembetary",
+      "table_names": [
+        "Tembetary"
+      ]
+    },
+    {
+      "code": "00001041",
+      "boundary_name": "RECOLETA",
+      "label": "Recoleta",
+      "table_names": [
+        "Recoleta"
+      ]
+    },
+    {
+      "code": "00001042",
+      "boundary_name": "VILLA MORRA",
+      "label": "Villa Morra",
+      "table_names": [
+        "Villa Morra"
+      ]
+    },
+    {
+      "code": "00001043",
+      "boundary_name": "MARISCAL JOSE FELIX ESTIGARRIBIA",
+      "label": "Mariscal José Félix Estigarribia",
+      "table_names": [
+        "Mariscal José Félix Estigarribia"
+      ]
+    },
+    {
+      "code": "00001044",
+      "boundary_name": "SAN CRISTOBAL",
+      "label": "San Cristóbal",
+      "table_names": [
+        "San Cristobal",
+        "San Cristóbal"
+      ]
+    },
+    {
+      "code": "00001045",
+      "boundary_name": "YKUA SATI",
+      "label": "Ykuá Satí",
+      "table_names": [
+        "Ycuá Satí",
+        "Ykua Sati",
+        "Ykuá Satí"
+      ]
+    },
+    {
+      "code": "00001046",
+      "boundary_name": "LUIS ALBERTO DE HERRERA",
+      "label": "Luis Alberto de Herrera",
+      "table_names": [
+        "Luis Alberto de Herrera"
+      ]
+    },
+    {
+      "code": "00001047",
+      "boundary_name": "SANTA MARIA",
+      "label": "Santa María",
+      "table_names": [
+        "Santa María"
+      ]
+    },
+    {
+      "code": "00001048",
+      "boundary_name": "YTAY",
+      "label": "Ytay",
+      "table_names": [
+        "Ytay"
+      ]
+    },
+    {
+      "code": "00001049",
+      "boundary_name": "SAN JORGE",
+      "label": "San Jorge",
+      "table_names": [
+        "San Jorge"
+      ]
+    },
+    {
+      "code": "00001050",
+      "boundary_name": "TABLADA NUEVA",
+      "label": "Tablada Nueva",
+      "table_names": [
+        "Tablada Nueva"
+      ]
+    },
+    {
+      "code": "00001051",
+      "boundary_name": "VIRGEN DE FATIMA",
+      "label": "Virgen de Fátima",
+      "table_names": [
+        "Virgen de Fátima"
+      ]
+    },
+    {
+      "code": "00001052",
+      "boundary_name": "SANTA ROSA",
+      "label": "Santa Rosa",
+      "table_names": [
+        "Santa Rosa"
+      ]
+    },
+    {
+      "code": "00001053",
+      "boundary_name": "VIRGEN DE LA ASUNCION",
+      "label": "Virgen de la Asunción",
+      "table_names": [
+        "Virgen de la Asunción"
+      ]
+    },
+    {
+      "code": "00001054",
+      "boundary_name": "BELLA VISTA",
+      "label": "Bella Vista",
+      "table_names": [
+        "Bella Vista"
+      ]
+    },
+    {
+      "code": "00001055",
+      "boundary_name": "SANTO DOMINGO",
+      "label": "Santo Domingo",
+      "table_names": [
+        "Santo Domingo"
+      ]
+    },
+    {
+      "code": "00001056",
+      "boundary_name": "CAÑADA DEL YVYRAY",
+      "label": "Cañada del Yvyray",
+      "table_names": [
+        "Cañada del Yvyray"
+      ]
+    },
+    {
+      "code": "00001057",
+      "boundary_name": "SANTISIMA TRINIDAD",
+      "label": "Santísima Trinidad",
+      "table_names": [
+        "Santisima Trinidad",
+        "Santísima Trinidad"
+      ]
+    },
+    {
+      "code": "00001058",
+      "boundary_name": "MANORA",
+      "label": "Manorá",
+      "table_names": [
+        "Manora",
+        "Manorá"
+      ]
+    },
+    {
+      "code": "00001059",
+      "boundary_name": "LAS LOMAS",
+      "label": "Las Lomas",
+      "table_names": [
+        "Las Lomas"
+      ]
+    },
+    {
+      "code": "00001060",
+      "boundary_name": "MBURUCUYA",
+      "label": "Mburucuyá",
+      "table_names": [
+        "Mburucuya",
+        "Mburucuyá"
+      ]
+    },
+    {
+      "code": "00001061",
+      "boundary_name": "MADAME ELISA ALICIA LINCH",
+      "label": "Madame Elisa Alicia Lynch",
+      "table_names": [
+        "Madame Elisa Alicia Linch",
+        "Madame Elisa Alicia Lynch"
+      ]
+    },
+    {
+      "code": "00001062",
+      "boundary_name": "SALVADOR DEL MUNDO",
+      "label": "Salvador del Mundo",
+      "table_names": [
+        "Salvador del Mundo"
+      ]
+    },
+    {
+      "code": "00001063",
+      "boundary_name": "MBOCAYATY",
+      "label": "Mbocayaty",
+      "table_names": [
+        "Mbocayaty"
+      ]
+    },
+    {
+      "code": "00001064",
+      "boundary_name": "ÑU GUASU",
+      "label": "Ñu Guasú",
+      "table_names": [
+        "Ñu Guazu 1/"
+      ]
+    },
+    {
+      "code": "00001065",
+      "boundary_name": "LOMA PYTA",
+      "label": "Loma Pyta",
+      "table_names": [
+        "Loma Pyta"
+      ]
+    },
+    {
+      "code": "00001066",
+      "boundary_name": "SAN BLAS",
+      "label": "San Blás",
+      "table_names": [
+        "San Blás"
+      ]
+    },
+    {
+      "code": "00001067",
+      "boundary_name": "BOTANICO",
+      "label": "Botánico",
+      "table_names": [
+        "Botánico"
+      ]
+    },
+    {
+      "code": "00001068",
+      "boundary_name": "ZEBALLOS KUE",
+      "label": "Zeballos Cué",
+      "table_names": [
+        "Zeballos Cué",
+        "Zeballos Kue"
+      ]
+    }
+  ]
+}

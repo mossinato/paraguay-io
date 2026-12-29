@@ -17,6 +17,13 @@
       "meta_path": "population.meta.json"
     },
     {
+      "id": "indicators",
+      "label": "INE indicators",
+      "path": "indicators/index.json",
+      "kind": "indicators",
+      "meta_path": "indicators/index.json"
+    },
+    {
       "id": "ine-districts",
       "label": "District boundaries",
       "path": "cartography/districts.pmtiles",
@@ -59,5 +66,5 @@
       "meta_path": "cartography/indigenous-communities.meta.json"
     }
   ],
-  "updated_at": "2026-12-29T05:46:37Z"
+  "updated_at": "2026-12-29T13:25:20Z"
 }

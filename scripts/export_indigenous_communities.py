@@ -11,7 +11,7 @@ It also adds the layer to ``public/data/paraguay/manifest.json``.
 
 INE marks the dataset as public domain, but its description limits the use to
 statistical purposes and says the limits are approximate and have no legal
-standing. Read ``USE_NOTE`` before publishing the output anywhere public.
+standing. ``USE_NOTE`` keeps that text, and it must stay with the layer.
 
 The layer holds names and official codes only. The export fails if INE adds a
 column, so personal, census, or poverty data cannot slip into the tiles.
