@@ -1,0 +1,1813 @@
+{
+  "source": "INE Cartografía Digital 2022",
+  "source_url": "https://www.ine.gov.py/microdatos/register/CARTOGRAFIA%20CENSAL%202022/CARTOGRAFIA%20CENSAL_GeoJSON/territorio.rar",
+  "source_last_modified": "2024-10-25",
+  "source_sha256": "899f0abb03771dd582fe7f4920ef95cb27324e1a88b17920ce5d3bede756fe1f",
+  "publication_url": "https://www.ine.gov.py/microdatos/cartografia-digital-2022.php",
+  "license_url": "https://www.ine.gov.py/microdatos/license.php",
+  "year": 2022,
+  "capture_date": "2026-12-29",
+  "source_crs": "EPSG:4674",
+  "publication_crs": "EPSG:4326",
+  "metric_crs": "EPSG:32721",
+  "notes": [
+    "INE describes these boundaries as referential.",
+    "Census blocks carry no population, dwelling, or household counts."
+  ],
+  "total_bytes": 33776137,
+  "layers": {
+    "ine-districts": {
+      "source_layer": "Distritos Paraguay_2022",
+      "path": "districts.pmtiles",
+      "tile_layer": "districts",
+      "min_zoom": 4,
+      "max_zoom": 12,
+      "bytes": 4474528,
+      "largest_tile_bytes": 38922,
+      "source_feature_count": 263,
+      "drawn_feature_count": 263,
+      "undrawn_features": [],
+      "unique_codes": 263,
+      "repaired_geometries": 0
+    },
+    "ine-barrios": {
+      "source_layer": "Barrios Localidades Paraguay_2022",
+      "path": "barrios.pmtiles",
+      "tile_layer": "barrios",
+      "min_zoom": 6,
+      "max_zoom": 12,
+      "bytes": 13909139,
+      "largest_tile_bytes": 227079,
+      "source_feature_count": 7994,
+      "drawn_feature_count": 7994,
+      "undrawn_features": [],
+      "unique_codes": 7994,
+      "repaired_geometries": 1,
+      "area_codes": {
+        "1": 2164,
+        "3": 202,
+        "6": 5628
+      },
+      "index": {
+        "path": "barrios.index.json",
+        "bytes": 970257
+      }
+    },
+    "ine-census-blocks": {
+      "source_layer": "Manzanas Paraguay_2022",
+      "path": "census-blocks.pmtiles",
+      "tile_layer": "census_blocks",
+      "min_zoom": 11,
+      "max_zoom": 13,
+      "bytes": 10383071,
+      "largest_tile_bytes": 283107,
+      "source_feature_count": 106535,
+      "drawn_feature_count": 106321,
+      "undrawn_features": [
+        {
+          "id": 1307,
+          "clave_manz": "000001263530",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 1308,
+          "clave_manz": "000001263540",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 1309,
+          "clave_manz": "000001263550",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 1310,
+          "clave_manz": "000001263560",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 2238,
+          "clave_manz": "000002164050",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 7266,
+          "clave_manz": "010102909150",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 7454,
+          "clave_manz": "010103411940",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 8282,
+          "clave_manz": "010500300410",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 8472,
+          "clave_manz": "010601401870",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 8489,
+          "clave_manz": "010601401920",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 10609,
+          "clave_manz": "020801105430",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.01
+        },
+        {
+          "id": 11802,
+          "clave_manz": "021500500740",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 12099,
+          "clave_manz": "021700401570",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 12101,
+          "clave_manz": "021700401610",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 12103,
+          "clave_manz": "021700400260",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 12200,
+          "clave_manz": "021701002160",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 12737,
+          "clave_manz": "022000201250",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 12742,
+          "clave_manz": "022000200070",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 12990,
+          "clave_manz": "020802404880",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 13194,
+          "clave_manz": "030100109740",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 13246,
+          "clave_manz": "030100209660",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 13455,
+          "clave_manz": "030100909510",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 13553,
+          "clave_manz": "030101209470",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 13857,
+          "clave_manz": "030102209600",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 13961,
+          "clave_manz": "030102309740",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 14123,
+          "clave_manz": "030102509850",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 14159,
+          "clave_manz": "030102704351",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 14987,
+          "clave_manz": "030601001330",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 15746,
+          "clave_manz": "031300200430",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 16979,
+          "clave_manz": "031700200370",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.01
+        },
+        {
+          "id": 17037,
+          "clave_manz": "031800200310",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 17052,
+          "clave_manz": "031800301530",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 17053,
+          "clave_manz": "031800300050",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 17091,
+          "clave_manz": "031800400321",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 17116,
+          "clave_manz": "031800701240",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 17123,
+          "clave_manz": "031800700540",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 17125,
+          "clave_manz": "031800700571",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 17255,
+          "clave_manz": "031801301240",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 18823,
+          "clave_manz": "040700200750",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 18953,
+          "clave_manz": "040700701590",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 20104,
+          "clave_manz": "050100215300",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 20105,
+          "clave_manz": "050100215290",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 21169,
+          "clave_manz": "050102111900",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 21399,
+          "clave_manz": "050104000285",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 21400,
+          "clave_manz": "050104015270",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 24152,
+          "clave_manz": "050500200013",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 24227,
+          "clave_manz": "050600500270",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 24262,
+          "clave_manz": "050600600276",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.05
+        },
+        {
+          "id": 24408,
+          "clave_manz": "050700500970",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.04
+        },
+        {
+          "id": 25222,
+          "clave_manz": "051200202920",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 25606,
+          "clave_manz": "051201003800",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 25607,
+          "clave_manz": "051201003810",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 25951,
+          "clave_manz": "051800100180",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 25952,
+          "clave_manz": "051800100190",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29582,
+          "clave_manz": "070102608830",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29584,
+          "clave_manz": "070102608833",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29585,
+          "clave_manz": "070102608832",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29586,
+          "clave_manz": "070102608835",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29587,
+          "clave_manz": "070102608834",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29588,
+          "clave_manz": "070102608838",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29589,
+          "clave_manz": "070102608837",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29590,
+          "clave_manz": "070102608836",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29800,
+          "clave_manz": "070102618160",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 29881,
+          "clave_manz": "070102715590",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 29960,
+          "clave_manz": "070102810025",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 30070,
+          "clave_manz": "070103618481",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 30331,
+          "clave_manz": "070103818481",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 31387,
+          "clave_manz": "070300303600",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 31389,
+          "clave_manz": "070300303601",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 31390,
+          "clave_manz": "070300303295",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 31454,
+          "clave_manz": "070300700481",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 31859,
+          "clave_manz": "070302006330",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 31868,
+          "clave_manz": "070302006590",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 31914,
+          "clave_manz": "070302006335",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 31922,
+          "clave_manz": "070302004042",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 32545,
+          "clave_manz": "070302915010",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 32669,
+          "clave_manz": "070500101470",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 34337,
+          "clave_manz": "071400803330",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 34666,
+          "clave_manz": "071700400220",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34673,
+          "clave_manz": "071700400220",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34674,
+          "clave_manz": "071700400220",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34675,
+          "clave_manz": "071700400220",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34676,
+          "clave_manz": "071700400220",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34677,
+          "clave_manz": "071700400220",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34678,
+          "clave_manz": "071700400220",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34679,
+          "clave_manz": "071700400220",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34680,
+          "clave_manz": "071700400220",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34683,
+          "clave_manz": "071700401920",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34684,
+          "clave_manz": "071700401920",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34685,
+          "clave_manz": "071700401920",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34686,
+          "clave_manz": "071700401920",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34687,
+          "clave_manz": "071700401920",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34688,
+          "clave_manz": "071700401920",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34689,
+          "clave_manz": "071700401920",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34690,
+          "clave_manz": "071700401920",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34691,
+          "clave_manz": "071700401920",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34743,
+          "clave_manz": "071700602610",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34752,
+          "clave_manz": "071700601230",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34755,
+          "clave_manz": "071700802610",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 34756,
+          "clave_manz": "071700801067",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.01
+        },
+        {
+          "id": 35474,
+          "clave_manz": "072100100700",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.12
+        },
+        {
+          "id": 36564,
+          "clave_manz": "072800200010",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 36594,
+          "clave_manz": "072800500865",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 36668,
+          "clave_manz": "072900601530",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 36669,
+          "clave_manz": "072900601520",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 36700,
+          "clave_manz": "072900601500",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 36738,
+          "clave_manz": "072900500150",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 37354,
+          "clave_manz": "080200905180",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.1
+        },
+        {
+          "id": 37474,
+          "clave_manz": "080201204840",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 37740,
+          "clave_manz": "080201505450",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 38042,
+          "clave_manz": "080300602920",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 39703,
+          "clave_manz": "090101302960",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 40739,
+          "clave_manz": "090501404210",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 42019,
+          "clave_manz": "091500502210",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.05
+        },
+        {
+          "id": 42098,
+          "clave_manz": "091500902170",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 42829,
+          "clave_manz": "100100812971",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 42953,
+          "clave_manz": "100100852350",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 43015,
+          "clave_manz": "100100939260",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 43018,
+          "clave_manz": "100100912114",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 43040,
+          "clave_manz": "100100912694",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 43045,
+          "clave_manz": "100100952370",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 43046,
+          "clave_manz": "100100952390",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 43395,
+          "clave_manz": "100102839120",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 43442,
+          "clave_manz": "100102853200",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 43449,
+          "clave_manz": "100102811894",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 43477,
+          "clave_manz": "100103316980",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 43571,
+          "clave_manz": "100103617891",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 43573,
+          "clave_manz": "100103631479",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 43606,
+          "clave_manz": "100103618003",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 44151,
+          "clave_manz": "100100141970",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 44494,
+          "clave_manz": "100101013032",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 44862,
+          "clave_manz": "100103237540",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 45069,
+          "clave_manz": "100103251310",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 45580,
+          "clave_manz": "100101516939",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 45666,
+          "clave_manz": "100101553720",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 45673,
+          "clave_manz": "100101551970",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 46007,
+          "clave_manz": "100102335770",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 46008,
+          "clave_manz": "100102317860",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 46023,
+          "clave_manz": "100102317980",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 46207,
+          "clave_manz": "100102435920",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 47815,
+          "clave_manz": "100103101175",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 47845,
+          "clave_manz": "100103103750",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 47864,
+          "clave_manz": "100103153710",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 47865,
+          "clave_manz": "100103153700",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 47866,
+          "clave_manz": "100103153720",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 47944,
+          "clave_manz": "100103417120",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 47993,
+          "clave_manz": "100103451960",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 48316,
+          "clave_manz": "100103903566",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 48795,
+          "clave_manz": "100104353210",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 48897,
+          "clave_manz": "100104716934",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 48900,
+          "clave_manz": "100104734850",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 48908,
+          "clave_manz": "100104734920",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 48919,
+          "clave_manz": "100104726585",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 50931,
+          "clave_manz": "100202405041",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 51059,
+          "clave_manz": "100202530620",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 51060,
+          "clave_manz": "100202530630",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 51186,
+          "clave_manz": "100202532400",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 51187,
+          "clave_manz": "100202532420",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 55081,
+          "clave_manz": "101100914520",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 56509,
+          "clave_manz": "101103425070",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 57212,
+          "clave_manz": "101200100690",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 59000,
+          "clave_manz": "101800101130",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 59197,
+          "clave_manz": "101801301730",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 60981,
+          "clave_manz": "110101807280",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 60983,
+          "clave_manz": "110101807300",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 62035,
+          "clave_manz": "110200136030",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 62036,
+          "clave_manz": "110200136035",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 63611,
+          "clave_manz": "110202132810",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 69612,
+          "clave_manz": "110602612360",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 69613,
+          "clave_manz": "110602612350",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 73086,
+          "clave_manz": "110800228820",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 76467,
+          "clave_manz": "110900548910",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 76637,
+          "clave_manz": "110900553170",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 76671,
+          "clave_manz": "110900653370",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 76788,
+          "clave_manz": "110900653090",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 76789,
+          "clave_manz": "110900653390",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 77211,
+          "clave_manz": "110900953070",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 80107,
+          "clave_manz": "110902549670",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 80169,
+          "clave_manz": "110902551890",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 80622,
+          "clave_manz": "111000117390",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 82967,
+          "clave_manz": "111200302550",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 83039,
+          "clave_manz": "111200527400",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 83067,
+          "clave_manz": "111200502441",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 83087,
+          "clave_manz": "111200700780",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 84263,
+          "clave_manz": "111300708740",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 86533,
+          "clave_manz": "111403532570",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 86534,
+          "clave_manz": "111403532570",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 86535,
+          "clave_manz": "111403532570",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 86536,
+          "clave_manz": "111403532570",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 86537,
+          "clave_manz": "111403532570",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 86539,
+          "clave_manz": "111403532570",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 96732,
+          "clave_manz": "130101011590",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 98020,
+          "clave_manz": "130102419610",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 98021,
+          "clave_manz": "130102419680",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 98127,
+          "clave_manz": "130102422650",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 98181,
+          "clave_manz": "130102524950",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 98303,
+          "clave_manz": "130102624970",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 98362,
+          "clave_manz": "130102726100",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 98384,
+          "clave_manz": "130102726340",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 98691,
+          "clave_manz": "130300301350",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 98736,
+          "clave_manz": "130300402010",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 98801,
+          "clave_manz": "010300501910",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.02
+        },
+        {
+          "id": 98838,
+          "clave_manz": "130300400270",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.02
+        },
+        {
+          "id": 100084,
+          "clave_manz": "140101801840",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 100135,
+          "clave_manz": "140102001840",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 101351,
+          "clave_manz": "140400602080",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.01
+        },
+        {
+          "id": 102500,
+          "clave_manz": "141100300650",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 102911,
+          "clave_manz": "150600300590",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 103806,
+          "clave_manz": "150401808870",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 104204,
+          "clave_manz": "150402408760",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.0
+        },
+        {
+          "id": 104218,
+          "clave_manz": "150402408930",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 104247,
+          "clave_manz": "150402608970",
+          "reason": "smaller_than_tile_grid",
+          "area_m2": 0.01
+        },
+        {
+          "id": 105341,
+          "clave_manz": "160202203100",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        },
+        {
+          "id": 106448,
+          "clave_manz": "170500100890",
+          "reason": "no_shape_in_source",
+          "area_m2": null
+        }
+      ],
+      "unique_codes": 106154,
+      "repaired_geometries": 71,
+      "source_rows_without_geometry": 75,
+      "short_codes_11_digits": 23,
+      "repeated_codes": {
+        "codes": 352,
+        "features": 733,
+        "exact_copies": 303,
+        "codes_shared_by_different_shapes": 49
+      },
+      "barrio_code_corrections": {
+        "area_code_differs_from_barrio_layer": 4734,
+        "reassigned_barrio_number": 103
+      },
+      "blocks_outside_their_barrio": {
+        "features": 546,
+        "in_another_district": 105,
+        "pairs": [
+          {
+            "clave_bar": "10011001",
+            "located_in": "10011049",
+            "features": 254
+          },
+          {
+            "clave_bar": "01031005",
+            "located_in": "13031005",
+            "features": 61
+          },
+          {
+            "clave_bar": "01031007",
+            "located_in": "13031007",
+            "features": 34
+          },
+          {
+            "clave_bar": "07231001",
+            "located_in": "07231004",
+            "features": 27
+          },
+          {
+            "clave_bar": "14111001",
+            "located_in": "14111004",
+            "features": 20
+          },
+          {
+            "clave_bar": "07231001",
+            "located_in": "07231002",
+            "features": 17
+          },
+          {
+            "clave_bar": "15041019",
+            "located_in": "15041022",
+            "features": 14
+          },
+          {
+            "clave_bar": "07231001",
+            "located_in": "07231003",
+            "features": 12
+          },
+          {
+            "clave_bar": "11101001",
+            "located_in": "11101008",
+            "features": 9
+          },
+          {
+            "clave_bar": "00001049",
+            "located_in": "00001048",
+            "features": 8
+          },
+          {
+            "clave_bar": "04171002",
+            "located_in": "04171001",
+            "features": 5
+          },
+          {
+            "clave_bar": "00001068",
+            "located_in": "11101017",
+            "features": 4
+          },
+          {
+            "clave_bar": "11081005",
+            "located_in": "11081021",
+            "features": 4
+          },
+          {
+            "clave_bar": "07011036",
+            "located_in": "07011038",
+            "features": 3
+          },
+          {
+            "clave_bar": "10011031",
+            "located_in": "10011003",
+            "features": 3
+          },
+          {
+            "clave_bar": "11071023",
+            "located_in": "11071022",
+            "features": 3
+          },
+          {
+            "clave_bar": "01013032",
+            "located_in": "01013033",
+            "features": 2
+          },
+          {
+            "clave_bar": "03011003",
+            "located_in": "03011008",
+            "features": 2
+          },
+          {
+            "clave_bar": "03181006",
+            "located_in": "03181007",
+            "features": 2
+          },
+          {
+            "clave_bar": "07141014",
+            "located_in": "07141018",
+            "features": 2
+          },
+          {
+            "clave_bar": "11071020",
+            "located_in": "11071022",
+            "features": 2
+          },
+          {
+            "clave_bar": "12011012",
+            "located_in": "12011014",
+            "features": 2
+          },
+          {
+            "clave_bar": "00001021",
+            "located_in": "00001026",
+            "features": 1
+          },
+          {
+            "clave_bar": "00001028",
+            "located_in": "00001011",
+            "features": 1
+          },
+          {
+            "clave_bar": "00001042",
+            "located_in": "00001045",
+            "features": 1
+          },
+          {
+            "clave_bar": "00001065",
+            "located_in": "00001063",
+            "features": 1
+          },
+          {
+            "clave_bar": "00001068",
+            "located_in": "11101020",
+            "features": 1
+          },
+          {
+            "clave_bar": "01011018",
+            "located_in": "01011031",
+            "features": 1
+          },
+          {
+            "clave_bar": "01013033",
+            "located_in": "01013032",
+            "features": 1
+          },
+          {
+            "clave_bar": "01021006",
+            "located_in": "01021001",
+            "features": 1
+          },
+          {
+            "clave_bar": "02121004",
+            "located_in": "02126300",
+            "features": 1
+          },
+          {
+            "clave_bar": "02151003",
+            "located_in": "02151002",
+            "features": 1
+          },
+          {
+            "clave_bar": "02161002",
+            "located_in": "02161004",
+            "features": 1
+          },
+          {
+            "clave_bar": "03011010",
+            "located_in": "03011009",
+            "features": 1
+          },
+          {
+            "clave_bar": "03011011",
+            "located_in": "03011009",
+            "features": 1
+          },
+          {
+            "clave_bar": "03181012",
+            "located_in": "03181013",
+            "features": 1
+          },
+          {
+            "clave_bar": "04051002",
+            "located_in": "04051001",
+            "features": 1
+          },
+          {
+            "clave_bar": "05111004",
+            "located_in": "05121004",
+            "features": 1
+          },
+          {
+            "clave_bar": "06021002",
+            "located_in": "06021003",
+            "features": 1
+          },
+          {
+            "clave_bar": "06021003",
+            "located_in": "06021002",
+            "features": 1
+          },
+          {
+            "clave_bar": "07011024",
+            "located_in": "07011026",
+            "features": 1
+          },
+          {
+            "clave_bar": "07011042",
+            "located_in": "07011026",
+            "features": 1
+          },
+          {
+            "clave_bar": "07031020",
+            "located_in": "07031016",
+            "features": 1
+          },
+          {
+            "clave_bar": "07141013",
+            "located_in": "07141018",
+            "features": 1
+          },
+          {
+            "clave_bar": "07141018",
+            "located_in": "07141014",
+            "features": 1
+          },
+          {
+            "clave_bar": "07141018",
+            "located_in": "07146160",
+            "features": 1
+          },
+          {
+            "clave_bar": "07151007",
+            "located_in": "07156180",
+            "features": 1
+          },
+          {
+            "clave_bar": "07201002",
+            "located_in": "07206120",
+            "features": 1
+          },
+          {
+            "clave_bar": "07291002",
+            "located_in": "07291001",
+            "features": 1
+          },
+          {
+            "clave_bar": "07291002",
+            "located_in": "07291007",
+            "features": 1
+          },
+          {
+            "clave_bar": "10011004",
+            "located_in": "10011003",
+            "features": 1
+          },
+          {
+            "clave_bar": "10011051",
+            "located_in": "10011050",
+            "features": 1
+          },
+          {
+            "clave_bar": "11021020",
+            "located_in": "11191013",
+            "features": 1
+          },
+          {
+            "clave_bar": "11021029",
+            "located_in": "11121012",
+            "features": 1
+          },
+          {
+            "clave_bar": "11041006",
+            "located_in": "11191007",
+            "features": 1
+          },
+          {
+            "clave_bar": "11071007",
+            "located_in": "11071006",
+            "features": 1
+          },
+          {
+            "clave_bar": "11071022",
+            "located_in": "11071027",
+            "features": 1
+          },
+          {
+            "clave_bar": "11071027",
+            "located_in": "11071021",
+            "features": 1
+          },
+          {
+            "clave_bar": "11071027",
+            "located_in": "11071022",
+            "features": 1
+          },
+          {
+            "clave_bar": "11091002",
+            "located_in": "11091008",
+            "features": 1
+          },
+          {
+            "clave_bar": "11091022",
+            "located_in": "11091012",
+            "features": 1
+          },
+          {
+            "clave_bar": "11091024",
+            "located_in": "03066170",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151003",
+            "located_in": "11151001",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151006",
+            "located_in": "11151002",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151008",
+            "located_in": "11151007",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151012",
+            "located_in": "11151011",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151015",
+            "located_in": "11151013",
+            "features": 1
+          },
+          {
+            "clave_bar": "11181001",
+            "located_in": "11181026",
+            "features": 1
+          },
+          {
+            "clave_bar": "12011010",
+            "located_in": "12011009",
+            "features": 1
+          },
+          {
+            "clave_bar": "12141001",
+            "located_in": "12146120",
+            "features": 1
+          },
+          {
+            "clave_bar": "13011002",
+            "located_in": "13011003",
+            "features": 1
+          },
+          {
+            "clave_bar": "13011007",
+            "located_in": "13011003",
+            "features": 1
+          },
+          {
+            "clave_bar": "13011012",
+            "located_in": "13011008",
+            "features": 1
+          },
+          {
+            "clave_bar": "14011020",
+            "located_in": "14011018",
+            "features": 1
+          },
+          {
+            "clave_bar": "14071002",
+            "located_in": "14071001",
+            "features": 1
+          },
+          {
+            "clave_bar": "15063003",
+            "located_in": "15066240",
+            "features": 1
+          },
+          {
+            "clave_bar": "16021005",
+            "located_in": "16021004",
+            "features": 1
+          },
+          {
+            "clave_bar": "16041001",
+            "located_in": "16041007",
+            "features": 1
+          }
+        ]
+      }
+    },
+    "ine-main-roads": {
+      "source_layer": "Vías Principales_2022",
+      "path": "main-roads.pmtiles",
+      "tile_layer": "main_roads",
+      "min_zoom": 5,
+      "max_zoom": 13,
+      "bytes": 4952414,
+      "largest_tile_bytes": 111418,
+      "source_feature_count": 17529,
+      "drawn_feature_count": 17527,
+      "undrawn_features": [
+        {
+          "id": 4386,
+          "clave_dist": "0510",
+          "reason": "smaller_than_tile_grid",
+          "length_m": 1.14
+        },
+        {
+          "id": 9442,
+          "clave_dist": "0913",
+          "reason": "smaller_than_tile_grid",
+          "length_m": 0.68
+        }
+      ],
+      "unique_codes": null,
+      "features_without_name": 33,
+      "features_with_repeated_geometry": 898,
+      "surface_code_label_mismatches": 4,
+      "road_types": {
+        "Ruta Nacional": 9391,
+        "Ruta Departamental": 8138
+      },
+      "surfaces": {
+        "Asfalto": 14270,
+        "Tierra": 2051,
+        "Ripio": 651,
+        "Empedrado": 426,
+        "Hormigón": 83,
+        "Adoquinado": 48
+      }
+    },
+    "ine-district-cities": {
+      "source_layer": "Ciudades Paraguay_2022",
+      "path": "district-cities.geojson",
+      "bytes": 56985,
+      "source_feature_count": 263,
+      "drawn_feature_count": 263,
+      "unique_codes": 263
+    }
+  }
+}

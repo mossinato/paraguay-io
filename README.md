@@ -32,7 +32,52 @@ National INE 2022 population layers (department and district choropleths) are pu
 
 Income, poverty, inequality, and labor indicators by department are published under `public/data/paraguay/indicators/` in the [shared indicator format](docs/INDICATOR_FORMAT.md). Rebuild them with `python scripts/export_department_survey_indicators.py`. The export reads tables INE publishes from its household survey (EPHC): 2025 with 2022 to 2024 where INE states the years are comparable, and 2019 for labor force, employment, and unemployment rates, the latest year INE publishes by department. The survey does not cover Boquerón or Alto Paraguay, so both stay without data.
 
+National reference layers from INE *Cartografía Digital 2022* are published under `public/data/paraguay/cartography/`: district boundaries (263), district city points (263), barrios and localities (7,994), census blocks (106,535 source rows), and main roads (17,529 segments). They start off, and each has a sidebar checkbox. They do not replace the Asunción layers. See [National INE cartography](#national-ine-cartography).
+
 The production geospatial pipeline is not scaffolded yet.
+
+## National INE cartography
+
+```bash
+sudo apt install unrar tippecanoe
+uv pip install geopandas pyogrio shapely requests rarfile pmtiles mapbox-vector-tile
+python scripts/export_paraguay_cartography.py
+```
+
+The script downloads the country package (about 110 MB) into `data/interim/ine-national/` (gitignored), reprojects it from EPSG:4674 to EPSG:4326, and writes about 34 MB. Running it again on the same package produces identical tiles.
+
+**Format.** Polygons and roads are vector tiles in [PMTiles](https://docs.protomaps.com/pmtiles/) files. The same layers are more than 280 MB as GeoJSON, too much for a browser to load at once. A PMTiles file holds every tile of one layer, and the browser reads only the tiles in view with HTTP range requests, so any static host that supports ranges works and no tile server is needed.
+
+| Sidebar layer | File | Tile layer | Code property |
+| --- | --- | --- | --- |
+| District boundaries | `districts.pmtiles` | `districts` | `clave_dist` |
+| Barrios and localities | `barrios.pmtiles` | `barrios`, `barrio_labels` | `clave_bar` |
+| Census blocks | `census-blocks.pmtiles` | `census_blocks` | `clave_manz` (not unique) |
+| Main roads | `main-roads.pmtiles` | `main_roads` | none in the source |
+| District cities | `district-cities.geojson` | | `clave_dist` |
+
+Codes are strings with leading zeros. `clave_dist` (department and district, 4 digits) is on every feature. `clave_bar` (department, district, area, and barrio, 8 digits) is on barrios and blocks, and is the same key as in the Asunción neighborhoods. `barrios.index.json` lists every barrio with its `clave_bar`, `name`, `clave_dist`, and `bounds` (west, south, east, north), so indicators can be joined without reading geometry.
+
+Known limits of the source, all counted in `cartography.meta.json`:
+
+- INE describes the boundaries as referential.
+- Blocks have no census counts. Draw outlines only, never a demographic fill.
+- 214 blocks and 2 road segments are not drawn, and are listed under `undrawn_features`. 75 of the blocks are empty rows in the source. The other 139 are slivers of at most 0.12 m², though some are hundreds of meters long. The road segments are about 1 m long.
+- 546 drawn blocks lie in a different barrio from the one in their INE code, 105 of them in a different district. INE's code is kept, so `clave_bar` says how INE coded a block, not always where it is. Place blocks by geometry before counting them by barrio. The largest groups are 254 blocks coded 10011001 (11 A 13 Acaray) that lie in 10011049 (11 A 13 Acaray Fondo), and 95 coded in Horqueta (0103) that lie about 155 km away in Capitán Bado (1303). `blocks_outside_their_barrio` lists every pair of codes.
+- 352 block codes appear more than once, on 733 rows. Most are exact copies; 49 codes are shared by different shapes. All rows are kept.
+- Every block says area 1, even inside barrios coded as area 3. `clave_bar` on blocks therefore comes from the barrio layer, matched by department, district, and barrio number. San Joaquín's 103 CENTRO blocks use barrio number 001 where the barrio layer has 002, and are corrected.
+
+## Indigenous communities
+
+```bash
+python scripts/export_indigenous_communities.py
+```
+
+The **Indigenous communities** checkbox draws 782 outlines from INE's public dataset [Comunidades indígenas](https://geonode.ine.gov.py/catalogue/#/dataset/458), made for the 2022 census. The layer starts off. Clicking an outline shows its name, codes, source, and INE's terms. It holds no personal, census, or poverty data, and the export stops if INE adds a column.
+
+**Terms.** INE marks the dataset as public domain, but its description says: "Los límites son aproximados, no tienen alcance legal y su uso es exclusivo para fines estadísticos" (approximate limits, no legal standing, statistical use only). Keep that note with the layer, and use the layer only for statistics.
+
+The file is `indigenous-communities.pmtiles`, with tile layers `indigenous_communities` and `indigenous_community_labels`. `clave_dist` and `clave_bar` are built like those of the barrios, but `clave_bar` is not unique: 3 codes cover 8 rows. Five codes are missing from the barrio layer. Some outlines carry the name of the barrio around them, and five names contain `?` where INE lost a character. `indigenous-communities.meta.json` lists these cases.
 
 ## INE Cartografía 2022 boundaries (interim GeoJSON)
 
@@ -94,6 +139,8 @@ python scripts/export_asuncion_satellite.py
 python scripts/export_district_indicators.py
 python scripts/export_asuncion_indicators.py
 python scripts/export_population_geojson.py
+python scripts/export_paraguay_cartography.py
+python scripts/export_indigenous_communities.py
 python scripts/export_department_survey_indicators.py
 python3 scripts/prepare_ine_boundaries.py
 python scripts/fetch_ine_census_population.py
