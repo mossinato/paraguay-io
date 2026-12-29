@@ -85,10 +85,41 @@ def test_value_outside_its_interval_is_rejected() -> None:
         make_indicator(intervals={CODES[1]: [2, 3]}, interval_label="Limits")
 
 
-def test_warning_reaches_the_index(tmp_path: Path) -> None:
-    indicator = make_indicator(warning="Do not compare.")
+def reliable_indicator(**rule: Any) -> dict[str, Any]:
+    measure = {code: None if code == CODES[0] else 25.0 for code in CODES}
+    details = [
+        {"id": "cv", "label": "CV", "unit": "percent", "decimals": 1, "values": measure}
+    ]
+    base = {"detail": "cv", "limit": 20, "label": "Low reliability"}
+    return make_indicator(details=details, reliability={**base, **rule})
+
+
+def test_reliability_and_warning_reach_the_index(tmp_path: Path) -> None:
+    indicator = {**reliable_indicator(), "warning": "Do not compare."}
     entry = fmt.publish_indicators("paraguay", [indicator], base_dir=tmp_path)["indicators"][0]
+    assert entry["reliability"] == {"detail": "cv", "limit": 20, "label": "Low reliability"}
     assert entry["warning"] == "Do not compare."
+
+
+@pytest.mark.parametrize(
+    ("rule", "message"),
+    [
+        ({"detail": "other"}, "unknown detail 'other'"),
+        ({"limit": None}, "limit must be a number"),
+        ({"label": " "}, "label is empty"),
+        ({"extra": 1}, "exactly detail, limit, and label"),
+    ],
+)
+def test_reliability_rule_is_validated(rule: dict[str, Any], message: str) -> None:
+    with pytest.raises(fmt.IndicatorFormatError, match=message):
+        reliable_indicator(**rule)
+
+
+def test_reliability_needs_a_measure_for_every_value() -> None:
+    indicator = reliable_indicator()
+    indicator["details"][0]["values"][CODES[1]] = None
+    with pytest.raises(fmt.IndicatorFormatError, match="no reliability measure"):
+        fmt.validate_indicator(indicator)
 
 
 def test_empty_warning_is_rejected() -> None:

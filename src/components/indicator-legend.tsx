@@ -7,6 +7,7 @@ import {
   classLabels,
   formatRange,
   formatValue,
+  unreliableAreas,
 } from "@/lib/indicators/choropleth";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 
@@ -31,6 +32,8 @@ export function IndicatorLegend({
   const { indicator, geography, classes, colors } = active;
   const { source, reference } = indicator;
   const unit = indicator.unit_suffix.trim();
+  const unreliableCount = unreliableAreas(indicator).length;
+  const valueCount = classes.byClass.flat().length;
   const rows = classLabels(
     indicator.classification.breaks,
     indicator.unit_suffix,
@@ -79,6 +82,11 @@ export function IndicatorLegend({
         {BASIS_LABELS[indicator.basis]}, {indicator.year}. {geography.label}
         {unit && unit !== "%" ? `, ${unit}` : ""}.
       </p>
+      {indicator.reliability && unreliableCount > 0 ? (
+        <p className="mt-1 font-medium text-amber-800">
+          {indicator.reliability.label}: {unreliableCount} of {valueCount} areas
+        </p>
+      ) : null}
       {indicator.warning ? (
         <p className="mt-1 font-medium text-amber-800">{indicator.warning}</p>
       ) : null}
