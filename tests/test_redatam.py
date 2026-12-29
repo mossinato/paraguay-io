@@ -292,6 +292,22 @@ def test_published_rows_match_district_names_without_accents() -> None:
         validate.published_rows([*rows[:3], (None, "Otro", 1)], names, (2,))
     with pytest.raises(validate.PublishedTableError, match="absent"):
         validate.published_rows(rows[:3], names, (2,))
+    unknown = (None, "Distrito no informado", 3)
+    urban = (None, "Urbana", 12)
+    found = validate.published_rows([*rows[:4], unknown, urban, (None, "Otro", 1)], names, (2,))
+    assert set(found) == {"0107", "0108"}
+
+
+def test_reviewed_district_spelling() -> None:
+    names = {areas.plain("TTE. 1° MANUEL IRALA FERNÁNDEZ"): "1507"}
+    rows = [(None, "Total", 5), (None, "Tte. 1ro Manuel Irala Fernández", 5)]
+    found = validate.published_rows(rows, names, (2,), validate.DISTRICT_ALIASES)
+    assert found == {"1507": [5.0]}
+
+
+def test_subset_universes_are_not_rebuilt_from_ages() -> None:
+    assert catalog.TABLES_BY_ID["arrival-period"].min_age is None
+    assert catalog.TABLES_BY_ID["birthplace"].min_age == 0
 
 
 # Indicators

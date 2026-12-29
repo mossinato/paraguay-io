@@ -61,6 +61,7 @@ PROPOSED_GEOGRAPHY = {
     "name_property": "name",
     "parent_name_property": "district_name",
     "area_count": 7994,
+    "area_names": None,
 }
 
 MIN_BASE = 50
