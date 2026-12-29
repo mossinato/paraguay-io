@@ -49,6 +49,12 @@ THEMES: tuple[dict[str, str], ...] = (
     {"id": "economy", "label": "Businesses and economy", "palette": "brown"},
 )
 
+# Groups listed first inside a theme. The others follow in alphabetical order.
+LEADING_GROUPS: dict[str, tuple[str, ...]] = {
+    "income-poverty": ("Monetary poverty", "Multidimensional poverty (IPM)"),
+    "education": ("School attendance",),
+}
+
 # Unit id -> suffix printed directly after a formatted value.
 UNITS: dict[str, str] = {
     "percent": "%",
@@ -331,9 +337,12 @@ def build_indicator(
 
 def _reliability_problems(indicator: Mapping[str, Any]) -> list[str]:
     rule = indicator["reliability"]
-    if set(rule) != {"detail", "limit", "label"}:
-        return ["reliability needs exactly detail, limit, and label"]
+    required = {"detail", "limit", "label"}
+    if not required <= set(rule) <= required | {"flag_when", "applies_to"}:
+        return ["reliability needs detail, limit, and label; accepts only flag_when and applies_to"]
     problems: list[str] = []
+    if rule.get("flag_when", "above") not in ("above", "below"):
+        problems.append("reliability flag_when must be above or below")
     if not _is_number(rule["limit"]):
         problems.append("reliability limit must be a number")
     if not str(rule["label"]).strip():
@@ -341,11 +350,14 @@ def _reliability_problems(indicator: Mapping[str, Any]) -> list[str]:
     measures = {detail["id"]: detail["values"] for detail in indicator.get("details", [])}
     if rule["detail"] not in measures:
         return [*problems, f"reliability names unknown detail {rule['detail']!r}"]
+    target = rule.get("applies_to")
+    if target is not None and target not in measures:
+        return [*problems, f"reliability applies to unknown detail {target!r}"]
     # An area without the measure would look reliable, so a gap is an error.
     measure = measures[rule["detail"]]
     problems.extend(
         f"{code} has a value but no reliability measure"
-        for code, value in indicator["values"].items()
+        for code, value in (indicator["values"] if target is None else measures[target]).items()
         if value is not None and measure.get(code) is None
     )
     return problems
@@ -476,6 +488,13 @@ def _theme_rank(theme_id: str) -> int:
     return [theme["id"] for theme in THEMES].index(theme_id)
 
 
+def _group_rank(theme_id: str, group: str | None) -> tuple[int, str]:
+    if group is None:
+        return -1, ""
+    leading = LEADING_GROUPS.get(theme_id, ())
+    return (leading.index(group) if group in leading else len(leading)), group
+
+
 def _positions(coordinates: Any) -> Iterator[tuple[float, float]]:
     if isinstance(coordinates[0], (int, float)):
         yield coordinates[0], coordinates[1]
@@ -535,7 +554,7 @@ def build_index(region_id: str, *, base_dir: Path | None = None) -> dict[str, An
         key=lambda entry: (
             GEOGRAPHY_LEVELS.index(entry["geography_level"]),
             _theme_rank(entry["theme"]),
-            entry["group"] or "",
+            _group_rank(entry["theme"], entry["group"]),
             entry["id"],
         )
     )

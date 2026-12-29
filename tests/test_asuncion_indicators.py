@@ -162,6 +162,15 @@ def test_changed_header_stops_the_export() -> None:
         export.parse_population(rows, joiner, export.Report())
 
 
+def test_ipm_base_is_the_smallest_that_makes_every_rate_whole() -> None:
+    rates = [round(100 * people / 1684, 5) for people in (34, 24, 71, 524, 0)]
+    assert export.covered_people(rates, 2097) == 1684
+    # Twice the base fits as well, but 68, 48, 142 people would be a coincidence.
+    assert export.covered_people(rates, 4000) == 1684
+    with pytest.raises(export.SourceTableError, match="No base"):
+        export.covered_people(rates, 1600)
+
+
 # Published files
 
 
@@ -208,6 +217,63 @@ def test_published_poverty_is_an_estimate_with_limits() -> None:
     assert indicator["reference"]["value"] == pytest.approx(7.28, abs=0.005)
     # Banco San Miguel, Cuadro 2.
     assert indicator["values"]["00001026"] == pytest.approx(42.53, abs=0.005)
+
+
+def details_of(indicator: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {item["id"]: item["values"] for item in indicator["details"]}
+
+
+@pytest.mark.parametrize("group", ["6-14", "15-17", "18-plus", "6-plus"])
+def test_attendance_leaves_out_people_without_an_answer(group: str) -> None:
+    indicator = published(f"school-attendance-{group}")
+    details = details_of(indicator)
+    for code in CODES:
+        if code == NU_GUASU:
+            continue
+        reported, total = details["reported"][code], details["population"][code]
+        rate = 100 * details["attending"][code] / reported
+        assert indicator["values"][code] == pytest.approx(rate, abs=1e-3)
+        gap = 100 * (total - reported) / total
+        assert details["not-reported"][code] == pytest.approx(gap, abs=1e-3)
+    assert indicator["reliability"]["detail"] == "not-reported"
+    assert indicator["warning"]
+
+
+def test_attendance_in_san_juan_matches_the_table() -> None:
+    # Cuadro A04: 15.5% of ages 6 to 14 without an answer; 95.4% of the rest attend.
+    indicator = published("school-attendance-6-14")
+    assert indicator["values"]["00001032"] == pytest.approx(95.4, abs=0.05)
+    assert details_of(indicator)["not-reported"]["00001032"] == pytest.approx(15.5, abs=0.05)
+
+
+@pytest.mark.parametrize("indicator_id", ["ipm-incidence", "ipm-index", "ipm-intensity"])
+def test_intensity_is_flagged_and_not_hidden_below_50_poor_residents(indicator_id: str) -> None:
+    indicator = published(indicator_id)
+    rule = indicator["reliability"]
+    assert (rule["detail"], rule["limit"], rule["flag_when"]) == ("poor-residents", 50, "below")
+    assert "our estimate" in rule["label"]
+    assert rule.get("applies_to") == (None if indicator_id == "ipm-intensity" else "intensity")
+    assert "small_count" not in indicator["missing"].values()
+    poor = details_of(indicator)["poor-residents"]
+    assert sum(value for value in poor.values() if value is not None) == 9244
+    intensity = published("ipm-intensity")["values"]
+    flagged = [code for code, value in intensity.items() if value is not None and poor[code] < 50]
+    assert len(flagged) == 35
+
+
+def test_ipm_texts_name_the_people_it_leaves_out() -> None:
+    ids = [item for item in index_ids() if item.startswith(("ipm-", "deprivation-"))]
+    assert len(ids) == 16
+    for indicator_id in ids:
+        indicator = published(indicator_id)
+        assert "all residents" not in " ".join([indicator["description"], *indicator["notes"]])
+        assert any(export.IPM_COVERAGE in note for note in indicator["notes"])
+
+
+def test_headline_poverty_measures_come_before_the_deprivations() -> None:
+    ids = index_ids()
+    first_deprivation = min(ids.index(item) for item in ids if item.startswith("deprivation-"))
+    assert ids.index("monetary-poverty-rate") < ids.index("ipm-incidence") < first_deprivation
 
 
 def test_published_residents_add_up_to_the_city() -> None:

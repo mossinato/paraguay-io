@@ -43,7 +43,9 @@ def counts(**values: int) -> export.Counts:
     row = dict.fromkeys(export.COUNT_COLUMNS, 0)
     row |= {"pob1": 1000, "pob4": 200, "pob5": 700, "pob6": 100}
     row |= {"hog6": 400, "hog11": 250, "hog12": 150}
-    row |= {"viv2": 380, "viv15": 300, "viv48": 190}
+    row |= {"viv2": 380, "viv48": 190}
+    # Walls, floors, roofs, and tenure: 300 of the 380 dwellings answered.
+    row |= {"viv15": 240, "viv16": 60, "viv27": 300, "viv36": 300, "viv66": 300}
     return row | values
 
 
@@ -210,7 +212,7 @@ def test_join_stops_when_the_area_digit_is_needed() -> None:
 
 def test_parts_must_fit_their_denominator() -> None:
     export.check_parts({"0000001": counts()}, export.Report())
-    for change in ({"pob4": 201}, {"hog6": 401}, {"viv16": 90}, {"viv48": 390}):
+    for change in ({"pob4": 201}, {"hog6": 401}, {"viv16": 150}, {"viv48": 390}):
         with pytest.raises(export.SourceLayerError):
             export.check_parts({"0000001": counts(**change)}, export.Report())
 
@@ -239,7 +241,8 @@ def test_rates_use_people_households_or_dwellings() -> None:
     barrios: dict[str, export.Counts | None] = {code: counts() for code in CODES}
     barrios[NU_GUASU] = counts(pob1=0)
     barrios["00001001"] = None
-    barrios["00001002"] = counts(viv2=0)
+    empty = dict.fromkeys(("viv2", "viv15", "viv16", "viv27", "viv36", "viv66"), 0)
+    barrios["00001002"] = counts(**empty)
     built = {
         item["id"]: item
         for item in export.build_indicators(barrios, {"0000": counts()}, REGION, SOURCE)
@@ -256,12 +259,17 @@ def test_rates_use_people_households_or_dwellings() -> None:
     assert "00001002" not in built["population-aged-0-14"]["missing"]
     walls = {item["id"]: item for item in built["dwellings-with-brick-walls"]["details"]}
     assert walls["not-reported"]["values"]["00001003"] == pytest.approx(100 * 8 / 38, abs=1e-3)
+    # Dwellings that did not answer are outside the rate.
+    assert walls["answered"]["values"]["00001003"] == 300
+    assert built["dwellings-with-brick-walls"]["values"]["00001003"] == 80
 
 
 def test_small_denominators_hide_the_rate_and_every_count() -> None:
     barrios: dict[str, export.Counts | None] = {code: counts() for code in CODES}
-    barrios["00001005"] = counts(viv2=49, viv15=40, viv48=30)
-    barrios["00001006"] = counts(viv2=200, viv15=100, viv48=90)
+    few = {"viv16": 0, "viv27": 40, "viv36": 40, "viv66": 40}
+    some = {"viv16": 0, "viv27": 100, "viv36": 100, "viv66": 100}
+    barrios["00001005"] = counts(viv2=49, viv15=40, viv48=30, **few)
+    barrios["00001006"] = counts(viv2=200, viv15=100, viv48=90, **some)
     built = {
         item["id"]: item
         for item in export.build_indicators(barrios, {"0000": counts()}, REGION, SOURCE)
@@ -273,6 +281,17 @@ def test_small_denominators_hide_the_rate_and_every_count() -> None:
         assert item["missing"] == dict.fromkeys(hidden, "small_count")
         for detail in item["details"]:
             assert {code for code, value in detail["values"].items() if value is None} == hidden
+
+
+def test_few_answers_hide_the_rate_even_with_enough_dwellings() -> None:
+    barrios: dict[str, export.Counts | None] = {code: counts() for code in CODES}
+    barrios["00001005"] = counts(viv15=30, viv16=10)
+    built = {
+        item["id"]: item
+        for item in export.build_indicators(barrios, {"0000": counts()}, REGION, SOURCE)
+    }
+    assert built["dwellings-with-brick-walls"]["missing"]["00001005"] == "small_count"
+    assert built["dwellings-with-tile-floors"]["missing"] == {}
 
 
 def test_an_empty_cell_hides_only_the_rates_that_need_it() -> None:
@@ -292,7 +311,8 @@ def test_an_empty_cell_hides_only_the_rates_that_need_it() -> None:
 def test_published_rate_matches_its_counts_and_the_city(indicator_id: str) -> None:
     indicator = published(indicator_id)
     share = SHARES[indicator_id]
-    base_id = export.BASES[share.base][0]
+    total_id = export.BASES[share.base][0]
+    base_id = "answered" if share.answered_only else total_id
     details = {item["id"]: item["values"] for item in indicator["details"]}
     assert indicator["missing"] == {NU_GUASU: "uninhabited"}
     assert all(values[NU_GUASU] is None for values in details.values())
@@ -302,7 +322,12 @@ def test_published_rate_matches_its_counts_and_the_city(indicator_id: str) -> No
         assert indicator["values"][code] == pytest.approx(rate, abs=1e-3)
     city = [sum(details[name][code] for code in inhabited) for name in ("count", base_id)]
     assert indicator["reference"]["value"] == pytest.approx(100 * city[0] / city[1], abs=1e-3)
-    assert city[1] == {"residents": 462241, "households": 133620, "dwellings": 129806}[base_id]
+    total = sum(details[total_id][code] for code in inhabited)
+    assert total == {"residents": 462241, "households": 133620, "dwellings": 129806}[total_id]
+    if share.answered_only:
+        for code in inhabited:
+            gap = 100 * (1 - details["answered"][code] / details[total_id][code])
+            assert details["not-reported"][code] == pytest.approx(gap, abs=1e-3)
 
 
 def test_residents_match_the_population_table() -> None:

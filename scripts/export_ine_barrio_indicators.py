@@ -190,8 +190,15 @@ class Share:
     # Categories of the same question, to show how many dwellings gave no answer.
     answers: tuple[str, ...] = ()
     unreported_label: str = "Not reported"
+    # Divide by the dwellings that answered. Only for questions where the
+    # dwellings outside ``answers`` are known to be non-answers.
+    answered_only: bool = False
     # Row of a published Asunción table, as (sheet, label).
     published: tuple[str, str] | None = None
+
+    @property
+    def denominator(self) -> tuple[str, ...]:
+        return self.answers if self.answered_only else self.base
 
 
 def age_share(
@@ -227,8 +234,8 @@ def household_share(
 
 
 NO_ANSWER_NOTE = (
-    "Homes that did not answer stay in the denominator, so a high not-reported share "
-    "lowers the rate."
+    "Homes that did not answer are left out of the rate. The popup shows their share of all "
+    "occupied private dwellings."
 )
 YES_NO_NOTE = (
     "The layer counts only homes that have it. Homes that did not answer cannot be told "
@@ -245,7 +252,7 @@ def material_share(id_: str, label: str, what: str, column: str) -> Share:
     return Share(
         f"dwellings-with-{id_}",
         label,
-        f"Occupied private dwellings {what}, as a share of all occupied private dwellings.",
+        f"Occupied private dwellings {what}, as a share of those that reported the material.",
         "housing",
         group,
         column,
@@ -253,6 +260,7 @@ def material_share(id_: str, label: str, what: str, column: str) -> Share:
         "Count",
         notes=(NO_ANSWER_NOTE,),
         answers=answers,
+        answered_only=True,
     )
 
 
@@ -281,8 +289,8 @@ def tenure_share(suffix: str, label: str, what: str, column: str) -> Share:
     return Share(
         f"dwellings-on-{suffix}",
         label,
-        f"Occupied private dwellings on a lot that is {what}, as a share of all occupied "
-        "private dwellings.",
+        f"Occupied private dwellings on a lot that is {what}, as a share of those that "
+        "reported the lot's tenure.",
         "housing",
         "Lot tenure",
         column,
@@ -290,6 +298,7 @@ def tenure_share(suffix: str, label: str, what: str, column: str) -> Share:
         "Count",
         notes=("The census asks about the lot, not the building.", NO_ANSWER_NOTE),
         answers=TENURE,
+        answered_only=True,
     )
 
 
@@ -1029,10 +1038,13 @@ def build_indicators(
     parents = {code: code[:4] for code in barrios}
     small = {
         base: small_count_areas(
-            {code: add_up(row, base) if row else None for code, row in barrios.items()},
+            {
+                code: add_up(row, base) if row and has_counts(row, base) else None
+                for code, row in barrios.items()
+            },
             parents,
         )
-        for base in BASES
+        for base in dict.fromkeys(share.denominator for share in SHARES)
     }
 
     def reason(code: str, share: Share) -> str | None:
@@ -1041,12 +1053,12 @@ def build_indicators(
             return "not_published"
         if counts["pob1"] == 0:
             return "uninhabited"
-        if add_up(counts, share.base) == 0:
-            return "not_applicable"
-        if code in small[share.base]:
-            return "small_count"
         needed = (share.column, *share.answers, *(n for c in share.companions for n in c[2]))
-        return None if has_counts(counts, needed) else "not_published"
+        if not has_counts(counts, needed):
+            return "not_published"
+        if add_up(counts, share.denominator) == 0:
+            return "not_applicable"
+        return "small_count" if code in small[share.denominator] else None
 
     def series(
         pick: Callable[[Counts], float | int], missing: Mapping[str, str]
@@ -1086,6 +1098,11 @@ def build_indicators(
             detail("count", share.count_label, unit, lambda row, s=share: row[s.column]),
             detail(base_id, base_label, unit, lambda row, s=share: add_up(row, s.base)),
         ]
+        if share.answered_only:
+            answered = detail(
+                "answered", "Answered", unit, lambda row, s=share: add_up(row, s.answers)
+            )
+            details.insert(1, answered)
         for id_, label, names in share.companions:
             details.append(detail(id_, label, unit, lambda row, n=names: add_up(row, n)))
         notes = list(share.notes)
@@ -1099,12 +1116,12 @@ def build_indicators(
                 detail("not-reported", share.unreported_label, "percent", unreported)
             )
         values = series(
-            lambda row, s=share: percent(row[s.column], add_up(row, s.base)), missing
+            lambda row, s=share: percent(row[s.column], add_up(row, s.denominator)), missing
         )
         breaks = quantile_breaks(values.values())
         reference: dict[str, Any] = {
             "label": region.label,
-            "value": percent(city[share.column], add_up(city, share.base)),
+            "value": percent(city[share.column], add_up(city, share.denominator)),
         }
         if share.published is None or not region.check_asuncion_tables:
             reference["note"] = (
@@ -1127,7 +1144,11 @@ def build_indicators(
                     **source,
                     "table": (
                         f"geoportal layer {BARRIOS.title}, {share.column.upper()} / "
-                        + " + ".join(name.upper() for name in share.base)
+                        + (
+                            f"{share.answers[0].upper()} to {share.answers[-1].upper()}"
+                            if share.answered_only
+                            else " + ".join(name.upper() for name in share.base)
+                        )
                     ),
                 },
                 license_info=LICENSE,

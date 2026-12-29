@@ -26,8 +26,8 @@
  },
  "notes": [
   "Estimate, not a count. INE models it from the 2022 census and the 2023 household survey (EPHC). Classes are the ranges INE publishes.",
-  "Compare the confidence limits before ranking neighborhoods. INE publishes some lower limits below zero; read those as zero.",
-  "Excludes the indigenous population."
+  "Compare the confidence limits before ranking neighborhoods. INE publishes some lower limits below zero, which the model allows; read those as zero.",
+  "Leaves out the indigenous population, people in collective dwellings, and people without a dwelling."
  ],
  "classification": {
   "breaks": [
