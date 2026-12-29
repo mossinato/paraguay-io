@@ -1,0 +1,285 @@
+{
+ "format_version": 1,
+ "id": "extreme-poverty-rate",
+ "label": "Extreme poverty rate",
+ "description": "Share of residents whose household income per person is below the extreme poverty line, the cost of a basic food basket.",
+ "theme": "income-poverty",
+ "group": "Monetary poverty",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "percent",
+ "unit_suffix": "%",
+ "decimals": 1,
+ "year": 2025,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Indicadores de precisión, pobreza extrema",
+  "url": "https://www.ine.gov.py/assets/documento/308/Pobreza_Indicadores%20de%20precision%20en%20%28porcentaje%20y%20absoluto%29%2C%20segun%20indicador%20de%20pobreza%20y%20dpto_EPHC%202025.xlsx",
+  "publication_url": "https://www.ine.gov.py/publication-single.php?codec=308",
+  "last_modified": "2026-08-27",
+  "sha256": "436de2ec0d8b141be88307341a3e37a427dc890de6d3ba692218bd0053cb3582"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "INE calls an estimate unreliable when its coefficient of variation is above 20%. Above that in 2025: every surveyed department except Caaguazú, Itapúa.",
+  "Fewer than 30 sample cases, so treat with caution: Asunción 2022, Asunción 2025, Ñeembucú 2024.",
+  "INE publishes the margin of error by department only for 2025. Compare the intervals before ranking departments.",
+  "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+  "Live-in domestic workers are also left out."
+ ],
+ "classification": {
+  "breaks": [
+   1.2,
+   1.7,
+   4,
+   5
+  ]
+ },
+ "reference": {
+  "label": "Paraguay",
+  "value": 2.3869,
+  "note": "The national figure has the same coverage as the survey.",
+  "interval": [
+   2.0245,
+   2.8123
+  ]
+ },
+ "values": {
+  "00": 0.1247,
+  "01": 6.7149,
+  "02": 5.8459,
+  "03": 2.2323,
+  "04": 3.1221,
+  "05": 4.2052,
+  "06": 4.9563,
+  "07": 4.2894,
+  "08": 1.1847,
+  "09": 3.9828,
+  "10": 1.0551,
+  "11": 0.9936,
+  "12": 1.4377,
+  "13": 1.6928,
+  "14": 5.1277,
+  "15": 1.6833,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "interval_label": "95% confidence interval",
+ "intervals": {
+  "00": [
+   0.0204,
+   0.7577
+  ],
+  "01": [
+   3.3914,
+   12.862
+  ],
+  "02": [
+   3.7561,
+   8.9896
+  ],
+  "03": [
+   1.2278,
+   4.0252
+  ],
+  "04": [
+   1.726,
+   5.5834
+  ],
+  "05": [
+   2.9677,
+   5.9271
+  ],
+  "06": [
+   3.1149,
+   7.7986
+  ],
+  "07": [
+   3.0892,
+   5.9273
+  ],
+  "08": [
+   0.5656,
+   2.4648
+  ],
+  "09": [
+   2.3027,
+   6.8035
+  ],
+  "10": [
+   0.6154,
+   1.8032
+  ],
+  "11": [
+   0.4837,
+   2.03
+  ],
+  "12": [
+   0.6834,
+   2.9994
+  ],
+  "13": [
+   0.8691,
+   3.2714
+  ],
+  "14": [
+   3.3613,
+   7.748
+  ],
+  "15": [
+   0.8279,
+   3.3921
+  ]
+ },
+ "details": [
+  {
+   "id": "variation",
+   "label": "Coefficient of variation",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 92.2185,
+    "01": 34.1544,
+    "02": 22.2885,
+    "03": 30.3101,
+    "04": 29.9834,
+    "05": 17.6495,
+    "06": 23.4369,
+    "07": 16.6247,
+    "08": 37.5683,
+    "09": 27.6724,
+    "10": 27.421,
+    "11": 36.5987,
+    "12": 37.7561,
+    "13": 33.8344,
+    "14": 21.3212,
+    "15": 36.0038,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "people",
+   "label": "People below the line",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 555,
+    "01": 14532,
+    "02": 21735,
+    "03": 6154,
+    "04": 5654,
+    "05": 18702,
+    "06": 7174,
+    "07": 19551,
+    "08": 1319,
+    "09": 8227,
+    "10": 8236,
+    "11": 19794,
+    "12": 1119,
+    "13": 2744,
+    "14": 9767,
+    "15": 1675,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2024",
+   "label": "In 2024",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 0.8336,
+    "01": 9.5133,
+    "02": 7.6166,
+    "03": 3.2287,
+    "04": 5.2349,
+    "05": 7.8873,
+    "06": 7.8736,
+    "07": 7.3426,
+    "08": 3.8475,
+    "09": 5.1346,
+    "10": 2.3498,
+    "11": 1.2105,
+    "12": 1.0458,
+    "13": 2.5697,
+    "14": 7.7276,
+    "15": 1.4495,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2023",
+   "label": "In 2023",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 0.6129,
+    "01": 10.6868,
+    "02": 10.3875,
+    "03": 4.5123,
+    "04": 7.9387,
+    "05": 7.3139,
+    "06": 10.8622,
+    "07": 6.4308,
+    "08": 4.6812,
+    "09": 8.655,
+    "10": 3.2216,
+    "11": 0.9496,
+    "12": 4.2781,
+    "13": 2.6871,
+    "14": 11.4784,
+    "15": 2.1008,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2022",
+   "label": "In 2022",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 0.4636,
+    "01": 11.2567,
+    "02": 11.9848,
+    "03": 5.4221,
+    "04": 9.1171,
+    "05": 9.8367,
+    "06": 12.8092,
+    "07": 7.2317,
+    "08": 4.3089,
+    "09": 10.2229,
+    "10": 6.0836,
+    "11": 1.5461,
+    "12": 3.8381,
+    "13": 2.854,
+    "14": 10.9939,
+    "15": 3.0657,
+    "16": null,
+    "17": null
+   }
+  }
+ ],
+ "reliability": {
+  "detail": "variation",
+  "limit": 20,
+  "label": "Low reliability (INE limit: 20%)"
+ }
+}

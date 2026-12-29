@@ -1,0 +1,604 @@
+{
+ "geography": "paraguay-department",
+ "areas": 18,
+ "indicators": [
+  {
+   "id": "monetary-poverty-rate",
+   "year": 2025
+  },
+  {
+   "id": "extreme-poverty-rate",
+   "year": 2025
+  },
+  {
+   "id": "poverty-gap",
+   "year": 2025
+  },
+  {
+   "id": "poverty-severity",
+   "year": 2025
+  },
+  {
+   "id": "main-job-income",
+   "year": 2025
+  },
+  {
+   "id": "main-job-income-real",
+   "year": 2025
+  },
+  {
+   "id": "per-capita-income",
+   "year": 2025
+  },
+  {
+   "id": "gini-index",
+   "year": 2025
+  },
+  {
+   "id": "gini-index-top-coded",
+   "year": 2025
+  },
+  {
+   "id": "income-ratio-p90-p10",
+   "year": 2025
+  },
+  {
+   "id": "informal-employment-rate",
+   "year": 2025
+  },
+  {
+   "id": "labor-force-participation-rate",
+   "year": 2019
+  },
+  {
+   "id": "employment-rate",
+   "year": 2019
+  },
+  {
+   "id": "unemployment-rate",
+   "year": 2019
+  },
+  {
+   "id": "underemployment-rate",
+   "year": 2019
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.ine.gov.py/assets/documento/308/Pobreza_Indicadores%20de%20precision%20en%20%28porcentaje%20y%20absoluto%29%2C%20segun%20indicador%20de%20pobreza%20y%20dpto_EPHC%202025.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-08-27",
+   "sha256": "436de2ec0d8b141be88307341a3e37a427dc890de6d3ba692218bd0053cb3582"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_Incidencia%20de%20pobreza%20extrema%2C%20pobreza%20no%20extrema%2C%20pobre%20y%20no%20pobre%20%28absoluto%20y%20relativo%29%2C%20segun%20dpto%20y%20anho%20EPHC%202022-2025.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-08-27",
+   "sha256": "624175ba79b3d89f43f4dae002b8a1fcbedaeb66d37ca7611d61ac47b45b0ca9"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_brecha%20o%20intensidad%20de%20la%20pobreza%20total_dpto_EPHC_2022-2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-08-27",
+   "sha256": "747bf50ce731dcbfbcd1ce25b113f5175f8903360be2a8e32aa5b42c059c5e44"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_severidad%20de%20la%20pobreza%20total_dpto_EPHC%202022-2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-08-27",
+   "sha256": "2cc0e48db010e973db67003db181c9c6ee56e2b6df0634608e94270d68e86f65"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/308/Pobreza%20monetaria%20_EPHC_2025%20Cuadros%201%20al%206%20y%20anexos%201%20y%202_INE.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-03-30",
+   "sha256": "129b8ad80b741d8c5947ba6defe194a18083d4f10c66f3d2ccaa4a693514a970"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/11/Pobreza_brecha%20o%20intensidad%20de%20la%20pobreza%20total_py_EPHC%202024_2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-03-31",
+   "sha256": "9997221b56ccb8bc81e0106999a360b7a1d73ccae1a483a45c618d9b28df9702"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/11/Pobreza_severidad%20de%20la%20pobreza%20total_py_EPHC_2024_2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-03-31",
+   "sha256": "fd3030042acd3581e02b0b8e19aed4021576c74e4a0157147d6fa1a0595b7ec3"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_promedio%20de%20ingreso%20segun%20sexo_dpto_EPHC%202022_2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-05-05",
+   "sha256": "24ad62bf5e7700af0a0cc763ebb951cf0effc6e26358fadc3f442128737487ba"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_dpto_EPHC_%202022_2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-05-05",
+   "sha256": "5bd86e2592d1d09f2c93e7b75981154b8c6c6164398444e6fafa90ec53743774"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_promedio%20y%20distribucion%20de%20los%20ingreso%20segun%20deciles_dpto_EPHC%202022_2025%20.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-05-05",
+   "sha256": "266a66606eff7c834f64cd53020ee8e06334b239dd95b1bddb8f02eb9477d49c"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/27/Ingresos_promedio%20y%20distribuci%C3%B3n%20del%20ingreso%20seg%C3%BAn%20deciles_py_EPHC%202022_2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-05-05",
+   "sha256": "0181fbb1fcce303d909664ab2e4d16826cab323585d3622cceaea47bb8f3213c"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_Indicadores%20de%20desigualdad%20de%20ingresos%20seg%C3%BAn%20departamento_dpto_EPHC_2022-2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-05-08",
+   "sha256": "7f3042901bd63f817575f58811110f9bf8a4e852041e47be0c41903bdcec0470"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/27/Ingresos_Indicadores%20de%20desigualdad%20de%20ingresos%20por%20%C3%A1rea%20de%20residencia_py_EPHC_2022-2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-05-08",
+   "sha256": "d4da08ddd2ca1f8b9c346d3fce7185b9dc5478162b13fd3565b6a53578fba2a2"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/318/11_Empleo_ocupaci%C3%B3n%20informal%20seg%C3%BAn%20departamento_dpto_EPHC%202022-2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-05-28",
+   "sha256": "81feb99d5dcef8395afac161f00e3b722bc688d48eea36e1f08f9350089e05c1"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/318/Informalidad%202022-2025.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-05-29",
+   "sha256": "6be3af6e60d5c47f6dd2acdab41d8345c61f92a4bb3fab044e52cdbf80dd3ac6"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/44d4_PRINCIPALES%20RESULTADOS%20DEPARTAMENTAL%20EPHC%202017-2019_1%20AL%2019.xls",
+   "retrieved": "2026-12-29",
+   "last_modified": "2020-10-01",
+   "sha256": "4431b3ad80c02d5ca56ad1a46f48d98eb3bdb818259139c5740ae6ed4f93e7a3"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/344/1.Tasas.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-10-29",
+   "sha256": "83ff093d65a3a3461165d7a4364721b9629359b0da12579844a78c75fe18f78a"
+  }
+ ],
+ "outside_sample": [
+  {
+   "code": "16",
+   "name": "Boquerón"
+  },
+  {
+   "code": "17",
+   "name": "Alto Paraguay"
+  }
+ ],
+ "joins": [
+  {
+   "table": "Poverty incidence",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Precision, Pobreza total 2025 (%)",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Precision, Pobreza extrema 2025 (%)",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Evolución de la brecha o intensidad de la pobreza total",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Evolución de la severidad de la pobreza total",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Main-job income by sex",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Main-job income at constant prices",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Per-capita income by decile",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Income inequality",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Informal employment, Cuadro 11",
+   "rows": 16,
+   "matched": 16
+  },
+  {
+   "table": "Labor market 2017-2019, Cuadro 1",
+   "rows": 16,
+   "matched": 16
+  }
+ ],
+ "checks": [
+  {
+   "check": "Poor residents 2022, sum of departments and country",
+   "computed": 1478445,
+   "published": 1478445,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (total) 2022, population-weighted mean and country",
+   "computed": 24.5118,
+   "published": 24.5118,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (extreme) 2022, population-weighted mean and country",
+   "computed": 5.4335,
+   "published": 5.4335,
+   "ok": true
+  },
+  {
+   "check": "Poor residents 2023, sum of departments and country",
+   "computed": 1313128,
+   "published": 1313128,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (total) 2023, population-weighted mean and country",
+   "computed": 21.6366,
+   "published": 21.6366,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (extreme) 2023, population-weighted mean and country",
+   "computed": 4.3594,
+   "published": 4.3594,
+   "ok": true
+  },
+  {
+   "check": "Poor residents 2024, sum of departments and country",
+   "computed": 1198290,
+   "published": 1198290,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (total) 2024, population-weighted mean and country",
+   "computed": 19.6043,
+   "published": 19.6043,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (extreme) 2024, population-weighted mean and country",
+   "computed": 3.7317,
+   "published": 3.7317,
+   "ok": true
+  },
+  {
+   "check": "Poor residents 2025, sum of departments and country",
+   "computed": 985126,
+   "published": 985126,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (total) 2025, population-weighted mean and country",
+   "computed": 16.0024,
+   "published": 16.0024,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (extreme) 2025, population-weighted mean and country",
+   "computed": 2.3869,
+   "published": 2.3869,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (total) 2025, incidence and precision tables",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Poverty rate (extreme) 2025, incidence and precision tables",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Poverty gap 2024, mean weighted by poor residents and country",
+   "computed": 30.6987,
+   "published": 30.6987,
+   "ok": true
+  },
+  {
+   "check": "Poverty severity 2024, population-weighted mean and country",
+   "computed": 2.7186,
+   "published": 2.7186,
+   "ok": true
+  },
+  {
+   "check": "Poverty gap 2025, mean weighted by poor residents and country",
+   "computed": 26.7871,
+   "published": 26.7871,
+   "ok": true
+  },
+  {
+   "check": "Poverty severity 2025, population-weighted mean and country",
+   "computed": 1.7559,
+   "published": 1.7559,
+   "ok": true
+  },
+  {
+   "check": "Per-capita income 2022, population-weighted mean and country, PYG",
+   "computed": 1777713.6618,
+   "published": 1777647.5667,
+   "ok": true
+  },
+  {
+   "check": "Inequality (gini) 2022, country row in two tables",
+   "computed": 0.4449,
+   "published": 0.4449,
+   "ok": true
+  },
+  {
+   "check": "Inequality (gini_top_coded) 2022, country row in two tables",
+   "computed": 0.4226,
+   "published": 0.4226,
+   "ok": true
+  },
+  {
+   "check": "Inequality (log_deviation) 2022, country row in two tables",
+   "computed": 0.341,
+   "published": 0.341,
+   "ok": true
+  },
+  {
+   "check": "Inequality (p90_p10) 2022, country row in two tables",
+   "computed": 7.5539,
+   "published": 7.5539,
+   "ok": true
+  },
+  {
+   "check": "Employed outside agriculture 2022, sum of departments and country",
+   "computed": 2483759,
+   "published": 2483759,
+   "ok": true
+  },
+  {
+   "check": "Informally employed 2022, sum of departments and country",
+   "computed": 1553139,
+   "published": 1553139,
+   "ok": true
+  },
+  {
+   "check": "Informal employment rate 2022, department table and precision table",
+   "computed": 62.5318,
+   "published": 62.5318,
+   "ok": true
+  },
+  {
+   "check": "Main-job income 2022, country value inside the department range",
+   "computed": [
+    1873.4246,
+    4047.3325
+   ],
+   "published": 2693.955,
+   "ok": true
+  },
+  {
+   "check": "Per-capita income 2023, population-weighted mean and country, PYG",
+   "computed": 1945462.1736,
+   "published": 1945422.7627,
+   "ok": true
+  },
+  {
+   "check": "Inequality (gini) 2023, country row in two tables",
+   "computed": 0.438,
+   "published": 0.438,
+   "ok": true
+  },
+  {
+   "check": "Inequality (gini_top_coded) 2023, country row in two tables",
+   "computed": 0.4167,
+   "published": 0.4167,
+   "ok": true
+  },
+  {
+   "check": "Inequality (log_deviation) 2023, country row in two tables",
+   "computed": 0.3312,
+   "published": 0.3312,
+   "ok": true
+  },
+  {
+   "check": "Inequality (p90_p10) 2023, country row in two tables",
+   "computed": 6.9337,
+   "published": 6.9337,
+   "ok": true
+  },
+  {
+   "check": "Employed outside agriculture 2023, sum of departments and country",
+   "computed": 2580840,
+   "published": 2580840,
+   "ok": true
+  },
+  {
+   "check": "Informally employed 2023, sum of departments and country",
+   "computed": 1576251,
+   "published": 1576251,
+   "ok": true
+  },
+  {
+   "check": "Informal employment rate 2023, department table and precision table",
+   "computed": 61.0751,
+   "published": 61.0751,
+   "ok": true
+  },
+  {
+   "check": "Main-job income 2023, country value inside the department range",
+   "computed": [
+    1982.3003,
+    4171.9283
+   ],
+   "published": 2882.1348,
+   "ok": true
+  },
+  {
+   "check": "Per-capita income 2024, population-weighted mean and country, PYG",
+   "computed": 2133043.3181,
+   "published": 2133048.0465,
+   "ok": true
+  },
+  {
+   "check": "Inequality (gini) 2024, country row in two tables",
+   "computed": 0.4387,
+   "published": 0.4387,
+   "ok": true
+  },
+  {
+   "check": "Inequality (gini_top_coded) 2024, country row in two tables",
+   "computed": 0.4153,
+   "published": 0.4153,
+   "ok": true
+  },
+  {
+   "check": "Inequality (log_deviation) 2024, country row in two tables",
+   "computed": 0.3341,
+   "published": 0.3341,
+   "ok": true
+  },
+  {
+   "check": "Inequality (p90_p10) 2024, country row in two tables",
+   "computed": 6.8311,
+   "published": 6.8311,
+   "ok": true
+  },
+  {
+   "check": "Employed outside agriculture 2024, sum of departments and country",
+   "computed": 2663256,
+   "published": 2663256,
+   "ok": true
+  },
+  {
+   "check": "Informally employed 2024, sum of departments and country",
+   "computed": 1634317,
+   "published": 1634317,
+   "ok": true
+  },
+  {
+   "check": "Informal employment rate 2024, department table and precision table",
+   "computed": 61.3654,
+   "published": 61.3654,
+   "ok": true
+  },
+  {
+   "check": "Main-job income 2024, country value inside the department range",
+   "computed": [
+    2249.8738,
+    4294.8947
+   ],
+   "published": 3120.0151,
+   "ok": true
+  },
+  {
+   "check": "Per-capita income 2025, population-weighted mean and country, PYG",
+   "computed": 2338036.9128,
+   "published": 2338036.9128,
+   "ok": true
+  },
+  {
+   "check": "Inequality (gini) 2025, country row in two tables",
+   "computed": 0.4312,
+   "published": 0.4312,
+   "ok": true
+  },
+  {
+   "check": "Inequality (gini_top_coded) 2025, country row in two tables",
+   "computed": 0.3966,
+   "published": 0.3966,
+   "ok": true
+  },
+  {
+   "check": "Inequality (log_deviation) 2025, country row in two tables",
+   "computed": 0.3303,
+   "published": 0.3303,
+   "ok": true
+  },
+  {
+   "check": "Inequality (p90_p10) 2025, country row in two tables",
+   "computed": 5.9173,
+   "published": 5.9173,
+   "ok": true
+  },
+  {
+   "check": "Employed outside agriculture 2025, sum of departments and country",
+   "computed": 2765982,
+   "published": 2765982,
+   "ok": true
+  },
+  {
+   "check": "Informally employed 2025, sum of departments and country",
+   "computed": 1663276,
+   "published": 1663276,
+   "ok": true
+  },
+  {
+   "check": "Informal employment rate 2025, department table and precision table",
+   "computed": 60.1333,
+   "published": 60.1333,
+   "ok": true
+  },
+  {
+   "check": "Main-job income 2025, country value inside the department range",
+   "computed": [
+    2397.4276,
+    4494.3202
+   ],
+   "published": 3217.3564,
+   "ok": true
+  },
+  {
+   "check": "Main-job income, median ratio of constant 2025 to current prices by year",
+   "computed": [
+    1.1261,
+    1.081,
+    1.0361,
+    0.9965
+   ],
+   "published": null,
+   "ok": true
+  },
+  {
+   "check": "Labor market 2019 (participation_rate), sum of departments and mean of the national quarterly rates",
+   "computed": 72.4095,
+   "published": 72.0676,
+   "ok": true
+  },
+  {
+   "check": "Labor market 2019 (employment_rate), sum of departments and mean of the national quarterly rates",
+   "computed": 67.7716,
+   "published": 67.4182,
+   "ok": true
+  },
+  {
+   "check": "Labor market 2019 (unemployment_rate), sum of departments and mean of the national quarterly rates",
+   "computed": 6.4051,
+   "published": 6.4547,
+   "ok": true
+  }
+ ]
+}

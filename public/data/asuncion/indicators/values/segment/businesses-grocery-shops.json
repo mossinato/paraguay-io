@@ -1532,7 +1532,6 @@
   "pyio-068-fc015b12": 0
  },
  "missing": {},
- "notice": "Drinks shops recorded only as \"BODEGA\" (406 in the city) are not counted.",
  "details": [
   {
    "id": "total",
@@ -3023,5 +3022,6 @@
     "pyio-068-fc015b12": 0
    }
   }
- ]
+ ],
+ "warning": "Drinks shops recorded only as \"BODEGA\" (406 in the city) are not counted."
 }

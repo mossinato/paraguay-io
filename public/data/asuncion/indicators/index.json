@@ -71,6 +71,7 @@
   "not_published": "Not published by the source",
   "suppressed": "Withheld by the source for confidentiality",
   "not_investigated": "Question not asked in this area",
+  "outside_sample": "Not covered by the survey sample",
   "not_applicable": "Not defined for this area",
   "unmatched": "Source row could not be matched to this area"
  },
@@ -1486,7 +1487,7 @@
     ]
    },
    "reference": null,
-   "notice": "Levels are relative to Asunción. They are not income and cannot be compared with other departments.",
+   "warning": "Levels are relative to Asunción. They are not income and cannot be compared with other departments.",
    "path": "values/segment/socioeconomic-level.json"
   },
   {
@@ -1531,7 +1532,7 @@
     ]
    },
    "reference": null,
-   "notice": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
+   "warning": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
    "path": "values/segment/occupied-dwelling-density.json"
   },
   {
@@ -1587,7 +1588,7 @@
     "value": 135899,
     "note": "The city total includes 1 outside every segment."
    },
-   "notice": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
+   "warning": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
    "path": "values/segment/occupied-dwellings.json"
   },
   {
@@ -2114,7 +2115,7 @@
     "label": "Asunción",
     "value": 2520
    },
-   "notice": "Drinks shops recorded only as \"BODEGA\" (406 in the city) are not counted.",
+   "warning": "Drinks shops recorded only as \"BODEGA\" (406 in the city) are not counted.",
    "path": "values/segment/businesses-grocery-shops.json"
   },
   {
@@ -2276,7 +2277,7 @@
     "value": 828,
     "note": "The city total includes 1 outside every segment."
    },
-   "notice": "Not a list of public health facilities. Businesses recorded only as \"CONSULTORIO\" or \"LABORATORIO\" are not counted.",
+   "warning": "Not a list of public health facilities. Businesses recorded only as \"CONSULTORIO\" or \"LABORATORIO\" are not counted.",
    "path": "values/segment/businesses-health-care.json"
   },
   {
@@ -2385,7 +2386,7 @@
     "value": 878,
     "note": "The city total includes 2 outside every segment."
    },
-   "notice": "Snack bars, takeaway food, cafés, and bars have their own groups.",
+   "warning": "Snack bars, takeaway food, cafés, and bars have their own groups.",
    "path": "values/segment/businesses-restaurants.json"
   },
   {
@@ -2490,7 +2491,7 @@
     "label": "Asunción",
     "value": 127
    },
-   "notice": "Minimarkets and self-service shops are counted under grocery shops.",
+   "warning": "Minimarkets and self-service shops are counted under grocery shops.",
    "path": "values/segment/businesses-supermarkets.json"
   },
   {
@@ -2544,7 +2545,7 @@
     "label": "Asunción",
     "value": 1184
    },
-   "notice": "386 businesses in the city are recorded only as \"TALLER\" (workshop) and are not counted, so this is a low count.",
+   "warning": "386 businesses in the city are recorded only as \"TALLER\" (workshop) and are not counted, so this is a low count.",
    "path": "values/segment/businesses-vehicle-repair.json"
   }
  ]

@@ -685,7 +685,7 @@ def build_indicators(
         values=series(lambda code: LEVELS[segments.levels[code]][0]),
         breaks=[2, 3, 4],
         class_labels=[label for _, label, _ in LEVELS.values()],
-        notice=(
+        warning=(
             "Levels are relative to Asunción. They are not income and cannot be compared "
             "with other departments."
         ),
@@ -708,7 +708,7 @@ def build_indicators(
     )
 
     gap = gap_percent(dwelling_points, CITY_OCCUPIED_DWELLINGS)
-    dwelling_notice = (
+    dwelling_warning = (
         f"The INE map has {dwelling_points:,} occupied dwellings in Asunción. The 2022 "
         f"census counted {CITY_OCCUPIED_DWELLINGS:,}, so the map shows {gap}% more."
     )
@@ -758,7 +758,7 @@ def build_indicators(
         values=series(dwellings.__getitem__),
         breaks=dwelling_breaks,
         class_labels=count_labels(dwelling_breaks),
-        notice=dwelling_notice,
+        warning=dwelling_warning,
         notes=[
             (
                 "INE drew segments to hold a similar number of dwellings. Use the density "
@@ -789,7 +789,7 @@ def build_indicators(
         basis="point_count",
         values=density,
         breaks=quantile_breaks(density.values(), decimals=0),
-        notice=dwelling_notice,
+        warning=dwelling_warning,
         notes=[
             "Some segments are a single building, so their density is very high.",
             *dwelling_notes,
@@ -880,7 +880,7 @@ def build_indicators(
             label=group["label"],
             description=group["description"],
             group="Selected activities",
-            notice=group["note"],
+            warning=group["note"],
             notes=[mapping_note, zero_note, use_note, id_note],
             details=[total_detail()],
         )

@@ -1,0 +1,825 @@
+{
+ "format_version": 1,
+ "region_id": "paraguay",
+ "themes": [
+  {
+   "id": "population",
+   "label": "Population and age",
+   "palette": "blue"
+  },
+  {
+   "id": "households",
+   "label": "Households and children",
+   "palette": "teal"
+  },
+  {
+   "id": "socioeconomic-level",
+   "label": "Socioeconomic level",
+   "palette": "teal"
+  },
+  {
+   "id": "income-poverty",
+   "label": "Income and poverty",
+   "palette": "purple"
+  },
+  {
+   "id": "education",
+   "label": "Education",
+   "palette": "green"
+  },
+  {
+   "id": "disability",
+   "label": "Disability",
+   "palette": "orange"
+  },
+  {
+   "id": "housing",
+   "label": "Housing and services",
+   "palette": "brown"
+  },
+  {
+   "id": "employment",
+   "label": "Employment",
+   "palette": "teal"
+  },
+  {
+   "id": "migration",
+   "label": "Migration",
+   "palette": "blue"
+  },
+  {
+   "id": "language-ethnicity",
+   "label": "Language and ethnicity",
+   "palette": "green"
+  },
+  {
+   "id": "economy",
+   "label": "Businesses and economy",
+   "palette": "brown"
+  }
+ ],
+ "bases": {
+  "census": "Census count, or a rate or median computed from census counts",
+  "model_estimate": "Statistical model estimate, such as small-area estimation",
+  "survey_estimate": "Direct estimate from a sample survey",
+  "projection": "Population projection",
+  "classification": "Ordered classes assigned by the source from several measures",
+  "point_count": "Count of the approximate locations the source publishes"
+ },
+ "missing_reasons": {
+  "uninhabited": "No resident population",
+  "not_published": "Not published by the source",
+  "suppressed": "Withheld by the source for confidentiality",
+  "not_investigated": "Question not asked in this area",
+  "outside_sample": "Not covered by the survey sample",
+  "not_applicable": "Not defined for this area",
+  "unmatched": "Source row could not be matched to this area"
+ },
+ "geographies": [
+  {
+   "id": "paraguay-department",
+   "region_id": "paraguay",
+   "level": "department",
+   "label": "Departments of Paraguay",
+   "boundary_url": "/data/paraguay/population_departments.geojson",
+   "code_properties": [
+    "department_code"
+   ],
+   "name_property": "department_name",
+   "parent_name_property": null,
+   "area_count": 18,
+   "area_names": null,
+   "bounds": [
+    -62.645,
+    -27.592,
+    -54.258,
+    -19.287
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "format_version": 1,
+   "id": "main-job-income",
+   "label": "Average monthly income, main job (current prices)",
+   "description": "Average monthly income from the main job, in guaraníes at current prices, among employed residents aged 15 and over with income above zero.",
+   "theme": "income-poverty",
+   "group": "Income",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "guaranies",
+   "unit_suffix": " PYG",
+   "decimals": 0,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Promedio de ingreso mensual en la ocupación principal, por sexo",
+    "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_promedio%20de%20ingreso%20segun%20sexo_dpto_EPHC%202022_2025.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+    "last_modified": "2026-05-05",
+    "sha256": "24ad62bf5e7700af0a0cc763ebb951cf0effc6e26358fadc3f442128737487ba"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Nominal amounts. INE's table does not state the price basis. Only its 2025 figures nearly match INE's constant-price table (up to about 0.6% apart), as current prices would. For changes over time, use the indicator at 2025 prices.",
+    "INE replaces outlying incomes with the median.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     2500000,
+     2700000,
+     3100000,
+     3400000
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 3217356,
+    "note": "The national figure has the same coverage as the survey."
+   },
+   "path": "values/department/main-job-income.json"
+  },
+  {
+   "format_version": 1,
+   "id": "main-job-income-real",
+   "label": "Average monthly income, main job (2025 prices)",
+   "description": "Average usual monthly income from the main job, in guaraníes at constant 2025 prices, among employed residents aged 10 and over.",
+   "theme": "income-poverty",
+   "group": "Income",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "guaranies",
+   "unit_suffix": " PYG",
+   "decimals": 0,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Principales indicadores de ingresos, ocupación principal",
+    "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_dpto_EPHC_%202022_2025.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+    "last_modified": "2026-05-05",
+    "sha256": "5bd86e2592d1d09f2c93e7b75981154b8c6c6164398444e6fafa90ec53743774"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Real amounts: inflation is removed, so the years can be compared.",
+    "INE replaces outlying incomes with the median. It prints no national figure here.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     2500000,
+     2600000,
+     3000000,
+     3400000
+    ]
+   },
+   "reference": null,
+   "path": "values/department/main-job-income-real.json"
+  },
+  {
+   "format_version": 1,
+   "id": "per-capita-income",
+   "label": "Average monthly income per person",
+   "description": "Average monthly household income per resident, in guaraníes of 2025, from work and all other sources. Residents without income are left out.",
+   "theme": "income-poverty",
+   "group": "Income",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "guaranies",
+   "unit_suffix": " PYG",
+   "decimals": 0,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Promedio del ingreso mensual per cápita, por deciles",
+    "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_promedio%20y%20distribucion%20de%20los%20ingreso%20segun%20deciles_dpto_EPHC%202022_2025%20.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+    "last_modified": "2026-05-05",
+    "sha256": "266a66606eff7c834f64cd53020ee8e06334b239dd95b1bddb8f02eb9477d49c"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "INE's table does not state whether earlier years are nominal or real, so only 2025 is shown.",
+    "A few very high incomes can move this figure. In Caaguazú and Canindeyú the 2025 Gini index is far above the version that limits extreme incomes.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     1800000,
+     1900000,
+     2200000,
+     2400000
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 2338037,
+    "note": "The national figure has the same coverage as the survey."
+   },
+   "path": "values/department/per-capita-income.json"
+  },
+  {
+   "format_version": 1,
+   "id": "gini-index",
+   "label": "Gini index of income inequality",
+   "description": "Income inequality from 0, where everyone has the same income, to 1, where one person has it all.",
+   "theme": "income-poverty",
+   "group": "Inequality",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 3,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Indicadores de desigualdad de ingresos según departamento",
+    "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_Indicadores%20de%20desigualdad%20de%20ingresos%20seg%C3%BAn%20departamento_dpto_EPHC_2022-2025.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+    "last_modified": "2026-05-08",
+    "sha256": "7f3042901bd63f817575f58811110f9bf8a4e852041e47be0c41903bdcec0470"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "A few very high incomes can move this figure. In Caaguazú and Canindeyú the 2025 Gini index is far above the version that limits extreme incomes.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     0.4,
+     0.415,
+     0.427,
+     0.441
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 0.4312,
+    "note": "The national figure has the same coverage as the survey."
+   },
+   "path": "values/department/gini-index.json"
+  },
+  {
+   "format_version": 1,
+   "id": "gini-index-top-coded",
+   "label": "Gini index, extreme incomes limited",
+   "description": "Gini index after INE limits the highest incomes (top-coding), from 0, equal incomes, to 1, one person has it all.",
+   "theme": "income-poverty",
+   "group": "Inequality",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 3,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Indicadores de desigualdad de ingresos según departamento",
+    "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_Indicadores%20de%20desigualdad%20de%20ingresos%20seg%C3%BAn%20departamento_dpto_EPHC_2022-2025.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+    "last_modified": "2026-05-08",
+    "sha256": "7f3042901bd63f817575f58811110f9bf8a4e852041e47be0c41903bdcec0470"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Steadier than the plain Gini index when a few very high incomes enter the sample.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     0.371,
+     0.393,
+     0.407,
+     0.425
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 0.3966,
+    "note": "The national figure has the same coverage as the survey."
+   },
+   "path": "values/department/gini-index-top-coded.json"
+  },
+  {
+   "format_version": 1,
+   "id": "income-ratio-p90-p10",
+   "label": "Income ratio, top to bottom (P90/P10)",
+   "description": "Income at the 90th percentile divided by income at the 10th percentile. At 5, the higher income is five times the lower one.",
+   "theme": "income-poverty",
+   "group": "Inequality",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 1,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Indicadores de desigualdad de ingresos según departamento",
+    "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_Indicadores%20de%20desigualdad%20de%20ingresos%20seg%C3%BAn%20departamento_dpto_EPHC_2022-2025.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+    "last_modified": "2026-05-08",
+    "sha256": "7f3042901bd63f817575f58811110f9bf8a4e852041e47be0c41903bdcec0470"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     5.1,
+     5.9,
+     6.2,
+     7.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 5.9173,
+    "note": "The national figure has the same coverage as the survey."
+   },
+   "path": "values/department/income-ratio-p90-p10.json"
+  },
+  {
+   "format_version": 1,
+   "id": "extreme-poverty-rate",
+   "label": "Extreme poverty rate",
+   "description": "Share of residents whose household income per person is below the extreme poverty line, the cost of a basic food basket.",
+   "theme": "income-poverty",
+   "group": "Monetary poverty",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Indicadores de precisión, pobreza extrema",
+    "url": "https://www.ine.gov.py/assets/documento/308/Pobreza_Indicadores%20de%20precision%20en%20%28porcentaje%20y%20absoluto%29%2C%20segun%20indicador%20de%20pobreza%20y%20dpto_EPHC%202025.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=308",
+    "last_modified": "2026-08-27",
+    "sha256": "436de2ec0d8b141be88307341a3e37a427dc890de6d3ba692218bd0053cb3582"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "INE calls an estimate unreliable when its coefficient of variation is above 20%. Above that in 2025: every surveyed department except Caaguazú, Itapúa.",
+    "Fewer than 30 sample cases, so treat with caution: Asunción 2022, Asunción 2025, Ñeembucú 2024.",
+    "INE publishes the margin of error by department only for 2025. Compare the intervals before ranking departments.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     1.2,
+     1.7,
+     4,
+     5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 2.3869,
+    "note": "The national figure has the same coverage as the survey.",
+    "interval": [
+     2.0245,
+     2.8123
+    ]
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "path": "values/department/extreme-poverty-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "monetary-poverty-rate",
+   "label": "Monetary poverty rate",
+   "description": "Share of residents whose household income per person is below the total poverty line, the cost of a basic basket of food and other goods.",
+   "theme": "income-poverty",
+   "group": "Monetary poverty",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Indicadores de precisión, pobreza total",
+    "url": "https://www.ine.gov.py/assets/documento/308/Pobreza_Indicadores%20de%20precision%20en%20%28porcentaje%20y%20absoluto%29%2C%20segun%20indicador%20de%20pobreza%20y%20dpto_EPHC%202025.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=308",
+    "last_modified": "2026-08-27",
+    "sha256": "436de2ec0d8b141be88307341a3e37a427dc890de6d3ba692218bd0053cb3582"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "INE calls an estimate unreliable when its coefficient of variation is above 20%. Above that in 2025: Ñeembucú.",
+    "INE publishes the margin of error by department only for 2025. Compare the intervals before ranking departments.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     14.1,
+     16.8,
+     22.3,
+     24.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 16.0024,
+    "note": "The national figure has the same coverage as the survey.",
+    "interval": [
+     15.0095,
+     17.0479
+    ]
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "path": "values/department/monetary-poverty-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "poverty-gap",
+   "label": "Poverty gap among poor residents",
+   "description": "Average share of the total poverty line that poor households cannot cover with their income.",
+   "theme": "income-poverty",
+   "group": "Monetary poverty",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Brecha o intensidad de la pobreza total",
+    "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_brecha%20o%20intensidad%20de%20la%20pobreza%20total_dpto_EPHC_2022-2025.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/4/pobreza",
+    "last_modified": "2026-08-27",
+    "sha256": "747bf50ce731dcbfbcd1ce25b113f5175f8903360be2a8e32aa5b42c059c5e44"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Describes only poor residents. A department can have few poor and a wide gap.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     25.6,
+     26.1,
+     27.9,
+     31.2
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 26.7871,
+    "note": "The national figure has the same coverage as the survey."
+   },
+   "path": "values/department/poverty-gap.json"
+  },
+  {
+   "format_version": 1,
+   "id": "poverty-severity",
+   "label": "Poverty severity",
+   "description": "Poverty measure that counts all residents and gives more weight to those furthest below the total poverty line.",
+   "theme": "income-poverty",
+   "group": "Monetary poverty",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 2,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Severidad de la pobreza total",
+    "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_severidad%20de%20la%20pobreza%20total_dpto_EPHC%202022-2025.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/4/pobreza",
+    "last_modified": "2026-08-27",
+    "sha256": "2cc0e48db010e973db67003db181c9c6ee56e2b6df0634608e94270d68e86f65"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "This is an index, not a share of people. Higher means deeper, more unequal poverty.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     1.3,
+     1.7,
+     2.8,
+     3.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 1.7559,
+    "note": "The national figure has the same coverage as the survey."
+   },
+   "path": "values/department/poverty-severity.json"
+  },
+  {
+   "format_version": 1,
+   "id": "informal-employment-rate",
+   "label": "Informal employment rate, outside agriculture",
+   "description": "Employed residents aged 15 and over whose main job is informal, as a share of all employed residents outside agriculture.",
+   "theme": "employment",
+   "group": "Informality",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Cuadro 11",
+    "url": "https://www.ine.gov.py/assets/documento/318/11_Empleo_ocupaci%C3%B3n%20informal%20seg%C3%BAn%20departamento_dpto_EPHC%202022-2025.xls",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=318",
+    "last_modified": "2026-05-28",
+    "sha256": "81feb99d5dcef8395afac161f00e3b722bc688d48eea36e1f08f9350089e05c1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Farm work is not counted. Jobs located outside Paraguay are not counted either.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     62.4,
+     67,
+     68.1,
+     69.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 60.1333,
+    "note": "The national figure has the same coverage as the survey.",
+    "interval": [
+     59.1094,
+     61.1571
+    ]
+   },
+   "path": "values/department/informal-employment-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "employment-rate",
+   "label": "Employment rate",
+   "description": "Residents aged 15 and over who work, as a share of all residents in that age group.",
+   "theme": "employment",
+   "group": "Labor market, 2019",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2019,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/44d4_PRINCIPALES%20RESULTADOS%20DEPARTAMENTAL%20EPHC%202017-2019_1%20AL%2019.xls",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=141",
+    "last_modified": "2020-10-01",
+    "sha256": "4431b3ad80c02d5ca56ad1a46f48d98eb3bdb818259139c5740ae6ed4f93e7a3"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "2019 is the latest year INE publishes by department.",
+    "INE leaves people whose labor status was not reported out of the rate.",
+    "Annual average. INE prints no national figure in this table.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     66.1,
+     67.6,
+     68,
+     70.1
+    ]
+   },
+   "reference": null,
+   "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights.",
+   "path": "values/department/employment-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "labor-force-participation-rate",
+   "label": "Labor force participation rate",
+   "description": "Residents aged 15 and over who work or look for work, as a share of all residents in that age group.",
+   "theme": "employment",
+   "group": "Labor market, 2019",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2019,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/44d4_PRINCIPALES%20RESULTADOS%20DEPARTAMENTAL%20EPHC%202017-2019_1%20AL%2019.xls",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=141",
+    "last_modified": "2020-10-01",
+    "sha256": "4431b3ad80c02d5ca56ad1a46f48d98eb3bdb818259139c5740ae6ed4f93e7a3"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "2019 is the latest year INE publishes by department.",
+    "INE leaves people whose labor status was not reported out of the rate.",
+    "Annual average. INE prints no national figure in this table.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     70.5,
+     71.8,
+     72.5,
+     74
+    ]
+   },
+   "reference": null,
+   "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights.",
+   "path": "values/department/labor-force-participation-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "underemployment-rate",
+   "label": "Underemployment rate, too few hours",
+   "description": "Employed residents aged 15 and over who work few hours and want to work more, as a share of the labor force.",
+   "theme": "employment",
+   "group": "Labor market, 2019",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2019,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/44d4_PRINCIPALES%20RESULTADOS%20DEPARTAMENTAL%20EPHC%202017-2019_1%20AL%2019.xls",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=141",
+    "last_modified": "2020-10-01",
+    "sha256": "4431b3ad80c02d5ca56ad1a46f48d98eb3bdb818259139c5740ae6ed4f93e7a3"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "2019 is the latest year INE publishes by department.",
+    "INE changed how it counts hours in 2019, so earlier years are not shown.",
+    "Annual average. INE prints no national figure in this table.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     6.1,
+     8,
+     8.8,
+     10.8
+    ]
+   },
+   "reference": null,
+   "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights.",
+   "path": "values/department/underemployment-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "unemployment-rate",
+   "label": "Unemployment rate",
+   "description": "Residents aged 15 and over who look for work and have none, as a share of the labor force.",
+   "theme": "employment",
+   "group": "Labor market, 2019",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2019,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/44d4_PRINCIPALES%20RESULTADOS%20DEPARTAMENTAL%20EPHC%202017-2019_1%20AL%2019.xls",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=141",
+    "last_modified": "2020-10-01",
+    "sha256": "4431b3ad80c02d5ca56ad1a46f48d98eb3bdb818259139c5740ae6ed4f93e7a3"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "2019 is the latest year INE publishes by department.",
+    "Annual average. INE prints no national figure in this table.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     4.9,
+     5.5,
+     6.4,
+     6.9
+    ]
+   },
+   "reference": null,
+   "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights.",
+   "path": "values/department/unemployment-rate.json"
+  }
+ ]
+}

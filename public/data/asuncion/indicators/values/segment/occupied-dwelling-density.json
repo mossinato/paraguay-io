@@ -1523,7 +1523,6 @@
   "pyio-068-fc015b12": 99.49
  },
  "missing": {},
- "notice": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
  "details": [
   {
    "id": "dwellings",
@@ -7481,5 +7480,6 @@
     "pyio-068-fc015b12": 4594
    }
   }
- ]
+ ],
+ "warning": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more."
 }

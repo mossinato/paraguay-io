@@ -1533,7 +1533,6 @@
   "pyio-068-fc015b12": 0
  },
  "missing": {},
- "notice": "Not a list of public health facilities. Businesses recorded only as \"CONSULTORIO\" or \"LABORATORIO\" are not counted.",
  "details": [
   {
    "id": "total",
@@ -3024,5 +3023,6 @@
     "pyio-068-fc015b12": 0
    }
   }
- ]
+ ],
+ "warning": "Not a list of public health facilities. Businesses recorded only as \"CONSULTORIO\" or \"LABORATORIO\" are not counted."
 }

@@ -13,6 +13,30 @@ MANIFEST_PATH = DATA_DIR / "manifest.json"
 REQUIRED_TOP_LEVEL_KEYS = frozenset({"region_id", "crs", "layers", "updated_at"})
 REQUIRED_LAYER_KEYS = frozenset({"id", "label", "path", "kind", "meta_path"})
 
+EXPECTED_LAYERS = (
+    {
+        "id": "population-departments",
+        "label": "Population by department",
+        "path": "population_departments.geojson",
+        "kind": "fill",
+        "meta_path": "population.meta.json",
+    },
+    {
+        "id": "population-districts",
+        "label": "Population by district",
+        "path": "population_districts.geojson",
+        "kind": "fill",
+        "meta_path": "population.meta.json",
+    },
+    {
+        "id": "indicators",
+        "label": "INE indicators",
+        "path": "indicators/index.json",
+        "kind": "indicators",
+        "meta_path": "indicators/index.json",
+    },
+)
+
 
 def _parse_iso8601(value: str) -> datetime:
     normalized = value.replace("Z", "+00:00")
@@ -47,6 +71,11 @@ def test_paraguay_manifest_schema_and_paths() -> None:
         meta_path = DATA_DIR / layer["meta_path"]
         assert meta_path.is_file(), f"Meta file not found: {meta_path}"
 
-    expected_ids = {"population-departments", "population-districts"}
-    layer_ids = {layer["id"] for layer in layers}
-    assert expected_ids <= layer_ids
+
+def test_paraguay_manifest_entries_are_unchanged() -> None:
+    """Other exports may add layers, but must keep these entries as they are."""
+    layers = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["layers"]
+    by_id = {layer["id"]: layer for layer in layers}
+    assert len(by_id) == len(layers), "Layer ids must be unique."
+    for expected in EXPECTED_LAYERS:
+        assert by_id.get(expected["id"]) == expected

@@ -206,7 +206,7 @@ def test_levels_match_the_published_totals_and_carry_the_warning() -> None:
         "High",
     ]
     for text in ("relative to Asunción", "not income", "other departments"):
-        assert text in indicator["notice"]
+        assert text in indicator["warning"]
     assert indicator["theme"] != "income-poverty"
 
 
@@ -220,8 +220,8 @@ def test_dwellings_add_up_and_show_the_gap() -> None:
     areas = gap["by_neighborhood"]
     assert sum(area["map_points"] for area in areas) == gap["map_points"]
     assert sum(area["census"] for area in areas) == gap["census"]
-    assert "135,899" in indicator["notice"]
-    assert "129,806" in indicator["notice"]
+    assert "135,899" in indicator["warning"]
+    assert "129,806" in indicator["warning"]
 
 
 def test_density_is_dwellings_over_area() -> None:

@@ -1533,7 +1533,6 @@
   "pyio-068-fc015b12": 0
  },
  "missing": {},
- "notice": "Snack bars, takeaway food, cafés, and bars have their own groups.",
  "details": [
   {
    "id": "total",
@@ -3024,5 +3023,6 @@
     "pyio-068-fc015b12": 0
    }
   }
- ]
+ ],
+ "warning": "Snack bars, takeaway food, cafés, and bars have their own groups."
 }

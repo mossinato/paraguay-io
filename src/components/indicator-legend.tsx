@@ -7,6 +7,7 @@ import {
   formatIndicatorValue,
   formatRange,
   legendLabels,
+  unreliableAreas,
 } from "@/lib/indicators/choropleth";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 
@@ -31,6 +32,8 @@ export function IndicatorLegend({
   const { indicator, geography, classes, colors } = active;
   const { source, reference } = indicator;
   const unit = indicator.unit_suffix.trim();
+  const unreliableCount = unreliableAreas(indicator).length;
+  const valueCount = classes.byClass.flat().length;
   const rows = legendLabels(indicator).map((label, index) => ({
     index,
     label,
@@ -76,6 +79,14 @@ export function IndicatorLegend({
         {BASIS_LABELS[indicator.basis]}, {indicator.year}. {geography.label}
         {unit && unit !== "%" ? `, ${unit}` : ""}.
       </p>
+      {indicator.reliability && unreliableCount > 0 ? (
+        <p className="mt-1 font-medium text-amber-800">
+          {indicator.reliability.label}: {unreliableCount} of {valueCount} areas
+        </p>
+      ) : null}
+      {indicator.warning ? (
+        <p className="mt-1 font-medium text-amber-800">{indicator.warning}</p>
+      ) : null}
       <ul className="mt-2" aria-label="Filter by class">
         {rows.map((row) => {
           const pressed = selectedClass === row.index;
@@ -115,11 +126,6 @@ export function IndicatorLegend({
           {reference.interval
             ? ` (limits ${formatRange(reference.interval, indicator)})`
             : null}
-        </p>
-      ) : null}
-      {indicator.notice ? (
-        <p className="mt-2 border-l-2 border-amber-500 pl-2 leading-snug text-zinc-800">
-          {indicator.notice}
         </p>
       ) : null}
       <p className="mt-1 text-[11px] leading-snug text-zinc-600">

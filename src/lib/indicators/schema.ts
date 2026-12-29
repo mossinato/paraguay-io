@@ -85,7 +85,6 @@ const metadataSchema = z.object({
   source: sourceSchema,
   license: z.object({ name: z.string(), url: z.url() }),
   /** A limit the reader must see without opening the notes. */
-  notice: z.string().optional(),
   notes: z.array(z.string()),
   classification: z
     .object({
@@ -99,6 +98,12 @@ const metadataSchema = z.object({
     ),
   reference: referenceSchema.nullable(),
   interval_label: z.string().optional(),
+  /** Flags areas whose value in the detail `detail` is above `limit`. */
+  reliability: z
+    .object({ detail: z.string(), limit: z.number(), label: z.string() })
+    .optional(),
+  /** Shown in the legend without opening the notes. */
+  warning: z.string().optional(),
 });
 
 export const indicatorSummarySchema = metadataSchema.extend({

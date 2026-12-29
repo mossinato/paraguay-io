@@ -119,6 +119,22 @@ export function classifyAreas(indicator: Indicator): IndicatorClasses {
   return { byClass, noData };
 }
 
+/** Areas whose estimate is above the reliability limit the source sets. */
+export function unreliableAreas({
+  reliability,
+  details,
+  values,
+}: Indicator): string[] {
+  if (!reliability) {
+    return [];
+  }
+  const measure = details?.find(({ id }) => id === reliability.detail)?.values;
+  return Object.keys(values).filter(
+    (code) =>
+      values[code] !== null && (measure?.[code] ?? 0) > reliability.limit,
+  );
+}
+
 /** Identify a clicked boundary feature by its official code. */
 export function areaFromProperties(
   properties: GeoJSON.GeoJsonProperties,
@@ -236,6 +252,11 @@ export function indicatorPopupHtml(
     rows.push(
       `<p style="margin:0.35rem 0 0.25rem;font-size:0.8125rem;line-height:1.35"><span ${muted}>${escapeHtml(indicator.label)}</span><br /><strong style="font-size:1.125rem">${escapeHtml(formatIndicatorValue(value, indicator))}</strong>${estimate}</p>`,
     );
+    if (indicator.reliability && unreliableAreas(indicator).includes(area.code)) {
+      rows.push(
+        `<p style="margin:0.25rem 0;font-size:0.8125rem;line-height:1.35;font-weight:600;color:#92400e">${escapeHtml(indicator.reliability.label)}</p>`,
+      );
+    }
     const interval = indicator.intervals?.[area.code];
     if (interval) {
       rows.push(
@@ -267,8 +288,8 @@ export function indicatorPopupHtml(
   }
   const small = (text: string) =>
     `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(text)}</p>`;
-  if (indicator.notice) {
-    rows.push(small(indicator.notice));
+  if (indicator.warning) {
+    rows.push(small(indicator.warning));
   }
   rows.push(
     small(

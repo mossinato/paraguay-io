@@ -84,6 +84,7 @@ MISSING_REASONS: dict[str, str] = {
     "not_published": "Not published by the source",
     "suppressed": "Withheld by the source for confidentiality",
     "not_investigated": "Question not asked in this area",
+    "outside_sample": "Not covered by the survey sample",
     "not_applicable": "Not defined for this area",
     "unmatched": "Source row could not be matched to this area",
 }
@@ -166,7 +167,7 @@ REQUIRED_FIELDS = (
     "values",
     "missing",
 )
-OPTIONAL_FIELDS = ("notice", "intervals", "interval_label", "details")
+OPTIONAL_FIELDS = ("intervals", "interval_label", "details", "reliability", "warning")
 SOURCE_FIELDS = ("name", "table", "url", "publication_url", "last_modified", "sha256")
 # Dropped from index.json; the picker loads them with the indicator file.
 VALUE_FIELDS = ("values", "missing", "intervals", "details")
@@ -288,13 +289,14 @@ def build_indicator(
     missing: Mapping[str, str],
     breaks: list[float | int],
     class_labels: Iterable[str] | None = None,
-    notice: str | None = None,
     group: str | None = None,
     notes: Iterable[str] = (),
     reference: Mapping[str, Any] | None = None,
     intervals: Mapping[str, list[float | int]] | None = None,
     interval_label: str | None = None,
     details: Iterable[Mapping[str, Any]] = (),
+    reliability: Mapping[str, Any] | None = None,
+    warning: str | None = None,
     license_info: Mapping[str, str] = INE_LICENSE,
 ) -> dict[str, Any]:
     """Assemble one indicator in field order and validate it."""
@@ -326,8 +328,6 @@ def build_indicator(
     }
     if class_labels is not None:
         indicator["classification"]["labels"] = list(class_labels)
-    if notice is not None:
-        indicator["notice"] = notice
     if intervals:
         indicator["interval_label"] = interval_label
         indicator["intervals"] = {code: intervals[code] for code in sorted(intervals)}
@@ -344,8 +344,34 @@ def build_indicator(
     ]
     if detail_list:
         indicator["details"] = detail_list
+    if reliability:
+        indicator["reliability"] = dict(reliability)
+    if warning is not None:
+        indicator["warning"] = warning
     validate_indicator(indicator)
     return indicator
+
+
+def _reliability_problems(indicator: Mapping[str, Any]) -> list[str]:
+    rule = indicator["reliability"]
+    if set(rule) != {"detail", "limit", "label"}:
+        return ["reliability needs exactly detail, limit, and label"]
+    problems: list[str] = []
+    if not _is_number(rule["limit"]):
+        problems.append("reliability limit must be a number")
+    if not str(rule["label"]).strip():
+        problems.append("reliability label is empty")
+    measures = {detail["id"]: detail["values"] for detail in indicator.get("details", [])}
+    if rule["detail"] not in measures:
+        return [*problems, f"reliability names unknown detail {rule['detail']!r}"]
+    # An area without the measure would look reliable, so a gap is an error.
+    measure = measures[rule["detail"]]
+    problems.extend(
+        f"{code} has a value but no reliability measure"
+        for code, value in indicator["values"].items()
+        if value is not None and measure.get(code) is None
+    )
+    return problems
 
 
 def validate_indicator(
@@ -406,8 +432,6 @@ def validate_indicator(
             problems.append("the unit 'level' needs classification labels")
     elif len(labels) != len(breaks) + 1 or not all(str(label).strip() for label in labels):
         problems.append("classification needs one label for each class")
-    if "notice" in indicator and not str(indicator["notice"]).strip():
-        problems.append("notice is empty")
 
     values = indicator["values"]
     missing = indicator["missing"]
@@ -451,6 +475,10 @@ def validate_indicator(
         for code, value in detail["values"].items():
             if value is not None and not _is_number(value):
                 problems.append(f"detail {detail['id']} {code} is not a finite number")
+    if "reliability" in indicator:
+        problems.extend(_reliability_problems(indicator))
+    if "warning" in indicator and not str(indicator["warning"]).strip():
+        problems.append("warning is empty")
 
     if problems:
         raise IndicatorFormatError(f"{name}: " + "; ".join(problems))

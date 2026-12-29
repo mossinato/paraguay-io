@@ -1530,7 +1530,6 @@
   "pyio-068-fc015b12": 0
  },
  "missing": {},
- "notice": "Minimarkets and self-service shops are counted under grocery shops.",
  "details": [
   {
    "id": "total",
@@ -3021,5 +3020,6 @@
     "pyio-068-fc015b12": 0
    }
   }
- ]
+ ],
+ "warning": "Minimarkets and self-service shops are counted under grocery shops."
 }

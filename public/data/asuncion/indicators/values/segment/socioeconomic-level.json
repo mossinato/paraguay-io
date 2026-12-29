@@ -1526,7 +1526,6 @@
   "pyio-068-fc015b12": 2
  },
  "missing": {},
- "notice": "Levels are relative to Asunción. They are not income and cannot be compared with other departments.",
  "details": [
   {
    "id": "dwellings",
@@ -3017,5 +3016,6 @@
     "pyio-068-fc015b12": 99
    }
   }
- ]
+ ],
+ "warning": "Levels are relative to Asunción. They are not income and cannot be compared with other departments."
 }

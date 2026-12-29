@@ -1532,7 +1532,6 @@
   "pyio-068-fc015b12": 0
  },
  "missing": {},
- "notice": "386 businesses in the city are recorded only as \"TALLER\" (workshop) and are not counted, so this is a low count.",
  "details": [
   {
    "id": "total",
@@ -3023,5 +3022,6 @@
     "pyio-068-fc015b12": 0
    }
   }
- ]
+ ],
+ "warning": "386 businesses in the city are recorded only as \"TALLER\" (workshop) and are not counted, so this is a low count."
 }
