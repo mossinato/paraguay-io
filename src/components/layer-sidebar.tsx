@@ -49,11 +49,18 @@ export function LayerSidebar({
                 <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm text-zinc-800 hover:bg-zinc-50">
                   <input
                     type="checkbox"
-                    className="h-4 w-4 rounded border-zinc-300"
+                    className="h-4 w-4 shrink-0 rounded border-zinc-300"
                     checked={checked}
                     onChange={() => onToggle(layer.id)}
                   />
-                  <span>{layer.label}</span>
+                  <span>
+                    {layer.label}
+                    {layer.note ? (
+                      <span className="block text-xs leading-snug text-zinc-500">
+                        {layer.note}
+                      </span>
+                    ) : null}
+                  </span>
                 </label>
               </li>
             );
