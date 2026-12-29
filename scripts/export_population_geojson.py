@@ -56,7 +56,7 @@ OUT_MANIFEST = OUT_DIR / "manifest.json"
 METRIC_CRS = "EPSG:32721"
 PUBLICATION_CRS = "EPSG:4326"
 COORD_PRECISION = 5
-MAX_BYTES = 5 * 1024 * 1024
+MAX_BYTES = 2 * 1024 * 1024
 CENSUS_YEAR = 2022
 DATA_SOURCE = "INE CNPV 2022, Cuadro A1"
 EXPECTED_NATIONAL_TOTAL = 6_109_903
@@ -66,7 +66,12 @@ PARAGUAY_MAX_LON = -54.0
 PARAGUAY_MIN_LAT = -28.0
 PARAGUAY_MAX_LAT = -19.0
 
-DEFAULT_SIMPLIFY_TOLERANCE_M = 250.0
+# Douglas-Peucker tolerance in meters (EPSG:32721). Districts are the size driver;
+# ~58 m keeps `population_districts.geojson` under 2 MB while smoothing zoom-12 edges.
+DEFAULT_SIMPLIFY_TOLERANCE_M_DISTRICTS = 58.0
+# Departments have far fewer vertices; a finer tolerance fits easily under the cap.
+DEFAULT_SIMPLIFY_TOLERANCE_M_DEPARTMENTS = 40.0
+DEFAULT_SIMPLIFY_TOLERANCE_M = DEFAULT_SIMPLIFY_TOLERANCE_M_DISTRICTS
 DISTRICT_POPULATION_SUM_TOLERANCE = 0.001
 POINT_PLACEHOLDER_OFFSET_M = 750.0
 
@@ -615,6 +620,7 @@ def build_metadata(
         "simplification": {
             "metric_crs": METRIC_CRS,
             "preserve_topology": True,
+            "max_output_bytes_per_file": MAX_BYTES,
             "tolerance_m_departments": dept_tolerance_m,
             "tolerance_m_districts": dist_tolerance_m,
         },
@@ -685,7 +691,8 @@ def build_manifest(*, retrieved_at: str | None = None) -> dict[str, Any]:
 
 def export_population(
     *,
-    simplify_tolerance_m: float = DEFAULT_SIMPLIFY_TOLERANCE_M,
+    simplify_tolerance_m_departments: float = DEFAULT_SIMPLIFY_TOLERANCE_M_DEPARTMENTS,
+    simplify_tolerance_m_districts: float = DEFAULT_SIMPLIFY_TOLERANCE_M_DISTRICTS,
 ) -> dict[str, Any]:
     require_inputs()
     department_population = pd.read_parquet(DEPARTMENT_POP_PATH)
@@ -712,12 +719,12 @@ def export_population(
     dept_tolerance, dept_bytes = export_with_size_cap(
         dept_frame,
         OUT_DEPARTMENTS,
-        initial_tolerance_m=simplify_tolerance_m,
+        initial_tolerance_m=simplify_tolerance_m_departments,
     )
     dist_tolerance, dist_bytes = export_with_size_cap(
         dist_frame,
         OUT_DISTRICTS,
-        initial_tolerance_m=simplify_tolerance_m,
+        initial_tolerance_m=simplify_tolerance_m_districts,
     )
 
     meta = build_metadata(
@@ -753,14 +760,35 @@ def export_population(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--simplify-tolerance-m-departments",
+        type=float,
+        default=DEFAULT_SIMPLIFY_TOLERANCE_M_DEPARTMENTS,
+        help="Initial Douglas-Peucker tolerance for departments (EPSG:32721); "
+        "increases automatically if output exceeds 2 MB.",
+    )
+    parser.add_argument(
+        "--simplify-tolerance-m-districts",
+        type=float,
+        default=DEFAULT_SIMPLIFY_TOLERANCE_M_DISTRICTS,
+        help="Initial Douglas-Peucker tolerance for districts (EPSG:32721); "
+        "increases automatically if output exceeds 2 MB.",
+    )
+    parser.add_argument(
         "--simplify-tolerance-m",
         type=float,
-        default=DEFAULT_SIMPLIFY_TOLERANCE_M,
-        help="Initial Douglas-Peucker tolerance in meters (EPSG:32721); "
-        "increases automatically if output exceeds 5 MB.",
+        default=None,
+        help="Set both department and district tolerances to the same value (overrides "
+        "the per-layer defaults).",
     )
     args = parser.parse_args()
-    summary = export_population(simplify_tolerance_m=args.simplify_tolerance_m)
+    dept_tol = args.simplify_tolerance_m_departments
+    dist_tol = args.simplify_tolerance_m_districts
+    if args.simplify_tolerance_m is not None:
+        dept_tol = dist_tol = args.simplify_tolerance_m
+    summary = export_population(
+        simplify_tolerance_m_departments=dept_tol,
+        simplify_tolerance_m_districts=dist_tol,
+    )
     print(json.dumps(summary, indent=2))
 
 
