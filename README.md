@@ -26,6 +26,10 @@ The sidebar **Indicators** section lists every indicator by theme and shows one 
 
 INE 2022 indicators for the 263 districts are published under `public/data/paraguay/indicators/`: age groups, households, housing and services, education, labor force, migration, disability, unsatisfied basic needs (NBI), monetary poverty, multidimensional poverty (IPM), and the 2025 revision of the population projections. Rebuild them with `python scripts/export_district_indicators.py` after `uv pip install openpyxl requests`. The export reads eleven official INE workbooks, resolves each printed name to its official code through the reviewed `scripts/crosswalks/paraguay_districts.json`, and stops if a name, title, header, or total does not match. `reports/ine-district-tables.json` records the joins, every check, and the corrections of figures INE misprinted. Projections are a separate group and are not comparable with the census counts. The monetary poverty rates of Boquerón and Alto Paraguay are marked as synthetic, because the household survey did not cover those departments.
 
+Businesses, people employed, and revenue by district in 2010 are published from INE's *Censo Económico Nacional 2011*, in total and for industry, commerce, and services. See [Economic census 2011](#economic-census-2011).
+
+Trips by destination district in the Asunción metropolitan area are published from INE's 2021 mobility survey. See [Mobility survey 2021](#mobility-survey-2021).
+
 The district codes in `population_districts.geojson` are INE's official ones. `python scripts/export_population_geojson.py --codes-only` checks and corrects them against the crosswalk and the interim census tables without rebuilding the geometry.
 
 Sentinel-2 true-color imagery for the December 2026 flood window is published as JPEG tiles under `public/data/asuncion/satellite/{z}/{x}/{y}.jpg` for zooms 10–14, with metadata in `satellite.meta.json`. Rebuild it with `python scripts/export_asuncion_satellite.py` after `uv pip install rasterio numpy requests pillow`. The export queries Earth Search, reads the public TCI and SCL Cloud Optimized GeoTIFFs, and writes only the clipped tile pyramid. The published scene is `S2C_21JVN_20261213_0_L2A`, acquired 2026-12-13, unless a later `21JVN` scene has flood-bbox SCL cloud or shadow of at most 5%. Raw COGs stay out of git. Re-running the city-boundary, neighborhoods, or road-network export keeps the satellite entry in `manifest.json`. Satellite imagery starts off. The left sidebar **Satellite imagery** checkbox draws the local tiles as a MapLibre raster below the GeoJSON overlays. While the layer is on, the map shows the capture date and `Contains modified Copernicus Sentinel data 2026`.
@@ -123,6 +127,50 @@ Open [http://localhost:8080](http://localhost:8080). [`/api/health`](http://loca
 
 Product manager, engineer, and QA agents can build the site through GitHub issues and draft pull requests, with at most 4 iterations per PR and a human merge as the approval. They run as three more containers under the `agents` Compose profile. See [`docs/AGENT_LOOP.md`](docs/AGENT_LOOP.md).
 
+## Health, school, and police locations of 2012
+
+```bash
+sudo apt install tippecanoe
+uv pip install geopandas pyogrio shapely requests rarfile pmtiles mapbox-vector-tile
+python scripts/export_public_facilities.py
+```
+
+Three point layers from INE's [2012 locations](https://www.ine.gov.py/microdato/cartografia-digital-2012-locales-de-salud-policiales-y-educacion): 1,618 health facilities, 9,079 schools, and 1,080 police stations. They start off. They are dated: a place may have moved, closed, or changed its name since 2012.
+
+- 23 exact copies are left out, and 28 places whose name says they were not working in 2012, such as "FUTURO PUESTO DE SALUD" or "ESCUELA CERRADO".
+- 24 private clinics carry the name of a person. The point is shown without its name.
+- INE's file lost its accented letters (5,592 names). `repair_name` restores them from a reviewed list, and drops the mark where the letter is not certain.
+- Every point was compared with INE's 2012 district boundaries. All lie in the district INE states, except 82 that are still coded under the district theirs was split from, and 2 schools next to a border. The export stops if a point is anywhere else.
+- `district_code` is today's district at the point, so it joins with the indicators. `district_2012` is the district in INE's file, where it differs.
+- INE's file has no health point in today's La Paz (0726), Tebicuary-mí (0914), and Santa Rosa del Monday (1015). That does not prove they had no health facility.
+
+`public-facilities-2012.meta.json` lists every count and the places left out.
+
+## Economic census 2011
+
+```bash
+uv pip install openpyxl requests
+python scripts/export_district_economy.py
+```
+
+Twelve district indicators from *Cuadro 5* and *Cuadro 6* of INE's *Censo Económico Nacional 2011*. The reference year is 2010, and every label and warning says so. Use them as dated context, not as today's economy. All 238 district rows join on official codes, and the totals match INE's national figures: 224,242 businesses, 799,153 workers, and 241.0 trillion guaraníes of revenue.
+
+- INE withholds a sector with very few businesses. It then prints zeros beside the withheld count, so the export withholds every figure of that sector.
+- 25 of today's districts were not in this census. They have no value, and their popup names the district that counted their area. The popup of the older district says that its figure covers a larger area. See [Data older than today's districts](docs/INDICATOR_FORMAT.md#data-older-than-todays-districts).
+
+## Mobility survey 2021
+
+```bash
+python scripts/export_ama_mobility.py
+```
+
+Four indicators of weekday trips for the 11 districts of INE's *Encuesta de Movilidad 2021* in the Asunción metropolitan area (AMA): trips arriving, trips arriving for work, trips arriving from other districts, and their share. The survey has 16 zones. INE prints their borders only as a picture, so zones cannot be drawn, but each lies in one district and the export joins them there. Every cell of INE's published origin and destination table is reproduced before anything is written.
+
+- Only residents of the urban areas of these districts were asked. Commuters from farther away are missing, and trips back home are left out.
+- The survey was taken between September and November 2021, during the recovery from the pandemic.
+- Intervals follow the survey design. A district with fewer than 30 sampled trips has no value. A coefficient of variation above 20% is marked as low reliability.
+- Only district totals are published. No answer, household, or segment leaves `data/interim/`.
+
 ## Earlier explorations
 
 Historical notebooks and helpers live in [`analyses/`](analyses/). Those files are the earlier explorations, not the production pipeline. See [`analyses/README.md`](analyses/README.md).
@@ -139,6 +187,9 @@ python scripts/export_asuncion_neighborhoods.py
 python scripts/export_asuncion_road_network.py
 python scripts/export_asuncion_satellite.py
 python scripts/export_district_indicators.py
+python scripts/export_district_economy.py
+python scripts/export_ama_mobility.py
+python scripts/export_public_facilities.py
 python scripts/export_asuncion_indicators.py
 python scripts/export_population_geojson.py
 python scripts/export_paraguay_cartography.py

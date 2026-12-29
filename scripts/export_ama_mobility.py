@@ -262,7 +262,8 @@ def check_source(
 
 
 WARNING = (
-    "One working day (Tuesday to Saturday) in September to November 2021, during the recovery from the pandemic. "
+    "One working day (Tuesday to Saturday) in September to November 2021, during the "
+    "recovery from the pandemic. "
     "Only trips by residents of these 11 districts are counted."
 )
 NOTES = (

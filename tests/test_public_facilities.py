@@ -2,68 +2,93 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 import sys
 from pathlib import Path
+from types import ModuleType
+from typing import Any
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-gpd = pytest.importorskip("geopandas")
-
-import export_public_facilities as export  # noqa: E402
 from district_codes import DistrictCodes  # noqa: E402
 from later_districts import LaterDistricts  # noqa: E402
 from shapely.geometry import Point, box  # noqa: E402
 from vector_tiles import features_by_id, tile_sizes  # noqa: E402
 
-META = json.loads(export.OUT_META.read_text(encoding="utf-8"))
-COUNTS = {"ine-health-2012": 1_618, "ine-schools-2012": 9_079, "ine-police-2012": 1_080}
+CARTOGRAPHY_DIR = ROOT / "public" / "data" / "paraguay" / "cartography"
+MANIFEST = CARTOGRAPHY_DIR.parent / "manifest.json"
+META = json.loads((CARTOGRAPHY_DIR / "public-facilities-2012.meta.json").read_text("utf-8"))
+# Rows in INE's file, and points published.
+COUNTS = {
+    "ine-health-2012": (1_629, 1_618),
+    "ine-schools-2012": (9_117, 9_079),
+    "ine-police-2012": (1_082, 1_080),
+}
+PATHS = {
+    layer["id"]: MANIFEST.parent / layer["path"]
+    for layer in json.loads(MANIFEST.read_text(encoding="utf-8"))["layers"]
+    if layer["id"] in COUNTS
+}
 LABELS = DistrictCodes.load().labels
-LOST = export.LOST
+LOST = "\N{REPLACEMENT CHARACTER}"
 
 
-@pytest.mark.parametrize("item", export.LAYERS, ids=lambda item: item.tiles.id)
-def test_tiles_hold_every_published_point(item: export.Facilities) -> None:
-    path = export.OUT_DIR / item.tiles.file_name
-    layer = META["layers"][item.tiles.id]
+@pytest.fixture(scope="module")
+def export() -> ModuleType:
+    pytest.importorskip("geopandas")
+    return importlib.import_module("export_public_facilities")
+
+
+def published_points(layer_id: str, zoom_key: str = "max_zoom") -> dict[int, dict[str, Any]]:
+    layer = META["layers"][layer_id]
+    return features_by_id(PATHS[layer_id], layer[zoom_key], layer["tile_layer"])
+
+
+@pytest.mark.parametrize("layer_id", COUNTS)
+def test_tiles_hold_every_published_point(layer_id: str) -> None:
+    layer = META["layers"][layer_id]
+    source_rows, published = COUNTS[layer_id]
     left_out = layer["left_out"]
-    assert layer["published_count"] == COUNTS[item.tiles.id]
-    assert layer["published_count"] == (
-        item.tiles.expected_count - left_out["exact_copies"] - len(left_out["not_working"])
+    assert (layer["source_feature_count"], layer["published_count"]) == COUNTS[layer_id]
+    assert published == source_rows - left_out["exact_copies"] - len(left_out["not_working"])
+    assert len(published_points(layer_id, "min_zoom")) == published
+    points = published_points(layer_id)
+    assert len(points) == published
+    for row in points.values():
+        assert set(row) <= {
+            "name",
+            "district_code",
+            "district_name",
+            "department_name",
+            "district_2012",
+        }
+        assert LABELS[row["district_code"]] == row["district_name"]
+        assert LOST not in row.get("name", "")
+    assert sum("name" not in row for row in points.values()) == layer["names_withheld"]
+    assert max(max(sizes) for sizes in tile_sizes(PATHS[layer_id]).values()) < 150 * 1024
+
+
+@pytest.mark.parametrize("layer_id", COUNTS)
+def test_every_point_outside_its_stated_district_is_explained(layer_id: str) -> None:
+    position = META["layers"][layer_id]["position_check"]
+    assert COUNTS[layer_id][0] == (
+        position["inside_stated_district"]
+        + position["stated_under_former_district"]
+        + position["near_border"]
     )
-    names = 0
-    for zoom in (item.tiles.min_zoom, item.tiles.max_zoom):
-        points = features_by_id(path, zoom, item.key)
-        assert len(points) == COUNTS[item.tiles.id]
-        names = sum("name" in row for row in points.values())
-        for row in points.values():
-            assert set(row) <= {
-                "name",
-                "district_code",
-                "district_name",
-                "department_name",
-                "district_2012",
-            }
-            assert LABELS[row["district_code"]] == row["district_name"]
-            name = row.get("name", "")
-            assert LOST not in name
-            assert export.name_hash(name) not in export.WITHHELD_NAMES
-            assert not export.NOT_WORKING.search(name)
-    assert len(points) - names == layer["names_withheld"]
-    assert max(max(sizes) for sizes in tile_sizes(path).values()) < 150 * 1024
 
 
-def test_every_point_outside_its_stated_district_is_explained() -> None:
-    for item in export.LAYERS:
-        position = META["layers"][item.tiles.id]["position_check"]
-        assert item.tiles.expected_count == (
-            position["inside_stated_district"]
-            + position["stated_under_former_district"]
-            + position["near_border"]
-        )
+@pytest.mark.parametrize("layer_id", COUNTS)
+def test_no_published_name_is_withheld_or_not_working(
+    export: ModuleType, layer_id: str
+) -> None:
+    names = [row["name"] for row in published_points(layer_id).values() if "name" in row]
+    assert not {export.name_hash(name) for name in names} & export.WITHHELD_NAMES
+    assert not [name for name in names if export.NOT_WORKING.search(name)]
 
 
 @pytest.mark.parametrize(
@@ -77,18 +102,19 @@ def test_every_point_outside_its_stated_district_is_explained() -> None:
         (f"FINCA COMPA{LOST}{LOST}A", "FINCA COMPAÑÍA"),
     ],
 )
-def test_lost_letters_are_restored(source: str, expected: str) -> None:
+def test_lost_letters_are_restored(export: ModuleType, source: str, expected: str) -> None:
     assert export.repair_name(source) == expected
 
 
-def test_only_places_that_were_not_working_are_left_out() -> None:
+def test_only_places_that_were_not_working_are_left_out(export: ModuleType) -> None:
     for name in ("FUTURO PUESTO DE SALUD", "EX ESCUELA N° 2021", "COLEGIO X (CERRADO)"):
         assert export.NOT_WORKING.search(name)
     for name in ("ESCUELA DEL FUTURO", "COLEGIO 1618 EX COMBATIENTE", "ESCUELA X (EX REMANSITO)"):
         assert not export.NOT_WORKING.search(name)
 
 
-def test_a_point_far_from_its_stated_district_stops_the_export() -> None:
+def test_a_point_far_from_its_stated_district_stops_the_export(export: ModuleType) -> None:
+    gpd = importlib.import_module("geopandas")
     polygons = gpd.GeoDataFrame(
         {"code": ["0101", "0102", "0110"]},
         geometry=[box(0, 0, 10, 10), box(10, 0, 9_000, 10), box(-10, 0, 0, 10)],
@@ -114,8 +140,8 @@ def test_a_point_far_from_its_stated_district_stops_the_export() -> None:
 def test_source_year_and_manifest() -> None:
     assert META["year"] == 2012
     assert "may have moved" in META["use_note"]
-    manifest = json.loads(export.OUT_MANIFEST.read_text(encoding="utf-8"))
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     entries = {layer["id"]: layer for layer in manifest["layers"]}
     for layer_id in COUNTS:
         assert "2012" in entries[layer_id]["label"]
-        assert (export.OUT_MANIFEST.parent / entries[layer_id]["path"]).is_file()
+        assert (MANIFEST.parent / entries[layer_id]["path"]).is_file()

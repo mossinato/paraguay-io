@@ -44,7 +44,8 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `intervals`, `interval_label` | Lower and upper limits by code. Required for `model_estimate`. |
 | `details` | Extra popup rows, each with `id`, `label`, `unit`, `unit_suffix`, `decimals`, and `values`. Use them for numerators, denominators, and companion figures. |
 | `reliability` | Optional. `detail` (id of the detail that measures precision, such as a coefficient of variation), `limit`, and `label`. The popup shows `label` for each area above `limit`, and the legend counts those areas. Every area with a value needs the measure. |
-| `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared. The legend shows it without opening the notes. |
+| `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared. The legend shows it without opening the notes, and the popup shows it too. |
+| `area_notes` | Optional. Official code to one sentence that a reader needs for that area only, such as a boundary that changed after the data was collected. The popup shows it, also for an area without a value. |
 
 ## Official codes
 
@@ -81,6 +82,18 @@ Never publish zero for missing data. Use `null` and one reason:
 | `outside_sample` | The survey does not cover the area, such as Boquerón and Alto Paraguay in the EPHC |
 | `not_applicable` | The measure is not defined, such as an average over an empty group |
 | `unmatched` | The source row could not be joined |
+| `not_listed` | The source has no row for the area because it was not a separate district in that source. Say in `area_notes` where it was counted |
+| `small_sample` | A survey covers the area, but with too few cases for an estimate |
+
+## Data older than today's districts
+
+The map draws the 263 districts of 2022. A source from before that has fewer, because Paraguay kept creating districts out of older ones. Never copy, split, or estimate the old value for the new district.
+
+[`scripts/crosswalks/later_districts.json`](../scripts/crosswalks/later_districts.json) lists the 25 districts that are not in the 2011 economic census, the districts their area came from, and 3 districts whose boundary moved without a new district. `python scripts/later_districts.py` checks the list against INE's 2012 and 2022 boundaries. For a source from the same period:
+
+- Give the new district `null` and the reason `not_listed`.
+- Keep the value of the older district as published. It covers the older, larger area.
+- Pass `census_area_notes(LaterDistricts.load(), labels)` as `area_notes`, so the popup of both says so.
 
 ## Rates
 
