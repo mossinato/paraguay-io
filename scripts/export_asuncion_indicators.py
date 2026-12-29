@@ -1107,14 +1107,17 @@ def build_indicators(
 
 
 def fetch_workbooks(
-    download_dir: Path, *, allow_network: bool
+    download_dir: Path,
+    *,
+    allow_network: bool,
+    workbooks: Mapping[str, Workbook] = WORKBOOKS,
 ) -> dict[str, dict[str, str]]:
     """Download missing workbooks and return the source fields for each one."""
     download_dir.mkdir(parents=True, exist_ok=True)
     log_path = download_dir / "sources.json"
     log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.is_file() else {}
     sources: dict[str, dict[str, str]] = {}
-    for key, workbook in WORKBOOKS.items():
+    for key, workbook in workbooks.items():
         path = download_dir / workbook.filename
         if not path.is_file() or workbook.filename not in log:
             if not allow_network:

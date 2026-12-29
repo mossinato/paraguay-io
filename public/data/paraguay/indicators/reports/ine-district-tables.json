@@ -1,0 +1,2577 @@
+{
+ "geography": "paraguay-district",
+ "areas": 263,
+ "indicators": [
+  "population-total",
+  "median-age",
+  "sex-ratio",
+  "population-urban-share",
+  "age-0-14-share",
+  "age-0-14-share-urban",
+  "age-0-14-share-rural",
+  "age-15-64-share",
+  "age-65-plus-share",
+  "age-65-plus-share-urban",
+  "age-65-plus-share-rural",
+  "population-projection-2026",
+  "population-projection-2030",
+  "population-projection-2035",
+  "population-projection-change-2026-2035",
+  "female-headed-households",
+  "people-per-dwelling",
+  "dwellings-piped-water",
+  "dwellings-sanitation",
+  "dwellings-waste-collection",
+  "dwellings-electricity",
+  "dwellings-internet",
+  "dwellings-computer",
+  "dwellings-tablet",
+  "dwellings-smartphone",
+  "dwellings-flat-screen-tv",
+  "dwellings-car",
+  "dwellings-motorcycle",
+  "dwellings-air-conditioner",
+  "dwellings-washing-machine",
+  "dwellings-dryer",
+  "dwellings-electric-shower",
+  "dwellings-water-heater",
+  "dwellings-microwave",
+  "dwelling-type-house",
+  "dwelling-type-rancho",
+  "dwelling-type-apartment",
+  "dwelling-type-rented-room",
+  "dwelling-type-improvised",
+  "school-attendance-6-14",
+  "school-attendance-15-17",
+  "school-attendance-18-plus",
+  "school-attendance-6-plus",
+  "school-attendance-not-reported",
+  "education-level-none",
+  "education-level-primary-cycles-1-2",
+  "education-level-primary-cycle-3",
+  "education-level-secondary",
+  "education-level-tertiary",
+  "illiteracy-rate",
+  "average-years-of-schooling",
+  "labor-force-participation-rate",
+  "labor-force-participation-rate-urban",
+  "labor-force-participation-rate-rural",
+  "born-in-district",
+  "born-in-another-district",
+  "born-abroad",
+  "migration-arrivals",
+  "migration-departures",
+  "migration-net",
+  "disability-any-5-plus",
+  "disability-motor-5-plus",
+  "disability-visual-5-plus",
+  "disability-hearing-5-plus",
+  "disability-self-care-5-plus",
+  "nbi-any",
+  "nbi-housing-quality",
+  "nbi-sanitation",
+  "nbi-education",
+  "nbi-subsistence",
+  "monetary-poverty-rate",
+  "ipm-incidence",
+  "ipm-incidence-urban",
+  "ipm-incidence-rural",
+  "ipm-intensity",
+  "ipm-index",
+  "deprivation-school-non-attendance",
+  "deprivation-delayed-schooling",
+  "deprivation-incomplete-schooling",
+  "deprivation-improved-water",
+  "deprivation-improved-sanitation",
+  "deprivation-solid-cooking-fuel",
+  "deprivation-no-income-earner",
+  "deprivation-dependency-per-earner",
+  "deprivation-child-work",
+  "deprivation-no-pension",
+  "deprivation-dwelling-materials",
+  "deprivation-overcrowding",
+  "deprivation-waste-disposal"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2024-09-03",
+   "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+  },
+  {
+   "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2024-09-03",
+   "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/Cuadros%20%20Educaci%C3%B3n_CNPV%202022.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-07-21",
+   "sha256": "61d35fc7bd1549d8d5abf9f7af517f0afc058c2b7b8dc5f64c65d0401381de1e"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-07-21",
+   "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/263/CUADROS%20DE%20DISCAPACIDAD_2022.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-07-21",
+   "sha256": "da08c8953668107fe5f42efe7ddf5aa9f8d1768be9fac16e7e1f4dd2c2e3af45"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/281/Datos%20de%20%20Actividad%20Laboral.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-07-21",
+   "sha256": "ff132ed93f8fdb811b76f7f8d994de31095d92c0e1aaf1e3137f2ccd03f67255"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/279/Cuadros_de_Migracion.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-07-21",
+   "sha256": "8e7d162140cf83ce5d83515cd670adc281d857cca785ec5005d0c03483a4c32e"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/262/Paraguay.Hogares_por_Necesidades_Basicas_Insatisfechas%28NBI%29.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2024-12-13",
+   "sha256": "2c6b4524f5fc12abd8980d615ba92e0563f83b9e01c50a70a24d58d37b14a694"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/295/Cuadro-Incidencia-Pobreza_Monetaria_Distrital.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-11-24",
+   "sha256": "f0c5d0e7bab62f470de535fc0845f2b28201f8bdf1b6659ec171d480859cbff9"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2026-08-10",
+   "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+  },
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/284/Estimaciones%20y%20proyecciones%20Distrital.%20Revisi%C3%B3n%202025.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2025-07-01",
+   "sha256": "38f43b4b8041bb2c2ee136bdd2554073d09087fbd38991f93902d8800a1f7387"
+  }
+ ],
+ "districts_without_data": [
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1001",
+   "name": "Ciudad del Este",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1101",
+   "name": "Areguá",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1102",
+   "name": "Capiatá",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1103",
+   "name": "Fernando de la Mora",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1107",
+   "name": "Lambaré",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1108",
+   "name": "Limpio",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1109",
+   "name": "Luque",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1110",
+   "name": "Mariano Roque Alonso",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1112",
+   "name": "Ñemby",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1113",
+   "name": "San Antonio",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1114",
+   "name": "San Lorenzo",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1115",
+   "name": "Villa Elisa",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1118",
+   "name": "Ypané",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1119",
+   "name": "J. Augusto Saldívar",
+   "indicator": "age-0-14-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1001",
+   "name": "Ciudad del Este",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1101",
+   "name": "Areguá",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1102",
+   "name": "Capiatá",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1103",
+   "name": "Fernando de la Mora",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1107",
+   "name": "Lambaré",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1108",
+   "name": "Limpio",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1109",
+   "name": "Luque",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1110",
+   "name": "Mariano Roque Alonso",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1112",
+   "name": "Ñemby",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1113",
+   "name": "San Antonio",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1114",
+   "name": "San Lorenzo",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1115",
+   "name": "Villa Elisa",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1118",
+   "name": "Ypané",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1119",
+   "name": "J. Augusto Saldívar",
+   "indicator": "age-65-plus-share-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1001",
+   "name": "Ciudad del Este",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1101",
+   "name": "Areguá",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1102",
+   "name": "Capiatá",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1103",
+   "name": "Fernando de la Mora",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1107",
+   "name": "Lambaré",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1108",
+   "name": "Limpio",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1109",
+   "name": "Luque",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1110",
+   "name": "Mariano Roque Alonso",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1112",
+   "name": "Ñemby",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1113",
+   "name": "San Antonio",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1114",
+   "name": "San Lorenzo",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1115",
+   "name": "Villa Elisa",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1118",
+   "name": "Ypané",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1119",
+   "name": "J. Augusto Saldívar",
+   "indicator": "labor-force-participation-rate-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "ipm-incidence-urban",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_published"
+  },
+  {
+   "code": "1001",
+   "name": "Ciudad del Este",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1101",
+   "name": "Areguá",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1102",
+   "name": "Capiatá",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1103",
+   "name": "Fernando de la Mora",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1107",
+   "name": "Lambaré",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1108",
+   "name": "Limpio",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1109",
+   "name": "Luque",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1110",
+   "name": "Mariano Roque Alonso",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1112",
+   "name": "Ñemby",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1113",
+   "name": "San Antonio",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1114",
+   "name": "San Lorenzo",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1115",
+   "name": "Villa Elisa",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1118",
+   "name": "Ypané",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "1119",
+   "name": "J. Augusto Saldívar",
+   "indicator": "ipm-incidence-rural",
+   "reason": "not_applicable"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "ipm-intensity",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "ipm-index",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-school-non-attendance",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-delayed-schooling",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-incomplete-schooling",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-improved-water",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-improved-sanitation",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-solid-cooking-fuel",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-no-income-earner",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-dependency-per-earner",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-child-work",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-no-pension",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-dwelling-materials",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-overcrowding",
+   "reason": "not_published"
+  },
+  {
+   "code": "0000",
+   "name": "Asunción",
+   "indicator": "deprivation-waste-disposal",
+   "reason": "not_published"
+  }
+ ],
+ "synthetic_estimates": [
+  "1602",
+  "1604",
+  "1605",
+  "1606",
+  "1701",
+  "1702",
+  "1704",
+  "1705"
+ ],
+ "source_corrections": [
+  {
+   "code": "0508",
+   "name": "Nueva Londres",
+   "table": "Deprivation rates, Cuadro 5, censored rates",
+   "correction": "INE prints censored rates that do not reproduce this district's IPM. Left without data."
+  },
+  {
+   "code": "0902",
+   "name": "Acahay",
+   "table": "Deprivation rates, Cuadro 5, censored rates",
+   "correction": "INE prints censored rates that do not reproduce this district's IPM. Left without data."
+  },
+  {
+   "code": "0903",
+   "name": "Caapucú",
+   "table": "Deprivation rates, Cuadro 5, censored rates",
+   "correction": "INE prints censored rates that do not reproduce this district's IPM. Replaced with the rates printed under 0902 Acahay, which do."
+  }
+ ],
+ "joins": [
+  {
+   "table": "Multidimensional poverty (H), Cuadro 1",
+   "matched": 262,
+   "unmatched_table_names": [],
+   "districts_without_row": [
+    "0000"
+   ],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Multidimensional poverty (A), Cuadro 2",
+   "matched": 262,
+   "unmatched_table_names": [],
+   "districts_without_row": [
+    "0000"
+   ],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Multidimensional poverty (M), Cuadro 3",
+   "matched": 262,
+   "unmatched_table_names": [],
+   "districts_without_row": [
+    "0000"
+   ],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Population by area, Cuadro A1",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Population by sex and median age, Cuadros 1.1 to 1.18",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Population by age group and area, Cuadros A3 to A20",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Population projections, revision 2025, Cuadro 1",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Household heads by sex, Cuadros 2.3 to 19.3",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Dwelling type, Cuadros 2.1 to 19.1",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Basic services, Cuadros 2.2 to 19.2",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Technology, Cuadros 2.4 to 19.4",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Household goods, Cuadros 2.5 to 19.5",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "School attendance by age group, Cuadros A04 to A21",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Education level, Cuadros 3 to 20.2",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Literacy and years of schooling, Cuadros 3.2 to 20.3",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Labor force, Cuadros 4.1 to 21.1",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Place of birth, Cuadros 7.1 to 24.1",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+   ]
+  },
+  {
+   "table": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+   ]
+  },
+  {
+   "table": "Disability by type, Cuadros 2 to 36",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Unsatisfied basic needs (NBI), Cuadro 1",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Monetary poverty, Cuadro 1",
+   "matched": 263,
+   "unmatched_table_names": [],
+   "districts_without_row": [],
+   "rows_outside_districts": []
+  },
+  {
+   "table": "Deprivation rates, Cuadro 5",
+   "matched": 262,
+   "unmatched_table_names": [],
+   "districts_without_row": [
+    "0000"
+   ],
+   "rows_outside_districts": []
+  }
+ ],
+ "checks": [
+  {
+   "check": "Multidimensional poverty: largest gap between H × A and the published IPM, in points",
+   "computed": 8e-06,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Monetary poverty, Cuadro 1: rates that fall in the published range",
+   "computed": 263,
+   "published": 263,
+   "ok": true
+  },
+  {
+   "check": "Deprivation rates, Cuadro 5: districts whose censored rates do not reproduce their IPM",
+   "computed": [
+    "0508",
+    "0902",
+    "0903"
+   ],
+   "published": [
+    "0508",
+    "0902",
+    "0903"
+   ],
+   "ok": true
+  },
+  {
+   "check": "Deprivation rates, Cuadro 5: districts with rates printed as fractions",
+   "computed": [],
+   "published": [],
+   "ok": true
+  },
+  {
+   "check": "Deprivation rates, Cuadro 5: published districts whose censored rates reproduce their IPM",
+   "computed": 260,
+   "published": 260,
+   "ok": true
+  },
+  {
+   "check": "Population by area, Cuadro A1: total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by area, Cuadro A1: total, sum of departments and national total",
+   "computed": 6109903.0,
+   "published": 6109903.0,
+   "ok": true
+  },
+  {
+   "check": "Population by area, Cuadro A1: urban, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by area, Cuadro A1: urban, sum of departments and national total",
+   "computed": 4215101.0,
+   "published": 4215101.0,
+   "ok": true
+  },
+  {
+   "check": "Population by area, Cuadro A1: rural, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by area, Cuadro A1: rural, sum of departments and national total",
+   "computed": 1894802.0,
+   "published": 1894802.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: all:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: all:total, sum of departments and national total",
+   "computed": 6109903.0,
+   "published": 6109903.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: all:urban, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: all:urban, sum of departments and national total",
+   "computed": 4215101.0,
+   "published": 4215101.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: all:rural, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: all:rural, sum of departments and national total",
+   "computed": 1894802.0,
+   "published": 1894802.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 0-14:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 0-14:total, sum of departments and national total",
+   "computed": 1529030.0,
+   "published": 1529030.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 0-14:urban, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 0-14:urban, sum of departments and national total",
+   "computed": 1008300.0,
+   "published": 1008300.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 0-14:rural, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 0-14:rural, sum of departments and national total",
+   "computed": 520730.0,
+   "published": 520730.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 15-64:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 15-64:total, sum of departments and national total",
+   "computed": 4057213.0,
+   "published": 4057213.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 15-64:urban, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 15-64:urban, sum of departments and national total",
+   "computed": 2861356.0,
+   "published": 2861356.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 15-64:rural, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 15-64:rural, sum of departments and national total",
+   "computed": 1195857.0,
+   "published": 1195857.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 65-plus:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 65-plus:total, sum of departments and national total",
+   "computed": 523660.0,
+   "published": 523660.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 65-plus:urban, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 65-plus:urban, sum of departments and national total",
+   "computed": 345445.0,
+   "published": 345445.0,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 65-plus:rural, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: 65-plus:rural, sum of departments and national total",
+   "computed": 178215.0,
+   "published": 178215.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2000, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2000, sum of departments and national total",
+   "computed": 5155046.0,
+   "published": 5155046.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2001, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2001, sum of departments and national total",
+   "computed": 5237574.0,
+   "published": 5237574.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2002, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2002, sum of departments and national total",
+   "computed": 5306173.0,
+   "published": 5306173.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2003, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2003, sum of departments and national total",
+   "computed": 5364666.0,
+   "published": 5364666.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2004, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2004, sum of departments and national total",
+   "computed": 5417957.0,
+   "published": 5417957.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2005, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2005, sum of departments and national total",
+   "computed": 5467055.0,
+   "published": 5467055.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2006, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2006, sum of departments and national total",
+   "computed": 5511383.0,
+   "published": 5511383.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2007, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2007, sum of departments and national total",
+   "computed": 5551108.0,
+   "published": 5551108.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2008, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2008, sum of departments and national total",
+   "computed": 5588470.0,
+   "published": 5588470.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2009, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2009, sum of departments and national total",
+   "computed": 5627047.0,
+   "published": 5627047.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2010, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2010, sum of departments and national total",
+   "computed": 5668042.0,
+   "published": 5668042.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2011, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2011, sum of departments and national total",
+   "computed": 5710913.0,
+   "published": 5710913.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2012, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2012, sum of departments and national total",
+   "computed": 5756397.0,
+   "published": 5756397.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2013, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2013, sum of departments and national total",
+   "computed": 5805006.0,
+   "published": 5805006.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2014, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2014, sum of departments and national total",
+   "computed": 5856972.0,
+   "published": 5856972.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2015, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2015, sum of departments and national total",
+   "computed": 5912082.0,
+   "published": 5912082.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2016, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2016, sum of departments and national total",
+   "computed": 5969497.0,
+   "published": 5969497.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2017, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2017, sum of departments and national total",
+   "computed": 6028083.0,
+   "published": 6028083.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2018, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2018, sum of departments and national total",
+   "computed": 6086887.0,
+   "published": 6086887.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2019, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2019, sum of departments and national total",
+   "computed": 6144832.0,
+   "published": 6144832.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2020, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2020, sum of departments and national total",
+   "computed": 6202478.0,
+   "published": 6202478.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2021, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2021, sum of departments and national total",
+   "computed": 6247916.0,
+   "published": 6247916.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2022, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2022, sum of departments and national total",
+   "computed": 6284020.0,
+   "published": 6284020.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2023, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2023, sum of departments and national total",
+   "computed": 6326825.0,
+   "published": 6326825.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2024, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2024, sum of departments and national total",
+   "computed": 6372623.0,
+   "published": 6372623.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2025, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2025, sum of departments and national total",
+   "computed": 6417076.0,
+   "published": 6417076.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2026, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2026, sum of departments and national total",
+   "computed": 6460159.0,
+   "published": 6460159.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2027, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2027, sum of departments and national total",
+   "computed": 6501860.0,
+   "published": 6501860.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2028, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2028, sum of departments and national total",
+   "computed": 6542162.0,
+   "published": 6542162.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2029, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2029, sum of departments and national total",
+   "computed": 6581105.0,
+   "published": 6581105.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2030, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2030, sum of departments and national total",
+   "computed": 6618731.0,
+   "published": 6618731.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2031, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2031, sum of departments and national total",
+   "computed": 6655078.0,
+   "published": 6655078.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2032, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2032, sum of departments and national total",
+   "computed": 6690178.0,
+   "published": 6690178.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2033, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2033, sum of departments and national total",
+   "computed": 6724075.0,
+   "published": 6724075.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2034, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2034, sum of departments and national total",
+   "computed": 6756797.0,
+   "published": 6756797.0,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2035, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population projections, revision 2025, Cuadro 1: 2035, sum of departments and national total",
+   "computed": 6788357.0,
+   "published": 6788357.0,
+   "ok": true
+  },
+  {
+   "check": "Household heads by sex, Cuadros 2.3 to 19.3: total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household heads by sex, Cuadros 2.3 to 19.3: total, sum of departments and national total",
+   "computed": 1770885.0,
+   "published": 1770885.0,
+   "ok": true
+  },
+  {
+   "check": "Household heads by sex, Cuadros 2.3 to 19.3: men, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household heads by sex, Cuadros 2.3 to 19.3: men, sum of departments and national total",
+   "computed": 1045542.0,
+   "published": 1045542.0,
+   "ok": true
+  },
+  {
+   "check": "Household heads by sex, Cuadros 2.3 to 19.3: women, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household heads by sex, Cuadros 2.3 to 19.3: women, sum of departments and national total",
+   "computed": 725343.0,
+   "published": 725343.0,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: total, sum of departments and national total",
+   "computed": 1749336.0,
+   "published": 1749336.0,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: house, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: rancho, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: apartment, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: apartment, sum of departments and national total",
+   "computed": 44145.0,
+   "published": 44145.0,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: rented_room, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: rented_room, sum of departments and national total",
+   "computed": 68402.0,
+   "published": 68402.0,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: improvised, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: other, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Technology, Cuadros 2.4 to 19.4: smartphone, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Technology, Cuadros 2.4 to 19.4: flat_tv, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Technology, Cuadros 2.4 to 19.4: computer, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Technology, Cuadros 2.4 to 19.4: tablet, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Technology, Cuadros 2.4 to 19.4: internet, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household goods, Cuadros 2.5 to 19.5: washing_machine, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household goods, Cuadros 2.5 to 19.5: dryer, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household goods, Cuadros 2.5 to 19.5: electric_shower, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household goods, Cuadros 2.5 to 19.5: water_heater, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household goods, Cuadros 2.5 to 19.5: motorcycle, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household goods, Cuadros 2.5 to 19.5: car, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household goods, Cuadros 2.5 to 19.5: microwave, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Household goods, Cuadros 2.5 to 19.5: air_conditioner, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:total, sum of departments and national total",
+   "computed": 5534903.0,
+   "published": 5534903.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:attending, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:attending, sum of departments and national total",
+   "computed": 1584374.0,
+   "published": 1584374.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:before, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:before, sum of departments and national total",
+   "computed": 3476285.0,
+   "published": 3476285.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:never, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:never, sum of departments and national total",
+   "computed": 134163.0,
+   "published": 134163.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: all:unknown, sum of departments and national total",
+   "computed": 340081.0,
+   "published": 340081.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:total, sum of departments and national total",
+   "computed": 954030.0,
+   "published": 954030.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:attending, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:attending, sum of departments and national total",
+   "computed": 880378.0,
+   "published": 880378.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:before, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:before, sum of departments and national total",
+   "computed": 6764.0,
+   "published": 6764.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:never, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:never, sum of departments and national total",
+   "computed": 14453.0,
+   "published": 14453.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 6-14:unknown, sum of departments and national total",
+   "computed": 52435.0,
+   "published": 52435.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:total, sum of departments and national total",
+   "computed": 310332.0,
+   "published": 310332.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:attending, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:attending, sum of departments and national total",
+   "computed": 260452.0,
+   "published": 260452.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:before, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:before, sum of departments and national total",
+   "computed": 29152.0,
+   "published": 29152.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:never, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:never, sum of departments and national total",
+   "computed": 1633.0,
+   "published": 1633.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 15-17:unknown, sum of departments and national total",
+   "computed": 19095.0,
+   "published": 19095.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:total, sum of departments and national total",
+   "computed": 4270541.0,
+   "published": 4270541.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:attending, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:attending, sum of departments and national total",
+   "computed": 443544.0,
+   "published": 443544.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:before, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:before, sum of departments and national total",
+   "computed": 3440369.0,
+   "published": 3440369.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:never, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:never, sum of departments and national total",
+   "computed": 118077.0,
+   "published": 118077.0,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: 18-plus:unknown, sum of departments and national total",
+   "computed": 268551.0,
+   "published": 268551.0,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: total, sum of departments and national total",
+   "computed": 5644232.0,
+   "published": 5644232.0,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: none, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: none, sum of departments and national total",
+   "computed": 175543.0,
+   "published": 175543.0,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: initial, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: initial, sum of departments and national total",
+   "computed": 168417.0,
+   "published": 168417.0,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: primary_1_2, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: primary_1_2, sum of departments and national total",
+   "computed": 1824212.0,
+   "published": 1824212.0,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: primary_3, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: primary_3, sum of departments and national total",
+   "computed": 710379.0,
+   "published": 710379.0,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: secondary, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: secondary, sum of departments and national total",
+   "computed": 1272785.0,
+   "published": 1272785.0,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: tertiary, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: tertiary, sum of departments and national total",
+   "computed": 996279.0,
+   "published": 996279.0,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: other, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: other, sum of departments and national total",
+   "computed": 20086.0,
+   "published": 20086.0,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: unknown, sum of departments and national total",
+   "computed": 476531.0,
+   "published": 476531.0,
+   "ok": true
+  },
+  {
+   "check": "Place of birth, Cuadros 7.1 to 24.1: total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Place of birth, Cuadros 7.1 to 24.1: here, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Place of birth, Cuadros 7.1 to 24.1: elsewhere, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Place of birth, Cuadros 7.1 to 24.1: abroad, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Place of birth, Cuadros 7.1 to 24.1: unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Disability by type, Cuadros 2 to 36: any, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Disability by type, Cuadros 2 to 36: any, sum of departments and national total",
+   "computed": 299839.0,
+   "published": 299839.0,
+   "ok": true
+  },
+  {
+   "check": "Disability by type, Cuadros 2 to 36: motor, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Disability by type, Cuadros 2 to 36: visual, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Disability by type, Cuadros 2 to 36: hearing, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Disability by type, Cuadros 2 to 36: self-care, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by sex and median age, Cuadros 1.1 to 1.18: total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by sex and median age, Cuadros 1.1 to 1.18: total, sum of departments and national total",
+   "computed": 6109903.0,
+   "published": 6109903.0,
+   "ok": true
+  },
+  {
+   "check": "Population by sex and median age, Cuadros 1.1 to 1.18: men, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by sex and median age, Cuadros 1.1 to 1.18: men, sum of departments and national total",
+   "computed": 3057674.0,
+   "published": 3057674.0,
+   "ok": true
+  },
+  {
+   "check": "Population by sex and median age, Cuadros 1.1 to 1.18: women, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by sex and median age, Cuadros 1.1 to 1.18: women, sum of departments and national total",
+   "computed": 3052229.0,
+   "published": 3052229.0,
+   "ok": true
+  },
+  {
+   "check": "Literacy and years of schooling, Cuadros 3.2 to 20.3: total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Literacy and years of schooling, Cuadros 3.2 to 20.3: total, sum of departments and national total",
+   "computed": 4580873.0,
+   "published": 4580873.0,
+   "ok": true
+  },
+  {
+   "check": "Literacy and years of schooling, Cuadros 3.2 to 20.3: illiterate, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Literacy and years of schooling, Cuadros 3.2 to 20.3: illiterate, sum of departments and national total",
+   "computed": 167358.0,
+   "published": 167358.0,
+   "ok": true
+  },
+  {
+   "check": "Literacy and years of schooling, Cuadros 3.2 to 20.3: unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: dwellings, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: dwellings, sum of departments and national total",
+   "computed": 1749336.0,
+   "published": 1749336.0,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: water, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: water, sum of departments and national total",
+   "computed": 1386398.0,
+   "published": 1386398.0,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: sanitation, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: sanitation, sum of departments and national total",
+   "computed": 1499944.0,
+   "published": 1499944.0,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: waste, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: waste, sum of departments and national total",
+   "computed": 965637.0,
+   "published": 965637.0,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: electricity, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Basic services, Cuadros 2.2 to 19.2: electricity, sum of departments and national total",
+   "computed": 1725111.0,
+   "published": 1725111.0,
+   "ok": true
+  },
+  {
+   "check": "Unsatisfied basic needs (NBI), Cuadro 1: households, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Unsatisfied basic needs (NBI), Cuadro 1: households, sum of departments and national total",
+   "computed": 1770755.0,
+   "published": 1770755.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: all:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: all:total, sum of departments and national total",
+   "computed": 4580873.0,
+   "published": 4580873.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: all:in, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: all:in, sum of departments and national total",
+   "computed": 3025519.0,
+   "published": 3025519.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: all:out, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: all:out, sum of departments and national total",
+   "computed": 1547651.0,
+   "published": 1547651.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: all:unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: all:unknown, sum of departments and national total",
+   "computed": 7703.0,
+   "published": 7703.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: urban:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: urban:total, sum of departments and national total",
+   "computed": 3206801.0,
+   "published": 3206801.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: urban:in, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: urban:in, sum of departments and national total",
+   "computed": 2262618.0,
+   "published": 2262618.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: urban:out, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: urban:out, sum of departments and national total",
+   "computed": 942937.0,
+   "published": 942937.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: urban:unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: urban:unknown, sum of departments and national total",
+   "computed": 1246.0,
+   "published": 1246.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rural:total, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rural:total, sum of departments and national total",
+   "computed": 1374072.0,
+   "published": 1374072.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rural:in, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rural:in, sum of departments and national total",
+   "computed": 762901.0,
+   "published": 762901.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rural:out, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rural:out, sum of departments and national total",
+   "computed": 604714.0,
+   "published": 604714.0,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rural:unknown, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rural:unknown, sum of departments and national total",
+   "computed": 6457.0,
+   "published": 6457.0,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: stayed, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: stayed, sum of departments and national total",
+   "computed": 4597220.0,
+   "published": 4597220.0,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: in, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: in, sum of departments and national total",
+   "computed": 227109.0,
+   "published": 227109.0,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: out, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: out, sum of departments and national total",
+   "computed": 227109.0,
+   "published": 227109.0,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: net, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: net, sum of departments and national total",
+   "computed": 0.0,
+   "published": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: residents_2017, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Migration between departments 2017 to 2022, Cuadros 7.2 to 24.2: residents_2022, departments equal to the sum of their districts",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Population by area, Cuadro A1: rows where the parts add up to total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Population by sex and median age, Cuadros 1.1 to 1.18: rows where the parts add up to total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: rows where the parts add up to all:total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: rows where the parts add up to all:urban",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Population by age group and area, Cuadros A3 to A20: rows where the parts add up to all:rural",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Household heads by sex, Cuadros 2.3 to 19.3: rows where the parts add up to total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Dwelling type, Cuadros 2.1 to 19.1: rows where the parts add up to total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Education level, Cuadros 3 to 20.2: rows where the parts add up to total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Place of birth, Cuadros 7.1 to 24.1: rows where the parts add up to total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: rows where the parts add up to all:total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: rows where the parts add up to 6-14:total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: rows where the parts add up to 15-17:total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: rows where the parts add up to 18-plus:total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "School attendance by age group, Cuadros A04 to A21: rows where the parts add up to all:total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rows where the parts add up to all:total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rows where the parts add up to urban:total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Labor force, Cuadros 4.1 to 21.1: rows where the parts add up to rural:total",
+   "computed": 281,
+   "published": 281,
+   "ok": true
+  },
+  {
+   "check": "Residents in Cuadro A1 and by sex, districts with the same count",
+   "computed": 263,
+   "published": 263,
+   "ok": true
+  },
+  {
+   "check": "Residents in Cuadro A1 and by age, districts with the same count",
+   "computed": 263,
+   "published": 263,
+   "ok": true
+  },
+  {
+   "check": "Dwellings by type and by service, districts with the same count",
+   "computed": 263,
+   "published": 263,
+   "ok": true
+  },
+  {
+   "check": "Ages 15 and over in literacy and labor, districts with the same count",
+   "computed": 263,
+   "published": 263,
+   "ok": true
+  },
+  {
+   "check": "Labor force: largest gap between the computed and the printed rate, in points",
+   "computed": 0.0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Migration: departments with published rates",
+   "computed": 18,
+   "published": 18,
+   "ok": true
+  },
+  {
+   "check": "Migration: largest gap between computed and published department rates, per 1,000",
+   "computed": 0.0,
+   "published": 0,
+   "ok": true
+  }
+ ]
+}

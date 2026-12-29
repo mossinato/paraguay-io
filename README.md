@@ -24,6 +24,10 @@ Another 40 census 2022 indicators for the same neighborhoods come from INE's pub
 
 The sidebar **Indicators** section lists every indicator by theme and shows one at a time. It reads one shared format for neighborhoods, districts, and departments. See [`docs/INDICATOR_FORMAT.md`](docs/INDICATOR_FORMAT.md) to add more.
 
+INE 2022 indicators for the 263 districts are published under `public/data/paraguay/indicators/`: age groups, households, housing and services, education, labor force, migration, disability, unsatisfied basic needs (NBI), monetary poverty, multidimensional poverty (IPM), and the 2025 revision of the population projections. Rebuild them with `python scripts/export_district_indicators.py` after `uv pip install openpyxl requests`. The export reads eleven official INE workbooks, resolves each printed name to its official code through the reviewed `scripts/crosswalks/paraguay_districts.json`, and stops if a name, title, header, or total does not match. `reports/ine-district-tables.json` records the joins, every check, and the corrections of figures INE misprinted. Projections are a separate group and are not comparable with the census counts. The monetary poverty rates of Boquerón and Alto Paraguay are marked as synthetic, because the household survey did not cover those departments.
+
+The district codes in `population_districts.geojson` are INE's official ones. `python scripts/export_population_geojson.py --codes-only` checks and corrects them against the crosswalk and the interim census tables without rebuilding the geometry.
+
 Sentinel-2 true-color imagery for the December 2026 flood window is published as JPEG tiles under `public/data/asuncion/satellite/{z}/{x}/{y}.jpg` for zooms 10–14, with metadata in `satellite.meta.json`. Rebuild it with `python scripts/export_asuncion_satellite.py` after `uv pip install rasterio numpy requests pillow`. The export queries Earth Search, reads the public TCI and SCL Cloud Optimized GeoTIFFs, and writes only the clipped tile pyramid. The published scene is `S2C_21JVN_20261213_0_L2A`, acquired 2026-12-13, unless a later `21JVN` scene has flood-bbox SCL cloud or shadow of at most 5%. Raw COGs stay out of git. Re-running the city-boundary, neighborhoods, or road-network export keeps the satellite entry in `manifest.json`. Satellite imagery starts off. The left sidebar **Satellite imagery** checkbox draws the local tiles as a MapLibre raster below the GeoJSON overlays. While the layer is on, the map shows the capture date and `Contains modified Copernicus Sentinel data 2026`.
 
 National INE 2022 population layers (department and district choropleths) are published under `public/data/paraguay/` with an index in `public/data/paraguay/manifest.json`. Regenerate GeoJSON, metadata, and the manifest with `python scripts/export_population_geojson.py` after refreshing interim census tables and cartography (see below).
@@ -121,6 +125,7 @@ python scripts/export_asuncion_city_boundary.py
 python scripts/export_asuncion_neighborhoods.py
 python scripts/export_asuncion_road_network.py
 python scripts/export_asuncion_satellite.py
+python scripts/export_district_indicators.py
 python scripts/export_asuncion_indicators.py
 python scripts/export_population_geojson.py
 python scripts/export_department_survey_indicators.py
