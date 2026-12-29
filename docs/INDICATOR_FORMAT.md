@@ -56,6 +56,15 @@ Keys are strings with leading zeros.
 
 Join on codes. When a source table has only names, list every printed spelling in a reviewed file under `scripts/crosswalks/` and fail on any other spelling. Do not match by similarity.
 
+## Geographies
+
+Each entry in `GEOGRAPHIES` names the boundary file, the properties that form the code, and the name properties. When the index is built it also gets:
+
+- `bounds`: west, south, east, north of the boundaries. The map uses it to zoom.
+- `area_names`: display names by code, read from the reviewed crosswalk named in the registry, or `null` to use the names in the boundary file.
+
+The map joins values to boundaries by code in the map style, so the page never needs the features themselves. To serve a geography as vector tiles, keep the code properties in the tiles and return a vector source from `boundarySource` in [`src/lib/indicators/map-layers.ts`](../src/lib/indicators/map-layers.ts). The picker, legend, popup, and colors stay the same. `area_codes` and `boundary_bounds` in `indicator_format.py` read GeoJSON, so a tiled geography also needs its code list and bounds there.
+
 ## Missing values
 
 Never publish zero for missing data. Use `null` and one reason:
@@ -99,6 +108,6 @@ publish_indicators("paraguay", [indicator])
 
 1. Write an export script under `scripts/` that builds indicators with `build_indicator`. It validates each one and raises with every problem found.
 2. Call `publish_indicators(region_id, indicators)`. It writes only the indicators passed in, then rebuilds the index, so exports do not overwrite each other.
-3. For a region without published indicators, add its `index.json` URL to `INDICATOR_INDEX_URLS` in `src/lib/indicators/data.ts`, and add the index to the region manifest as `export_asuncion_indicators.py` does.
+3. The map already reads the indexes of `asuncion` and `paraguay`. For another region, add its `index.json` URL to `INDICATOR_INDEX_URLS` in `src/lib/indicators/data.ts`. For the first indicators of a region, add the index to the region manifest as `export_asuncion_indicators.py` does.
 4. A new theme, unit, geography, or missing reason is one entry in `scripts/indicator_format.py`. A new palette also needs its colors in `src/lib/indicators/choropleth.ts`.
 5. Run `uv run pytest` and `pnpm test`. Both check every published indicator file.
