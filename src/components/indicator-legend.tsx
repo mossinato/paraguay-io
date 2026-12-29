@@ -17,6 +17,8 @@ type IndicatorLegendProps = {
   besideRoadLegend: boolean;
   /** The areas are not drawn at the current zoom. */
   tooFarOut: boolean;
+  /** Codes on the visible part of the map, or null before the first drawing. */
+  inView: Set<string> | null;
   selectedClass: number | null;
   onSelectClass: (classIndex: number | null) => void;
   onZoomToAreas: () => void;
@@ -27,6 +29,7 @@ export function IndicatorLegend({
   active,
   besideRoadLegend,
   tooFarOut,
+  inView,
   selectedClass,
   onSelectClass,
   onZoomToAreas,
@@ -35,8 +38,10 @@ export function IndicatorLegend({
   const { indicator, geography, classes, colors } = active;
   const { source, reference } = indicator;
   const unit = indicator.unit_suffix.trim();
-  const unreliableCount = unreliableAreas(indicator).length;
-  const valueCount = classes.byClass.flat().length;
+  const countInView = (codes: string[]): number =>
+    inView ? codes.filter((code) => inView.has(code)).length : codes.length;
+  const unreliableCount = countInView(unreliableAreas(indicator));
+  const valueCount = countInView(classes.byClass.flat());
   const rows = classLabels(
     indicator.classification.breaks,
     indicator.unit_suffix,
@@ -87,7 +92,8 @@ export function IndicatorLegend({
       </p>
       {indicator.reliability && unreliableCount > 0 ? (
         <p className="mt-1 font-medium text-amber-800">
-          {indicator.reliability.label}: {unreliableCount} of {valueCount} areas
+          {indicator.reliability.label}: {unreliableCount.toLocaleString("en-US")}{" "}
+          of {valueCount.toLocaleString("en-US")} areas{inView ? " in view" : ""}
         </p>
       ) : null}
       {indicator.warning ? (

@@ -16,6 +16,7 @@ import {
 import {
   INDICATOR_CLICK_LAYER_IDS,
   addIndicatorLayers,
+  areasInView,
   highlightClass,
   indicatorSourceId,
   removeIndicatorLayers,
@@ -55,6 +56,20 @@ export function IndicatorOverlay({
       map.off("zoomend", onZoom);
     };
   }, [map, minZoom]);
+
+  const [inView, setInView] = useState<Set<string> | null>(null);
+  const hasCaution = Boolean(active.indicator.reliability);
+
+  useEffect(() => {
+    if (!hasCaution) {
+      return;
+    }
+    const onIdle = (): void => setInView(areasInView(map, geography));
+    map.on("idle", onIdle);
+    return () => {
+      map.off("idle", onIdle);
+    };
+  }, [map, geography, hasCaution]);
 
   useEffect(() => {
     let popup: Popup | null = null;
@@ -124,6 +139,7 @@ export function IndicatorOverlay({
       active={active}
       besideRoadLegend={besideRoadLegend}
       tooFarOut={tooFarOut}
+      inView={inView}
       selectedClass={selectedClass}
       onSelectClass={setSelectedClass}
       onZoomToAreas={() => zoomToGeography(map, geography)}

@@ -72,6 +72,27 @@ export function formatValue(
   return `${text}${suffix}`;
 }
 
+/**
+ * The value of one area. Rounding must not move it into another class, or 0.057%
+ * would print as "0.1%" in the color of "Under 0.1%", so it then gets more decimals.
+ */
+export function formatAreaValue(value: number, indicator: Indicator): string {
+  const { breaks } = indicator.classification;
+  const stored = 4;
+  let { decimals } = indicator;
+  const roundsAcross = (): boolean => {
+    const rounded = new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: decimals,
+      useGrouping: false,
+    }).format(value);
+    return classIndexOf(Number(rounded), breaks) !== classIndexOf(value, breaks);
+  };
+  while (decimals < stored && roundsAcross()) {
+    decimals += 1;
+  }
+  return formatValue(value, { ...indicator, decimals });
+}
+
 export function classLabels(breaks: number[], suffix: string): string[] {
   const unit = suffix === "%" ? "%" : "";
   const text = (value: number) =>
@@ -240,7 +261,7 @@ export function indicatorPopupHtml(
         ? ""
         : ` <span ${muted}>${escapeHtml(BASIS_LABELS[indicator.basis])}</span>`;
     rows.push(
-      `<p style="margin:0.35rem 0 0.25rem;font-size:0.8125rem;line-height:1.35"><span ${muted}>${escapeHtml(indicator.label)}</span><br /><strong style="font-size:1.125rem">${escapeHtml(formatValue(value, indicator))}</strong>${estimate}</p>`,
+      `<p style="margin:0.35rem 0 0.25rem;font-size:0.8125rem;line-height:1.35"><span ${muted}>${escapeHtml(indicator.label)}</span><br /><strong style="font-size:1.125rem">${escapeHtml(formatAreaValue(value, indicator))}</strong>${estimate}</p>`,
     );
     if (indicator.reliability && unreliableAreas(indicator).includes(area.code)) {
       rows.push(
