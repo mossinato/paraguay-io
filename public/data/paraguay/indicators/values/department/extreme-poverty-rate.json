@@ -276,5 +276,10 @@
     "17": null
    }
   }
- ]
+ ],
+ "reliability": {
+  "detail": "variation",
+  "limit": 20,
+  "label": "Low reliability (INE limit: 20%)"
+ }
 }

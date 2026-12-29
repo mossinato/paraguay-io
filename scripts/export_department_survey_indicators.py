@@ -1006,12 +1006,20 @@ NO_PRECISION_NOTE = (
     "INE publishes no margin of error by department for this figure. Small differences "
     "between departments may not be real."
 )
+VARIATION_LIMIT = 20
 VARIATION_NOTE = (
-    "INE calls an estimate unreliable when its coefficient of variation is above 20%."
+    "INE calls an estimate unreliable when its coefficient of variation is above "
+    f"{VARIATION_LIMIT}%."
 )
-LABOR_NOTE = (
-    f"{LABOR_YEAR} is the latest year INE publishes by department. Do not compare it with the "
-    "2022 to 2025 indicators: they use newer population weights."
+RELIABILITY = {
+    "detail": "variation",
+    "limit": VARIATION_LIMIT,
+    "label": f"Low reliability (INE limit: {VARIATION_LIMIT}%)",
+}
+LABOR_NOTE = f"{LABOR_YEAR} is the latest year INE publishes by department."
+LABOR_WARNING = (
+    f"Do not compare {LABOR_YEAR} with the 2022 to 2025 indicators: they use newer "
+    "population weights."
 )
 OUTLIER_NOTE = (
     "A few very high incomes can move this figure. In Caaguazú and Canindeyú the 2025 Gini "
@@ -1111,8 +1119,12 @@ def build_indicators(
             code: None if code in missing else rounded(precision[code].variation)
             for code in codes
         }
-        above = [names[code] for code in precision if precision[code].variation > 20]
-        within = [names[code] for code in precision if precision[code].variation <= 20]
+        above = [
+            names[code] for code in precision if precision[code].variation > VARIATION_LIMIT
+        ]
+        within = [
+            names[code] for code in precision if precision[code].variation <= VARIATION_LIMIT
+        ]
         unreliable = (
             f"every surveyed department except {', '.join(within)}"
             if len(above) > len(within)
@@ -1136,6 +1148,7 @@ def build_indicators(
                 for code, item in precision.items()
             },
             interval_label="95% confidence interval",
+            reliability=RELIABILITY,
             reference=reference(
                 national.estimate, interval=[rounded(national.low), rounded(national.high)]
             ),
@@ -1234,9 +1247,9 @@ def build_indicators(
         ],
         notes=[
             (
-                "Nominal amounts. INE's table does not state the price basis; its figures match "
-                "INE's constant-price table only in 2025, as current prices do. For changes over "
-                "time, use the indicator at 2025 prices."
+                "Nominal amounts. INE's table does not state the price basis. Only its 2025 "
+                "figures nearly match INE's constant-price table (up to about 0.6% apart), as "
+                "current prices would. For changes over time, use the indicator at 2025 prices."
             ),
             "INE replaces outlying incomes with the median.",
             NO_PRECISION_NOTE,
@@ -1484,6 +1497,7 @@ def build_indicators(
                 ),
                 *earlier(labor[rate], "percent", 1, comparable),
             ],
+            warning=LABOR_WARNING,
             notes=[
                 LABOR_NOTE,
                 *(

@@ -118,7 +118,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Nominal amounts. INE's table does not state the price basis; its figures match INE's constant-price table only in 2025, as current prices do. For changes over time, use the indicator at 2025 prices.",
+    "Nominal amounts. INE's table does not state the price basis. Only its 2025 figures nearly match INE's constant-price table (up to about 0.6% apart), as current prices would. For changes over time, use the indicator at 2025 prices.",
     "INE replaces outlying incomes with the median.",
     "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
     "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
@@ -423,6 +423,11 @@
     ]
    },
    "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
    "path": "values/department/extreme-poverty-rate.json"
   },
   {
@@ -476,6 +481,11 @@
     ]
    },
    "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
    "path": "values/department/monetary-poverty-rate.json"
   },
   {
@@ -652,7 +662,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "2019 is the latest year INE publishes by department. Do not compare it with the 2022 to 2025 indicators: they use newer population weights.",
+    "2019 is the latest year INE publishes by department.",
     "INE leaves people whose labor status was not reported out of the rate.",
     "Annual average. INE prints no national figure in this table.",
     "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
@@ -667,6 +677,7 @@
     ]
    },
    "reference": null,
+   "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights.",
    "path": "values/department/employment-rate.json"
   },
   {
@@ -696,7 +707,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "2019 is the latest year INE publishes by department. Do not compare it with the 2022 to 2025 indicators: they use newer population weights.",
+    "2019 is the latest year INE publishes by department.",
     "INE leaves people whose labor status was not reported out of the rate.",
     "Annual average. INE prints no national figure in this table.",
     "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
@@ -711,6 +722,7 @@
     ]
    },
    "reference": null,
+   "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights.",
    "path": "values/department/labor-force-participation-rate.json"
   },
   {
@@ -740,7 +752,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "2019 is the latest year INE publishes by department. Do not compare it with the 2022 to 2025 indicators: they use newer population weights.",
+    "2019 is the latest year INE publishes by department.",
     "INE changed how it counts hours in 2019, so earlier years are not shown.",
     "Annual average. INE prints no national figure in this table.",
     "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
@@ -755,6 +767,7 @@
     ]
    },
    "reference": null,
+   "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights.",
    "path": "values/department/underemployment-rate.json"
   },
   {
@@ -784,7 +797,7 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "2019 is the latest year INE publishes by department. Do not compare it with the 2022 to 2025 indicators: they use newer population weights.",
+    "2019 is the latest year INE publishes by department.",
     "Annual average. INE prints no national figure in this table.",
     "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
     "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
@@ -798,6 +811,7 @@
     ]
    },
    "reference": null,
+   "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights.",
    "path": "values/department/unemployment-rate.json"
   }
  ]

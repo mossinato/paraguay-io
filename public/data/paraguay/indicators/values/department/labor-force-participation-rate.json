@@ -25,7 +25,7 @@
   "url": "https://www.ine.gov.py/microdatos/license.php"
  },
  "notes": [
-  "2019 is the latest year INE publishes by department. Do not compare it with the 2022 to 2025 indicators: they use newer population weights.",
+  "2019 is the latest year INE publishes by department.",
   "INE leaves people whose labor status was not reported out of the rate.",
   "Annual average. INE prints no national figure in this table.",
   "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
@@ -173,5 +173,6 @@
     "17": null
    }
   }
- ]
+ ],
+ "warning": "Do not compare 2019 with the 2022 to 2025 indicators: they use newer population weights."
 }

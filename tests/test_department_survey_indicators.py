@@ -236,6 +236,40 @@ def test_poverty_rates_publish_their_precision(indicator_id: str) -> None:
     assert "Ñeembucú" in indicator["notes"][0] or "except" in indicator["notes"][0]
 
 
+@pytest.mark.parametrize(
+    ("indicator_id", "reliable"),
+    [
+        ("monetary-poverty-rate", set(SURVEYED) - {"12"}),
+        ("extreme-poverty-rate", {"05", "07"}),
+    ],
+)
+def test_low_reliability_follows_the_ine_limit(indicator_id: str, reliable: set[str]) -> None:
+    indicator = published(indicator_id)
+    rule = indicator["reliability"]
+    assert rule["limit"] == 20
+    assert rule["label"] == "Low reliability (INE limit: 20%)"
+    variation = detail(indicator, rule["detail"])
+    assert {code for code in SURVEYED if variation[code] <= rule["limit"]} == reliable
+
+
+@pytest.mark.parametrize("indicator_id", EVERY_ID)
+def test_only_the_2019_series_warns_against_comparison(indicator_id: str) -> None:
+    warning = published(indicator_id).get("warning")
+    if indicator_id in LABOR_2019:
+        assert warning is not None
+        assert "Do not compare 2019 with the 2022 to 2025 indicators" in warning
+    else:
+        assert warning is None
+
+
+def test_nominal_income_nearly_matches_constant_prices_in_2025() -> None:
+    nominal = published("main-job-income")
+    real = published("main-job-income-real")["values"]
+    gaps = [abs(real[code] / nominal["values"][code] - 1) for code in SURVEYED]
+    assert round(max(gaps) * 100, 1) == 0.6
+    assert "nearly match" in nominal["notes"][0]
+
+
 def test_small_samples_are_named() -> None:
     notes = " ".join(published("extreme-poverty-rate")["notes"])
     assert "Fewer than 30 sample cases" in notes

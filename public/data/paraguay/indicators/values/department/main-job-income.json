@@ -25,7 +25,7 @@
   "url": "https://www.ine.gov.py/microdatos/license.php"
  },
  "notes": [
-  "Nominal amounts. INE's table does not state the price basis; its figures match INE's constant-price table only in 2025, as current prices do. For changes over time, use the indicator at 2025 prices.",
+  "Nominal amounts. INE's table does not state the price basis. Only its 2025 figures nearly match INE's constant-price table (up to about 0.6% apart), as current prices would. For changes over time, use the indicator at 2025 prices.",
   "INE replaces outlying incomes with the median.",
   "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
   "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."

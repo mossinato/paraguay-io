@@ -43,6 +43,8 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `missing` | Official code to a reason id, for exactly the areas whose value is `null` |
 | `intervals`, `interval_label` | Lower and upper limits by code. Required for `model_estimate`. |
 | `details` | Extra popup rows, each with `id`, `label`, `unit`, `unit_suffix`, `decimals`, and `values`. Use them for numerators, denominators, and companion figures. |
+| `reliability` | Optional. `detail` (id of the detail that measures precision, such as a coefficient of variation), `limit`, and `label`. The popup shows `label` for each area above `limit`, and the legend counts those areas. Every area with a value needs the measure. |
+| `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared. The legend shows it without opening the notes. |
 
 ## Official codes
 
