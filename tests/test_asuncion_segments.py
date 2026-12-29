@@ -14,8 +14,8 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import export_asuncion_segments as export  # noqa: E402
-from indicator_format import area_codes, count_breaks, count_labels  # noqa: E402
+import export_asuncion_segments as export
+from indicator_format import area_codes, count_breaks, count_labels
 
 DATA_DIR = ROOT / "public" / "data" / "asuncion"
 INDICATORS_DIR = DATA_DIR / "indicators"

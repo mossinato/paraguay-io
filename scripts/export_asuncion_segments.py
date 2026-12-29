@@ -53,8 +53,8 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from asuncion_manifest import upsert_manifest_layer  # noqa: E402
-from export_asuncion_indicators import (  # noqa: E402
+from asuncion_manifest import upsert_manifest_layer
+from export_asuncion_indicators import (
     CROSSWALK_PATH,
     MANIFEST_LAYER,
     MANIFEST_LAYER_ORDER,
@@ -63,7 +63,7 @@ from export_asuncion_indicators import (  # noqa: E402
     SourceTableError,
     clean,
 )
-from indicator_format import (  # noqa: E402
+from indicator_format import (
     build_indicator,
     count_breaks,
     count_labels,
