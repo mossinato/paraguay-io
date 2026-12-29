@@ -106,6 +106,20 @@ def test_small_areas_are_covered_inside_their_own_parent() -> None:
     assert fmt.small_count_areas(areas, parents) == {"0101", "0102"}
 
 
+def test_areas_hidden_by_a_wider_denominator_stay_hidden() -> None:
+    areas = {"0": 40, "1": 60, "2": 90, "3": 300}
+    parents = dict.fromkeys(areas, "01")
+    assert fmt.small_count_areas(areas, parents, already_hidden={"2"}) == {"0", "2"}
+    assert fmt.small_count_areas(areas | {"0": 70}, parents, already_hidden={"2"}) == {"1", "2"}
+
+
+def test_zeros_get_their_own_class_when_they_would_fill_one() -> None:
+    values = [0.0] * 60 + [float(value) for value in range(1, 41)]
+    assert fmt.quantile_breaks(values, separate_zeros=True) == [0.1, 10.8, 20.5, 30.2]
+    few_zeros = [0.0, *(float(value) for value in range(1, 41))]
+    assert fmt.quantile_breaks(few_zeros, separate_zeros=True) == fmt.quantile_breaks(few_zeros)
+
+
 def test_a_detail_must_not_reveal_a_hidden_value() -> None:
     hidden = {CODES[0]: "small_count"}
     detail = {"id": "count", "label": "Count", "unit": "people", "decimals": 0}

@@ -37,7 +37,7 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `source` | `name`, `table`, `url` (the file), `publication_url` (the page), `last_modified` (HTTP date of the file, `YYYY-MM-DD`, or an empty string), `sha256` of the file |
 | `license` | `name` and `url` |
 | `notes` | Limits a reader must know. Shown in the legend. |
-| `classification.breaks` | Increasing lower bounds of classes 2 to n. A value equal to a break belongs to the higher class. At most 6 breaks. |
+| `classification.breaks` | Increasing lower bounds of classes 2 to n. A value equal to a break belongs to the higher class. At most 6 breaks. Use `quantile_breaks(values, separate_zeros=True)` where many areas have none. |
 | `reference` | The source's figure for the parent area: `label`, `value`, and optional `interval` and `note`. Say in `note` when it does not come from a printed table. `null` when the source gives none. |
 | `values` | Official code to number or `null`. **Every area in the boundary file must be listed.** |
 | `missing` | Official code to a reason id, for exactly the areas whose value is `null` |
@@ -97,27 +97,9 @@ Use the denominator the source publishes for that table, and publish the numerat
 
 ## Small numbers
 
-Hide every rate or mean whose denominator is under 50 people, households, or dwellings (`MIN_RATE_BASE`), with the reason `small_count`. Use `suppressed` only when the source withheld the value.
+INE publishes counts of any size. Hiding small numbers is our own rule, for reliability and privacy. Use the reason `small_count`, and `suppressed` only when the source withheld the value:
 
-A hidden value must not be recoverable:
-
-- Leave every `details` entry of that area `null`. Validation rejects the file otherwise.
-- Choose the areas with `small_count_areas(bases, parents)`. It also hides the next smallest areas of a district when one hidden area could be worked out from the district total minus the others.
-- Use the same `bases` for every indicator with the same denominator, so that one file does not show what another hides.
-
-### Exception: intensity of multidimensional poverty
-
-`ipm-intensity` is an average over poor residents only, and 35 Asunción neighborhoods have fewer than 50 of them. INE publishes these values itself, so hiding them would protect nobody. They stay visible with a `reliability` flag, also where the popups of `ipm-incidence` and `ipm-index` show the intensity.
-
-INE does not publish the number of poor residents, so the UI calls it our estimate. It is the rate (H) times the people the IPM covers. That base is not published either: `covered_people` in `scripts/export_asuncion_indicators.py` infers it as the smallest number of people that turns all 27 published rates of the neighborhood into whole people. The inferred bases add up to 374,184 of 462,241 residents and give a city rate of 2.47%, against the 2.5% INE states.
-
-Do not extend this exception to figures INE does not publish.
-
-## Small numbers
-
-INE publishes counts of any size. Hiding small numbers is our own rule, for reliability and privacy. Use the reason `small_count`:
-
-- Hide every rate or mean whose denominator is under 50 people, households, or dwellings.
+- Hide every rate or mean whose denominator is under 50 people, households, or dwellings (`MIN_RATE_BASE`).
 - For deaths, indigenous belonging, and disability, hide it when the denominator is under 100 or when there are 1 to 4 cases. Zero stays visible.
 - Map deaths only by district and by Asunción neighborhood.
 
@@ -130,7 +112,20 @@ A hidden value must not be recoverable:
 - Where the total of the parent area is also published, one hidden area could be found by subtraction. The next smallest areas of that district are hidden too, until the hidden ones have at least 50 answers together and, for the sensitive topics, their cases could be split in more than one way. A hidden zero needs no cover, because it points to nobody.
 - District rates of the sensitive topics are rounded to the displayed decimals and published without the number of cases when neighborhoods show the same measure.
 
-[`scripts/redatam/indicators.py`](../scripts/redatam/indicators.py) applies the rule to the REDATAM tables.
+- Use the same areas for every indicator with the same denominator, so that one file does not show what another hides. An area hidden for all its homes stays hidden where only the homes that answered count.
+
+`small_count_areas(bases, parents, already_hidden=...)` chooses the areas for indicators with counts as `bases`. [`scripts/redatam/indicators.py`](../scripts/redatam/indicators.py) applies the rule to the REDATAM tables, including the sensitive topics. Both hide the same areas for the same counts.
+
+A district total can still show that every hidden area of the district has none, or all, of something. That says nothing about single homes beyond what INE's own district table says.
+
+
+### Exception: intensity of multidimensional poverty
+
+`ipm-intensity` is an average over poor residents only, and 35 Asunción neighborhoods have fewer than 50 of them. INE publishes these values itself, so hiding them would protect nobody. They stay visible with a `reliability` flag, also where the popups of `ipm-incidence` and `ipm-index` show the intensity.
+
+INE does not publish the number of poor residents, so the UI calls it our estimate. It is the rate (H) times the people the IPM covers. That base is not published either: `covered_people` in `scripts/export_asuncion_indicators.py` infers it as the smallest number of people that turns all 27 published rates of the neighborhood into whole people. The inferred bases add up to 374,184 of 462,241 residents and give a city rate of 2.47%, against the 2.5% INE states.
+
+Do not extend this exception to figures INE does not publish.
 
 ## Add indicators
 

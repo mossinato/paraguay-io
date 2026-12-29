@@ -18,7 +18,7 @@ import itertools
 import json
 import math
 import re
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Collection, Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -236,6 +236,7 @@ def small_count_areas(
     parents: Mapping[str, str],
     *,
     minimum: int = MIN_RATE_BASE,
+    already_hidden: Collection[str] = (),
 ) -> set[str]:
     """Areas whose rate must be hidden, with the reason ``small_count``.
 
@@ -244,6 +245,10 @@ def small_count_areas(
     parent total minus the visible areas, the next smallest areas are hidden too,
     until at least two areas with ``minimum`` cases between them are hidden.
     Empty areas have nothing to hide and do not count as cover.
+
+    ``already_hidden`` lists areas that a wider denominator hides, such as all
+    dwellings next to the dwellings that answered. They stay hidden here too, or
+    this file would show the size that the other one hides.
     """
     families: dict[str, list[tuple[int, str]]] = {}
     for code, base in bases.items():
@@ -252,28 +257,39 @@ def small_count_areas(
     hidden: set[str] = set()
     for members in families.values():
         members.sort()
-        taken = sum(base < minimum for base, _ in members)
-        if not taken:
-            continue
-        while taken < len(members) and (
-            taken < 2 or sum(base for base, _ in members[:taken]) < minimum
-        ):
-            taken += 1
-        hidden.update(code for _, code in members[:taken])
+        taken = [
+            member for member in members if member[0] < minimum or member[1] in already_hidden
+        ]
+        rest = [member for member in members if member not in taken]
+        while taken and rest and (len(taken) < 2 or sum(base for base, _ in taken) < minimum):
+            taken.append(rest.pop(0))
+        hidden.update(code for _, code in taken)
     return hidden
 
 
 def quantile_breaks(
-    values: Iterable[float | None], *, classes: int = 5, decimals: int = 1
+    values: Iterable[float | None],
+    *,
+    classes: int = 5,
+    decimals: int = 1,
+    separate_zeros: bool = False,
 ) -> list[float | int]:
     """Lower bounds of classes 2..n, with about the same number of areas in each.
 
     Bounds are rounded so the legend stays readable. Repeated bounds collapse,
-    so skewed data can produce fewer classes.
+    so skewed data can produce fewer classes. With ``separate_zeros``, zeros that
+    would fill a whole class get one of their own, and the other classes describe
+    the areas that have some.
     """
     ordered = sorted(value for value in values if value is not None)
     if not ordered:
         raise IndicatorFormatError("Cannot classify an indicator with no values.")
+    smallest = 10**-decimals
+    if separate_zeros and ordered[0] == 0 and ordered.count(0) * classes >= len(ordered):
+        some = [value for value in ordered if value >= smallest]
+        if some:
+            higher = quantile_breaks(some, classes=classes - 1, decimals=decimals)
+            return [rounded(smallest, decimals), *(item for item in higher if item > smallest)]
     breaks: list[float | int] = []
     for step in range(1, classes):
         position = step / classes * (len(ordered) - 1)
