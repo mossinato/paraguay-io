@@ -130,11 +130,16 @@ export function highlightClass(
   map.setPaintProperty(POINTS_LAYER_ID, "circle-opacity", opacity);
 }
 
+/** `coveredLeft` is the width in pixels that a floating legend takes. */
 export function zoomToGeography(
   map: MapLibreMap,
   { bounds }: IndicatorGeography,
+  coveredLeft = 0,
 ): void {
-  map.fitBounds(bounds, { padding: 40, duration: 800 });
+  map.fitBounds(bounds, {
+    padding: { top: 40, right: 40, bottom: 40, left: 40 + coveredLeft },
+    duration: 800,
+  });
 }
 
 /**

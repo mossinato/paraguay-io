@@ -101,6 +101,219 @@
  "indicators": [
   {
    "format_version": 1,
+   "id": "extreme-poverty-rate",
+   "label": "Extreme poverty rate",
+   "description": "Share of residents whose household income per person is below the extreme poverty line, the cost of a basic food basket.",
+   "theme": "income-poverty",
+   "group": "Monetary poverty",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Indicadores de precisión, pobreza extrema",
+    "url": "https://www.ine.gov.py/assets/documento/308/Pobreza_Indicadores%20de%20precision%20en%20%28porcentaje%20y%20absoluto%29%2C%20segun%20indicador%20de%20pobreza%20y%20dpto_EPHC%202025.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=308",
+    "last_modified": "2026-08-27",
+    "sha256": "436de2ec0d8b141be88307341a3e37a427dc890de6d3ba692218bd0053cb3582"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "INE calls an estimate unreliable when its coefficient of variation is above 20%. Above that in 2025: every surveyed department except Caaguazú, Itapúa.",
+    "Fewer than 30 sample cases, so treat with caution: Asunción 2022, Asunción 2025, Ñeembucú 2024.",
+    "INE publishes the margin of error by department only for 2025. Compare the intervals before ranking departments.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     1.2,
+     1.7,
+     4,
+     5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 2.3869,
+    "note": "The national figure has the same coverage as the survey.",
+    "interval": [
+     2.0245,
+     2.8123
+    ]
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "path": "values/department/extreme-poverty-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "monetary-poverty-rate",
+   "label": "Monetary poverty rate",
+   "description": "Share of residents whose household income per person is below the total poverty line, the cost of a basic basket of food and other goods.",
+   "theme": "income-poverty",
+   "group": "Monetary poverty",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Indicadores de precisión, pobreza total",
+    "url": "https://www.ine.gov.py/assets/documento/308/Pobreza_Indicadores%20de%20precision%20en%20%28porcentaje%20y%20absoluto%29%2C%20segun%20indicador%20de%20pobreza%20y%20dpto_EPHC%202025.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=308",
+    "last_modified": "2026-08-27",
+    "sha256": "436de2ec0d8b141be88307341a3e37a427dc890de6d3ba692218bd0053cb3582"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "INE calls an estimate unreliable when its coefficient of variation is above 20%. Above that in 2025: Ñeembucú.",
+    "INE publishes the margin of error by department only for 2025. Compare the intervals before ranking departments.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     14.1,
+     16.8,
+     22.3,
+     24.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 16.0024,
+    "note": "The national figure has the same coverage as the survey.",
+    "interval": [
+     15.0095,
+     17.0479
+    ]
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "path": "values/department/monetary-poverty-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "poverty-gap",
+   "label": "Poverty gap among poor residents",
+   "description": "Average share of the total poverty line that poor households cannot cover with their income.",
+   "theme": "income-poverty",
+   "group": "Monetary poverty",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Brecha o intensidad de la pobreza total",
+    "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_brecha%20o%20intensidad%20de%20la%20pobreza%20total_dpto_EPHC_2022-2025.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/4/pobreza",
+    "last_modified": "2026-08-27",
+    "sha256": "747bf50ce731dcbfbcd1ce25b113f5175f8903360be2a8e32aa5b42c059c5e44"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Describes only poor residents. A department can have few poor and a wide gap.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     25.6,
+     26.1,
+     27.9,
+     31.2
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 26.7871,
+    "note": "The national figure has the same coverage as the survey."
+   },
+   "path": "values/department/poverty-gap.json"
+  },
+  {
+   "format_version": 1,
+   "id": "poverty-severity",
+   "label": "Poverty severity",
+   "description": "Poverty measure that counts all residents and gives more weight to those furthest below the total poverty line.",
+   "theme": "income-poverty",
+   "group": "Monetary poverty",
+   "geography": "paraguay-department",
+   "geography_level": "department",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 2,
+   "year": 2025,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+    "table": "Severidad de la pobreza total",
+    "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_severidad%20de%20la%20pobreza%20total_dpto_EPHC%202022-2025.xls",
+    "publication_url": "https://www.ine.gov.py/publicacion/4/pobreza",
+    "last_modified": "2026-08-27",
+    "sha256": "2cc0e48db010e973db67003db181c9c6ee56e2b6df0634608e94270d68e86f65"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "This is an index, not a share of people. Higher means deeper, more unequal poverty.",
+    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+    "Live-in domestic workers are also left out."
+   ],
+   "classification": {
+    "breaks": [
+     1.3,
+     1.7,
+     2.8,
+     3.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 1.7559,
+    "note": "The national figure has the same coverage as the survey."
+   },
+   "path": "values/department/poverty-severity.json"
+  },
+  {
+   "format_version": 1,
    "id": "main-job-income",
    "label": "Average monthly income, main job (current prices)",
    "description": "Average monthly income from the main job, in guaraníes at current prices, among employed residents aged 15 and over with income above zero.",
@@ -378,219 +591,6 @@
     "note": "The national figure has the same coverage as the survey."
    },
    "path": "values/department/income-ratio-p90-p10.json"
-  },
-  {
-   "format_version": 1,
-   "id": "extreme-poverty-rate",
-   "label": "Extreme poverty rate",
-   "description": "Share of residents whose household income per person is below the extreme poverty line, the cost of a basic food basket.",
-   "theme": "income-poverty",
-   "group": "Monetary poverty",
-   "geography": "paraguay-department",
-   "geography_level": "department",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2025,
-   "basis": "survey_estimate",
-   "source": {
-    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
-    "table": "Indicadores de precisión, pobreza extrema",
-    "url": "https://www.ine.gov.py/assets/documento/308/Pobreza_Indicadores%20de%20precision%20en%20%28porcentaje%20y%20absoluto%29%2C%20segun%20indicador%20de%20pobreza%20y%20dpto_EPHC%202025.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=308",
-    "last_modified": "2026-08-27",
-    "sha256": "436de2ec0d8b141be88307341a3e37a427dc890de6d3ba692218bd0053cb3582"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "INE calls an estimate unreliable when its coefficient of variation is above 20%. Above that in 2025: every surveyed department except Caaguazú, Itapúa.",
-    "Fewer than 30 sample cases, so treat with caution: Asunción 2022, Asunción 2025, Ñeembucú 2024.",
-    "INE publishes the margin of error by department only for 2025. Compare the intervals before ranking departments.",
-    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
-    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
-    "Live-in domestic workers are also left out."
-   ],
-   "classification": {
-    "breaks": [
-     1.2,
-     1.7,
-     4,
-     5
-    ]
-   },
-   "reference": {
-    "label": "Paraguay",
-    "value": 2.3869,
-    "note": "The national figure has the same coverage as the survey.",
-    "interval": [
-     2.0245,
-     2.8123
-    ]
-   },
-   "interval_label": "95% confidence interval",
-   "reliability": {
-    "detail": "variation",
-    "limit": 20,
-    "label": "Low reliability (INE limit: 20%)"
-   },
-   "path": "values/department/extreme-poverty-rate.json"
-  },
-  {
-   "format_version": 1,
-   "id": "monetary-poverty-rate",
-   "label": "Monetary poverty rate",
-   "description": "Share of residents whose household income per person is below the total poverty line, the cost of a basic basket of food and other goods.",
-   "theme": "income-poverty",
-   "group": "Monetary poverty",
-   "geography": "paraguay-department",
-   "geography_level": "department",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2025,
-   "basis": "survey_estimate",
-   "source": {
-    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
-    "table": "Indicadores de precisión, pobreza total",
-    "url": "https://www.ine.gov.py/assets/documento/308/Pobreza_Indicadores%20de%20precision%20en%20%28porcentaje%20y%20absoluto%29%2C%20segun%20indicador%20de%20pobreza%20y%20dpto_EPHC%202025.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=308",
-    "last_modified": "2026-08-27",
-    "sha256": "436de2ec0d8b141be88307341a3e37a427dc890de6d3ba692218bd0053cb3582"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "INE calls an estimate unreliable when its coefficient of variation is above 20%. Above that in 2025: Ñeembucú.",
-    "INE publishes the margin of error by department only for 2025. Compare the intervals before ranking departments.",
-    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
-    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
-    "Live-in domestic workers are also left out."
-   ],
-   "classification": {
-    "breaks": [
-     14.1,
-     16.8,
-     22.3,
-     24.3
-    ]
-   },
-   "reference": {
-    "label": "Paraguay",
-    "value": 16.0024,
-    "note": "The national figure has the same coverage as the survey.",
-    "interval": [
-     15.0095,
-     17.0479
-    ]
-   },
-   "interval_label": "95% confidence interval",
-   "reliability": {
-    "detail": "variation",
-    "limit": 20,
-    "label": "Low reliability (INE limit: 20%)"
-   },
-   "path": "values/department/monetary-poverty-rate.json"
-  },
-  {
-   "format_version": 1,
-   "id": "poverty-gap",
-   "label": "Poverty gap among poor residents",
-   "description": "Average share of the total poverty line that poor households cannot cover with their income.",
-   "theme": "income-poverty",
-   "group": "Monetary poverty",
-   "geography": "paraguay-department",
-   "geography_level": "department",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2025,
-   "basis": "survey_estimate",
-   "source": {
-    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
-    "table": "Brecha o intensidad de la pobreza total",
-    "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_brecha%20o%20intensidad%20de%20la%20pobreza%20total_dpto_EPHC_2022-2025.xls",
-    "publication_url": "https://www.ine.gov.py/publicacion/4/pobreza",
-    "last_modified": "2026-08-27",
-    "sha256": "747bf50ce731dcbfbcd1ce25b113f5175f8903360be2a8e32aa5b42c059c5e44"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Describes only poor residents. A department can have few poor and a wide gap.",
-    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
-    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
-    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
-    "Live-in domestic workers are also left out."
-   ],
-   "classification": {
-    "breaks": [
-     25.6,
-     26.1,
-     27.9,
-     31.2
-    ]
-   },
-   "reference": {
-    "label": "Paraguay",
-    "value": 26.7871,
-    "note": "The national figure has the same coverage as the survey."
-   },
-   "path": "values/department/poverty-gap.json"
-  },
-  {
-   "format_version": 1,
-   "id": "poverty-severity",
-   "label": "Poverty severity",
-   "description": "Poverty measure that counts all residents and gives more weight to those furthest below the total poverty line.",
-   "theme": "income-poverty",
-   "group": "Monetary poverty",
-   "geography": "paraguay-department",
-   "geography_level": "department",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 2,
-   "year": 2025,
-   "basis": "survey_estimate",
-   "source": {
-    "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
-    "table": "Severidad de la pobreza total",
-    "url": "https://www.ine.gov.py/assets/documento/29/Pobreza_severidad%20de%20la%20pobreza%20total_dpto_EPHC%202022-2025.xls",
-    "publication_url": "https://www.ine.gov.py/publicacion/4/pobreza",
-    "last_modified": "2026-08-27",
-    "sha256": "2cc0e48db010e973db67003db181c9c6ee56e2b6df0634608e94270d68e86f65"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "This is an index, not a share of people. Higher means deeper, more unequal poverty.",
-    "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
-    "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
-    "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
-    "Live-in domestic workers are also left out."
-   ],
-   "classification": {
-    "breaks": [
-     1.3,
-     1.7,
-     2.8,
-     3.1
-    ]
-   },
-   "reference": {
-    "label": "Paraguay",
-    "value": 1.7559,
-    "note": "The national figure has the same coverage as the survey."
-   },
-   "path": "values/department/poverty-severity.json"
   },
   {
    "format_version": 1,
