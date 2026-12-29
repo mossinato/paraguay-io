@@ -10,3 +10,6 @@ export const BASEMAP_NAME = "OpenFreeMap Positron";
  * URL, so the worker file is copied into public/ and loaded from this path.
  */
 export const MAPLIBRE_WORKER_URL = "/maplibre/maplibre-gl-worker.mjs";
+
+/** First symbol layer in OpenFreeMap Positron; custom overlays insert below this. */
+export const BASEMAP_LABEL_LAYER_ID = "waterway_line_label";
