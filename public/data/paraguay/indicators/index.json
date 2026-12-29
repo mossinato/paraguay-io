@@ -4402,6 +4402,220 @@
   },
   {
    "format_version": 1,
+   "id": "share-from-other-districts-2021",
+   "label": "Share of arriving trips from other districts (2021)",
+   "description": "Of the trips that end in the district on one working day, except those going back home, the share that starts in another district.",
+   "theme": "mobility",
+   "group": "Trips on a working day, 2021",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2021,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta de Movilidad del Área Metropolitana de Asunción 2021",
+    "table": "Viaje.csv (trip file)",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/3bb46-FORMATO-CSV-AMA2021.rar",
+    "publication_url": "https://www.ine.gov.py/microdato/encuesta-de-movilidad-del-area-metropolitana-de-asuncion-ama-2021",
+    "last_modified": "2023-08-07",
+    "sha256": "afeeef5d161fc903c9484f6f1b3d8a8c810e68a65942ecfb86bbe63ff4e2d969"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Residents aged 4 and over of the urban areas of the 11 districts were asked. Trips by people who live elsewhere, such as commuters from Itauguá, are missing.",
+    "A trip counts at its destination. Going back home is left out, because it says where people live and not where they go.",
+    "Asunción, Capiatá, Limpio, and Luque have two or three survey zones. INE prints their borders only as a picture, so the zones are joined into the district.",
+    "INE prints no margin of error by district. This one was computed from the sample design. INE calls an estimate unreliable when its coefficient of variation is above 20%. Figures from fewer than 30 sampled trips are not shown."
+   ],
+   "classification": {
+    "breaks": [
+     26,
+     34,
+     44
+    ]
+   },
+   "reference": {
+    "label": "The 11 districts",
+    "value": 36.4,
+    "note": "All sampled districts together."
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "warning": "One working day (Tuesday to Saturday) in September to November 2021, during the recovery from the pandemic. Only trips by residents of these 11 districts are counted.",
+   "path": "values/district/share-from-other-districts-2021.json"
+  },
+  {
+   "format_version": 1,
+   "id": "trips-arriving-2021",
+   "label": "Trips arriving on a working day (2021)",
+   "description": "Trips that end in the district on one working day, for any reason except going back home.",
+   "theme": "mobility",
+   "group": "Trips on a working day, 2021",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "trips",
+   "unit_suffix": " trips",
+   "decimals": 0,
+   "year": 2021,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta de Movilidad del Área Metropolitana de Asunción 2021",
+    "table": "Viaje.csv (trip file)",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/3bb46-FORMATO-CSV-AMA2021.rar",
+    "publication_url": "https://www.ine.gov.py/microdato/encuesta-de-movilidad-del-area-metropolitana-de-asuncion-ama-2021",
+    "last_modified": "2023-08-07",
+    "sha256": "afeeef5d161fc903c9484f6f1b3d8a8c810e68a65942ecfb86bbe63ff4e2d969"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "A row appears only with at least 30 sampled trips and a coefficient of variation of at most 20%.",
+    "Residents aged 4 and over of the urban areas of the 11 districts were asked. Trips by people who live elsewhere, such as commuters from Itauguá, are missing.",
+    "A trip counts at its destination. Going back home is left out, because it says where people live and not where they go.",
+    "Asunción, Capiatá, Limpio, and Luque have two or three survey zones. INE prints their borders only as a picture, so the zones are joined into the district.",
+    "INE prints no margin of error by district. This one was computed from the sample design. INE calls an estimate unreliable when its coefficient of variation is above 20%. Figures from fewer than 30 sampled trips are not shown."
+   ],
+   "classification": {
+    "breaks": [
+     53000,
+     71000,
+     110000
+    ]
+   },
+   "reference": {
+    "label": "The 11 districts",
+    "value": 1259805,
+    "note": "All sampled districts together."
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "warning": "One working day (Tuesday to Saturday) in September to November 2021, during the recovery from the pandemic. Only trips by residents of these 11 districts are counted.",
+   "path": "values/district/trips-arriving-2021.json"
+  },
+  {
+   "format_version": 1,
+   "id": "trips-arriving-work-2021",
+   "label": "Trips arriving for work (2021)",
+   "description": "Trips to a workplace in the district on one working day.",
+   "theme": "mobility",
+   "group": "Trips on a working day, 2021",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "trips",
+   "unit_suffix": " trips",
+   "decimals": 0,
+   "year": 2021,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta de Movilidad del Área Metropolitana de Asunción 2021",
+    "table": "Viaje.csv (trip file)",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/3bb46-FORMATO-CSV-AMA2021.rar",
+    "publication_url": "https://www.ine.gov.py/microdato/encuesta-de-movilidad-del-area-metropolitana-de-asuncion-ama-2021",
+    "last_modified": "2023-08-07",
+    "sha256": "afeeef5d161fc903c9484f6f1b3d8a8c810e68a65942ecfb86bbe63ff4e2d969"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Residents aged 4 and over of the urban areas of the 11 districts were asked. Trips by people who live elsewhere, such as commuters from Itauguá, are missing.",
+    "A trip counts at its destination. Going back home is left out, because it says where people live and not where they go.",
+    "Asunción, Capiatá, Limpio, and Luque have two or three survey zones. INE prints their borders only as a picture, so the zones are joined into the district.",
+    "INE prints no margin of error by district. This one was computed from the sample design. INE calls an estimate unreliable when its coefficient of variation is above 20%. Figures from fewer than 30 sampled trips are not shown."
+   ],
+   "classification": {
+    "breaks": [
+     26000,
+     34000,
+     53000
+    ]
+   },
+   "reference": {
+    "label": "The 11 districts",
+    "value": 643827,
+    "note": "All sampled districts together."
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "warning": "One working day (Tuesday to Saturday) in September to November 2021, during the recovery from the pandemic. Only trips by residents of these 11 districts are counted.",
+   "path": "values/district/trips-arriving-work-2021.json"
+  },
+  {
+   "format_version": 1,
+   "id": "trips-from-other-districts-2021",
+   "label": "Trips arriving from other districts (2021)",
+   "description": "Trips that start in another district and end in this one on one working day, for any reason except going back home.",
+   "theme": "mobility",
+   "group": "Trips on a working day, 2021",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "trips",
+   "unit_suffix": " trips",
+   "decimals": 0,
+   "year": 2021,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta de Movilidad del Área Metropolitana de Asunción 2021",
+    "table": "Viaje.csv (trip file)",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/3bb46-FORMATO-CSV-AMA2021.rar",
+    "publication_url": "https://www.ine.gov.py/microdato/encuesta-de-movilidad-del-area-metropolitana-de-asuncion-ama-2021",
+    "last_modified": "2023-08-07",
+    "sha256": "afeeef5d161fc903c9484f6f1b3d8a8c810e68a65942ecfb86bbe63ff4e2d969"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "A row appears only with at least 30 sampled trips and a coefficient of variation of at most 20%.",
+    "Residents aged 4 and over of the urban areas of the 11 districts were asked. Trips by people who live elsewhere, such as commuters from Itauguá, are missing.",
+    "A trip counts at its destination. Going back home is left out, because it says where people live and not where they go.",
+    "Asunción, Capiatá, Limpio, and Luque have two or three survey zones. INE prints their borders only as a picture, so the zones are joined into the district.",
+    "INE prints no margin of error by district. This one was computed from the sample design. INE calls an estimate unreliable when its coefficient of variation is above 20%. Figures from fewer than 30 sampled trips are not shown."
+   ],
+   "classification": {
+    "breaks": [
+     16000,
+     18000,
+     50000
+    ]
+   },
+   "reference": {
+    "label": "The 11 districts",
+    "value": 458660,
+    "note": "All sampled districts together."
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "warning": "One working day (Tuesday to Saturday) in September to November 2021, during the recovery from the pandemic. Only trips by residents of these 11 districts are counted.",
+   "path": "values/district/trips-from-other-districts-2021.json"
+  },
+  {
+   "format_version": 1,
    "id": "main-job-income",
    "label": "Average monthly income, main job (current prices)",
    "description": "Average monthly income from the main job, in guaraníes at current prices, among employed residents aged 15 and over with income above zero.",

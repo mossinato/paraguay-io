@@ -1,0 +1,108 @@
+{
+ "geography": "paraguay-district",
+ "areas": 263,
+ "indicators": [
+  {
+   "id": "trips-arriving-2021",
+   "year": 2021,
+   "with_value": 11,
+   "too_few_cases": [],
+   "above_reliability_limit": [
+    "1115"
+   ]
+  },
+  {
+   "id": "trips-arriving-work-2021",
+   "year": 2021,
+   "with_value": 10,
+   "too_few_cases": [
+    "1113"
+   ],
+   "above_reliability_limit": [
+    "1115"
+   ]
+  },
+  {
+   "id": "trips-from-other-districts-2021",
+   "year": 2021,
+   "with_value": 9,
+   "too_few_cases": [
+    "1108",
+    "1113"
+   ],
+   "above_reliability_limit": [
+    "1102",
+    "1107",
+    "1112",
+    "1115"
+   ]
+  },
+  {
+   "id": "share-from-other-districts-2021",
+   "year": 2021,
+   "with_value": 9,
+   "too_few_cases": [
+    "1108",
+    "1113"
+   ],
+   "above_reliability_limit": [
+    "1107",
+    "1112",
+    "1115"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/3bb46-FORMATO-CSV-AMA2021.rar",
+   "retrieved": "2026-12-29",
+   "last_modified": "2023-08-07",
+   "sha256": "afeeef5d161fc903c9484f6f1b3d8a8c810e68a65942ecfb86bbe63ff4e2d969"
+  }
+ ],
+ "sample": {
+  "trips": 7846,
+  "households": 2061,
+  "census_segments": 295,
+  "strata": 95,
+  "strata_with_one_segment": 3
+ },
+ "zones": {
+  "1": "0000",
+  "2": "0000",
+  "3": "0000",
+  "21": "1102",
+  "22": "1102",
+  "31": "1103",
+  "71": "1107",
+  "81": "1108",
+  "82": "1108",
+  "91": "1109",
+  "92": "1109",
+  "101": "1110",
+  "121": "1112",
+  "131": "1113",
+  "141": "1114",
+  "151": "1115"
+ },
+ "checks": [
+  {
+   "check": "Weighted trips and report Table 37",
+   "computed": 2470360,
+   "published": 2470360,
+   "ok": true
+  },
+  {
+   "check": "Largest difference in the 256 cells of the zone matrix (report Table 113)",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Percent of trips whose zone and stated origin district agree",
+   "computed": 99.71,
+   "published": null,
+   "ok": true
+  }
+ ]
+}

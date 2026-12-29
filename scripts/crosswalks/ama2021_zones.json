@@ -1,0 +1,139 @@
+{
+  "description": "Origin and destination zones of INE's 2021 mobility survey of the Asunción metropolitan area, with the official district of each. INE prints the borders between the zones of a split district only as a picture, so the map joins those zones into their district. 'published_matrix' is Table 113 of the final report, which the export compares with the trip file cell by cell: one row per origin zone, one figure per destination zone, both in the order of 'zones'.",
+  "geography": "paraguay-district",
+  "reviewed": "2026-12-29",
+  "source": {
+    "name": "INE, Encuesta de Movilidad del Área Metropolitana de Asunción 2021, Informe final, Tabla 113",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/1e6d1-Informe%20Final_Resultados%20de%20la%20encuesta%20de%20Movilidad%20del%20AMA.pdf"
+  },
+  "zones": [
+    {
+      "id": 1,
+      "name": "ASUNCION ESTE",
+      "district": "0000",
+      "label": "Asunción"
+    },
+    {
+      "id": 2,
+      "name": "ASUNCION SUR",
+      "district": "0000",
+      "label": "Asunción"
+    },
+    {
+      "id": 3,
+      "name": "ASUNCION NORTE",
+      "district": "0000",
+      "label": "Asunción"
+    },
+    {
+      "id": 21,
+      "name": "CAPIATA NORTE",
+      "district": "1102",
+      "label": "Capiatá"
+    },
+    {
+      "id": 22,
+      "name": "CAPIATA SUR",
+      "district": "1102",
+      "label": "Capiatá"
+    },
+    {
+      "id": 31,
+      "name": "FDO. DE LA MORA",
+      "district": "1103",
+      "label": "Fernando de la Mora"
+    },
+    {
+      "id": 71,
+      "name": "LAMBARE",
+      "district": "1107",
+      "label": "Lambaré"
+    },
+    {
+      "id": 81,
+      "name": "LIMPIO SUR",
+      "district": "1108",
+      "label": "Limpio"
+    },
+    {
+      "id": 82,
+      "name": "LIMPIO NORTE",
+      "district": "1108",
+      "label": "Limpio"
+    },
+    {
+      "id": 91,
+      "name": "LUQUE SUR",
+      "district": "1109",
+      "label": "Luque"
+    },
+    {
+      "id": 92,
+      "name": "LUQUE NORTE",
+      "district": "1109",
+      "label": "Luque"
+    },
+    {
+      "id": 101,
+      "name": "MARIANO ROQUE ALONSO",
+      "district": "1110",
+      "label": "Mariano Roque Alonso"
+    },
+    {
+      "id": 121,
+      "name": "ÑEMBY",
+      "district": "1112",
+      "label": "Ñemby"
+    },
+    {
+      "id": 131,
+      "name": "SAN ANTONIO",
+      "district": "1113",
+      "label": "San Antonio"
+    },
+    {
+      "id": 141,
+      "name": "SAN LORENZO",
+      "district": "1114",
+      "label": "San Lorenzo"
+    },
+    {
+      "id": 151,
+      "name": "VILLA ELISA",
+      "district": "1115",
+      "label": "Villa Elisa"
+    }
+  ],
+  "external_zones": [
+    {
+      "id": 1001,
+      "name": "EXTERNA NORTE"
+    },
+    {
+      "id": 1002,
+      "name": "EXTERNA ESTE"
+    },
+    {
+      "id": 1003,
+      "name": "EXTERNA SUR"
+    }
+  ],
+  "published_matrix": [
+    [147771, 46835, 15888, 6183, 4717, 25071, 28956, 1978, 7106, 12370, 9019, 6661, 11075, 1751, 24175, 3800],
+    [49555, 169874, 19999, 4757, 4355, 17856, 21510, 2992, 1574, 6091, 2941, 4928, 7605, 3225, 9161, 5300],
+    [16490, 19324, 38948, 630, 814, 7962, 1031, 818, 2616, 5103, 1963, 6608, 811, 0, 2351, 530],
+    [6725, 4457, 630, 100888, 5714, 5522, 744, 0, 0, 2119, 583, 175, 514, 331, 12856, 10],
+    [4875, 4355, 814, 5535, 27394, 2508, 175, 0, 36, 315, 0, 252, 3354, 100, 9993, 67],
+    [24817, 15978, 6798, 5117, 4019, 69699, 6494, 262, 152, 8582, 999, 0, 6189, 712, 25059, 7030],
+    [25394, 23595, 496, 744, 0, 6262, 102066, 487, 857, 300, 711, 923, 165, 1402, 2013, 5105],
+    [1780, 3126, 898, 0, 0, 262, 257, 67660, 10661, 828, 243, 7747, 446, 0, 597, 131],
+    [7417, 1487, 2647, 0, 36, 133, 857, 10342, 26530, 524, 1510, 1668, 708, 0, 9, 0],
+    [11176, 8871, 4662, 2383, 867, 8018, 397, 1573, 514, 139018, 16457, 2256, 4017, 0, 10271, 67],
+    [8437, 3149, 2176, 178, 0, 999, 711, 762, 1059, 16102, 32456, 1141, 1019, 0, 1107, 158],
+    [6957, 5224, 6573, 175, 252, 0, 590, 7480, 1679, 1894, 1141, 58527, 1075, 156, 1610, 632],
+    [12044, 8950, 811, 645, 3354, 6189, 165, 446, 342, 4017, 1019, 1075, 80245, 6946, 7721, 2138],
+    [1751, 1813, 0, 582, 100, 712, 1402, 0, 0, 0, 0, 774, 8274, 31368, 1248, 1921],
+    [22384, 7670, 3568, 13401, 9306, 23467, 1968, 597, 9, 11743, 1635, 1395, 8517, 891, 145552, 5918],
+    [3682, 6316, 416, 10, 67, 6846, 5105, 131, 0, 67, 158, 632, 2138, 2388, 5284, 36392]
+  ]
+}
