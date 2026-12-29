@@ -20,7 +20,7 @@ Writes committed artifacts under ``public/data/asuncion/``:
 
 - ``city-boundary.geojson``
 - ``city-boundary.meta.json``
-- ``manifest.json``
+- ``manifest.json`` (merged so other published Asunción layers stay listed)
 
 Dependencies (install once)::
 
@@ -67,6 +67,12 @@ except ImportError:  # pragma: no cover - optional until pip install
     rarfile = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from asuncion_manifest import upsert_manifest_layer  # noqa: E402
+
 DEFAULT_RAW_DIR = ROOT / "data" / "raw"
 DEFAULT_DOWNLOAD_DIR = ROOT / "data" / "interim" / "asuncion-city-boundary" / "downloads"
 OUT_DIR = ROOT / "public" / "data" / "asuncion"
@@ -479,21 +485,24 @@ def build_metadata(
     }
 
 
+CITY_BOUNDARY_MANIFEST_LAYER = {
+    "id": "city-boundary",
+    "label": "City boundary",
+    "path": OUT_GEOJSON.name,
+    "kind": "line",
+    "meta_path": OUT_META.name,
+}
+MANIFEST_LAYER_ORDER = ("city-boundary", "neighborhoods")
+
+
 def build_manifest(*, updated_at: str) -> dict[str, Any]:
-    return {
-        "region_id": CITY_ID,
-        "crs": PUBLICATION_CRS,
-        "layers": [
-            {
-                "id": "city-boundary",
-                "label": "City boundary",
-                "path": OUT_GEOJSON.name,
-                "kind": "line",
-                "meta_path": OUT_META.name,
-            }
-        ],
-        "updated_at": updated_at,
-    }
+    """Upsert the city-boundary entry and keep any other published layers."""
+    return upsert_manifest_layer(
+        manifest_path=OUT_MANIFEST,
+        layer=CITY_BOUNDARY_MANIFEST_LAYER,
+        updated_at=updated_at,
+        preferred_order=MANIFEST_LAYER_ORDER,
+    )
 
 
 def try_load_from_archive(
