@@ -376,9 +376,9 @@ def build_indicators(
                         "unit": "percent",
                         "decimals": 1,
                         "values": {
-                            code: None
-                            if value is None or not totals[code]
-                            else rounded(100 * value / totals[code])
+                            code: rounded(100 * value / total)
+                            if value is not None and (total := totals[code])
+                            else None
                             for code, value in values.items()
                         },
                     }
