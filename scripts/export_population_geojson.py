@@ -16,6 +16,10 @@ Writes committed artifacts under ``public/data/paraguay/``:
 Reproduce::
 
     python scripts/export_population_geojson.py
+
+``--codes-only`` rewrites the district codes of the published file from the
+census table and leaves names, geometry, and values as they are. It does not
+need the cartography archives.
 """
 
 from __future__ import annotations
@@ -24,6 +28,7 @@ import argparse
 import json
 import math
 import re
+import sys
 import unicodedata
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -37,6 +42,13 @@ from shapely.geometry.base import BaseGeometry
 from shapely.ops import transform as shapely_transform
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from asuncion_manifest import upsert_manifest_layer  # noqa: E402
+from district_codes import DistrictCodes  # noqa: E402
+
 CENSUS_DIR = ROOT / "data" / "interim" / "ine-census"
 CARTO_DIR = ROOT / "data" / "interim" / "ine-cartography"
 OUT_DIR = ROOT / "public" / "data" / "paraguay"
@@ -316,87 +328,42 @@ def match_districts(
     boundaries: gpd.GeoDataFrame,
     population: pd.DataFrame,
 ) -> tuple[gpd.GeoDataFrame, dict[str, Any]]:
+    """Join on the official code. Names only confirm the join; they never make it."""
     boundaries = zfill_boundary_codes(boundaries)
     population = zfill_population_table(population)
+    population.index = pd.Index(population.department_code + population.district_code)
+    DistrictCodes.load().require_all(population.index)
     join_stats: dict[str, Any] = {
         "matched_by_code": 0,
-        "matched_by_name": 0,
-        "code_match_name_mismatch_fallback": 0,
         "unmatched_boundaries": [],
         "unmatched_population": [],
-        "name_fallback_matches": [],
         "census_districts_without_geometry": [],
     }
-    used_pop_indices: set[int] = set()
+    used_codes: set[str] = set()
     rows: list[dict[str, Any]] = []
 
     for _, boundary in boundaries.iterrows():
-        dept = boundary.department_code
-        dist = boundary.district_code
-        pop_row = None
-        method = None
-
-        code_candidates = population.loc[
-            (population.department_code == dept)
-            & (population.district_code == dist)
-            & (~population.index.isin(used_pop_indices))
-        ]
-        if len(code_candidates) == 1 and names_match(
-            str(code_candidates.iloc[0].district_name),
-            str(boundary.district_name),
-        ):
-            pop_row = code_candidates.iloc[0]
-            method = "code"
-            join_stats["matched_by_code"] += 1
-        else:
-            pool = population.loc[
-                (population.department_code == dept)
-                & (~population.index.isin(used_pop_indices))
-            ]
-            boundary_dist_name = str(boundary.district_name)
-            name_hits = pool[
-                pool.district_name.map(
-                    lambda name, bn=boundary_dist_name: names_match(str(name), bn)
-                )
-            ]
-            if len(name_hits) == 1:
-                pop_row = name_hits.iloc[0]
-                method = "name"
-                join_stats["matched_by_name"] += 1
-                if len(code_candidates) == 1:
-                    join_stats["code_match_name_mismatch_fallback"] += 1
-                join_stats["name_fallback_matches"].append(
-                    {
-                        "department_code": dept,
-                        "district_code_boundary": dist,
-                        "district_code_census": pop_row.district_code,
-                        "district_name_boundary": str(boundary.district_name),
-                        "district_name_census": str(pop_row.district_name),
-                        "match_method": method,
-                    }
-                )
-            elif len(code_candidates) == 1:
-                pop_row = code_candidates.iloc[0]
-                method = "code_forced"
-                join_stats["matched_by_code"] += 1
-
-        if pop_row is None:
+        code = boundary.department_code + boundary.district_code
+        if code not in population.index or code in used_codes:
             join_stats["unmatched_boundaries"].append(
-                {
-                    "department_code": dept,
-                    "district_code": dist,
-                    "district_name": str(boundary.district_name),
-                }
+                {"code": code, "district_name": str(boundary.district_name)}
             )
             continue
-
-        used_pop_indices.add(int(pop_row.name))
+        pop_row = population.loc[code]
+        if not names_match(str(pop_row.district_name), str(boundary.district_name)):
+            msg = (
+                f"District {code} is {boundary.district_name!r} in the cartography and "
+                f"{pop_row.district_name!r} in the census table."
+            )
+            raise ValueError(msg)
+        join_stats["matched_by_code"] += 1
+        used_codes.add(code)
         area_km2 = float(boundary.area_km2)
         pop_total = int(pop_row.population_total)
         density = pop_total / area_km2 if area_km2 > 0 else None
         rows.append(
             {
-                "department_code": dept,
+                "department_code": str(pop_row.department_code),
                 "department_name": str(pop_row.department_name),
                 "district_code": str(pop_row.district_code),
                 "district_name": str(pop_row.district_name),
@@ -413,7 +380,7 @@ def match_districts(
             }
         )
 
-    unused = population.loc[~population.index.isin(used_pop_indices)]
+    unused = population.loc[~population.index.isin(used_codes)]
     for _, pop_row in unused.iterrows():
         record = {
             "department_code": pop_row.department_code,
@@ -666,27 +633,87 @@ def build_manifest(*, retrieved_at: str | None = None) -> dict[str, Any]:
     stamp = manifest_updated_at_from_retrieved(
         retrieved_at or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     )
-    return {
-        "region_id": "paraguay",
-        "crs": PUBLICATION_CRS,
-        "layers": [
-            {
-                "id": "population-departments",
-                "label": "Population by department",
-                "path": OUT_DEPARTMENTS.name,
-                "kind": "fill",
-                "meta_path": OUT_META.name,
-            },
-            {
-                "id": "population-districts",
-                "label": "Population by district",
-                "path": OUT_DISTRICTS.name,
-                "kind": "fill",
-                "meta_path": OUT_META.name,
-            },
-        ],
-        "updated_at": stamp,
+    layers = (
+        {
+            "id": "population-departments",
+            "label": "Population by department",
+            "path": OUT_DEPARTMENTS.name,
+            "kind": "fill",
+            "meta_path": OUT_META.name,
+        },
+        {
+            "id": "population-districts",
+            "label": "Population by district",
+            "path": OUT_DISTRICTS.name,
+            "kind": "fill",
+            "meta_path": OUT_META.name,
+        },
+    )
+    if not OUT_MANIFEST.is_file():
+        return {
+            "region_id": "paraguay",
+            "crs": PUBLICATION_CRS,
+            "layers": list(layers),
+            "updated_at": stamp,
+        }
+    manifest: dict[str, Any] = {}
+    for layer in layers:
+        manifest = upsert_manifest_layer(
+            manifest_path=OUT_MANIFEST, layer=layer, updated_at=stamp
+        )
+    return manifest
+
+
+def correct_published_codes() -> dict[str, Any]:
+    """Rewrite only ``district_code`` in the published districts file.
+
+    Each published name is resolved to its official code, and the census row
+    with that code must hold the published population. Anything else raises.
+    """
+    if not DISTRICT_POP_PATH.is_file():
+        msg = f"Missing {DISTRICT_POP_PATH}. Run fetch_ine_census_population.py first."
+        raise FileNotFoundError(msg)
+    population = zfill_population_table(pd.read_parquet(DISTRICT_POP_PATH))
+    population.index = pd.Index(population.department_code + population.district_code)
+    codes = DistrictCodes.load()
+    collection = json.loads(OUT_DISTRICTS.read_text(encoding="utf-8"))
+    corrected: list[dict[str, str]] = []
+    published: list[str] = []
+    for feature in collection["features"]:
+        properties = feature["properties"]
+        name = properties["district_name"]
+        code = codes.resolve(properties["department_code"], name)
+        census = population.loc[code]
+        for field in ("population_total", "population_urban", "population_rural"):
+            if properties[field] != int_or_null(census[field]):
+                raise ValueError(f"{code} {name}: {field} differs from the census table.")
+        published.append(code)
+        if properties["district_code"] != code[2:]:
+            corrected.append(
+                {
+                    "district_name": name,
+                    "from": properties["department_code"] + properties["district_code"],
+                    "to": code,
+                }
+            )
+            properties["district_code"] = code[2:]
+    codes.require_all(published)
+    payload = json.dumps(collection, separators=(",", ":"), ensure_ascii=False)
+    OUT_DISTRICTS.write_bytes(payload.encode("utf-8"))
+
+    meta = json.loads(OUT_META.read_text(encoding="utf-8"))
+    joins = meta["join_statistics"]["districts"]
+    placeholders = joins["census_districts_without_geometry"]
+    meta["join_statistics"]["districts"] = {
+        "matched_by_code": len(published) - len(placeholders),
+        "unmatched_boundaries": joins["unmatched_boundaries"],
+        "unmatched_population": joins["unmatched_population"],
+        "census_districts_without_geometry": placeholders,
+        "published_point_placeholder_count": joins["published_point_placeholder_count"],
     }
+    meta["files"][OUT_DISTRICTS.name]["bytes"] = OUT_DISTRICTS.stat().st_size
+    OUT_META.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"districts": str(OUT_DISTRICTS.relative_to(ROOT)), "corrected_codes": corrected}
 
 
 def export_population(
@@ -780,7 +807,15 @@ def main() -> None:
         help="Set both department and district tolerances to the same value (overrides "
         "the per-layer defaults).",
     )
+    parser.add_argument(
+        "--codes-only",
+        action="store_true",
+        help="Only correct the district codes of the published file.",
+    )
     args = parser.parse_args()
+    if args.codes_only:
+        print(json.dumps(correct_published_codes(), indent=2, ensure_ascii=False))
+        return
     dept_tol = args.simplify_tolerance_m_departments
     dist_tol = args.simplify_tolerance_m_districts
     if args.simplify_tolerance_m is not None:

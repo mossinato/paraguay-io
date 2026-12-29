@@ -1,0 +1,2674 @@
+{
+  "description": "Reviewed crosswalk from the district names printed in INE tables to the official four-digit district code (department and district) in INE's 'Códigos de distritos INE 2022'. Most tables carry no codes. A name is looked up inside its department, because two departments can share a district name. Matching is exact after trimming and collapsing spaces; a spelling that is not listed here fails the export.",
+  "geography": "paraguay-district",
+  "reviewed": "2026-12-29",
+  "source": {
+    "name": "INE, Códigos de distritos INE 2022",
+    "url": "https://www.ine.gov.py/microdatos/register/CODIGO-GEOGRAFICO-2022/Codigos%20de%20distritos%20INE%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/microdatos/codigo-geografico-2022.php",
+    "last_modified": "2024-10-14"
+  },
+  "districts": [
+    {
+      "code": "0000",
+      "department": "Asunción",
+      "official_name": "ASUNCIÓN",
+      "label": "Asunción",
+      "table_names": [
+        "ASUNCIÓN",
+        "Asunción"
+      ]
+    },
+    {
+      "code": "0101",
+      "department": "Concepción",
+      "official_name": "CONCEPCIÓN",
+      "label": "Concepción",
+      "table_names": [
+        "CONCEPCIÓN",
+        "Concepción"
+      ]
+    },
+    {
+      "code": "0102",
+      "department": "Concepción",
+      "official_name": "BELÉN",
+      "label": "Belén",
+      "table_names": [
+        "BELÉN",
+        "Belén"
+      ]
+    },
+    {
+      "code": "0103",
+      "department": "Concepción",
+      "official_name": "HORQUETA",
+      "label": "Horqueta",
+      "table_names": [
+        "HORQUETA",
+        "Horqueta"
+      ]
+    },
+    {
+      "code": "0104",
+      "department": "Concepción",
+      "official_name": "LORETO",
+      "label": "Loreto",
+      "table_names": [
+        "LORETO",
+        "Loreto"
+      ]
+    },
+    {
+      "code": "0105",
+      "department": "Concepción",
+      "official_name": "SAN CARLOS DEL APA",
+      "label": "San Carlos del Apa",
+      "table_names": [
+        "SAN CARLOS DEL APA",
+        "San Carlos del Apa"
+      ]
+    },
+    {
+      "code": "0106",
+      "department": "Concepción",
+      "official_name": "SAN LÁZARO",
+      "label": "San Lázaro",
+      "table_names": [
+        "SAN LÁZARO",
+        "San Lázaro"
+      ]
+    },
+    {
+      "code": "0107",
+      "department": "Concepción",
+      "official_name": "YBY YAÚ",
+      "label": "Yby Yaú",
+      "table_names": [
+        "YBY YAÚ",
+        "Yby Yaú"
+      ]
+    },
+    {
+      "code": "0108",
+      "department": "Concepción",
+      "official_name": "AZOTE'Y",
+      "label": "Azote'y",
+      "table_names": [
+        "AZOTE'Y",
+        "Azote Y",
+        "Azote'y"
+      ]
+    },
+    {
+      "code": "0109",
+      "department": "Concepción",
+      "official_name": "SARGENTO JOSÉ FÉLIX LÓPEZ",
+      "label": "Sargento José Félix López",
+      "table_names": [
+        "SARGENTO JOSÉ FÉLIX LÓPEZ",
+        "Sargento José Félix López"
+      ]
+    },
+    {
+      "code": "0110",
+      "department": "Concepción",
+      "official_name": "SAN ALFREDO",
+      "label": "San Alfredo",
+      "table_names": [
+        "SAN ALFREDO",
+        "San Alfredo"
+      ]
+    },
+    {
+      "code": "0111",
+      "department": "Concepción",
+      "official_name": "PASO BARRETO",
+      "label": "Paso Barreto",
+      "table_names": [
+        "PASO BARRETO",
+        "Paso Barreto"
+      ]
+    },
+    {
+      "code": "0112",
+      "department": "Concepción",
+      "official_name": "ARROYITO",
+      "label": "Arroyito",
+      "table_names": [
+        "ARROYITO",
+        "Arroyito"
+      ]
+    },
+    {
+      "code": "0113",
+      "department": "Concepción",
+      "official_name": "PASO HORQUETA",
+      "label": "Paso Horqueta",
+      "table_names": [
+        "PASO HORQUETA",
+        "Paso Horqueta"
+      ]
+    },
+    {
+      "code": "0114",
+      "department": "Concepción",
+      "official_name": "ITACUÁ",
+      "label": "Itacuá",
+      "table_names": [
+        "ITACUÁ",
+        "Itacuá"
+      ]
+    },
+    {
+      "code": "0201",
+      "department": "San Pedro",
+      "official_name": "SAN PEDRO DEL YCUAMANDYYÚ",
+      "label": "San Pedro del Ycuamandyyú",
+      "table_names": [
+        "SAN PEDRO DEL YCUAMANDYYÚ",
+        "San Pedro del Ycuamandyyú"
+      ]
+    },
+    {
+      "code": "0202",
+      "department": "San Pedro",
+      "official_name": "ANTEQUERA",
+      "label": "Antequera",
+      "table_names": [
+        "ANTEQUERA",
+        "Antequera"
+      ]
+    },
+    {
+      "code": "0203",
+      "department": "San Pedro",
+      "official_name": "CHORÉ",
+      "label": "Choré",
+      "table_names": [
+        "CHORÉ",
+        "Choré"
+      ]
+    },
+    {
+      "code": "0204",
+      "department": "San Pedro",
+      "official_name": "GENERAL ELIZARDO AQUINO",
+      "label": "General Elizardo Aquino",
+      "table_names": [
+        "GENERAL ELIZARDO AQUINO",
+        "General Elizardo Aquino"
+      ]
+    },
+    {
+      "code": "0205",
+      "department": "San Pedro",
+      "official_name": "ITACURUBÍ DEL ROSARIO",
+      "label": "Itacurubí del Rosario",
+      "table_names": [
+        "ITACURUBÍ DEL ROSARIO",
+        "Itacurubí del Rosario"
+      ]
+    },
+    {
+      "code": "0206",
+      "department": "San Pedro",
+      "official_name": "LIMA",
+      "label": "Lima",
+      "table_names": [
+        "LIMA",
+        "Lima"
+      ]
+    },
+    {
+      "code": "0207",
+      "department": "San Pedro",
+      "official_name": "NUEVA GERMANIA",
+      "label": "Nueva Germania",
+      "table_names": [
+        "NUEVA GERMANIA",
+        "Nueva Germania"
+      ]
+    },
+    {
+      "code": "0208",
+      "department": "San Pedro",
+      "official_name": "SAN ESTANISLAO",
+      "label": "San Estanislao",
+      "table_names": [
+        "SAN ESTANISLAO",
+        "San Estanislao"
+      ]
+    },
+    {
+      "code": "0209",
+      "department": "San Pedro",
+      "official_name": "SAN PABLO",
+      "label": "San Pablo",
+      "table_names": [
+        "SAN PABLO",
+        "San Pablo"
+      ]
+    },
+    {
+      "code": "0210",
+      "department": "San Pedro",
+      "official_name": "TACUATÍ",
+      "label": "Tacuatí",
+      "table_names": [
+        "TACUATÍ",
+        "Tacuatí"
+      ]
+    },
+    {
+      "code": "0211",
+      "department": "San Pedro",
+      "official_name": "UNIÓN",
+      "label": "Unión",
+      "table_names": [
+        "UNIÓN",
+        "Unión"
+      ]
+    },
+    {
+      "code": "0212",
+      "department": "San Pedro",
+      "official_name": "25 DE DICIEMBRE",
+      "label": "25 de Diciembre",
+      "table_names": [
+        "25 DE DICIEMBRE",
+        "25 De Diciembre",
+        "25 de Diciembre"
+      ]
+    },
+    {
+      "code": "0213",
+      "department": "San Pedro",
+      "official_name": "VILLA DEL ROSARIO",
+      "label": "Villa del Rosario",
+      "table_names": [
+        "VILLA DEL ROSARIO",
+        "Villa del Rosario"
+      ]
+    },
+    {
+      "code": "0214",
+      "department": "San Pedro",
+      "official_name": "GENERAL FRANCISCO ISIDORO RESQUÍN",
+      "label": "General Francisco Isidoro Resquín",
+      "table_names": [
+        "GENERAL FRANCISCO ISIDORO RESQUÍN",
+        "General Francisco Isidoro Resquín"
+      ]
+    },
+    {
+      "code": "0215",
+      "department": "San Pedro",
+      "official_name": "YATAITY DEL NORTE",
+      "label": "Yataity del Norte",
+      "table_names": [
+        "YATAITY DEL NORTE",
+        "Yataity del Norte"
+      ]
+    },
+    {
+      "code": "0216",
+      "department": "San Pedro",
+      "official_name": "GUAJAYVI",
+      "label": "Guajayvi",
+      "table_names": [
+        "GUAJAYVI",
+        "Guajayvi"
+      ]
+    },
+    {
+      "code": "0217",
+      "department": "San Pedro",
+      "official_name": "CAPIIBARY",
+      "label": "Capiibary",
+      "table_names": [
+        "CAPIIBARY",
+        "Capiibary"
+      ]
+    },
+    {
+      "code": "0218",
+      "department": "San Pedro",
+      "official_name": "SANTA ROSA DEL AGUARAY",
+      "label": "Santa Rosa del Aguaray",
+      "table_names": [
+        "SANTA ROSA DEL AGUARAY",
+        "Santa Rosa del Aguaray"
+      ]
+    },
+    {
+      "code": "0219",
+      "department": "San Pedro",
+      "official_name": "YRYBUCUA",
+      "label": "Yrybucua",
+      "table_names": [
+        "YRYBUCUA",
+        "Yrybucua"
+      ]
+    },
+    {
+      "code": "0220",
+      "department": "San Pedro",
+      "official_name": "LIBERACIÓN",
+      "label": "Liberación",
+      "table_names": [
+        "LIBERACIÓN",
+        "Liberación"
+      ]
+    },
+    {
+      "code": "0221",
+      "department": "San Pedro",
+      "official_name": "SAN VICENTE PANCHOLO",
+      "label": "San Vicente Pancholo",
+      "table_names": [
+        "SAN VICENTE PANCHOLO",
+        "San Vicente Pancholo"
+      ]
+    },
+    {
+      "code": "0222",
+      "department": "San Pedro",
+      "official_name": "SAN JOSÉ DEL ROSARIO",
+      "label": "San José del Rosario",
+      "table_names": [
+        "SAN JOSÉ DEL ROSARIO",
+        "San José del Rosario"
+      ]
+    },
+    {
+      "code": "0301",
+      "department": "Cordillera",
+      "official_name": "CAACUPÉ",
+      "label": "Caacupé",
+      "table_names": [
+        "CAACUPÉ",
+        "Caacupé"
+      ]
+    },
+    {
+      "code": "0302",
+      "department": "Cordillera",
+      "official_name": "ALTOS",
+      "label": "Altos",
+      "table_names": [
+        "ALTOS",
+        "Altos"
+      ]
+    },
+    {
+      "code": "0303",
+      "department": "Cordillera",
+      "official_name": "ARROYOS Y ESTEROS",
+      "label": "Arroyos y Esteros",
+      "table_names": [
+        "ARROYOS Y ESTEROS",
+        "Arroyos Y Esteros",
+        "Arroyos y Esteros"
+      ]
+    },
+    {
+      "code": "0304",
+      "department": "Cordillera",
+      "official_name": "ATYRÁ",
+      "label": "Atyrá",
+      "table_names": [
+        "ATYRÁ",
+        "Atyrá"
+      ]
+    },
+    {
+      "code": "0305",
+      "department": "Cordillera",
+      "official_name": "CARAGUATAY",
+      "label": "Caraguatay",
+      "table_names": [
+        "CARAGUATAY",
+        "Caraguatay"
+      ]
+    },
+    {
+      "code": "0306",
+      "department": "Cordillera",
+      "official_name": "EMBOSCADA",
+      "label": "Emboscada",
+      "table_names": [
+        "EMBOSCADA",
+        "Emboscada"
+      ]
+    },
+    {
+      "code": "0307",
+      "department": "Cordillera",
+      "official_name": "EUSEBIO AYALA",
+      "label": "Eusebio Ayala",
+      "table_names": [
+        "EUSEBIO AYALA",
+        "Eusebio Ayala"
+      ]
+    },
+    {
+      "code": "0308",
+      "department": "Cordillera",
+      "official_name": "ISLA PUCÚ",
+      "label": "Isla Pucú",
+      "table_names": [
+        "ISLA PUCÚ",
+        "Isla Pucú"
+      ]
+    },
+    {
+      "code": "0309",
+      "department": "Cordillera",
+      "official_name": "ITACURUBÍ DE LA CORDILLERA",
+      "label": "Itacurubí de la Cordillera",
+      "table_names": [
+        "ITACURUBÍ DE LA CORDILLERA",
+        "Itacurubí de La Cordillera",
+        "Itacurubí de la Cordillera"
+      ]
+    },
+    {
+      "code": "0310",
+      "department": "Cordillera",
+      "official_name": "JUAN DE MENA",
+      "label": "Juan de Mena",
+      "table_names": [
+        "JUAN DE MENA",
+        "Juan de Mena"
+      ]
+    },
+    {
+      "code": "0311",
+      "department": "Cordillera",
+      "official_name": "LOMA GRANDE",
+      "label": "Loma Grande",
+      "table_names": [
+        "LOMA GRANDE",
+        "Loma Grande"
+      ]
+    },
+    {
+      "code": "0312",
+      "department": "Cordillera",
+      "official_name": "MBOCAYATY DEL YHAGUY",
+      "label": "Mbocayaty del Yhaguy",
+      "table_names": [
+        "MBOCAYATY DEL YHAGUY",
+        "Mbocayaty del Yhaguy"
+      ]
+    },
+    {
+      "code": "0313",
+      "department": "Cordillera",
+      "official_name": "NUEVA COLOMBIA",
+      "label": "Nueva Colombia",
+      "table_names": [
+        "NUEVA COLOMBIA",
+        "Nueva Colombia"
+      ]
+    },
+    {
+      "code": "0314",
+      "department": "Cordillera",
+      "official_name": "PIRIBEBUY",
+      "label": "Piribebuy",
+      "table_names": [
+        "PIRIBEBUY",
+        "Piribebuy"
+      ]
+    },
+    {
+      "code": "0315",
+      "department": "Cordillera",
+      "official_name": "PRIMERO DE MARZO",
+      "label": "Primero de Marzo",
+      "table_names": [
+        "PRIMERO DE MARZO",
+        "Primero de Marzo"
+      ]
+    },
+    {
+      "code": "0316",
+      "department": "Cordillera",
+      "official_name": "SAN BERNARDINO",
+      "label": "San Bernardino",
+      "table_names": [
+        "SAN BERNARDINO",
+        "San Bernardino"
+      ]
+    },
+    {
+      "code": "0317",
+      "department": "Cordillera",
+      "official_name": "SANTA ELENA",
+      "label": "Santa Elena",
+      "table_names": [
+        "SANTA ELENA",
+        "Santa Elena"
+      ]
+    },
+    {
+      "code": "0318",
+      "department": "Cordillera",
+      "official_name": "TOBATÍ",
+      "label": "Tobatí",
+      "table_names": [
+        "TOBATÍ",
+        "Tobatí"
+      ]
+    },
+    {
+      "code": "0319",
+      "department": "Cordillera",
+      "official_name": "VALENZUELA",
+      "label": "Valenzuela",
+      "table_names": [
+        "VALENZUELA",
+        "Valenzuela"
+      ]
+    },
+    {
+      "code": "0320",
+      "department": "Cordillera",
+      "official_name": "SAN JOSÉ OBRERO",
+      "label": "San José Obrero",
+      "table_names": [
+        "SAN JOSÉ OBRERO",
+        "San José Obrero"
+      ]
+    },
+    {
+      "code": "0401",
+      "department": "Guairá",
+      "official_name": "VILLARRICA",
+      "label": "Villarrica",
+      "table_names": [
+        "VILLARRICA",
+        "Villarrica"
+      ]
+    },
+    {
+      "code": "0402",
+      "department": "Guairá",
+      "official_name": "BORJA",
+      "label": "Borja",
+      "table_names": [
+        "BORJA",
+        "Borja"
+      ]
+    },
+    {
+      "code": "0403",
+      "department": "Guairá",
+      "official_name": "CAPITÁN MAURICIO JOSÉ TROCHE",
+      "label": "Capitán Mauricio José Troche",
+      "table_names": [
+        "CAPITÁN MAURICIO JOSÉ TROCHE",
+        "Capitán Mauricio José Troche"
+      ]
+    },
+    {
+      "code": "0404",
+      "department": "Guairá",
+      "official_name": "CORONEL MARTÍNEZ",
+      "label": "Coronel Martínez",
+      "table_names": [
+        "CORONEL MARTÍNEZ",
+        "Coronel Martínez"
+      ]
+    },
+    {
+      "code": "0405",
+      "department": "Guairá",
+      "official_name": "FÉLIX PÉREZ CARDOZO",
+      "label": "Félix Pérez Cardozo",
+      "table_names": [
+        "FÉLIX PÉREZ CARDOZO",
+        "Félix Pérez Cardozo"
+      ]
+    },
+    {
+      "code": "0406",
+      "department": "Guairá",
+      "official_name": "GRAL. EUGENIO A. GARAY",
+      "label": "Gral. Eugenio A. Garay",
+      "table_names": [
+        "GRAL. EUGENIO A. GARAY",
+        "General Eugenio A. Garay",
+        "Gral. Eugenio A. Garay"
+      ]
+    },
+    {
+      "code": "0407",
+      "department": "Guairá",
+      "official_name": "INDEPENDENCIA",
+      "label": "Independencia",
+      "table_names": [
+        "INDEPENDENCIA",
+        "Independencia"
+      ]
+    },
+    {
+      "code": "0408",
+      "department": "Guairá",
+      "official_name": "ITAPÉ",
+      "label": "Itapé",
+      "table_names": [
+        "ITAPÉ",
+        "Itapé"
+      ]
+    },
+    {
+      "code": "0409",
+      "department": "Guairá",
+      "official_name": "ITURBE",
+      "label": "Iturbe",
+      "table_names": [
+        "ITURBE",
+        "Iturbe"
+      ]
+    },
+    {
+      "code": "0410",
+      "department": "Guairá",
+      "official_name": "JOSÉ FASSARDI",
+      "label": "José Fassardi",
+      "table_names": [
+        "JOSÉ FASSARDI",
+        "José Fassardi"
+      ]
+    },
+    {
+      "code": "0411",
+      "department": "Guairá",
+      "official_name": "MBOCAYATY",
+      "label": "Mbocayaty",
+      "table_names": [
+        "MBOCAYATY",
+        "Mbocayaty"
+      ]
+    },
+    {
+      "code": "0412",
+      "department": "Guairá",
+      "official_name": "NATALICIO TALAVERA",
+      "label": "Natalicio Talavera",
+      "table_names": [
+        "NATALICIO TALAVERA",
+        "Natalicio Talavera"
+      ]
+    },
+    {
+      "code": "0413",
+      "department": "Guairá",
+      "official_name": "ÑUMÍ",
+      "label": "Ñumí",
+      "table_names": [
+        "ÑUMÍ",
+        "Ñumí"
+      ]
+    },
+    {
+      "code": "0414",
+      "department": "Guairá",
+      "official_name": "SAN SALVADOR",
+      "label": "San Salvador",
+      "table_names": [
+        "SAN SALVADOR",
+        "San Salvador"
+      ]
+    },
+    {
+      "code": "0415",
+      "department": "Guairá",
+      "official_name": "YATAITY",
+      "label": "Yataity",
+      "table_names": [
+        "YATAITY",
+        "Yataity"
+      ]
+    },
+    {
+      "code": "0416",
+      "department": "Guairá",
+      "official_name": "DOCTOR BOTTRELL",
+      "label": "Doctor Bottrell",
+      "table_names": [
+        "DOCTOR BOTTRELL",
+        "Doctor Bottrell"
+      ]
+    },
+    {
+      "code": "0417",
+      "department": "Guairá",
+      "official_name": "PASO YOBAI",
+      "label": "Paso Yobai",
+      "table_names": [
+        "PASO YOBAI",
+        "Paso Yobai"
+      ]
+    },
+    {
+      "code": "0418",
+      "department": "Guairá",
+      "official_name": "TEBICUARY",
+      "label": "Tebicuary",
+      "table_names": [
+        "TEBICUARY",
+        "Tebicuary"
+      ]
+    },
+    {
+      "code": "0501",
+      "department": "Caaguazú",
+      "official_name": "CORONEL OVIEDO",
+      "label": "Coronel Oviedo",
+      "table_names": [
+        "CORONEL OVIEDO",
+        "Coronel Oviedo"
+      ]
+    },
+    {
+      "code": "0502",
+      "department": "Caaguazú",
+      "official_name": "CAAGUAZÚ",
+      "label": "Caaguazú",
+      "table_names": [
+        "CAAGUAZÚ",
+        "Caaguazú"
+      ]
+    },
+    {
+      "code": "0503",
+      "department": "Caaguazú",
+      "official_name": "CARAYAÓ",
+      "label": "Carayaó",
+      "table_names": [
+        "CARAYAÓ",
+        "Carayaó"
+      ]
+    },
+    {
+      "code": "0504",
+      "department": "Caaguazú",
+      "official_name": "DR. CECILIO BÁEZ",
+      "label": "Dr. Cecilio Báez",
+      "table_names": [
+        "DR. CECILIO BÁEZ",
+        "Doctor Cecilio Báez",
+        "Dr. Cecilio Báez"
+      ]
+    },
+    {
+      "code": "0505",
+      "department": "Caaguazú",
+      "official_name": "SANTA ROSA DEL MBUTUY",
+      "label": "Santa Rosa del Mbutuy",
+      "table_names": [
+        "SANTA ROSA DEL MBUTUY",
+        "Santa Rosa del Mbutuy"
+      ]
+    },
+    {
+      "code": "0506",
+      "department": "Caaguazú",
+      "official_name": "DR. JUAN MANUEL FRUTOS",
+      "label": "Dr. Juan Manuel Frutos",
+      "table_names": [
+        "DR. JUAN MANUEL FRUTOS",
+        "Doctor Juan Manuel Frutos",
+        "Dr. Juan Manuel Frutos"
+      ]
+    },
+    {
+      "code": "0507",
+      "department": "Caaguazú",
+      "official_name": "REPATRIACIÓN",
+      "label": "Repatriación",
+      "table_names": [
+        "REPATRIACIÓN",
+        "Repatriación"
+      ]
+    },
+    {
+      "code": "0508",
+      "department": "Caaguazú",
+      "official_name": "NUEVA LONDRES",
+      "label": "Nueva Londres",
+      "table_names": [
+        "NUEVA LONDRES",
+        "Nueva Londres"
+      ]
+    },
+    {
+      "code": "0509",
+      "department": "Caaguazú",
+      "official_name": "SAN JOAQUÍN",
+      "label": "San Joaquín",
+      "table_names": [
+        "SAN JOAQUÍN",
+        "San Joaquín"
+      ]
+    },
+    {
+      "code": "0510",
+      "department": "Caaguazú",
+      "official_name": "SAN JOSÉ DE LOS ARROYOS",
+      "label": "San José de los Arroyos",
+      "table_names": [
+        "SAN JOSÉ DE LOS ARROYOS",
+        "San José de Los Arroyos",
+        "San José de los Arroyos"
+      ]
+    },
+    {
+      "code": "0511",
+      "department": "Caaguazú",
+      "official_name": "YHÚ",
+      "label": "Yhú",
+      "table_names": [
+        "YHÚ",
+        "Yhú"
+      ]
+    },
+    {
+      "code": "0512",
+      "department": "Caaguazú",
+      "official_name": "DR. J. EULOGIO ESTIGARRIBIA",
+      "label": "Dr. J. Eulogio Estigarribia",
+      "table_names": [
+        "DR. J. EULOGIO ESTIGARRIBIA",
+        "Doctor J. Eulogio Estigarribia",
+        "Dr. J. Eulogio Estigarribia"
+      ]
+    },
+    {
+      "code": "0513",
+      "department": "Caaguazú",
+      "official_name": "R.I. 3 CORRALES",
+      "label": "R.I. 3 Corrales",
+      "table_names": [
+        "R.I. 3 CORRALES",
+        "R.I. 3 Corrales"
+      ]
+    },
+    {
+      "code": "0514",
+      "department": "Caaguazú",
+      "official_name": "RAÚL ARSENIO OVIEDO",
+      "label": "Raúl Arsenio Oviedo",
+      "table_names": [
+        "RAÚL ARSENIO OVIEDO",
+        "Raúl Arsenio Oviedo"
+      ]
+    },
+    {
+      "code": "0515",
+      "department": "Caaguazú",
+      "official_name": "JOSÉ DOMINGO OCAMPOS",
+      "label": "José Domingo Ocampos",
+      "table_names": [
+        "JOSÉ DOMINGO OCAMPOS",
+        "José Domingo Ocampos"
+      ]
+    },
+    {
+      "code": "0516",
+      "department": "Caaguazú",
+      "official_name": "MARISCAL FRANCISCO SOLANO LÓPEZ",
+      "label": "Mariscal Francisco Solano López",
+      "table_names": [
+        "MARISCAL FRANCISCO SOLANO LÓPEZ",
+        "Mariscal Francisco Solano López"
+      ]
+    },
+    {
+      "code": "0517",
+      "department": "Caaguazú",
+      "official_name": "LA PASTORA",
+      "label": "La Pastora",
+      "table_names": [
+        "LA PASTORA",
+        "La Pastora"
+      ]
+    },
+    {
+      "code": "0518",
+      "department": "Caaguazú",
+      "official_name": "3 DE FEBRERO",
+      "label": "3 de Febrero",
+      "table_names": [
+        "3 DE FEBRERO",
+        "3 De Febrero",
+        "3 de Febrero"
+      ]
+    },
+    {
+      "code": "0519",
+      "department": "Caaguazú",
+      "official_name": "SIMÓN BOLIVAR",
+      "label": "Simón Bolivar",
+      "table_names": [
+        "SIMÓN BOLIVAR",
+        "Simón Bolivar",
+        "Simón Bolívar"
+      ]
+    },
+    {
+      "code": "0520",
+      "department": "Caaguazú",
+      "official_name": "VAQUERÍA",
+      "label": "Vaquería",
+      "table_names": [
+        "VAQUERÍA",
+        "Vaquería"
+      ]
+    },
+    {
+      "code": "0521",
+      "department": "Caaguazú",
+      "official_name": "TEMBIAPORÁ",
+      "label": "Tembiaporá",
+      "table_names": [
+        "TEMBIAPORÁ",
+        "Tembiaporá"
+      ]
+    },
+    {
+      "code": "0522",
+      "department": "Caaguazú",
+      "official_name": "NUEVA TOLEDO",
+      "label": "Nueva Toledo",
+      "table_names": [
+        "NUEVA TOLEDO",
+        "Nueva Toledo"
+      ]
+    },
+    {
+      "code": "0601",
+      "department": "Caazapá",
+      "official_name": "CAAZAPÁ",
+      "label": "Caazapá",
+      "table_names": [
+        "CAAZAPÁ",
+        "Caazapá"
+      ]
+    },
+    {
+      "code": "0602",
+      "department": "Caazapá",
+      "official_name": "ABAÍ",
+      "label": "Abaí",
+      "table_names": [
+        "ABAÍ",
+        "Abaí"
+      ]
+    },
+    {
+      "code": "0603",
+      "department": "Caazapá",
+      "official_name": "BUENA VISTA",
+      "label": "Buena Vista",
+      "table_names": [
+        "BUENA VISTA",
+        "Buena Vista"
+      ]
+    },
+    {
+      "code": "0604",
+      "department": "Caazapá",
+      "official_name": "DR. MOISÉS S. BERTONI",
+      "label": "Dr. Moisés S. Bertoni",
+      "table_names": [
+        "DR. MOISÉS S. BERTONI",
+        "Doctor Moisés S. Bertoni",
+        "Dr. Moisés S. Bertoni"
+      ]
+    },
+    {
+      "code": "0605",
+      "department": "Caazapá",
+      "official_name": "GRAL. HIGINIO MORINIGO",
+      "label": "Gral. Higinio Morínigo",
+      "table_names": [
+        "GRAL. HIGINIO MORINIGO",
+        "General Higinio Morínigo",
+        "Gral. Higinio Morinigo",
+        "Gral. Higinio Morínigo"
+      ]
+    },
+    {
+      "code": "0606",
+      "department": "Caazapá",
+      "official_name": "MACIEL",
+      "label": "Maciel",
+      "table_names": [
+        "MACIEL",
+        "Maciel"
+      ]
+    },
+    {
+      "code": "0607",
+      "department": "Caazapá",
+      "official_name": "SAN JUAN NEPOMUCENO",
+      "label": "San Juan Nepomuceno",
+      "table_names": [
+        "SAN JUAN NEPOMUCENO",
+        "San Juan Nepomuceno"
+      ]
+    },
+    {
+      "code": "0608",
+      "department": "Caazapá",
+      "official_name": "TAVAÍ",
+      "label": "Tavaí",
+      "table_names": [
+        "TAVAÍ",
+        "Tavaí"
+      ]
+    },
+    {
+      "code": "0609",
+      "department": "Caazapá",
+      "official_name": "YEGROS",
+      "label": "Yegros",
+      "table_names": [
+        "YEGROS",
+        "Yegros"
+      ]
+    },
+    {
+      "code": "0610",
+      "department": "Caazapá",
+      "official_name": "YUTY",
+      "label": "Yuty",
+      "table_names": [
+        "YUTY",
+        "Yuty"
+      ]
+    },
+    {
+      "code": "0611",
+      "department": "Caazapá",
+      "official_name": "3 DE MAYO",
+      "label": "3 de Mayo",
+      "table_names": [
+        "3 DE MAYO",
+        "3 De Mayo",
+        "3 de Mayo"
+      ]
+    },
+    {
+      "code": "0701",
+      "department": "Itapúa",
+      "official_name": "ENCARNACIÓN",
+      "label": "Encarnación",
+      "table_names": [
+        "ENCARNACIÓN",
+        "Encarnación"
+      ]
+    },
+    {
+      "code": "0702",
+      "department": "Itapúa",
+      "official_name": "BELLA VISTA",
+      "label": "Bella Vista",
+      "table_names": [
+        "BELLA VISTA",
+        "Bella Vista"
+      ]
+    },
+    {
+      "code": "0703",
+      "department": "Itapúa",
+      "official_name": "CAMBYRETÁ",
+      "label": "Cambyretá",
+      "table_names": [
+        "CAMBYRETÁ",
+        "Cambyretá"
+      ]
+    },
+    {
+      "code": "0704",
+      "department": "Itapúa",
+      "official_name": "CAPITÁN MEZA",
+      "label": "Capitán Meza",
+      "table_names": [
+        "CAPITÁN MEZA",
+        "Capitán Meza"
+      ]
+    },
+    {
+      "code": "0705",
+      "department": "Itapúa",
+      "official_name": "CAPITÁN MIRANDA",
+      "label": "Capitán Miranda",
+      "table_names": [
+        "CAPITÁN MIRANDA",
+        "Capitán Miranda"
+      ]
+    },
+    {
+      "code": "0706",
+      "department": "Itapúa",
+      "official_name": "NUEVA ALBORADA",
+      "label": "Nueva Alborada",
+      "table_names": [
+        "NUEVA ALBORADA",
+        "Nueva Alborada"
+      ]
+    },
+    {
+      "code": "0707",
+      "department": "Itapúa",
+      "official_name": "CARMEN DEL PARANÁ",
+      "label": "Carmen del Paraná",
+      "table_names": [
+        "CARMEN DEL PARANÁ",
+        "Carmen del Paraná"
+      ]
+    },
+    {
+      "code": "0708",
+      "department": "Itapúa",
+      "official_name": "CORONEL BOGADO",
+      "label": "Coronel Bogado",
+      "table_names": [
+        "CORONEL BOGADO",
+        "Coronel Bogado"
+      ]
+    },
+    {
+      "code": "0709",
+      "department": "Itapúa",
+      "official_name": "CARLOS ANTONIO LÓPEZ",
+      "label": "Carlos Antonio López",
+      "table_names": [
+        "CARLOS ANTONIO LÓPEZ",
+        "Carlos Antonio López"
+      ]
+    },
+    {
+      "code": "0710",
+      "department": "Itapúa",
+      "official_name": "NATALIO",
+      "label": "Natalio",
+      "table_names": [
+        "NATALIO",
+        "Natalio"
+      ]
+    },
+    {
+      "code": "0711",
+      "department": "Itapúa",
+      "official_name": "FRAM",
+      "label": "Fram",
+      "table_names": [
+        "FRAM",
+        "Fram"
+      ]
+    },
+    {
+      "code": "0712",
+      "department": "Itapúa",
+      "official_name": "GENERAL ARTIGAS",
+      "label": "General Artigas",
+      "table_names": [
+        "GENERAL ARTIGAS",
+        "General Artigas"
+      ]
+    },
+    {
+      "code": "0713",
+      "department": "Itapúa",
+      "official_name": "GENERAL DELGADO",
+      "label": "General Delgado",
+      "table_names": [
+        "GENERAL DELGADO",
+        "General Delgado"
+      ]
+    },
+    {
+      "code": "0714",
+      "department": "Itapúa",
+      "official_name": "HOHENAU",
+      "label": "Hohenau",
+      "table_names": [
+        "HOHENAU",
+        "Hohenau"
+      ]
+    },
+    {
+      "code": "0715",
+      "department": "Itapúa",
+      "official_name": "JESÚS",
+      "label": "Jesús",
+      "table_names": [
+        "JESÚS",
+        "Jesús"
+      ]
+    },
+    {
+      "code": "0716",
+      "department": "Itapúa",
+      "official_name": "JOSÉ LEANDRO OVIEDO",
+      "label": "José Leandro Oviedo",
+      "table_names": [
+        "JOSÉ LEANDRO OVIEDO",
+        "José Leandro Oviedo"
+      ]
+    },
+    {
+      "code": "0717",
+      "department": "Itapúa",
+      "official_name": "OBLIGADO",
+      "label": "Obligado",
+      "table_names": [
+        "OBLIGADO",
+        "Obligado"
+      ]
+    },
+    {
+      "code": "0718",
+      "department": "Itapúa",
+      "official_name": "MAYOR JULIO DIONISIO OTAÑO",
+      "label": "Mayor Julio Dionisio Otaño",
+      "table_names": [
+        "MAYOR JULIO DIONISIO OTAÑO",
+        "Mayor Julio Dionisio Otaño"
+      ]
+    },
+    {
+      "code": "0719",
+      "department": "Itapúa",
+      "official_name": "SAN COSME Y DAMIÁN",
+      "label": "San Cosme y Damián",
+      "table_names": [
+        "SAN COSME Y DAMIÁN",
+        "San Cosme y Damián"
+      ]
+    },
+    {
+      "code": "0720",
+      "department": "Itapúa",
+      "official_name": "SAN PEDRO DEL PARANÁ",
+      "label": "San Pedro del Paraná",
+      "table_names": [
+        "SAN PEDRO DEL PARANÁ",
+        "San Pedro del Paraná"
+      ]
+    },
+    {
+      "code": "0721",
+      "department": "Itapúa",
+      "official_name": "SAN RAFAEL DEL PARANÁ",
+      "label": "San Rafael del Paraná",
+      "table_names": [
+        "SAN RAFAEL DEL PARANÁ",
+        "San Rafael del Paraná"
+      ]
+    },
+    {
+      "code": "0722",
+      "department": "Itapúa",
+      "official_name": "TRINIDAD",
+      "label": "Trinidad",
+      "table_names": [
+        "TRINIDAD",
+        "Trinidad"
+      ]
+    },
+    {
+      "code": "0723",
+      "department": "Itapúa",
+      "official_name": "EDELIRA",
+      "label": "Edelira",
+      "table_names": [
+        "EDELIRA",
+        "Edelira"
+      ]
+    },
+    {
+      "code": "0724",
+      "department": "Itapúa",
+      "official_name": "TOMÁS ROMERO PEREIRA",
+      "label": "Tomás Romero Pereira",
+      "table_names": [
+        "TOMÁS ROMERO PEREIRA",
+        "Tomás Romero Pereira"
+      ]
+    },
+    {
+      "code": "0725",
+      "department": "Itapúa",
+      "official_name": "ALTO VERÁ",
+      "label": "Alto Verá",
+      "table_names": [
+        "ALTO VERÁ",
+        "Alto Verá"
+      ]
+    },
+    {
+      "code": "0726",
+      "department": "Itapúa",
+      "official_name": "LA PAZ",
+      "label": "La Paz",
+      "table_names": [
+        "LA PAZ",
+        "La Paz"
+      ]
+    },
+    {
+      "code": "0727",
+      "department": "Itapúa",
+      "official_name": "YATYTAY",
+      "label": "Yatytay",
+      "table_names": [
+        "YATYTAY",
+        "Yatytay"
+      ]
+    },
+    {
+      "code": "0728",
+      "department": "Itapúa",
+      "official_name": "SAN JUAN DEL PARANÁ",
+      "label": "San Juan del Paraná",
+      "table_names": [
+        "SAN JUAN DEL PARANÁ",
+        "San Juan Del Paraná",
+        "San Juan del Paraná"
+      ]
+    },
+    {
+      "code": "0729",
+      "department": "Itapúa",
+      "official_name": "PIRAPÓ",
+      "label": "Pirapó",
+      "table_names": [
+        "PIRAPÓ",
+        "Pirapó"
+      ]
+    },
+    {
+      "code": "0730",
+      "department": "Itapúa",
+      "official_name": "ITAPÚA POTY",
+      "label": "Itapúa Poty",
+      "table_names": [
+        "ITAPÚA POTY",
+        "Itapúa Poty"
+      ]
+    },
+    {
+      "code": "0801",
+      "department": "Misiones",
+      "official_name": "SAN JUAN BAUTISTA DE LAS MISIONES",
+      "label": "San Juan Bautista de las Misiones",
+      "table_names": [
+        "SAN JUAN BAUTISTA DE LAS MISIONES",
+        "San Juan Bautista de Las Misiones",
+        "San Juan Bautista de las Misiones"
+      ]
+    },
+    {
+      "code": "0802",
+      "department": "Misiones",
+      "official_name": "AYOLAS",
+      "label": "Ayolas",
+      "table_names": [
+        "AYOLAS",
+        "Ayolas"
+      ]
+    },
+    {
+      "code": "0803",
+      "department": "Misiones",
+      "official_name": "SAN IGNACIO",
+      "label": "San Ignacio",
+      "table_names": [
+        "SAN IGNACIO",
+        "San Ignacio"
+      ]
+    },
+    {
+      "code": "0804",
+      "department": "Misiones",
+      "official_name": "SAN MIGUEL",
+      "label": "San Miguel",
+      "table_names": [
+        "SAN MIGUEL",
+        "San Miguel"
+      ]
+    },
+    {
+      "code": "0805",
+      "department": "Misiones",
+      "official_name": "SAN PATRICIO",
+      "label": "San Patricio",
+      "table_names": [
+        "SAN PATRICIO",
+        "San Patricio"
+      ]
+    },
+    {
+      "code": "0806",
+      "department": "Misiones",
+      "official_name": "SANTA MARÍA",
+      "label": "Santa María",
+      "table_names": [
+        "SANTA MARÍA",
+        "Santa María"
+      ]
+    },
+    {
+      "code": "0807",
+      "department": "Misiones",
+      "official_name": "SANTA ROSA",
+      "label": "Santa Rosa",
+      "table_names": [
+        "SANTA ROSA",
+        "Santa Rosa"
+      ]
+    },
+    {
+      "code": "0808",
+      "department": "Misiones",
+      "official_name": "SANTIAGO",
+      "label": "Santiago",
+      "table_names": [
+        "SANTIAGO",
+        "Santiago"
+      ]
+    },
+    {
+      "code": "0809",
+      "department": "Misiones",
+      "official_name": "VILLA FLORIDA",
+      "label": "Villa Florida",
+      "table_names": [
+        "VILLA FLORIDA",
+        "Villa Florida"
+      ]
+    },
+    {
+      "code": "0810",
+      "department": "Misiones",
+      "official_name": "YABEBYRY",
+      "label": "Yabebyry",
+      "table_names": [
+        "YABEBYRY",
+        "Yabebyry"
+      ]
+    },
+    {
+      "code": "0901",
+      "department": "Paraguarí",
+      "official_name": "PARAGUARÍ",
+      "label": "Paraguarí",
+      "table_names": [
+        "PARAGUARÍ",
+        "Paraguarí"
+      ]
+    },
+    {
+      "code": "0902",
+      "department": "Paraguarí",
+      "official_name": "ACAHAY",
+      "label": "Acahay",
+      "table_names": [
+        "ACAHAY",
+        "Acahay"
+      ]
+    },
+    {
+      "code": "0903",
+      "department": "Paraguarí",
+      "official_name": "CAAPUCÚ",
+      "label": "Caapucú",
+      "table_names": [
+        "CAAPUCÚ",
+        "Caapucú"
+      ]
+    },
+    {
+      "code": "0904",
+      "department": "Paraguarí",
+      "official_name": "CABALLERO",
+      "label": "Caballero",
+      "table_names": [
+        "CABALLERO",
+        "Caballero"
+      ]
+    },
+    {
+      "code": "0905",
+      "department": "Paraguarí",
+      "official_name": "CARAPEGUÁ",
+      "label": "Carapeguá",
+      "table_names": [
+        "CARAPEGUÁ",
+        "Carapeguá"
+      ]
+    },
+    {
+      "code": "0906",
+      "department": "Paraguarí",
+      "official_name": "ESCOBAR",
+      "label": "Escobar",
+      "table_names": [
+        "ESCOBAR",
+        "Escobar"
+      ]
+    },
+    {
+      "code": "0907",
+      "department": "Paraguarí",
+      "official_name": "LA COLMENA",
+      "label": "La Colmena",
+      "table_names": [
+        "LA COLMENA",
+        "La Colmena"
+      ]
+    },
+    {
+      "code": "0908",
+      "department": "Paraguarí",
+      "official_name": "MBUYAPEY",
+      "label": "Mbuyapey",
+      "table_names": [
+        "MBUYAPEY",
+        "Mbuyapey"
+      ]
+    },
+    {
+      "code": "0909",
+      "department": "Paraguarí",
+      "official_name": "PIRAYÚ",
+      "label": "Pirayú",
+      "table_names": [
+        "PIRAYÚ",
+        "Pirayú"
+      ]
+    },
+    {
+      "code": "0910",
+      "department": "Paraguarí",
+      "official_name": "QUIINDY",
+      "label": "Quiindy",
+      "table_names": [
+        "QUIINDY",
+        "Quiindy"
+      ]
+    },
+    {
+      "code": "0911",
+      "department": "Paraguarí",
+      "official_name": "QUYQUYHÓ",
+      "label": "Quyquyhó",
+      "table_names": [
+        "QUYQUYHÓ",
+        "Quyquyhó"
+      ]
+    },
+    {
+      "code": "0912",
+      "department": "Paraguarí",
+      "official_name": "ROQUE GONZALEZ DE SANTA CRUZ",
+      "label": "Roque González de Santa Cruz",
+      "table_names": [
+        "ROQUE GONZALEZ DE SANTA CRUZ",
+        "Roque Gonzalez de Santa Cruz",
+        "Roque González de Santa Cruz"
+      ]
+    },
+    {
+      "code": "0913",
+      "department": "Paraguarí",
+      "official_name": "SAPUCÁI",
+      "label": "Sapucái",
+      "table_names": [
+        "SAPUCÁI",
+        "Sapucái"
+      ]
+    },
+    {
+      "code": "0914",
+      "department": "Paraguarí",
+      "official_name": "TEBICUARY-MÍ",
+      "label": "Tebicuary-mí",
+      "table_names": [
+        "TEBICUARY-MÍ",
+        "Tebicuary-Mí",
+        "Tebicuary-mí"
+      ]
+    },
+    {
+      "code": "0915",
+      "department": "Paraguarí",
+      "official_name": "YAGUARÓN",
+      "label": "Yaguarón",
+      "table_names": [
+        "YAGUARÓN",
+        "Yaguarón"
+      ]
+    },
+    {
+      "code": "0916",
+      "department": "Paraguarí",
+      "official_name": "YBYCUÍ",
+      "label": "Ybycuí",
+      "table_names": [
+        "YBYCUÍ",
+        "Ybycuí"
+      ]
+    },
+    {
+      "code": "0917",
+      "department": "Paraguarí",
+      "official_name": "YBYTYMÍ",
+      "label": "Ybytymí",
+      "table_names": [
+        "YBYTYMÍ",
+        "Ybytymí"
+      ]
+    },
+    {
+      "code": "0918",
+      "department": "Paraguarí",
+      "official_name": "MARÍA ANTONIA",
+      "label": "María Antonia",
+      "table_names": [
+        "MARÍA ANTONIA",
+        "María Antonia"
+      ]
+    },
+    {
+      "code": "1001",
+      "department": "Alto Paraná",
+      "official_name": "CIUDAD DEL ESTE",
+      "label": "Ciudad del Este",
+      "table_names": [
+        "CIUDAD DEL ESTE",
+        "Ciudad del Este"
+      ]
+    },
+    {
+      "code": "1002",
+      "department": "Alto Paraná",
+      "official_name": "PRESIDENTE FRANCO",
+      "label": "Presidente Franco",
+      "table_names": [
+        "PRESIDENTE FRANCO",
+        "Presidente Franco"
+      ]
+    },
+    {
+      "code": "1003",
+      "department": "Alto Paraná",
+      "official_name": "DOMINGO MARTÍNEZ DE IRALA",
+      "label": "Domingo Martínez de Irala",
+      "table_names": [
+        "DOMINGO MARTÍNEZ DE IRALA",
+        "Domingo Martínez de Irala"
+      ]
+    },
+    {
+      "code": "1004",
+      "department": "Alto Paraná",
+      "official_name": "DR. JUAN LEÓN MALLORQUÍN",
+      "label": "Dr. Juan León Mallorquín",
+      "table_names": [
+        "DR. JUAN LEÓN MALLORQUÍN",
+        "Doctor Juan León Mallorquín",
+        "Dr. Juan León Mallorquín"
+      ]
+    },
+    {
+      "code": "1005",
+      "department": "Alto Paraná",
+      "official_name": "HERNANDARIAS",
+      "label": "Hernandarias",
+      "table_names": [
+        "HERNANDARIAS",
+        "Hernandarias"
+      ]
+    },
+    {
+      "code": "1006",
+      "department": "Alto Paraná",
+      "official_name": "ITAKYRY",
+      "label": "Itakyry",
+      "table_names": [
+        "ITAKYRY",
+        "Itakyry"
+      ]
+    },
+    {
+      "code": "1007",
+      "department": "Alto Paraná",
+      "official_name": "JUAN E. O'LEARY",
+      "label": "Juan E. O'leary",
+      "table_names": [
+        "JUAN E. O'LEARY",
+        "Juan E. O Leary",
+        "Juan E. O'Leary",
+        "Juan E. O'leary"
+      ]
+    },
+    {
+      "code": "1008",
+      "department": "Alto Paraná",
+      "official_name": "ÑACUNDAY",
+      "label": "Ñacunday",
+      "table_names": [
+        "ÑACUNDAY",
+        "Ñacunday"
+      ]
+    },
+    {
+      "code": "1009",
+      "department": "Alto Paraná",
+      "official_name": "YGUAZÚ",
+      "label": "Yguazú",
+      "table_names": [
+        "YGUAZÚ",
+        "Yguazú"
+      ]
+    },
+    {
+      "code": "1010",
+      "department": "Alto Paraná",
+      "official_name": "LOS CEDRALES",
+      "label": "Los Cedrales",
+      "table_names": [
+        "LOS CEDRALES",
+        "Los Cedrales"
+      ]
+    },
+    {
+      "code": "1011",
+      "department": "Alto Paraná",
+      "official_name": "MINGA GUAZÚ",
+      "label": "Minga Guazú",
+      "table_names": [
+        "MINGA GUAZÚ",
+        "Minga Guazú"
+      ]
+    },
+    {
+      "code": "1012",
+      "department": "Alto Paraná",
+      "official_name": "SAN CRISTÓBAL",
+      "label": "San Cristóbal",
+      "table_names": [
+        "SAN CRISTÓBAL",
+        "San Cristóbal"
+      ]
+    },
+    {
+      "code": "1013",
+      "department": "Alto Paraná",
+      "official_name": "SANTA RITA",
+      "label": "Santa Rita",
+      "table_names": [
+        "SANTA RITA",
+        "Santa Rita"
+      ]
+    },
+    {
+      "code": "1014",
+      "department": "Alto Paraná",
+      "official_name": "NARANJAL",
+      "label": "Naranjal",
+      "table_names": [
+        "NARANJAL",
+        "Naranjal"
+      ]
+    },
+    {
+      "code": "1015",
+      "department": "Alto Paraná",
+      "official_name": "SANTA ROSA DEL MONDAY",
+      "label": "Santa Rosa del Monday",
+      "table_names": [
+        "SANTA ROSA DEL MONDAY",
+        "Santa Rosa del Monday"
+      ]
+    },
+    {
+      "code": "1016",
+      "department": "Alto Paraná",
+      "official_name": "MINGA PORÁ",
+      "label": "Minga Porá",
+      "table_names": [
+        "MINGA PORÁ",
+        "Minga Porá"
+      ]
+    },
+    {
+      "code": "1017",
+      "department": "Alto Paraná",
+      "official_name": "MBARACAYÚ",
+      "label": "Mbaracayú",
+      "table_names": [
+        "MBARACAYÚ",
+        "Mbaracayú"
+      ]
+    },
+    {
+      "code": "1018",
+      "department": "Alto Paraná",
+      "official_name": "SAN ALBERTO",
+      "label": "San Alberto",
+      "table_names": [
+        "SAN ALBERTO",
+        "San Alberto"
+      ]
+    },
+    {
+      "code": "1019",
+      "department": "Alto Paraná",
+      "official_name": "IRUÑA",
+      "label": "Iruña",
+      "table_names": [
+        "IRUÑA",
+        "Iruña"
+      ]
+    },
+    {
+      "code": "1020",
+      "department": "Alto Paraná",
+      "official_name": "SANTA FE DEL PARANÁ",
+      "label": "Santa Fe del Paraná",
+      "table_names": [
+        "SANTA FE DEL PARANÁ",
+        "Santa Fe del Paraná"
+      ]
+    },
+    {
+      "code": "1021",
+      "department": "Alto Paraná",
+      "official_name": "TAVAPY",
+      "label": "Tavapy",
+      "table_names": [
+        "TAVAPY",
+        "Tavapy"
+      ]
+    },
+    {
+      "code": "1022",
+      "department": "Alto Paraná",
+      "official_name": "DR. RAÚL PEÑA",
+      "label": "Dr. Raúl Peña",
+      "table_names": [
+        "DR. RAÚL PEÑA",
+        "Dr. Raúl Peña"
+      ]
+    },
+    {
+      "code": "1101",
+      "department": "Central",
+      "official_name": "AREGUÁ",
+      "label": "Areguá",
+      "table_names": [
+        "AREGUÁ",
+        "Areguá"
+      ]
+    },
+    {
+      "code": "1102",
+      "department": "Central",
+      "official_name": "CAPIATÁ",
+      "label": "Capiatá",
+      "table_names": [
+        "CAPIATÁ",
+        "Capiatá"
+      ]
+    },
+    {
+      "code": "1103",
+      "department": "Central",
+      "official_name": "FERNANDO DE LA MORA",
+      "label": "Fernando de la Mora",
+      "table_names": [
+        "FERNANDO DE LA MORA",
+        "Fernando de La Mora",
+        "Fernando de la Mora"
+      ]
+    },
+    {
+      "code": "1104",
+      "department": "Central",
+      "official_name": "GUARAMBARÉ",
+      "label": "Guarambaré",
+      "table_names": [
+        "GUARAMBARÉ",
+        "Guarambaré"
+      ]
+    },
+    {
+      "code": "1105",
+      "department": "Central",
+      "official_name": "ITÁ",
+      "label": "Itá",
+      "table_names": [
+        "ITÁ",
+        "Itá"
+      ]
+    },
+    {
+      "code": "1106",
+      "department": "Central",
+      "official_name": "ITAUGUÁ",
+      "label": "Itauguá",
+      "table_names": [
+        "ITAUGUÁ",
+        "Itauguá"
+      ]
+    },
+    {
+      "code": "1107",
+      "department": "Central",
+      "official_name": "LAMBARÉ",
+      "label": "Lambaré",
+      "table_names": [
+        "LAMBARÉ",
+        "Lambaré"
+      ]
+    },
+    {
+      "code": "1108",
+      "department": "Central",
+      "official_name": "LIMPIO",
+      "label": "Limpio",
+      "table_names": [
+        "LIMPIO",
+        "Limpio"
+      ]
+    },
+    {
+      "code": "1109",
+      "department": "Central",
+      "official_name": "LUQUE",
+      "label": "Luque",
+      "table_names": [
+        "LUQUE",
+        "Luque"
+      ]
+    },
+    {
+      "code": "1110",
+      "department": "Central",
+      "official_name": "MARIANO ROQUE ALONSO",
+      "label": "Mariano Roque Alonso",
+      "table_names": [
+        "MARIANO ROQUE ALONSO",
+        "Mariano Roque Alonso"
+      ]
+    },
+    {
+      "code": "1111",
+      "department": "Central",
+      "official_name": "NUEVA ITALIA",
+      "label": "Nueva Italia",
+      "table_names": [
+        "NUEVA ITALIA",
+        "Nueva Italia"
+      ]
+    },
+    {
+      "code": "1112",
+      "department": "Central",
+      "official_name": "ÑEMBY",
+      "label": "Ñemby",
+      "table_names": [
+        "ÑEMBY",
+        "Ñemby"
+      ]
+    },
+    {
+      "code": "1113",
+      "department": "Central",
+      "official_name": "SAN ANTONIO",
+      "label": "San Antonio",
+      "table_names": [
+        "SAN ANTONIO",
+        "San Antonio"
+      ]
+    },
+    {
+      "code": "1114",
+      "department": "Central",
+      "official_name": "SAN LORENZO",
+      "label": "San Lorenzo",
+      "table_names": [
+        "SAN LORENZO",
+        "San Lorenzo"
+      ]
+    },
+    {
+      "code": "1115",
+      "department": "Central",
+      "official_name": "VILLA ELISA",
+      "label": "Villa Elisa",
+      "table_names": [
+        "VILLA ELISA",
+        "Villa Elisa"
+      ]
+    },
+    {
+      "code": "1116",
+      "department": "Central",
+      "official_name": "VILLETA",
+      "label": "Villeta",
+      "table_names": [
+        "VILLETA",
+        "Villeta"
+      ]
+    },
+    {
+      "code": "1117",
+      "department": "Central",
+      "official_name": "YPACARAÍ",
+      "label": "Ypacaraí",
+      "table_names": [
+        "YPACARAÍ",
+        "Ypacaraí"
+      ]
+    },
+    {
+      "code": "1118",
+      "department": "Central",
+      "official_name": "YPANÉ",
+      "label": "Ypané",
+      "table_names": [
+        "YPANÉ",
+        "Ypané"
+      ]
+    },
+    {
+      "code": "1119",
+      "department": "Central",
+      "official_name": "J. AUGUSTO SALDÍVAR",
+      "label": "J. Augusto Saldívar",
+      "table_names": [
+        "J. AUGUSTO SALDÍVAR",
+        "J. Augusto Saldivar",
+        "J. Augusto Saldívar"
+      ]
+    },
+    {
+      "code": "1201",
+      "department": "Ñeembucú",
+      "official_name": "PILAR",
+      "label": "Pilar",
+      "table_names": [
+        "PILAR",
+        "Pilar"
+      ]
+    },
+    {
+      "code": "1202",
+      "department": "Ñeembucú",
+      "official_name": "ALBERDI",
+      "label": "Alberdi",
+      "table_names": [
+        "ALBERDI",
+        "Alberdi"
+      ]
+    },
+    {
+      "code": "1203",
+      "department": "Ñeembucú",
+      "official_name": "CERRITO",
+      "label": "Cerrito",
+      "table_names": [
+        "CERRITO",
+        "Cerrito"
+      ]
+    },
+    {
+      "code": "1204",
+      "department": "Ñeembucú",
+      "official_name": "DESMOCHADOS",
+      "label": "Desmochados",
+      "table_names": [
+        "DESMOCHADOS",
+        "Desmochados"
+      ]
+    },
+    {
+      "code": "1205",
+      "department": "Ñeembucú",
+      "official_name": "GRAL. JOSÉ EDUVIGIS DÍAZ",
+      "label": "Gral. José Eduvigis Díaz",
+      "table_names": [
+        "GRAL. JOSÉ EDUVIGIS DÍAZ",
+        "Gral. José Eduvigis Díaz"
+      ]
+    },
+    {
+      "code": "1206",
+      "department": "Ñeembucú",
+      "official_name": "GUAZÚ-CUÁ",
+      "label": "Guazú-Cuá",
+      "table_names": [
+        "GUAZÚ-CUÁ",
+        "Guazú Cuá",
+        "Guazú-Cuá",
+        "Guazú-cuá"
+      ]
+    },
+    {
+      "code": "1207",
+      "department": "Ñeembucú",
+      "official_name": "HUMAITÁ",
+      "label": "Humaitá",
+      "table_names": [
+        "HUMAITÁ",
+        "Humaitá"
+      ]
+    },
+    {
+      "code": "1208",
+      "department": "Ñeembucú",
+      "official_name": "ISLA UMBÚ",
+      "label": "Isla Umbú",
+      "table_names": [
+        "ISLA UMBÚ",
+        "Isla Umbú"
+      ]
+    },
+    {
+      "code": "1209",
+      "department": "Ñeembucú",
+      "official_name": "LAURELES",
+      "label": "Laureles",
+      "table_names": [
+        "LAURELES",
+        "Laureles"
+      ]
+    },
+    {
+      "code": "1210",
+      "department": "Ñeembucú",
+      "official_name": "MAYOR JOSÉ DEJESÚS MARTÍNEZ",
+      "label": "Mayor José Dejesús Martínez",
+      "table_names": [
+        "MAYOR JOSÉ DEJESÚS MARTÍNEZ",
+        "Mayor José Dejesús Martínez"
+      ]
+    },
+    {
+      "code": "1211",
+      "department": "Ñeembucú",
+      "official_name": "PASO DE PATRIA",
+      "label": "Paso de Patria",
+      "table_names": [
+        "PASO DE PATRIA",
+        "Paso de Patria"
+      ]
+    },
+    {
+      "code": "1212",
+      "department": "Ñeembucú",
+      "official_name": "SAN JUAN BAUTISTA DE ÑEEMBUCÚ",
+      "label": "San Juan Bautista de Ñeembucú",
+      "table_names": [
+        "SAN JUAN BAUTISTA DE ÑEEMBUCÚ",
+        "San Juan Bautista de Ñeembucú"
+      ]
+    },
+    {
+      "code": "1213",
+      "department": "Ñeembucú",
+      "official_name": "TACUARAS",
+      "label": "Tacuaras",
+      "table_names": [
+        "TACUARAS",
+        "Tacuaras"
+      ]
+    },
+    {
+      "code": "1214",
+      "department": "Ñeembucú",
+      "official_name": "VILLA FRANCA",
+      "label": "Villa Franca",
+      "table_names": [
+        "VILLA FRANCA",
+        "Villa Franca"
+      ]
+    },
+    {
+      "code": "1215",
+      "department": "Ñeembucú",
+      "official_name": "VILLA OLIVA",
+      "label": "Villa Oliva",
+      "table_names": [
+        "VILLA OLIVA",
+        "Villa Oliva"
+      ]
+    },
+    {
+      "code": "1216",
+      "department": "Ñeembucú",
+      "official_name": "VILLALBÍN",
+      "label": "Villalbín",
+      "table_names": [
+        "VILLALBÍN",
+        "Villalbín"
+      ]
+    },
+    {
+      "code": "1301",
+      "department": "Amambay",
+      "official_name": "PEDRO JUAN CABALLERO",
+      "label": "Pedro Juan Caballero",
+      "table_names": [
+        "PEDRO JUAN CABALLERO",
+        "Pedro Juan Caballero"
+      ]
+    },
+    {
+      "code": "1302",
+      "department": "Amambay",
+      "official_name": "BELLA VISTA",
+      "label": "Bella Vista",
+      "table_names": [
+        "BELLA VISTA",
+        "Bella Vista"
+      ]
+    },
+    {
+      "code": "1303",
+      "department": "Amambay",
+      "official_name": "CAPITÁN BADO",
+      "label": "Capitán Bado",
+      "table_names": [
+        "CAPITÁN BADO",
+        "Capitán Bado"
+      ]
+    },
+    {
+      "code": "1304",
+      "department": "Amambay",
+      "official_name": "ZANJA PYTÁ",
+      "label": "Zanja Pytã",
+      "table_names": [
+        "ZANJA PYTÁ",
+        "Zanja Pytá",
+        "Zanja Pytã"
+      ]
+    },
+    {
+      "code": "1305",
+      "department": "Amambay",
+      "official_name": "KARAPAÍ",
+      "label": "Karapaí",
+      "table_names": [
+        "KARAPAÍ",
+        "Karapaí"
+      ]
+    },
+    {
+      "code": "1306",
+      "department": "Amambay",
+      "official_name": "CERRO CORÁ",
+      "label": "Cerro Corá",
+      "table_names": [
+        "CERRO CORÁ",
+        "Cerro Cora",
+        "Cerro Corá"
+      ]
+    },
+    {
+      "code": "1401",
+      "department": "Canindeyú",
+      "official_name": "SALTO DEL GUAIRÁ",
+      "label": "Salto del Guairá",
+      "table_names": [
+        "SALTO DEL GUAIRÁ",
+        "Salto del Guairá"
+      ]
+    },
+    {
+      "code": "1402",
+      "department": "Canindeyú",
+      "official_name": "CORPUS CHRISTI",
+      "label": "Corpus Christi",
+      "table_names": [
+        "CORPUS CHRISTI",
+        "Corpus Christi"
+      ]
+    },
+    {
+      "code": "1403",
+      "department": "Canindeyú",
+      "official_name": "VILLA CURUGUATY",
+      "label": "Villa Curuguaty",
+      "table_names": [
+        "VILLA CURUGUATY",
+        "Villa Curuguaty"
+      ]
+    },
+    {
+      "code": "1404",
+      "department": "Canindeyú",
+      "official_name": "VILLA YGATIMÍ",
+      "label": "Villa Ygatimí",
+      "table_names": [
+        "VILLA YGATIMÍ",
+        "Villa Ygatimí"
+      ]
+    },
+    {
+      "code": "1405",
+      "department": "Canindeyú",
+      "official_name": "ITANARÁ",
+      "label": "Itanará",
+      "table_names": [
+        "ITANARÁ",
+        "Itanará"
+      ]
+    },
+    {
+      "code": "1406",
+      "department": "Canindeyú",
+      "official_name": "YPEJHÚ",
+      "label": "Ypejhú",
+      "table_names": [
+        "YPEJHÚ",
+        "Ypejhú"
+      ]
+    },
+    {
+      "code": "1407",
+      "department": "Canindeyú",
+      "official_name": "FRANCISCO CABALLERO ALVAREZ",
+      "label": "Francisco Caballero Alvarez",
+      "table_names": [
+        "FRANCISCO CABALLERO ALVAREZ",
+        "Francisco Caballero Alvarez",
+        "Francisco Caballero Álvarez"
+      ]
+    },
+    {
+      "code": "1408",
+      "department": "Canindeyú",
+      "official_name": "KATUETÉ",
+      "label": "Katueté",
+      "table_names": [
+        "KATUETÉ",
+        "Katuete",
+        "Katueté"
+      ]
+    },
+    {
+      "code": "1409",
+      "department": "Canindeyú",
+      "official_name": "LA PALOMA DEL ESPÍRITU SANTO",
+      "label": "La Paloma del Espíritu Santo",
+      "table_names": [
+        "LA PALOMA DEL ESPÍRITU SANTO",
+        "La Paloma del Espíritu Santo"
+      ]
+    },
+    {
+      "code": "1410",
+      "department": "Canindeyú",
+      "official_name": "NUEVA ESPERANZA",
+      "label": "Nueva Esperanza",
+      "table_names": [
+        "NUEVA ESPERANZA",
+        "Nueva Esperanza"
+      ]
+    },
+    {
+      "code": "1411",
+      "department": "Canindeyú",
+      "official_name": "YASY CAÑY",
+      "label": "Yasy Cañy",
+      "table_names": [
+        "YASY CAÑY",
+        "Yasy Cañy"
+      ]
+    },
+    {
+      "code": "1412",
+      "department": "Canindeyú",
+      "official_name": "YBYRAROBANÁ",
+      "label": "Ybyrarobaná",
+      "table_names": [
+        "YBYRAROBANÁ",
+        "Ybyrarobaná"
+      ]
+    },
+    {
+      "code": "1413",
+      "department": "Canindeyú",
+      "official_name": "YBY PYTÁ",
+      "label": "Yby Pytá",
+      "table_names": [
+        "YBY PYTÁ",
+        "Yby Pytá"
+      ]
+    },
+    {
+      "code": "1414",
+      "department": "Canindeyú",
+      "official_name": "MARACANÁ",
+      "label": "Maracaná",
+      "table_names": [
+        "MARACANÁ",
+        "Maracaná"
+      ]
+    },
+    {
+      "code": "1415",
+      "department": "Canindeyú",
+      "official_name": "PUERTO ADELA",
+      "label": "Puerto Adela",
+      "table_names": [
+        "PUERTO ADELA",
+        "Puerto Adela"
+      ]
+    },
+    {
+      "code": "1416",
+      "department": "Canindeyú",
+      "official_name": "LAUREL",
+      "label": "Laurel",
+      "table_names": [
+        "LAUREL",
+        "Laurel"
+      ]
+    },
+    {
+      "code": "1502",
+      "department": "Presidente Hayes",
+      "official_name": "BENJAMÍN ACEVAL",
+      "label": "Benjamín Aceval",
+      "table_names": [
+        "BENJAMÍN ACEVAL",
+        "Benjamín Aceval"
+      ]
+    },
+    {
+      "code": "1503",
+      "department": "Presidente Hayes",
+      "official_name": "PUERTO PINASCO",
+      "label": "Puerto Pinasco",
+      "table_names": [
+        "PUERTO PINASCO",
+        "Puerto Pinasco"
+      ]
+    },
+    {
+      "code": "1504",
+      "department": "Presidente Hayes",
+      "official_name": "VILLA HAYES",
+      "label": "Villa Hayes",
+      "table_names": [
+        "VILLA HAYES",
+        "Villa Hayes"
+      ]
+    },
+    {
+      "code": "1505",
+      "department": "Presidente Hayes",
+      "official_name": "NANAWA",
+      "label": "Nanawa",
+      "table_names": [
+        "NANAWA",
+        "Nanawa"
+      ]
+    },
+    {
+      "code": "1506",
+      "department": "Presidente Hayes",
+      "official_name": "JOSÉ FALCÓN",
+      "label": "José Falcón",
+      "table_names": [
+        "JOSÉ FALCÓN",
+        "José Falcón"
+      ]
+    },
+    {
+      "code": "1507",
+      "department": "Presidente Hayes",
+      "official_name": "TTE. 1° MANUEL IRALA FERNÁNDEZ",
+      "label": "Tte. 1° Manuel Irala Fernández",
+      "table_names": [
+        "TTE. 1° MANUEL IRALA FERNÁNDEZ",
+        "Tte. 1ro Manuel Irala Fernández",
+        "Tte. 1° Manuel Irala Fernández"
+      ]
+    },
+    {
+      "code": "1508",
+      "department": "Presidente Hayes",
+      "official_name": "TENIENTE ESTEBAN MARTÍNEZ",
+      "label": "Teniente Esteban Martínez",
+      "table_names": [
+        "TENIENTE ESTEBAN MARTÍNEZ",
+        "Teniente Esteban Martínez"
+      ]
+    },
+    {
+      "code": "1509",
+      "department": "Presidente Hayes",
+      "official_name": "GENERAL JOSÉ MARÍA BRUGUEZ",
+      "label": "General José María Bruguez",
+      "table_names": [
+        "GENERAL JOSÉ MARÍA BRUGUEZ",
+        "General José María Bruguez"
+      ]
+    },
+    {
+      "code": "1510",
+      "department": "Presidente Hayes",
+      "official_name": "CAMPO ACEVAL",
+      "label": "Campo Aceval",
+      "table_names": [
+        "CAMPO ACEVAL",
+        "Campo Aceval"
+      ]
+    },
+    {
+      "code": "1511",
+      "department": "Presidente Hayes",
+      "official_name": "NUEVA ASUNCIÓN",
+      "label": "Nueva Asunción",
+      "table_names": [
+        "NUEVA ASUNCIÓN",
+        "Nueva Asunción"
+      ]
+    },
+    {
+      "code": "1602",
+      "department": "Boquerón",
+      "official_name": "MARISCAL JOSÉ FÉLIX ESTIGARRIBIA",
+      "label": "Mariscal José Félix Estigarribia",
+      "table_names": [
+        "MARISCAL JOSÉ FÉLIX ESTIGARRIBIA",
+        "Mariscal José Félix Estigarribia"
+      ]
+    },
+    {
+      "code": "1604",
+      "department": "Boquerón",
+      "official_name": "FILADELFIA",
+      "label": "Filadelfia",
+      "table_names": [
+        "FILADELFIA",
+        "Filadelfia"
+      ]
+    },
+    {
+      "code": "1605",
+      "department": "Boquerón",
+      "official_name": "LOMA PLATA",
+      "label": "Loma Plata",
+      "table_names": [
+        "LOMA PLATA",
+        "Loma Plata"
+      ]
+    },
+    {
+      "code": "1606",
+      "department": "Boquerón",
+      "official_name": "BOQUERÓN",
+      "label": "Boquerón",
+      "table_names": [
+        "BOQUERÓN",
+        "Boquerón"
+      ]
+    },
+    {
+      "code": "1701",
+      "department": "Alto Paraguay",
+      "official_name": "FUERTE OLIMPO",
+      "label": "Fuerte Olimpo",
+      "table_names": [
+        "FUERTE OLIMPO",
+        "Fuerte Olimpo"
+      ]
+    },
+    {
+      "code": "1702",
+      "department": "Alto Paraguay",
+      "official_name": "PUERTO CASADO",
+      "label": "Puerto Casado",
+      "table_names": [
+        "PUERTO CASADO",
+        "Puerto Casado"
+      ]
+    },
+    {
+      "code": "1704",
+      "department": "Alto Paraguay",
+      "official_name": "BAHÍA NEGRA",
+      "label": "Bahía Negra",
+      "table_names": [
+        "BAHÍA NEGRA",
+        "Bahía Negra"
+      ]
+    },
+    {
+      "code": "1705",
+      "department": "Alto Paraguay",
+      "official_name": "CARMELO PERALTA",
+      "label": "Carmelo Peralta",
+      "table_names": [
+        "CARMELO PERALTA",
+        "Carmelo Peralta"
+      ]
+    }
+  ]
+}

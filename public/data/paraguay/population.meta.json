@@ -48,9 +48,7 @@
       "name_fallback_matches": []
     },
     "districts": {
-      "matched_by_code": 241,
-      "matched_by_name": 16,
-      "code_match_name_mismatch_fallback": 12,
+      "matched_by_code": 257,
       "unmatched_boundaries": [],
       "unmatched_population": [
         {
@@ -94,136 +92,6 @@
           "district_name": "María Antonia",
           "population_total": 2968,
           "reason": "No distrito polygon in INE Cartografía Digital 2022 interim boundaries (see ine-cartography sources.json census_comparison)."
-        }
-      ],
-      "name_fallback_matches": [
-        {
-          "department_code": "15",
-          "district_code_boundary": "02",
-          "district_code_census": "01",
-          "district_name_boundary": "BENJAMÍN ACEVAL",
-          "district_name_census": "Benjamín Aceval",
-          "match_method": "name"
-        },
-        {
-          "department_code": "15",
-          "district_code_boundary": "03",
-          "district_code_census": "02",
-          "district_name_boundary": "PUERTO PINASCO",
-          "district_name_census": "Puerto Pinasco",
-          "match_method": "name"
-        },
-        {
-          "department_code": "15",
-          "district_code_boundary": "04",
-          "district_code_census": "03",
-          "district_name_boundary": "VILLA HAYES",
-          "district_name_census": "Villa Hayes",
-          "match_method": "name"
-        },
-        {
-          "department_code": "15",
-          "district_code_boundary": "05",
-          "district_code_census": "04",
-          "district_name_boundary": "NANAWA",
-          "district_name_census": "Nanawa",
-          "match_method": "name"
-        },
-        {
-          "department_code": "15",
-          "district_code_boundary": "06",
-          "district_code_census": "05",
-          "district_name_boundary": "JOSÉ FALCÓN",
-          "district_name_census": "José Falcón",
-          "match_method": "name"
-        },
-        {
-          "department_code": "15",
-          "district_code_boundary": "07",
-          "district_code_census": "06",
-          "district_name_boundary": "TTE. 1° MANUEL IRALA FERNÁNDEZ",
-          "district_name_census": "Tte. 1° Manuel Irala Fernández",
-          "match_method": "name"
-        },
-        {
-          "department_code": "15",
-          "district_code_boundary": "08",
-          "district_code_census": "07",
-          "district_name_boundary": "TENIENTE ESTEBAN MARTÍNEZ",
-          "district_name_census": "Teniente Esteban Martínez",
-          "match_method": "name"
-        },
-        {
-          "department_code": "15",
-          "district_code_boundary": "09",
-          "district_code_census": "08",
-          "district_name_boundary": "GENERAL JOSÉ MARÍA BRUGUEZ",
-          "district_name_census": "General José María Bruguez",
-          "match_method": "name"
-        },
-        {
-          "department_code": "15",
-          "district_code_boundary": "10",
-          "district_code_census": "09",
-          "district_name_boundary": "CAMPO ACEVAL",
-          "district_name_census": "Campo Aceval",
-          "match_method": "name"
-        },
-        {
-          "department_code": "15",
-          "district_code_boundary": "11",
-          "district_code_census": "10",
-          "district_name_boundary": "NUEVA ASUNCIÓN",
-          "district_name_census": "Nueva Asunción",
-          "match_method": "name"
-        },
-        {
-          "department_code": "16",
-          "district_code_boundary": "02",
-          "district_code_census": "01",
-          "district_name_boundary": "MARISCAL JOSÉ FÉLIX ESTIGARRIBIA",
-          "district_name_census": "Mariscal José Félix Estigarribia",
-          "match_method": "name"
-        },
-        {
-          "department_code": "16",
-          "district_code_boundary": "04",
-          "district_code_census": "02",
-          "district_name_boundary": "FILADELFIA",
-          "district_name_census": "Filadelfia",
-          "match_method": "name"
-        },
-        {
-          "department_code": "16",
-          "district_code_boundary": "05",
-          "district_code_census": "03",
-          "district_name_boundary": "LOMA PLATA",
-          "district_name_census": "Loma Plata",
-          "match_method": "name"
-        },
-        {
-          "department_code": "16",
-          "district_code_boundary": "06",
-          "district_code_census": "04",
-          "district_name_boundary": "BOQUERÓN",
-          "district_name_census": "Boquerón",
-          "match_method": "name"
-        },
-        {
-          "department_code": "17",
-          "district_code_boundary": "04",
-          "district_code_census": "03",
-          "district_name_boundary": "BAHÍA NEGRA",
-          "district_name_census": "Bahía Negra",
-          "match_method": "name"
-        },
-        {
-          "department_code": "17",
-          "district_code_boundary": "05",
-          "district_code_census": "04",
-          "district_name_boundary": "CARMELO PERALTA",
-          "district_name_census": "Carmelo Peralta",
-          "match_method": "name"
         }
       ],
       "census_districts_without_geometry": [

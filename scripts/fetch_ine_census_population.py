@@ -30,24 +30,29 @@ is published in the catalog.
 from __future__ import annotations
 
 import argparse
-import difflib
 import json
 import os
 import re
+import sys
 import unicodedata
-import zipfile
 from dataclasses import dataclass
 from datetime import date
 from io import BytesIO
 from pathlib import Path
 from typing import Any
+
 import openpyxl
 import pandas as pd
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from district_codes import DistrictCodes  # noqa: E402
+
 OUTPUT_DIR = ROOT / "data" / "interim" / "ine-census"
-RAW_DIR = ROOT / "data" / "raw"
 
 SIEPY_BASE = "https://siepy.ine.gov.py"
 SIEPY_OPEN_API = f"{SIEPY_BASE}/api/v1/open"
@@ -135,71 +140,6 @@ def row_numeric_triplet(row: tuple[Any, ...]) -> tuple[int, int, int] | None:
     if len(numbers) < 3:
         return None
     return numbers[0], numbers[1], numbers[2]
-
-
-class CartographyIndex:
-    """District code lookup from local INE KMZ archives (ZIP layers only)."""
-
-    def __init__(self) -> None:
-        self._exact: dict[tuple[str, str], str] = {}
-        self._by_dept: dict[str, list[tuple[str, str]]] = {}
-        self._load_from_raw()
-
-    def _load_from_raw(self) -> None:
-        if not RAW_DIR.is_dir():
-            return
-        for path in sorted(RAW_DIR.glob("*.ZIP")):
-            dept_code = path.name[:2]
-            try:
-                with zipfile.ZipFile(path) as archive:
-                    layer_names = [
-                        name
-                        for name in archive.namelist()
-                        if "Distrito" in name and name.lower().endswith(".kml")
-                    ]
-                    if not layer_names:
-                        continue
-                    text = archive.read(layer_names[0]).decode(
-                        "utf-8", errors="replace"
-                    )
-            except zipfile.BadZipFile:
-                continue
-            for block in re.finditer(
-                r"<Placemark>.*?</Placemark>", text, flags=re.DOTALL
-            ):
-                placemark = block.group(0)
-                code_match = re.search(
-                    r'<SimpleData name="DISTRITO">(\d+)</SimpleData>', placemark
-                )
-                name_match = re.search(
-                    r'<SimpleData name="DIST_DESC">([^<]*)</SimpleData>', placemark
-                )
-                if not code_match or not name_match:
-                    continue
-                district_code = code_match.group(1).zfill(2)
-                district_name = normalize_label(name_match.group(1))
-                self._exact[(dept_code, district_name)] = district_code
-                self._by_dept.setdefault(dept_code, []).append(
-                    (district_name, district_code)
-                )
-
-    def resolve(self, department_code: str, district_name: str) -> str | None:
-        if department_code == "00":
-            return "00"
-        key = (department_code, normalize_label(district_name))
-        if key in self._exact:
-            return self._exact[key]
-        candidates = self._by_dept.get(department_code, [])
-        if not candidates:
-            return None
-        labels = [label for label, _code in candidates]
-        match = difflib.get_close_matches(key[1], labels, n=1, cutoff=0.78)
-        if not match:
-            return None
-        for label, code in candidates:
-            if label == match[0]:
-                return code
-        return None
 
 
 def http_get(url: str, timeout: float = 120.0) -> requests.Response:
@@ -349,8 +289,7 @@ def parse_ine_xlsx(content: bytes) -> tuple[pd.DataFrame, pd.DataFrame, int]:
 
     current_department_code: str | None = None
     current_department_name: str | None = None
-    district_seq = 0
-    cartography = CartographyIndex()
+    codes = DistrictCodes.load()
 
     department_header = re.compile(r"^Departamento\s+", re.IGNORECASE)
 
@@ -392,13 +331,11 @@ def parse_ine_xlsx(content: bytes) -> tuple[pd.DataFrame, pd.DataFrame, int]:
                     "population_rural": population_rural,
                 }
             )
-            district_seq = 0
             continue
 
         if department_header.match(label):
             current_department_name = department_header.sub("", label).strip()
             current_department_code = department_code_from_row(label)
-            district_seq = 0
             department_rows.append(
                 {
                     "department_code": current_department_code,
@@ -413,13 +350,8 @@ def parse_ine_xlsx(content: bytes) -> tuple[pd.DataFrame, pd.DataFrame, int]:
         if current_department_code is None or current_department_name is None:
             continue
 
-        district_seq += 1
-        district_code = cartography.resolve(current_department_code, label)
-        code_source = "cartography"
-        if district_code is None:
-            district_code = str(district_seq).zfill(2)
-            code_source = "census_table_order"
-
+        # The row position is not a code: some departments skip numbers.
+        district_code = codes.resolve(current_department_code, label)[2:]
         district_rows.append(
             {
                 "department_code": current_department_code,
@@ -429,7 +361,6 @@ def parse_ine_xlsx(content: bytes) -> tuple[pd.DataFrame, pd.DataFrame, int]:
                 "population_total": population_total,
                 "population_urban": population_urban,
                 "population_rural": population_rural,
-                "_district_code_source": code_source,
             }
         )
 
@@ -439,9 +370,6 @@ def parse_ine_xlsx(content: bytes) -> tuple[pd.DataFrame, pd.DataFrame, int]:
 
     districts = pd.DataFrame(district_rows)
     departments = pd.DataFrame(department_rows)
-
-    if "_district_code_source" in districts.columns:
-        districts = districts.drop(columns=["_district_code_source"])
 
     return districts, departments, national_total
 
@@ -534,10 +462,9 @@ def write_outputs(
     dept_sum = int(departments["population_total"].sum())
     join_note = (
         "Join census tables to INE cartography with (department_code, district_code). "
-        "District codes prefer local KMZ Distrito layers under data/raw/ when present; "
-        "when cartography is missing (e.g. RAR-only archives) or names diverge, "
-        "district_code falls back to the row order within each department in Cuadro A1. "
-        "Normalize unicode and accents before matching district_name to DIST_DESC."
+        "Cuadro A1 prints names without codes. district_code comes from "
+        "scripts/crosswalks/paraguay_districts.json, reviewed against INE's "
+        "'Códigos de distritos INE 2022'. An unlisted name stops the fetch."
     )
 
     sources = {
@@ -575,6 +502,10 @@ def write_outputs(
 def validate(
     districts: pd.DataFrame, departments: pd.DataFrame, national_total: int
 ) -> None:
+    DistrictCodes.load().require_all(
+        districts["department_code"] + districts["district_code"]
+    )
+
     asuncion = districts[districts["department_code"] == "00"]
     if asuncion.empty or int(asuncion["population_total"].iloc[0]) <= 0:
         msg = "Asunción district population missing or non-positive."
