@@ -20,7 +20,8 @@ Writes committed artifacts under ``public/data/asuncion/``:
 
 - ``city-boundary.geojson``
 - ``city-boundary.meta.json``
-- ``manifest.json`` (merged so other published Asunción layers stay listed)
+- ``manifest.json`` (merged so other published Asunción layers, including
+  ``neighborhoods`` and ``road-network``, stay listed)
 
 Dependencies (install once)::
 
@@ -492,7 +493,7 @@ CITY_BOUNDARY_MANIFEST_LAYER = {
     "kind": "line",
     "meta_path": OUT_META.name,
 }
-MANIFEST_LAYER_ORDER = ("city-boundary", "neighborhoods")
+MANIFEST_LAYER_ORDER = ("city-boundary", "neighborhoods", "road-network")
 
 
 def build_manifest(*, updated_at: str) -> dict[str, Any]:

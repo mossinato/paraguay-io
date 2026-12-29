@@ -51,7 +51,12 @@ export const MAP_LAYERS: readonly MapLayerDefinition[] = [
   },
   { id: "poi-commercial", label: "Commercial POIs", kind: "circle" },
   { id: "competitors", label: "Competitors", kind: "circle" },
-  { id: "road-network", label: "Road network", kind: "line" },
+  {
+    id: "road-network",
+    label: "Road network",
+    kind: "line",
+    dataUrl: "/data/asuncion/road-network.geojson",
+  },
   { id: "accessibility", label: "Accessibility", kind: "fill" },
   { id: "opportunity-score", label: "Opportunity score", kind: "fill" },
 ] as const;

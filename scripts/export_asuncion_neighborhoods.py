@@ -23,7 +23,8 @@ Writes committed artifacts under ``public/data/asuncion/``:
 
 - ``neighborhoods.geojson``
 - ``neighborhoods.meta.json``
-- ``manifest.json`` (keeps the existing ``city-boundary`` entry)
+- ``manifest.json`` (keeps the existing ``city-boundary`` and ``road-network``
+  entries)
 
 Dependencies (install once)::
 
@@ -154,7 +155,7 @@ RAW_ARCHIVE_PATTERNS = (
     "00_ASUNCION*.RAR",
     "00_ASUNCION*.rar",
 )
-MANIFEST_LAYER_ORDER = ("city-boundary", "neighborhoods")
+MANIFEST_LAYER_ORDER = ("city-boundary", "neighborhoods", "road-network")
 CITY_BOUNDARY_MANIFEST_LAYER = {
     "id": "city-boundary",
     "label": "City boundary",
