@@ -26,7 +26,7 @@
  },
  "notes": [
   "Universe: women aged 12 and over.",
-  "The 7.2% of people who did not answer are left out.",
+  "14,882 people (7.2%) did not answer and are left out.",
   "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
   "The average rises with the age of the women, so read it together with the age groups.",
   "Counted with INE's public REDATAM service on 2026-12-29."
@@ -272,5 +272,10 @@
     "00001068": 7.9
    }
   }
- ]
+ ],
+ "reliability": {
+  "detail": "not-answered",
+  "limit": 20.0,
+  "label": "More than 20% did not answer"
+ }
 }

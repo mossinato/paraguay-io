@@ -187,22 +187,22 @@
    "id": "born-abroad",
    "values": 67,
    "hidden_by_small_count": 0,
-   "non_response_percent": 8.3,
+   "non_response_percent": 8.4,
    "areas_above_20_percent_non_response": 1
   },
   {
    "id": "born-in-other-district",
    "values": 67,
    "hidden_by_small_count": 0,
-   "non_response_percent": 8.3,
+   "non_response_percent": 8.4,
    "areas_above_20_percent_non_response": 1
   },
   {
    "id": "moved-since-2017",
    "values": 67,
    "hidden_by_small_count": 0,
-   "non_response_percent": 13.4,
-   "areas_above_20_percent_non_response": 6
+   "non_response_percent": 14,
+   "areas_above_20_percent_non_response": 7
   },
   {
    "id": "speaks-guarani",
@@ -461,7 +461,7 @@
   },
   {
    "table": "birthplace",
-   "measure": "usual residents, answer 1",
+   "measure": "residents wherever counted, answer 1",
    "computed": 303874.0,
    "published": 303874.0,
    "source": "mig Cuadro 7.1",
@@ -469,7 +469,7 @@
   },
   {
    "table": "birthplace",
-   "measure": "usual residents, answer 2",
+   "measure": "residents wherever counted, answer 2",
    "computed": 98255.0,
    "published": 98255.0,
    "source": "mig Cuadro 7.1",
@@ -477,7 +477,7 @@
   },
   {
    "table": "birthplace",
-   "measure": "usual residents, answer 3",
+   "measure": "residents wherever counted, answer 3",
    "computed": 19437.0,
    "published": 19437.0,
    "source": "mig Cuadro 7.1",
@@ -485,7 +485,7 @@
   },
   {
    "table": "birthplace",
-   "measure": "usual residents, answer 9",
+   "measure": "residents wherever counted, answer 9",
    "computed": 21275.0,
    "published": 21275.0,
    "source": "mig Cuadro 7.1",

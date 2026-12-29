@@ -26,7 +26,8 @@
  },
  "notes": [
   "Universe: employed residents aged 15 and over.",
-  "The 21.8% of people who did not answer are left out.",
+  "57,691 people (21.8%) did not answer and are left out.",
+  "More than 20% did not answer in 41 of 67 neighborhoods. The popup shows the share.",
   "Counted with INE's public REDATAM service on 2026-12-29."
  ],
  "classification": {
@@ -348,5 +349,10 @@
    }
   }
  ],
- "warning": "22% of employed residents aged 15 and over did not answer, and more than 20% in 41 of 67 neighborhoods. Compare with care."
+ "reliability": {
+  "detail": "not-answered",
+  "limit": 20.0,
+  "label": "More than 20% did not answer"
+ },
+ "warning": "22% of employed residents aged 15 and over did not answer. Compare with care."
 }
