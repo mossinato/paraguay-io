@@ -1,0 +1,199 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+
+import { createExpression } from "@maplibre/maplibre-gl-style-spec";
+
+import {
+  NO_DATA_CLASS,
+  NO_DATA_COLOR,
+  areaColorExpression,
+  areaFromProperties,
+  areaOpacityExpression,
+  classColors,
+  classIndexOf,
+  classLabels,
+  classifyAreas,
+  formatValue,
+  indicatorPopupHtml,
+} from "../src/lib/indicators/choropleth.ts";
+import {
+  indicatorIndexSchema,
+  indicatorSchema,
+  type Indicator,
+  type IndicatorGeography,
+} from "../src/lib/indicators/schema.ts";
+
+const DATA = join(import.meta.dirname, "../public/data");
+const readJson = (path: string): unknown =>
+  JSON.parse(readFileSync(path, "utf8"));
+
+const regions = readdirSync(DATA)
+  .map((region) => join(DATA, region, "indicators"))
+  .filter((directory) => existsSync(join(directory, "index.json")));
+
+function evaluate(expression: unknown, properties: object): unknown {
+  const parsed = createExpression(expression, "fill-color");
+  assert.equal(parsed.result, "success", JSON.stringify(parsed.value));
+  if (parsed.result !== "success") {
+    return undefined;
+  }
+  return parsed.value.evaluate(
+    { zoom: 5 },
+    { type: "Polygon", properties: { ...properties } },
+  );
+}
+
+const asuncion = join(DATA, "asuncion/indicators");
+const poverty = indicatorSchema.parse(
+  readJson(join(asuncion, "values/neighborhood/monetary-poverty-rate.json")),
+);
+const neighborhoods = indicatorIndexSchema
+  .parse(readJson(join(asuncion, "index.json")))
+  .geographies.find(({ id }) => id === "asuncion-neighborhood")!;
+
+const districts: IndicatorGeography = {
+  ...neighborhoods,
+  id: "paraguay-district",
+  level: "district",
+  code_properties: ["department_code", "district_code"],
+  name_property: "district_name",
+  parent_name_property: "department_name",
+  area_names: null,
+};
+const districtIndicator: Indicator = {
+  ...poverty,
+  basis: "census",
+  classification: { breaks: [10, 20] },
+  values: { "0101": 5, "0102": 10, "0103": null, "1101": 25 },
+  missing: { "0103": "not_published" },
+  intervals: undefined,
+  details: undefined,
+  reference: null,
+};
+
+for (const directory of regions) {
+  test(`published files match the schema: ${directory.split("/").at(-2)}`, () => {
+    const index = indicatorIndexSchema.parse(
+      readJson(join(directory, "index.json")),
+    );
+    for (const { id, path } of index.indicators) {
+      const indicator = indicatorSchema.parse(readJson(join(directory, path)));
+      assert.equal(indicator.id, id);
+      assert.ok(
+        classColors("blue", indicator.classification.breaks.length + 1).length >
+          1,
+      );
+    }
+  });
+}
+
+test("a value equal to a break belongs to the higher class", () => {
+  assert.equal(classIndexOf(9.99, [10, 20]), 0);
+  assert.equal(classIndexOf(10, [10, 20]), 1);
+  assert.equal(classIndexOf(20, [10, 20]), 2);
+  assert.equal(classIndexOf(0, [10, 20]), 0);
+  assert.equal(classIndexOf(null, [10, 20]), NO_DATA_CLASS);
+});
+
+test("each class has its own color", () => {
+  for (let count = 2; count <= 7; count += 1) {
+    assert.equal(new Set(classColors("purple", count)).size, count);
+  }
+});
+
+test("colors join on a code made of several properties", () => {
+  const classes = classifyAreas(districtIndicator);
+  const colors = classColors("blue", 3);
+  const paint = areaColorExpression(districts, classes, colors);
+  const color = (department_code: string, district_code: string) =>
+    evaluate(paint, { department_code, district_code });
+  assert.equal(color("01", "01"), colors[0]);
+  assert.equal(color("01", "02"), colors[1]);
+  assert.equal(color("11", "01"), colors[2]);
+  assert.equal(color("01", "03"), NO_DATA_COLOR);
+  assert.equal(color("99", "99"), NO_DATA_COLOR);
+});
+
+test("every neighborhood boundary gets the color of its value", () => {
+  const boundary = readJson(
+    join(DATA, "asuncion/neighborhoods.geojson"),
+  ) as GeoJSON.FeatureCollection;
+  const classes = classifyAreas(poverty);
+  const colors = classColors(
+    "purple",
+    poverty.classification.breaks.length + 1,
+  );
+  const paint = areaColorExpression(neighborhoods, classes, colors);
+  for (const { properties } of boundary.features) {
+    const value = poverty.values[properties!.clave_bar];
+    const expected =
+      value === null
+        ? NO_DATA_COLOR
+        : colors[classIndexOf(value, poverty.classification.breaks)];
+    assert.equal(evaluate(paint, properties!), expected);
+  }
+  assert.deepEqual(classes.noData, ["00001064"]);
+});
+
+test("the legend filter dims the other classes", () => {
+  const classes = classifyAreas(districtIndicator);
+  const opacity = areaOpacityExpression(districts, classes, NO_DATA_CLASS);
+  assert.ok(Array.isArray(opacity));
+  assert.deepEqual(opacity[2], ["0103"]);
+  assert.equal(typeof areaOpacityExpression(districts, classes, null), "number");
+});
+
+test("small values are not shown as zero", () => {
+  const percent = { decimals: 1, unit_suffix: "%" };
+  assert.equal(formatValue(0.03, percent), "<0.1%");
+  assert.equal(formatValue(0, percent), "0.0%");
+  assert.equal(formatValue(1234.56, percent), "1,234.6%");
+  assert.deepEqual(classLabels([5, 15], "%"), [
+    "Under 5%",
+    "5 to 15%",
+    "15% or more",
+  ]);
+});
+
+test("the popup shows the estimate, its limits, source, and year", () => {
+  const area = areaFromProperties(
+    { clave_bar: "00001026", name: "BANCO SAN MIGUEL" },
+    neighborhoods,
+  );
+  const html = indicatorPopupHtml(area, poverty, {});
+  assert.match(html, /Banco San Miguel/);
+  assert.match(html, /42\.53%/);
+  assert.match(html, /Confidence limits:<\/span> 33\.36% to 51\.71%/);
+  assert.match(html, /Estimate, 2022\. INE/);
+});
+
+test("the popup of an area without a value gives the reason, not zero", () => {
+  const area = areaFromProperties(
+    { clave_bar: "00001064", name: "ÑU GUASU" },
+    neighborhoods,
+  );
+  const html = indicatorPopupHtml(area, poverty, {
+    uninhabited: "No resident population",
+  });
+  assert.match(html, /No data/);
+  assert.match(html, /No resident population/);
+  assert.doesNotMatch(html, /<strong/);
+});
+
+test("the popup escapes names and shows the parent area", () => {
+  const area = areaFromProperties(
+    {
+      department_code: "01",
+      district_code: "01",
+      district_name: "<b>A</b>",
+      department_name: "Concepción",
+    },
+    districts,
+  );
+  assert.equal(area.code, "0101");
+  const html = indicatorPopupHtml(area, districtIndicator, {});
+  assert.match(html, /&lt;b&gt;A/);
+  assert.match(html, /Concepción/);
+});
