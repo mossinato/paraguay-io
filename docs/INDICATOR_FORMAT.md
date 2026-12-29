@@ -38,7 +38,7 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `license` | `name` and `url` |
 | `notes` | Limits a reader must know. Shown in the legend. |
 | `classification.breaks` | Increasing lower bounds of classes 2 to n. A value equal to a break belongs to the higher class. At most 6 breaks. |
-| `reference` | Published total for the parent area: `label`, `value`, and optional `interval` and `note`. `null` when the source publishes none. |
+| `reference` | The source's figure for the parent area: `label`, `value`, and optional `interval` and `note`. Say in `note` when it does not come from a printed table. `null` when the source gives none. |
 | `values` | Official code to number or `null`. **Every area in the boundary file must be listed.** |
 | `missing` | Official code to a reason id, for exactly the areas whose value is `null` |
 | `intervals`, `interval_label` | Lower and upper limits by code. Required for `model_estimate`. |
@@ -75,12 +75,23 @@ Never publish zero for missing data. Use `null` and one reason:
 | `not_published` | The source does not give a value |
 | `suppressed` | Withheld for confidentiality |
 | `not_investigated` | The question was not asked there, such as items skipped in the indigenous census |
+| `small_count` | We hide the value because the numbers are small. See [Small numbers](#small-numbers) |
 | `not_applicable` | The measure is not defined, such as an average over an empty group |
 | `unmatched` | The source row could not be joined |
 
 ## Rates
 
 Use the denominator the source publishes for that table, and publish the numerator and denominator as `details`. If a table has counts but no denominator, say in `label` and `description` which other denominator is used.
+
+## Small numbers
+
+Hide every rate or mean whose denominator is under 50 people, households, or dwellings (`MIN_RATE_BASE`), with the reason `small_count`. Use `suppressed` only when the source withheld the value.
+
+A hidden value must not be recoverable:
+
+- Leave every `details` entry of that area `null`. Validation rejects the file otherwise.
+- Choose the areas with `small_count_areas(bases, parents)`. It also hides the next smallest areas of a district when one hidden area could be worked out from the district total minus the others.
+- Use the same `bases` for every indicator with the same denominator, so that one file does not show what another hides.
 
 ## Add indicators
 

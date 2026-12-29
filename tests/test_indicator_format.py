@@ -85,6 +85,36 @@ def test_value_outside_its_interval_is_rejected() -> None:
         make_indicator(intervals={CODES[1]: [2, 3]}, interval_label="Limits")
 
 
+def test_small_areas_stay_hidden_when_the_parent_total_is_known() -> None:
+    def hidden(*bases: int | None) -> set[str]:
+        areas = {str(index): base for index, base in enumerate(bases)}
+        return fmt.small_count_areas(areas, dict.fromkeys(areas, "01"))
+
+    assert hidden(50, 300) == set()
+    # One hidden area equals the parent total minus the rest, so hide another.
+    assert hidden(49, 300, 60) == {"0", "2"}
+    assert hidden(10, 12, 300, 60) == {"0", "1", "3"}
+    assert hidden(30, 40, 300) == {"0", "1"}
+    # Empty and unknown areas hide nothing.
+    assert hidden(49, 0, None, 300) == {"0", "3"}
+    assert hidden(20) == {"0"}
+
+
+def test_small_areas_are_covered_inside_their_own_parent() -> None:
+    areas = {"0101": 20, "0102": 90, "0201": 80, "0202": 70}
+    parents = {code: code[:2] for code in areas}
+    assert fmt.small_count_areas(areas, parents) == {"0101", "0102"}
+
+
+def test_a_detail_must_not_reveal_a_hidden_value() -> None:
+    hidden = {CODES[0]: "small_count"}
+    detail = {"id": "count", "label": "Count", "unit": "people", "decimals": 0}
+    counts: dict[str, int | None] = dict.fromkeys(CODES, 10)
+    with pytest.raises(fmt.IndicatorFormatError, match="reveals the hidden area"):
+        make_indicator(missing=hidden, details=[{**detail, "values": counts}])
+    make_indicator(missing=hidden, details=[{**detail, "values": counts | {CODES[0]: None}}])
+
+
 def test_quantile_breaks_split_evenly_and_collapse_repeats() -> None:
     assert fmt.quantile_breaks(range(101), classes=5) == [20, 40, 60, 80]
     assert fmt.quantile_breaks([0, 0, 0, 0, 10], classes=5) == [2]

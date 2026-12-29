@@ -75,9 +75,13 @@ MISSING_REASONS: dict[str, str] = {
     "not_published": "Not published by the source",
     "suppressed": "Withheld by the source for confidentiality",
     "not_investigated": "Question not asked in this area",
+    "small_count": "Hidden to protect small numbers",
     "not_applicable": "Not defined for this area",
     "unmatched": "Source row could not be matched to this area",
 }
+
+# Rates and means over fewer people, households, or dwellings are hidden.
+MIN_RATE_BASE = 50
 
 # ``area_names`` is an optional file under ``scripts/crosswalks/`` whose labels
 # replace the boundary names in the UI. The index publishes them by code.
@@ -189,6 +193,38 @@ def rounded(value: float, places: int = 4) -> float | int:
     """Round for publication and drop a meaningless ``.0``."""
     result = round(float(value), places)
     return int(result) if result.is_integer() else result
+
+
+def small_count_areas(
+    bases: Mapping[str, int | None],
+    parents: Mapping[str, str],
+    *,
+    minimum: int = MIN_RATE_BASE,
+) -> set[str]:
+    """Areas whose rate must be hidden, with the reason ``small_count``.
+
+    ``bases`` holds each denominator. An area under ``minimum`` is hidden. If the
+    hidden areas of one parent (such as a district) could be worked out from the
+    parent total minus the visible areas, the next smallest areas are hidden too,
+    until at least two areas with ``minimum`` cases between them are hidden.
+    Empty areas have nothing to hide and do not count as cover.
+    """
+    families: dict[str, list[tuple[int, str]]] = {}
+    for code, base in bases.items():
+        if base:
+            families.setdefault(parents[code], []).append((base, code))
+    hidden: set[str] = set()
+    for members in families.values():
+        members.sort()
+        taken = sum(base < minimum for base, _ in members)
+        if not taken:
+            continue
+        while taken < len(members) and (
+            taken < 2 or sum(base for base, _ in members[:taken]) < minimum
+        ):
+            taken += 1
+        hidden.update(code for _, code in members[:taken])
+    return hidden
 
 
 def quantile_breaks(
@@ -378,6 +414,9 @@ def validate_indicator(
             problems.append(f"detail {detail['id']} unit does not match the registry")
         if set(detail["values"]) != set(values):
             problems.append(f"detail {detail['id']} must list every area")
+        for code, reason in missing.items():
+            if reason == "small_count" and detail["values"].get(code) is not None:
+                problems.append(f"detail {detail['id']} reveals the hidden area {code}")
         for code, value in detail["values"].items():
             if value is not None and not _is_number(value):
                 problems.append(f"detail {detail['id']} {code} is not a finite number")
