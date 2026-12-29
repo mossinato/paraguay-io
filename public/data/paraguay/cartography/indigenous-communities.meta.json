@@ -1,0 +1,56 @@
+{
+  "source": "INE Comunidades indígenas (Censo 2022)",
+  "source_url": "https://geonode.ine.gov.py/catalogue/#/dataset/458",
+  "metadata_url": "https://geonode.ine.gov.py/datasets/geonode_data:geonode:COMUNIDADES_INDIGENAS0/metadata_detail",
+  "download_url": "https://geonode.ine.gov.py/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=geonode%3ACOMUNIDADES_INDIGENAS0&outputFormat=json&srs=EPSG%3A32721&srsName=EPSG%3A32721",
+  "source_published": "2024-07-05",
+  "source_features_sha256": "93101bfa67788c0b0e7ba7eb46d250ca3ce2bdc45ab528ad88fdfa35b5e99056",
+  "license": "Public Domain, as marked by INE",
+  "use_note": "Los límites son aproximados, no tienen alcance legal y su uso es exclusivo para fines estadísticos",
+  "use_note_english": "The limits are approximate, have no legal standing, and are for statistical use only.",
+  "year": 2022,
+  "capture_date": "2026-12-29",
+  "source_crs": "EPSG:32721",
+  "publication_crs": "EPSG:4326",
+  "layer": {
+    "source_layer": "geonode:COMUNIDADES_INDIGENAS0",
+    "path": "indigenous-communities.pmtiles",
+    "tile_layer": "indigenous_communities",
+    "min_zoom": 5,
+    "max_zoom": 13,
+    "bytes": 1515226,
+    "largest_tile_bytes": 29843,
+    "source_feature_count": 782,
+    "drawn_feature_count": 781,
+    "undrawn_features": [
+      {
+        "id": 782,
+        "clave_bar": "10056302",
+        "reason": "smaller_than_tile_grid",
+        "area_m2": 0.0
+      }
+    ],
+    "unique_codes": 777,
+    "repaired_geometries": 23,
+    "exact_copies": 1,
+    "repeated_codes": {
+      "10056302": 3,
+      "11091024": 3,
+      "14036480": 2
+    },
+    "codes_not_in_barrio_layer": [
+      "07016350",
+      "14066370",
+      "16051004",
+      "16066925",
+      "17021008"
+    ],
+    "names_with_lost_characters": [
+      "COM INDIG CAMPO LARGO - CAMPO ARA?A",
+      "COM INDIG LIVIO FARI?A",
+      "COM INDIG MBOI JAGUA - CA?ADITA",
+      "COM INDIG PANAMBI?Y",
+      "COM INDIG YVY ATA?I"
+    ]
+  }
+}
