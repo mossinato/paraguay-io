@@ -664,58 +664,6 @@ def layers_of_other_exports(own: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [layer for layer in published if layer["id"] not in own_ids]
 
 
-def correct_published_codes() -> dict[str, Any]:
-    """Rewrite only ``district_code`` in the published districts file.
-
-    Each published name is resolved to its official code, and the census row
-    with that code must hold the published population. Anything else raises.
-    """
-    if not DISTRICT_POP_PATH.is_file():
-        msg = f"Missing {DISTRICT_POP_PATH}. Run fetch_ine_census_population.py first."
-        raise FileNotFoundError(msg)
-    population = zfill_population_table(pd.read_parquet(DISTRICT_POP_PATH))
-    population.index = pd.Index(population.department_code + population.district_code)
-    codes = DistrictCodes.load()
-    collection = json.loads(OUT_DISTRICTS.read_text(encoding="utf-8"))
-    corrected: list[dict[str, str]] = []
-    published: list[str] = []
-    for feature in collection["features"]:
-        properties = feature["properties"]
-        name = properties["district_name"]
-        code = codes.resolve(properties["department_code"], name)
-        census = population.loc[code]
-        for field in ("population_total", "population_urban", "population_rural"):
-            if properties[field] != int_or_null(census[field]):
-                raise ValueError(f"{code} {name}: {field} differs from the census table.")
-        published.append(code)
-        if properties["district_code"] != code[2:]:
-            corrected.append(
-                {
-                    "district_name": name,
-                    "from": properties["department_code"] + properties["district_code"],
-                    "to": code,
-                }
-            )
-            properties["district_code"] = code[2:]
-    codes.require_all(published)
-    payload = json.dumps(collection, separators=(",", ":"), ensure_ascii=False)
-    OUT_DISTRICTS.write_bytes(payload.encode("utf-8"))
-
-    meta = json.loads(OUT_META.read_text(encoding="utf-8"))
-    joins = meta["join_statistics"]["districts"]
-    placeholders = joins["census_districts_without_geometry"]
-    meta["join_statistics"]["districts"] = {
-        "matched_by_code": len(published) - len(placeholders),
-        "unmatched_boundaries": joins["unmatched_boundaries"],
-        "unmatched_population": joins["unmatched_population"],
-        "census_districts_without_geometry": placeholders,
-        "published_point_placeholder_count": joins["published_point_placeholder_count"],
-    }
-    meta["files"][OUT_DISTRICTS.name]["bytes"] = OUT_DISTRICTS.stat().st_size
-    OUT_META.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return {"districts": str(OUT_DISTRICTS.relative_to(ROOT)), "corrected_codes": corrected}
-
-
 def export_population(
     *,
     simplify_tolerance_m_departments: float = DEFAULT_SIMPLIFY_TOLERANCE_M_DEPARTMENTS,
@@ -783,6 +731,58 @@ def export_population(
         "district_feature_count": len(dist_frame),
         "national_population_total": national_from_census,
     }
+
+
+def correct_published_codes() -> dict[str, Any]:
+    """Rewrite only ``district_code`` in the published districts file.
+
+    Each published name is resolved to its official code, and the census row
+    with that code must hold the published population. Anything else raises.
+    """
+    if not DISTRICT_POP_PATH.is_file():
+        msg = f"Missing {DISTRICT_POP_PATH}. Run fetch_ine_census_population.py first."
+        raise FileNotFoundError(msg)
+    population = zfill_population_table(pd.read_parquet(DISTRICT_POP_PATH))
+    population.index = pd.Index(population.department_code + population.district_code)
+    codes = DistrictCodes.load()
+    collection = json.loads(OUT_DISTRICTS.read_text(encoding="utf-8"))
+    corrected: list[dict[str, str]] = []
+    published: list[str] = []
+    for feature in collection["features"]:
+        properties = feature["properties"]
+        name = properties["district_name"]
+        code = codes.resolve(properties["department_code"], name)
+        census = population.loc[code]
+        for field in ("population_total", "population_urban", "population_rural"):
+            if properties[field] != int_or_null(census[field]):
+                raise ValueError(f"{code} {name}: {field} differs from the census table.")
+        published.append(code)
+        if properties["district_code"] != code[2:]:
+            corrected.append(
+                {
+                    "district_name": name,
+                    "from": properties["department_code"] + properties["district_code"],
+                    "to": code,
+                }
+            )
+            properties["district_code"] = code[2:]
+    codes.require_all(published)
+    payload = json.dumps(collection, separators=(",", ":"), ensure_ascii=False)
+    OUT_DISTRICTS.write_bytes(payload.encode("utf-8"))
+
+    meta = json.loads(OUT_META.read_text(encoding="utf-8"))
+    joins = meta["join_statistics"]["districts"]
+    placeholders = joins["census_districts_without_geometry"]
+    meta["join_statistics"]["districts"] = {
+        "matched_by_code": len(published) - len(placeholders),
+        "unmatched_boundaries": joins["unmatched_boundaries"],
+        "unmatched_population": joins["unmatched_population"],
+        "census_districts_without_geometry": placeholders,
+        "published_point_placeholder_count": joins["published_point_placeholder_count"],
+    }
+    meta["files"][OUT_DISTRICTS.name]["bytes"] = OUT_DISTRICTS.stat().st_size
+    OUT_META.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"districts": str(OUT_DISTRICTS.relative_to(ROOT)), "corrected_codes": corrected}
 
 
 def main() -> None:
