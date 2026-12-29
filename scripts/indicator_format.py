@@ -77,6 +77,7 @@ MISSING_REASONS: dict[str, str] = {
     "not_published": "Not published by the source",
     "suppressed": "Withheld by the source for confidentiality",
     "not_investigated": "Question not asked in this area",
+    "small_count": "Hidden to protect small numbers",
     "outside_sample": "Not covered by the survey sample",
     "not_applicable": "Not defined for this area",
     "unmatched": "Source row could not be matched to this area",
@@ -409,6 +410,9 @@ def validate_indicator(
             problems.append(f"detail {detail['id']} unit does not match the registry")
         if set(detail["values"]) != set(values):
             problems.append(f"detail {detail['id']} must list every area")
+        for code, reason in missing.items():
+            if reason == "small_count" and detail["values"].get(code) is not None:
+                problems.append(f"detail {detail['id']} reveals the hidden area {code}")
         for code, value in detail["values"].items():
             if value is not None and not _is_number(value):
                 problems.append(f"detail {detail['id']} {code} is not a finite number")
