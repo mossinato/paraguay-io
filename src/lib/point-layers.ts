@@ -10,8 +10,7 @@ import { Protocol } from "pmtiles";
 import { z } from "zod";
 
 /**
- * Single business and dwelling locations from INE. The tiles are not in the
- * public repository, so a server may lack them. See
+ * Single business and dwelling locations from INE, built by
  * scripts/export_asuncion_points.py.
  */
 export const BUSINESSES_LAYER_ID = "poi-commercial";

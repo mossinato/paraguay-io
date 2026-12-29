@@ -34,7 +34,7 @@ export function PointLayerPanel({
     return (
       <p className="px-2 pb-2 pl-9 text-xs text-red-700" role="alert">
         {status === "missing"
-          ? "The locations are not on this server. They are kept out of the public repository. Build them with scripts/export_asuncion_points.py."
+          ? "The location file is missing on this server. Build it with scripts/export_asuncion_points.py."
           : "The locations could not be loaded. Turn the layer off and on to try again."}
       </p>
     );
