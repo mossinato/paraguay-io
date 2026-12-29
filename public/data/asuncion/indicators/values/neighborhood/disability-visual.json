@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "disability-visual",
  "label": "Visual disability, share of all residents",
- "description": "Residents aged 5 and over who have great difficulty or are unable in seeing, as a share of residents of all ages.",
+ "description": "Residents aged 5 and over who cannot see, or do so with great difficulty, as a share of residents of all ages.",
  "theme": "disability",
  "group": null,
  "geography": "asuncion-neighborhood",

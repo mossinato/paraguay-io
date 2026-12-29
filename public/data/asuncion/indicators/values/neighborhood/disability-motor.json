@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "disability-motor",
  "label": "Motor disability, share of all residents",
- "description": "Residents aged 5 and over who have great difficulty or are unable in moving, as a share of residents of all ages.",
+ "description": "Residents aged 5 and over who cannot move, or do so with great difficulty, as a share of residents of all ages.",
  "theme": "disability",
  "group": null,
  "geography": "asuncion-neighborhood",

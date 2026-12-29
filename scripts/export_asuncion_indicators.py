@@ -1062,11 +1062,11 @@ def build_indicators(
     city_rate = 100 * tables.disability_city[0] / CITY_POPULATION_5_PLUS
     for index, (suffix, label, meaning) in enumerate(
         (
-            ("any", "Any disability", "in moving, seeing, hearing, or self-care"),
-            ("motor", "Motor disability", "in moving"),
-            ("visual", "Visual disability", "in seeing"),
-            ("hearing", "Hearing disability", "in hearing"),
-            ("self-care", "Self-care disability", "in self-care"),
+            ("any", "Any disability", "move, see, hear, or care for themselves"),
+            ("motor", "Motor disability", "move"),
+            ("visual", "Visual disability", "see"),
+            ("hearing", "Hearing disability", "hear"),
+            ("self-care", "Self-care disability", "care for themselves"),
         )
     ):
         notes = [
@@ -1086,7 +1086,7 @@ def build_indicators(
             indicator_id=f"disability-{suffix}",
             label=f"{label}, share of all residents",
             description=(
-                f"Residents aged 5 and over who have great difficulty or are unable {meaning}, "
+                f"Residents aged 5 and over who cannot {meaning}, or do so with great difficulty, "
                 "as a share of residents of all ages."
             ),
             theme="disability",

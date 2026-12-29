@@ -46,14 +46,16 @@ export function IndicatorOverlay({
   const { geography } = active;
 
   useEffect(() => {
-    const popup = new Popup({ closeButton: true, maxWidth: "280px" });
+    let popup: Popup | null = null;
     const onClick = (event: MapLayerMouseEvent): void => {
       const feature = event.features?.[0];
       if (!feature) {
         return;
       }
       const area = areaFromProperties(feature.properties, geography);
-      popup
+      // An open popup closes itself on every map click, so it cannot be reused.
+      popup?.remove();
+      popup = new Popup({ closeButton: true, maxWidth: "280px" })
         .setLngLat(event.lngLat)
         .setHTML(
           indicatorPopupHtml(area, active.indicator, active.missingReasons),
@@ -76,7 +78,7 @@ export function IndicatorOverlay({
       map.off("mouseenter", INDICATOR_CLICK_LAYER_IDS, onEnter);
       map.off("mouseleave", INDICATOR_CLICK_LAYER_IDS, onLeave);
       onLeave();
-      popup.remove();
+      popup?.remove();
       removeIndicatorLayers(map);
     };
   }, [map, active, geography, beforeLayerId]);
