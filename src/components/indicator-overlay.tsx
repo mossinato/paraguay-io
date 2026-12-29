@@ -58,7 +58,12 @@ export function IndicatorOverlay({
       popup = new Popup({ closeButton: true, maxWidth: "280px" })
         .setLngLat(event.lngLat)
         .setHTML(
-          indicatorPopupHtml(area, active.indicator, active.missingReasons),
+          indicatorPopupHtml(
+            area,
+            active.indicator,
+            active.missingReasons,
+            geography.code_note,
+          ),
         )
         .addTo(map);
     };

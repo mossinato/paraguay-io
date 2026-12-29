@@ -71,6 +71,9 @@ def test_valid_indicator_keeps_missing_apart_from_zero() -> None:
         (lambda item: item.update(theme="other"), "unknown theme"),
         (lambda item: item.update(extra=1), "unknown field"),
         (lambda item: item["source"].pop("table"), "source is missing 'table'"),
+        (lambda item: item["classification"].update(labels=["Low"]), "one label for each"),
+        (lambda item: item.update(unit="level", unit_suffix=""), "needs classification labels"),
+        (lambda item: item.update(notice=" "), "notice is empty"),
     ],
 )
 def test_validation_rejects(edit: Any, message: str) -> None:

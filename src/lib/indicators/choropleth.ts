@@ -5,6 +5,7 @@ import type {
   IndicatorBasis,
   IndicatorGeography,
   IndicatorPalette,
+  IndicatorSummary,
 } from "./schema";
 
 /** Light to dark, seven stops each. The classes sample them evenly. */
@@ -25,6 +26,8 @@ export const BASIS_LABELS: Record<IndicatorBasis, string> = {
   model_estimate: "Estimate",
   survey_estimate: "Survey estimate",
   projection: "Projection",
+  classification: "Classification",
+  point_count: "Point count",
 };
 
 export type Area = { code: string; name: string; parent: string | null };
@@ -83,6 +86,23 @@ export function classLabels(breaks: number[], suffix: string): string[] {
       .map((upper, index) => `${text(breaks[index])} to ${text(upper)}${unit}`),
     `${text(breaks[breaks.length - 1])}${unit} or more`,
   ];
+}
+
+export function legendLabels(indicator: Omit<IndicatorSummary, "path">): string[] {
+  const { breaks, labels } = indicator.classification;
+  return labels ?? classLabels(breaks, indicator.unit_suffix);
+}
+
+/** An ordered level has no meaningful number, so its class label is shown. */
+export function formatIndicatorValue(
+  value: number,
+  indicator: Omit<IndicatorSummary, "path">,
+): string {
+  if (indicator.unit === "level") {
+    const { breaks } = indicator.classification;
+    return legendLabels(indicator)[classIndexOf(value, breaks)];
+  }
+  return formatValue(value, indicator);
 }
 
 export function classifyAreas(indicator: Indicator): IndicatorClasses {
@@ -190,6 +210,7 @@ export function indicatorPopupHtml(
   area: Area,
   indicator: Indicator,
   missingReasons: Record<string, string>,
+  codeNote?: string,
 ): string {
   const muted = 'style="color:#52525b"';
   const row = (label: string, text: string) =>
@@ -213,7 +234,7 @@ export function indicatorPopupHtml(
         ? ""
         : ` <span ${muted}>${escapeHtml(BASIS_LABELS[indicator.basis])}</span>`;
     rows.push(
-      `<p style="margin:0.35rem 0 0.25rem;font-size:0.8125rem;line-height:1.35"><span ${muted}>${escapeHtml(indicator.label)}</span><br /><strong style="font-size:1.125rem">${escapeHtml(formatValue(value, indicator))}</strong>${estimate}</p>`,
+      `<p style="margin:0.35rem 0 0.25rem;font-size:0.8125rem;line-height:1.35"><span ${muted}>${escapeHtml(indicator.label)}</span><br /><strong style="font-size:1.125rem">${escapeHtml(formatIndicatorValue(value, indicator))}</strong>${estimate}</p>`,
     );
     const interval = indicator.intervals?.[area.code];
     if (interval) {
@@ -230,7 +251,9 @@ export function indicatorPopupHtml(
     const detailValue = detail.values[area.code];
     if (detailValue !== null && detailValue !== undefined) {
       // The label already says who is counted.
-      const suffix = detail.unit === "people" ? "" : detail.unit_suffix;
+      const suffix = ["people", "dwellings"].includes(detail.unit)
+        ? ""
+        : detail.unit_suffix;
       rows.push(row(detail.label, formatValue(detailValue, { ...detail, unit_suffix: suffix })));
     }
   }
@@ -238,12 +261,22 @@ export function indicatorPopupHtml(
     rows.push(
       row(
         `${indicator.reference.label} overall`,
-        formatValue(indicator.reference.value, indicator),
+        formatIndicatorValue(indicator.reference.value, indicator),
       ),
     );
   }
+  const small = (text: string) =>
+    `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(text)}</p>`;
+  if (indicator.notice) {
+    rows.push(small(indicator.notice));
+  }
   rows.push(
-    `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(`${BASIS_LABELS[indicator.basis]}, ${indicator.year}. ${indicator.source.name}, ${indicator.source.table}.`)}</p>`,
+    small(
+      `${BASIS_LABELS[indicator.basis]}, ${indicator.year}. ${indicator.source.name}, ${indicator.source.table}.`,
+    ),
   );
+  if (codeNote) {
+    rows.push(small(`${area.code} (${codeNote})`));
+  }
   return rows.join("");
 }
