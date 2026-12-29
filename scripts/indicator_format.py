@@ -1,0 +1,470 @@
+"""Shared indicator format: registries, validation, and publication.
+
+Every export script that publishes a mappable indicator builds plain
+dictionaries in the format described in ``docs/INDICATOR_FORMAT.md`` and hands
+them to ``publish_indicators``. That call validates each indicator, writes one
+JSON file per indicator, and rebuilds the region ``index.json`` from the files
+on disk, so exports that own different indicators do not overwrite each other.
+
+Rebuild an index without re-running an export (for example after a merge
+conflict in ``index.json``)::
+
+    python scripts/indicator_format.py
+"""
+
+from __future__ import annotations
+
+import itertools
+import json
+import math
+import re
+from collections.abc import Iterable, Mapping
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_DATA_DIR = ROOT / "public" / "data"
+
+FORMAT_VERSION = 1
+
+INE_LICENSE = {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php",
+}
+
+GEOGRAPHY_LEVELS = ("neighborhood", "district", "department")
+
+# Order here is the order of the groups in the picker.
+THEMES: tuple[dict[str, str], ...] = (
+    {"id": "population", "label": "Population and age", "palette": "blue"},
+    {"id": "households", "label": "Households and children", "palette": "teal"},
+    {"id": "income-poverty", "label": "Income and poverty", "palette": "purple"},
+    {"id": "education", "label": "Education", "palette": "green"},
+    {"id": "disability", "label": "Disability", "palette": "orange"},
+    {"id": "housing", "label": "Housing and services", "palette": "brown"},
+    {"id": "employment", "label": "Employment", "palette": "teal"},
+    {"id": "migration", "label": "Migration", "palette": "blue"},
+    {"id": "language-ethnicity", "label": "Language and ethnicity", "palette": "green"},
+    {"id": "economy", "label": "Businesses and economy", "palette": "brown"},
+)
+
+# Unit id -> suffix printed directly after a formatted value.
+UNITS: dict[str, str] = {
+    "percent": "%",
+    "people": " people",
+    "households": " households",
+    "dwellings": " dwellings",
+    "years": " years",
+    "men_per_100_women": " men per 100 women",
+    "people_per_household": " people per household",
+    "children_per_woman": " children per woman",
+    "guaranies": " PYG",
+    "index": "",
+}
+
+BASES: dict[str, str] = {
+    "census": "Census count, or a rate or median computed from census counts",
+    "model_estimate": "Statistical model estimate, such as small-area estimation",
+    "survey_estimate": "Direct estimate from a sample survey",
+    "projection": "Population projection",
+}
+
+MISSING_REASONS: dict[str, str] = {
+    "uninhabited": "No resident population",
+    "not_published": "Not published by the source",
+    "suppressed": "Withheld by the source for confidentiality",
+    "not_investigated": "Question not asked in this area",
+    "not_applicable": "Not defined for this area",
+    "unmatched": "Source row could not be matched to this area",
+}
+
+GEOGRAPHIES: dict[str, dict[str, Any]] = {
+    "asuncion-neighborhood": {
+        "id": "asuncion-neighborhood",
+        "region_id": "asuncion",
+        "level": "neighborhood",
+        "label": "Asunción neighborhoods",
+        "boundary_url": "/data/asuncion/neighborhoods.geojson",
+        "code_properties": ["clave_bar"],
+        "name_property": "name",
+        "parent_name_property": None,
+        "area_count": 68,
+    },
+    "paraguay-district": {
+        "id": "paraguay-district",
+        "region_id": "paraguay",
+        "level": "district",
+        "label": "Districts of Paraguay",
+        "boundary_url": "/data/paraguay/population_districts.geojson",
+        "code_properties": ["department_code", "district_code"],
+        "name_property": "district_name",
+        "parent_name_property": "department_name",
+        "area_count": 263,
+    },
+    "paraguay-department": {
+        "id": "paraguay-department",
+        "region_id": "paraguay",
+        "level": "department",
+        "label": "Departments of Paraguay",
+        "boundary_url": "/data/paraguay/population_departments.geojson",
+        "code_properties": ["department_code"],
+        "name_property": "department_name",
+        "parent_name_property": None,
+        "area_count": 18,
+    },
+}
+
+REQUIRED_FIELDS = (
+    "format_version",
+    "id",
+    "label",
+    "description",
+    "theme",
+    "group",
+    "geography",
+    "geography_level",
+    "unit",
+    "unit_suffix",
+    "decimals",
+    "year",
+    "basis",
+    "source",
+    "license",
+    "notes",
+    "classification",
+    "reference",
+    "values",
+    "missing",
+)
+OPTIONAL_FIELDS = ("intervals", "interval_label", "details")
+SOURCE_FIELDS = ("name", "table", "url", "publication_url", "last_modified", "sha256")
+# Dropped from index.json; the picker loads them with the indicator file.
+VALUE_FIELDS = ("values", "missing", "intervals", "details")
+
+ID_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+MAX_CLASSES = 7
+
+
+class IndicatorFormatError(ValueError):
+    """Raised when an indicator breaks the published format."""
+
+
+def _is_number(value: Any) -> bool:
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    )
+
+
+def boundary_path(geography_id: str) -> Path:
+    url = GEOGRAPHIES[geography_id]["boundary_url"]
+    return ROOT / "public" / url.lstrip("/")
+
+
+def area_codes(geography_id: str) -> list[str]:
+    """Official codes of every published area, in boundary-file order."""
+    geography = GEOGRAPHIES[geography_id]
+    payload = json.loads(boundary_path(geography_id).read_text(encoding="utf-8"))
+    codes = [
+        "".join(str(feature["properties"][key]) for key in geography["code_properties"])
+        for feature in payload["features"]
+    ]
+    if len(set(codes)) != geography["area_count"] or len(codes) != len(set(codes)):
+        msg = (
+            f"{geography['boundary_url']} has {len(set(codes))} distinct codes in "
+            f"{len(codes)} features; expected {geography['area_count']}."
+        )
+        raise IndicatorFormatError(msg)
+    return codes
+
+
+def rounded(value: float, places: int = 4) -> float | int:
+    """Round for publication and drop a meaningless ``.0``."""
+    result = round(float(value), places)
+    return int(result) if result.is_integer() else result
+
+
+def quantile_breaks(
+    values: Iterable[float | None], *, classes: int = 5, decimals: int = 1
+) -> list[float | int]:
+    """Lower bounds of classes 2..n, with about the same number of areas in each.
+
+    Bounds are rounded so the legend stays readable. Repeated bounds collapse,
+    so skewed data can produce fewer classes.
+    """
+    ordered = sorted(value for value in values if value is not None)
+    if not ordered:
+        raise IndicatorFormatError("Cannot classify an indicator with no values.")
+    breaks: list[float | int] = []
+    for step in range(1, classes):
+        position = step / classes * (len(ordered) - 1)
+        low = math.floor(position)
+        high = min(low + 1, len(ordered) - 1)
+        quantile = ordered[low] + (ordered[high] - ordered[low]) * (position - low)
+        candidate = rounded(quantile, decimals)
+        if ordered[0] < candidate <= ordered[-1] and (not breaks or candidate > breaks[-1]):
+            breaks.append(candidate)
+    if not breaks:
+        breaks.append(rounded(ordered[-1], decimals) or 1)
+    return breaks
+
+
+def build_indicator(
+    *,
+    indicator_id: str,
+    label: str,
+    description: str,
+    theme: str,
+    geography: str,
+    unit: str,
+    decimals: int,
+    year: int,
+    basis: str,
+    source: Mapping[str, str],
+    values: Mapping[str, float | int | None],
+    missing: Mapping[str, str],
+    breaks: list[float | int],
+    group: str | None = None,
+    notes: Iterable[str] = (),
+    reference: Mapping[str, Any] | None = None,
+    intervals: Mapping[str, list[float | int]] | None = None,
+    interval_label: str | None = None,
+    details: Iterable[Mapping[str, Any]] = (),
+    license_info: Mapping[str, str] = INE_LICENSE,
+) -> dict[str, Any]:
+    """Assemble one indicator in field order and validate it."""
+    if unit not in UNITS:
+        raise IndicatorFormatError(f"{indicator_id}: unknown unit {unit!r}.")
+    if geography not in GEOGRAPHIES:
+        raise IndicatorFormatError(f"{indicator_id}: unknown geography {geography!r}.")
+    indicator: dict[str, Any] = {
+        "format_version": FORMAT_VERSION,
+        "id": indicator_id,
+        "label": label,
+        "description": description,
+        "theme": theme,
+        "group": group,
+        "geography": geography,
+        "geography_level": GEOGRAPHIES[geography]["level"],
+        "unit": unit,
+        "unit_suffix": UNITS[unit],
+        "decimals": decimals,
+        "year": year,
+        "basis": basis,
+        "source": dict(source),
+        "license": dict(license_info),
+        "notes": list(notes),
+        "classification": {"breaks": list(breaks)},
+        "reference": dict(reference) if reference else None,
+        "values": {code: values[code] for code in sorted(values)},
+        "missing": {code: missing[code] for code in sorted(missing)},
+    }
+    if intervals:
+        indicator["interval_label"] = interval_label
+        indicator["intervals"] = {code: intervals[code] for code in sorted(intervals)}
+    detail_list = [
+        {
+            "id": detail["id"],
+            "label": detail["label"],
+            "unit": detail["unit"],
+            "unit_suffix": UNITS[detail["unit"]],
+            "decimals": detail["decimals"],
+            "values": {code: detail["values"][code] for code in sorted(detail["values"])},
+        }
+        for detail in details
+    ]
+    if detail_list:
+        indicator["details"] = detail_list
+    validate_indicator(indicator)
+    return indicator
+
+
+def validate_indicator(
+    indicator: Mapping[str, Any], *, codes: Iterable[str] | None = None
+) -> None:
+    """Raise ``IndicatorFormatError`` listing every problem in ``indicator``."""
+    problems: list[str] = []
+    name = indicator.get("id", "<no id>")
+
+    for field in REQUIRED_FIELDS:
+        if field not in indicator:
+            problems.append(f"missing field {field!r}")
+    for field in indicator:
+        if field not in REQUIRED_FIELDS and field not in OPTIONAL_FIELDS:
+            problems.append(f"unknown field {field!r}")
+    if problems:
+        raise IndicatorFormatError(f"{name}: " + "; ".join(problems))
+
+    if indicator["format_version"] != FORMAT_VERSION:
+        problems.append(f"format_version must be {FORMAT_VERSION}")
+    if not ID_PATTERN.match(str(indicator["id"])):
+        problems.append("id must be lowercase words joined by hyphens")
+    for field in ("label", "description"):
+        if not str(indicator[field]).strip():
+            problems.append(f"{field} is empty")
+    if indicator["theme"] not in {theme["id"] for theme in THEMES}:
+        problems.append(f"unknown theme {indicator['theme']!r}")
+    geography = GEOGRAPHIES.get(indicator["geography"])
+    if geography is None:
+        problems.append(f"unknown geography {indicator['geography']!r}")
+    elif indicator["geography_level"] != geography["level"]:
+        problems.append("geography_level does not match the geography")
+    if UNITS.get(indicator["unit"]) != indicator["unit_suffix"]:
+        problems.append("unit and unit_suffix do not match the registry")
+    if indicator["basis"] not in BASES:
+        problems.append(f"unknown basis {indicator['basis']!r}")
+    if not isinstance(indicator["year"], int):
+        problems.append("year must be an integer")
+    for field in SOURCE_FIELDS:
+        if field not in indicator["source"]:
+            problems.append(f"source is missing {field!r}")
+    for field in ("url", "publication_url"):
+        if not str(indicator["source"].get(field, "")).startswith("https://"):
+            problems.append(f"source {field} must be an https URL")
+    if not str(indicator["license"].get("url", "")).startswith("https://"):
+        problems.append("license url must be an https URL")
+
+    breaks = indicator["classification"].get("breaks", [])
+    if not breaks or not all(_is_number(item) for item in breaks):
+        problems.append("classification needs at least one numeric break")
+    elif any(later <= earlier for earlier, later in itertools.pairwise(breaks)):
+        problems.append("classification breaks must increase")
+    if len(breaks) + 1 > MAX_CLASSES:
+        problems.append(f"at most {MAX_CLASSES} classes are supported")
+
+    values = indicator["values"]
+    missing = indicator["missing"]
+    expected = (
+        set(codes)
+        if codes is not None
+        else (set(area_codes(indicator["geography"])) if geography else set(values))
+    )
+    if set(values) != expected:
+        absent = sorted(expected - set(values))
+        extra = sorted(set(values) - expected)
+        problems.append(f"values must list every area: absent {absent}, unknown {extra}")
+    for code, value in values.items():
+        if value is None:
+            if missing.get(code) not in MISSING_REASONS:
+                problems.append(f"{code} is null without a known missing reason")
+        elif not _is_number(value):
+            problems.append(f"{code} is not a finite number")
+        elif code in missing:
+            problems.append(f"{code} has both a value and a missing reason")
+    for code in missing:
+        if code not in values:
+            problems.append(f"missing lists unknown area {code}")
+
+    intervals = indicator.get("intervals", {})
+    if intervals and not indicator.get("interval_label"):
+        problems.append("intervals need an interval_label")
+    if indicator["basis"] == "model_estimate" and not intervals:
+        problems.append("a model estimate must publish its intervals")
+    for code, bounds in intervals.items():
+        value = values.get(code)
+        if len(bounds) != 2 or not all(_is_number(bound) for bound in bounds):
+            problems.append(f"{code} interval must be two numbers")
+        elif value is None or not bounds[0] <= value <= bounds[1]:
+            problems.append(f"{code} value is outside its interval")
+    for detail in indicator.get("details", []):
+        if UNITS.get(detail["unit"]) != detail["unit_suffix"]:
+            problems.append(f"detail {detail['id']} unit does not match the registry")
+        if set(detail["values"]) != set(values):
+            problems.append(f"detail {detail['id']} must list every area")
+        for code, value in detail["values"].items():
+            if value is not None and not _is_number(value):
+                problems.append(f"detail {detail['id']} {code} is not a finite number")
+
+    if problems:
+        raise IndicatorFormatError(f"{name}: " + "; ".join(problems))
+
+
+def indicators_dir(region_id: str) -> Path:
+    return PUBLIC_DATA_DIR / region_id / "indicators"
+
+
+def values_path(indicator: Mapping[str, Any], base_dir: Path) -> Path:
+    return base_dir / "values" / indicator["geography_level"] / f"{indicator['id']}.json"
+
+
+def write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(payload, indent=1, ensure_ascii=False, allow_nan=False)
+    path.write_text(text + "\n", encoding="utf-8")
+
+
+def _theme_rank(theme_id: str) -> int:
+    return [theme["id"] for theme in THEMES].index(theme_id)
+
+
+def build_index(region_id: str, *, base_dir: Path | None = None) -> dict[str, Any]:
+    """Build ``index.json`` from the indicator files on disk.
+
+    The result depends only on those files and this module, so rebuilding it is
+    always a safe way to resolve a merge conflict.
+    """
+    base = base_dir or indicators_dir(region_id)
+    entries: list[dict[str, Any]] = []
+    for path in sorted((base / "values").glob("*/*.json")):
+        indicator = json.loads(path.read_text(encoding="utf-8"))
+        validate_indicator(indicator)
+        if values_path(indicator, base) != path:
+            raise IndicatorFormatError(f"{path} does not match its id or level.")
+        if GEOGRAPHIES[indicator["geography"]]["region_id"] != region_id:
+            raise IndicatorFormatError(f"{path} belongs to another region.")
+        entry = {key: value for key, value in indicator.items() if key not in VALUE_FIELDS}
+        entry["path"] = path.relative_to(base).as_posix()
+        entries.append(entry)
+    entries.sort(
+        key=lambda entry: (
+            GEOGRAPHY_LEVELS.index(entry["geography_level"]),
+            _theme_rank(entry["theme"]),
+            entry["group"] or "",
+            entry["id"],
+        )
+    )
+    used_geographies = {entry["geography"] for entry in entries}
+    return {
+        "format_version": FORMAT_VERSION,
+        "region_id": region_id,
+        "themes": [dict(theme) for theme in THEMES],
+        "bases": dict(BASES),
+        "missing_reasons": dict(MISSING_REASONS),
+        "geographies": [
+            dict(geography)
+            for geography_id, geography in GEOGRAPHIES.items()
+            if geography_id in used_geographies
+        ],
+        "indicators": entries,
+    }
+
+
+def publish_indicators(
+    region_id: str,
+    indicators: Iterable[Mapping[str, Any]],
+    *,
+    base_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Write indicator files, then rebuild the region index."""
+    base = base_dir or indicators_dir(region_id)
+    for indicator in indicators:
+        validate_indicator(indicator)
+        write_json(values_path(indicator, base), indicator)
+    index = build_index(region_id, base_dir=base)
+    write_json(base / "index.json", index)
+    return index
+
+
+def main() -> None:
+    for region_id in sorted({item["region_id"] for item in GEOGRAPHIES.values()}):
+        base = indicators_dir(region_id)
+        if not (base / "values").is_dir():
+            continue
+        index = build_index(region_id)
+        write_json(base / "index.json", index)
+        print(f"{region_id}: indexed {len(index['indicators'])} indicators")
+
+
+if __name__ == "__main__":
+    main()

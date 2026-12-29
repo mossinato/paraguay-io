@@ -1,0 +1,104 @@
+# Indicator format
+
+One format covers every statistical indicator the map can color: neighborhoods, districts, and departments, from published tables, REDATAM, surveys, or projections. The map picker, legend, and popup read only this format, so a new indicator needs no UI code.
+
+- Python side: [`scripts/indicator_format.py`](../scripts/indicator_format.py) holds the registries, validation, and publication.
+- TypeScript side: [`src/lib/indicators/schema.ts`](../src/lib/indicators/schema.ts) holds the matching Zod schema and types.
+
+## Files
+
+```
+public/data/<region_id>/indicators/
+  index.json                      metadata of every indicator, without values
+  values/<geography_level>/<id>.json   one complete indicator
+  reports/<dataset>.json          join and total checks of one export
+```
+
+`index.json` is generated from the files under `values/`. Never edit it by hand. After a merge conflict, run `python scripts/indicator_format.py`.
+
+The browser loads `index.json` once and loads an indicator file only when someone selects it.
+
+## Indicator file
+
+| Field | Meaning |
+| --- | --- |
+| `format_version` | `1` |
+| `id` | Lowercase words joined by hyphens. Unique within a geography level. Reuse the same id for the same measure at another level. |
+| `label` | English name shown in the picker, legend, and popup |
+| `description` | One or two sentences that say who is counted and what the denominator is |
+| `theme` | Theme id from `THEMES` |
+| `group` | Optional heading inside the theme, or `null` |
+| `geography` | Geography id from `GEOGRAPHIES`. It names the boundary file and its code properties. |
+| `geography_level` | `neighborhood`, `district`, or `department` |
+| `unit`, `unit_suffix` | Unit id from `UNITS` and the text printed after a value |
+| `decimals` | Decimals shown in the UI. Values may be stored with more. |
+| `year` | Reference year of the data |
+| `basis` | `census`, `model_estimate`, `survey_estimate`, or `projection` |
+| `source` | `name`, `table`, `url` (the file), `publication_url` (the page), `last_modified` (HTTP date of the file, `YYYY-MM-DD`, or an empty string), `sha256` of the file |
+| `license` | `name` and `url` |
+| `notes` | Limits a reader must know. Shown in the legend. |
+| `classification.breaks` | Increasing lower bounds of classes 2 to n. A value equal to a break belongs to the higher class. At most 6 breaks. |
+| `reference` | Published total for the parent area: `label`, `value`, and optional `interval` and `note`. `null` when the source publishes none. |
+| `values` | Official code to number or `null`. **Every area in the boundary file must be listed.** |
+| `missing` | Official code to a reason id, for exactly the areas whose value is `null` |
+| `intervals`, `interval_label` | Lower and upper limits by code. Required for `model_estimate`. |
+| `details` | Extra popup rows, each with `id`, `label`, `unit`, `unit_suffix`, `decimals`, and `values`. Use them for numerators, denominators, and companion figures. |
+
+## Official codes
+
+Keys are strings with leading zeros.
+
+| Geography id | Key | Example |
+| --- | --- | --- |
+| `asuncion-neighborhood` | INE `CLAVE_BAR`: department, district, area, neighborhood | `00001001` |
+| `paraguay-district` | department and district | `0101` |
+| `paraguay-department` | department | `01` |
+
+Join on codes. When a source table has only names, list every printed spelling in a reviewed file under `scripts/crosswalks/` and fail on any other spelling. Do not match by similarity.
+
+## Missing values
+
+Never publish zero for missing data. Use `null` and one reason:
+
+| Reason | Use |
+| --- | --- |
+| `uninhabited` | No resident population, such as Ñu Guasú |
+| `not_published` | The source does not give a value |
+| `suppressed` | Withheld for confidentiality |
+| `not_investigated` | The question was not asked there, such as items skipped in the indigenous census |
+| `not_applicable` | The measure is not defined, such as an average over an empty group |
+| `unmatched` | The source row could not be joined |
+
+## Rates
+
+Use the denominator the source publishes for that table, and publish the numerator and denominator as `details`. If a table has counts but no denominator, say in `label` and `description` which other denominator is used.
+
+## Add indicators
+
+```python
+from indicator_format import build_indicator, publish_indicators, quantile_breaks
+
+indicator = build_indicator(
+    indicator_id="households-with-internet",
+    label="Households with internet",
+    description="Share of occupied private households with an internet connection.",
+    theme="housing",
+    group="Connectivity",
+    geography="paraguay-district",
+    unit="percent",
+    decimals=1,
+    year=2022,
+    basis="census",
+    source=source,
+    values=values,
+    missing={},
+    breaks=quantile_breaks(values.values()),
+)
+publish_indicators("paraguay", [indicator])
+```
+
+1. Write an export script under `scripts/` that builds indicators with `build_indicator`. It validates each one and raises with every problem found.
+2. Call `publish_indicators(region_id, indicators)`. It writes only the indicators passed in, then rebuilds the index, so exports do not overwrite each other.
+3. For a region without published indicators, add its `index.json` URL to `INDICATOR_INDEX_URLS` in `src/lib/indicators/data.ts`, and add the index to the region manifest as `export_asuncion_indicators.py` does.
+4. A new theme, unit, geography, or missing reason is one entry in `scripts/indicator_format.py`. A new palette also needs its colors in `src/lib/indicators/choropleth.ts`.
+5. Run `uv run pytest` and `pnpm test`. Both check every published indicator file.

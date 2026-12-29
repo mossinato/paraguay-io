@@ -1,0 +1,125 @@
+import { z } from "zod";
+
+/**
+ * Runtime schema and types for the files described in docs/INDICATOR_FORMAT.md.
+ * scripts/indicator_format.py is the publishing side of the same contract.
+ */
+export const INDICATOR_FORMAT_VERSION = 1;
+
+const areaCode = z.string().regex(/^\d+$/);
+
+export const paletteSchema = z.enum([
+  "blue",
+  "teal",
+  "purple",
+  "green",
+  "orange",
+  "brown",
+]);
+
+export const themeSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  palette: paletteSchema,
+});
+
+export const geographySchema = z.object({
+  id: z.string(),
+  region_id: z.string(),
+  level: z.enum(["neighborhood", "district", "department"]),
+  label: z.string(),
+  boundary_url: z.string().startsWith("/data/"),
+  /** Joined in order to form the official area code. */
+  code_properties: z.array(z.string()).min(1),
+  name_property: z.string(),
+  parent_name_property: z.string().nullable(),
+  area_count: z.number().int().positive(),
+});
+
+export const basisSchema = z.enum([
+  "census",
+  "model_estimate",
+  "survey_estimate",
+  "projection",
+]);
+
+const sourceSchema = z.object({
+  name: z.string(),
+  table: z.string(),
+  url: z.url(),
+  publication_url: z.url(),
+  last_modified: z.string(),
+  sha256: z.string(),
+});
+
+const referenceSchema = z.object({
+  label: z.string(),
+  value: z.number(),
+  interval: z.tuple([z.number(), z.number()]).optional(),
+  note: z.string().optional(),
+});
+
+const metadataSchema = z.object({
+  format_version: z.literal(INDICATOR_FORMAT_VERSION),
+  id: z.string(),
+  label: z.string(),
+  description: z.string(),
+  theme: z.string(),
+  group: z.string().nullable(),
+  geography: z.string(),
+  geography_level: geographySchema.shape.level,
+  unit: z.string(),
+  unit_suffix: z.string(),
+  decimals: z.number().int().min(0),
+  year: z.number().int(),
+  basis: basisSchema,
+  source: sourceSchema,
+  license: z.object({ name: z.string(), url: z.url() }),
+  notes: z.array(z.string()),
+  classification: z.object({ breaks: z.array(z.number()).min(1).max(6) }),
+  reference: referenceSchema.nullable(),
+  interval_label: z.string().optional(),
+});
+
+export const indicatorSummarySchema = metadataSchema.extend({
+  /** Path of the indicator file, relative to index.json. */
+  path: z.string(),
+});
+
+const areaValues = z.record(areaCode, z.number().nullable());
+
+export const indicatorSchema = metadataSchema.extend({
+  values: areaValues,
+  missing: z.record(areaCode, z.string()),
+  intervals: z.record(areaCode, z.tuple([z.number(), z.number()])).optional(),
+  details: z
+    .array(
+      z.object({
+        id: z.string(),
+        label: z.string(),
+        unit: z.string(),
+        unit_suffix: z.string(),
+        decimals: z.number().int().min(0),
+        values: areaValues,
+      }),
+    )
+    .optional(),
+});
+
+export const indicatorIndexSchema = z.object({
+  format_version: z.literal(INDICATOR_FORMAT_VERSION),
+  region_id: z.string(),
+  themes: z.array(themeSchema),
+  bases: z.record(z.string(), z.string()),
+  missing_reasons: z.record(z.string(), z.string()),
+  geographies: z.array(geographySchema),
+  indicators: z.array(indicatorSummarySchema),
+});
+
+export type IndicatorPalette = z.infer<typeof paletteSchema>;
+export type IndicatorTheme = z.infer<typeof themeSchema>;
+export type IndicatorGeography = z.infer<typeof geographySchema>;
+export type IndicatorBasis = z.infer<typeof basisSchema>;
+export type IndicatorSummary = z.infer<typeof indicatorSummarySchema>;
+export type Indicator = z.infer<typeof indicatorSchema>;
+export type IndicatorIndex = z.infer<typeof indicatorIndexSchema>;
