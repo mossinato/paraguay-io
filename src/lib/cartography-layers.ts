@@ -6,6 +6,11 @@ import {
 import { PMTiles, Protocol } from "pmtiles";
 
 import {
+  INDIGENOUS_COMMUNITIES_ATTRIBUTION,
+  INDIGENOUS_COMMUNITIES_FILL_ID,
+  INDIGENOUS_COMMUNITIES_LAYER_ID,
+} from "@/lib/indigenous-communities";
+import {
   CARTOGRAPHY_LAYERS,
   type CartographyLayerId,
   type LayerVisibility,
@@ -26,10 +31,10 @@ const LABEL_HALO = { "text-halo-color": "#ffffff", "text-halo-width": 1.5 };
 
 type StyleLayer = Extract<
   LayerSpecification,
-  { type: "line" | "circle" | "symbol" }
+  { type: "fill" | "line" | "circle" | "symbol" }
 >;
 
-/** Lines sit below the basemap labels. Points and names are drawn above them. */
+/** Fills and lines sit below the basemap labels. Points and names are drawn above them. */
 const STYLE_LAYERS: Record<CartographyLayerId, readonly StyleLayer[]> = {
   "ine-census-blocks": [
     {
@@ -105,6 +110,42 @@ const STYLE_LAYERS: Record<CartographyLayerId, readonly StyleLayer[]> = {
       },
     },
   ],
+  "ine-indigenous-communities": [
+    {
+      // Invisible, but it lets a click anywhere inside the outline open the popup.
+      id: INDIGENOUS_COMMUNITIES_FILL_ID,
+      type: "fill",
+      source: "ine-indigenous-communities",
+      "source-layer": "indigenous_communities",
+      paint: { "fill-opacity": 0 },
+    },
+    {
+      id: "ine-indigenous-communities-line",
+      type: "line",
+      source: "ine-indigenous-communities",
+      "source-layer": "indigenous_communities",
+      paint: {
+        "line-color": "#7c3aed",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 10, 1.6, 15, 2.6],
+        // Dash-dot, because cobblestone roads are purple dashes.
+        "line-dasharray": [5, 1.5, 1, 1.5],
+      },
+    },
+    {
+      id: "ine-indigenous-communities-label",
+      type: "symbol",
+      source: "ine-indigenous-communities",
+      "source-layer": "indigenous_community_labels",
+      minzoom: 9,
+      layout: {
+        "text-field": ["get", "name"],
+        "text-font": LABEL_FONT,
+        "text-size": 11,
+        "text-max-width": 9,
+      },
+      paint: { "text-color": "#5b21b6", ...LABEL_HALO },
+    },
+  ],
   "ine-district-cities": [
     {
       id: "ine-district-cities-point",
@@ -134,11 +175,17 @@ const STYLE_LAYERS: Record<CartographyLayerId, readonly StyleLayer[]> = {
   ],
 };
 
+/** Sources that are not part of Cartografía Digital 2022. */
+const OTHER_ATTRIBUTIONS: Partial<Record<CartographyLayerId, string>> = {
+  [INDIGENOUS_COMMUNITIES_LAYER_ID]: INDIGENOUS_COMMUNITIES_ATTRIBUTION,
+};
+
 /** From bottom to top. */
 const DRAW_ORDER: readonly CartographyLayerId[] = [
   "ine-census-blocks",
   "ine-barrios",
   "ine-districts",
+  "ine-indigenous-communities",
   "ine-main-roads",
   "ine-district-cities",
 ];
@@ -169,7 +216,7 @@ export function addCartographyLayers(map: MapLibreMap, beforeId?: string): void 
       map.addSource(id, {
         type: "vector",
         url: `pmtiles://${url}`,
-        attribution: ATTRIBUTION,
+        attribution: OTHER_ATTRIBUTIONS[id] ?? ATTRIBUTION,
         ...(JOIN_KEYS[id] ? { promoteId: JOIN_KEYS[id] } : {}),
       });
     } else {
@@ -186,7 +233,7 @@ export function addCartographyLayers(map: MapLibreMap, beforeId?: string): void 
       if (!map.getLayer(layer.id)) {
         map.addLayer(
           { ...layer, layout: { ...layer.layout, visibility: "none" } } as StyleLayer,
-          layer.type === "line" ? beforeId : undefined,
+          layer.type === "line" || layer.type === "fill" ? beforeId : undefined,
         );
       }
     }
