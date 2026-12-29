@@ -5,11 +5,11 @@ Writes one file per indicator and geography::
     indicators/<geography>/<indicator id>.json
 
 Its ``build_indicator`` object holds the exact keyword arguments of
-``scripts/indicator_format.build_indicator``. Values are not masked. The
-``disclosure`` object lists the areas that fall under the recommended
-minimum-count rule, and ``quality`` the areas where many people did not answer.
-``apply_minimum_count`` applies the rule at publication time. Nothing is written
-under ``public/``. Standard library only::
+``scripts/indicator_format.build_indicator``. The minimum-count rule is already
+applied there: a hidden area has no value and no counts. ``disclosure`` lists the
+hidden areas, and ``quality`` the areas where many people did not answer. Nothing
+is written under ``public/``; ``scripts/redatam/publish.py`` does that. Standard
+library only::
 
     python -m scripts.redatam.indicators --output data/raw/redatam
 """
@@ -31,7 +31,6 @@ from typing import Any
 from scripts.indicator_format import quantile_breaks, rounded
 from scripts.redatam.areas import write_csv
 from scripts.redatam.catalog import (
-    ENTITY_LABELS,
     NOT_INVESTIGATED,
     NOT_REPORTED,
     TABLES_BY_ID,
@@ -64,9 +63,12 @@ PROPOSED_GEOGRAPHY = {
     "area_names": None,
 }
 
+# INE releases counts of any size, so this rule is ours. It is documented in
+# docs/INDICATOR_FORMAT.md under "Small counts".
 MIN_BASE = 50
 MIN_BASE_SENSITIVE = 100
 MIN_CASES_SENSITIVE = 5
+SMALL_COUNT = "small_count"
 HIGH_NON_RESPONSE = 0.2
 
 # The registry has no reason for "nobody answered"; the closest honest one is this.
@@ -83,12 +85,14 @@ class Definition:
     """A share (or a mean) computed from one tidy table.
 
     ``part`` and ``base`` map a column position to the accepted codes. Cases that
-    did not answer are left out of the base.
+    did not answer are left out of the base. ``who`` and ``whole`` name the
+    numerator and the universe for readers.
     """
 
     id: str
     label: str
-    description: str
+    who: str
+    whole: str
     table: str
     part: Condition
     base: Condition | None = None
@@ -97,14 +101,19 @@ class Definition:
     decimals: int = 1
     mean: bool = False
 
+    @property
+    def description(self) -> str:
+        return f"{self.who}." if self.mean else f"{self.who}, as a share of {self.whole}."
+
 
 def share(
-    indicator_id: str, label: str, description: str, table: str, codes: Collection[int],
+    indicator_id: str, label: str, who: str, whole: str, table: str, codes: Collection[int],
     group: str | None = None, base: Condition | None = None,
 ) -> Definition:
-    return Definition(indicator_id, label, description, table, {0: codes}, base, group)
+    return Definition(indicator_id, label, who, whole, table, {0: codes}, base, group)
 
 
+AGES = "Detailed age groups"
 CHILDREN = "Households with children"
 SIZE = "Household size"
 LEVEL = "Education level"
@@ -117,118 +126,141 @@ ADULTS = {1: AGE_15_PLUS}
 ADULTS_25 = {1: AGE_25_PLUS}
 WORKERS = {1: (WORK_AGE,)}
 
+RESIDENTS = "all residents"
+RESIDENTS_15 = "residents aged 15 and over"
+RESIDENTS_25 = "residents aged 25 and over"
+EMPLOYED = "employed residents aged 15 and over"
+HOUSEHOLDS = "all households, including those in collective dwellings"
+PRIVATE = "households in occupied private dwellings"
+SPEAKERS = "residents aged 3 and over counted with the national census form"
+
+
+def age_share(first: int, last: int | None, codes: Collection[int]) -> Definition:
+    ages = f"{first} to {last}" if last else f"{first} and over"
+    # Two digits keep the ages in order in the picker, which sorts by id.
+    suffix = f"{last:02d}" if last else "plus"
+    return share(f"share-aged-{first:02d}-{suffix}", f"Residents aged {ages}",
+                 f"Residents aged {ages}", RESIDENTS, "age-sex", codes, AGES)
+
+
+def language(name: str, code: int) -> Definition:
+    slug = name.lower().replace("í", "i")
+    return share(f"speaks-{slug}", f"Speaks {name}", f"Residents who speak {name}", SPEAKERS,
+                 f"speaks-{slug}", (code,), LANGUAGES)
+
+
 DEFINITIONS: tuple[Definition, ...] = (
-    share("share-aged-0-4", "Residents aged 0 to 4",
-          "Residents aged 0 to 4 as a share of all residents.", "age-sex", (1,),
-          "Detailed age groups"),
-    share("share-aged-5-9", "Residents aged 5 to 9",
-          "Residents aged 5 to 9 as a share of all residents.", "age-sex", (2,),
-          "Detailed age groups"),
-    share("share-aged-10-14", "Residents aged 10 to 14",
-          "Residents aged 10 to 14 as a share of all residents.", "age-sex", (3,),
-          "Detailed age groups"),
-    share("share-aged-15-19", "Residents aged 15 to 19",
-          "Residents aged 15 to 19 as a share of all residents.", "age-sex", (4,),
-          "Detailed age groups"),
-    share("share-aged-20-29", "Residents aged 20 to 29",
-          "Residents aged 20 to 29 as a share of all residents.", "age-sex", (5, 6),
-          "Detailed age groups"),
-    share("share-aged-30-44", "Residents aged 30 to 44",
-          "Residents aged 30 to 44 as a share of all residents.", "age-sex", (7, 8, 9),
-          "Detailed age groups"),
-    share("share-aged-45-64", "Residents aged 45 to 64",
-          "Residents aged 45 to 64 as a share of all residents.", "age-sex", range(10, 14),
-          "Detailed age groups"),
-    share("share-aged-65-79", "Residents aged 65 to 79",
-          "Residents aged 65 to 79 as a share of all residents.", "age-sex", range(14, 17),
-          "Detailed age groups"),
-    share("share-aged-80-plus", "Residents aged 80 and over",
-          "Residents aged 80 and over as a share of all residents.", "age-sex", (17,),
-          "Detailed age groups"),
+    age_share(0, 4, (1,)),
+    age_share(5, 9, (2,)),
+    age_share(10, 14, (3,)),
+    age_share(15, 19, (4,)),
+    age_share(20, 29, (5, 6)),
+    age_share(30, 44, (7, 8, 9)),
+    age_share(45, 64, range(10, 14)),
+    age_share(65, 79, range(14, 17)),
+    age_share(80, None, (17,)),
     share("households-with-children", "Households with someone under 18",
-          "Households with at least one member under 18.", "households-by-children",
+          "Households with at least one member under 18", HOUSEHOLDS, "households-by-children",
           (1, 2, 3, 4), CHILDREN),
     share("households-with-3-plus-children", "Households with 3 or more under 18",
-          "Households with at least three members under 18.", "households-by-children",
-          (3, 4), CHILDREN),
-    share("grandchildren-of-head", "Children living as grandchildren of the head",
-          "Residents under 18 who are grandchildren of the household head.",
-          "relationship-under-18", (5,), CHILDREN),
+          "Households with at least three members under 18", HOUSEHOLDS,
+          "households-by-children", (3, 4), CHILDREN),
+    share("grandchildren-of-head", "Under 18, grandchildren of the household head",
+          "Residents under 18 who are grandchildren of the household head",
+          "residents under 18", "relationship-under-18", (5,), CHILDREN),
     Definition("mean-children-ever-born", "Children ever born per woman",
-               "Average number of children ever born alive to women aged 12 and over. It rises "
-               "with the age of the women, so compare it together with the age groups.",
-               "children-ever-born", {}, None, CHILDREN, "children_per_woman", 2, True),
+               "Average number of children ever born alive to women aged 12 and over",
+               "women aged 12 and over", "children-ever-born", {}, None, CHILDREN,
+               "children_per_woman", 2, True),
     share("households-6-plus-members", "Households with 6 or more members",
-          "Households with at least six members.", "household-size", range(6, 11), SIZE),
+          "Households with at least six members", HOUSEHOLDS, "household-size", range(6, 11),
+          SIZE),
     share("tertiary-education-25-plus", "Tertiary education, ages 25 and over",
-          "Residents aged 25 and over whose highest level is university or other tertiary.",
-          "education-level", (7,), LEVEL, ADULTS_25),
+          "Residents whose highest level is university or other tertiary education",
+          RESIDENTS_25, "education-level", (7,), LEVEL, ADULTS_25),
     share("up-to-primary-25-plus", "Primary education or less, ages 25 and over",
-          "Residents aged 25 and over with no schooling, initial, or primary education (including "
-          "the third cycle).", "education-level", (1, 3, 4, 5), LEVEL, ADULTS_25),
+          "Residents with no schooling, initial, or primary education (including the third cycle)",
+          RESIDENTS_25, "education-level", (1, 3, 4, 5), LEVEL, ADULTS_25),
     Definition("mean-years-of-study", "Years of study, ages 15 and over",
-               "Average completed years of study of residents aged 15 and over.",
+               "Average completed years of study of residents aged 15 and over", RESIDENTS_15,
                "years-of-study", {}, ADULTS, LEVEL, "years", 1, True),
     share("illiteracy-15-plus", "Cannot read and write, ages 15 and over",
-          "Residents aged 15 and over who cannot read and write.", "literacy", (6,), LEVEL, ADULTS),
+          "Residents who cannot read and write", RESIDENTS_15, "literacy", (6,), LEVEL, ADULTS),
     share("labor-force-participation", "Labor force participation, ages 15 and over",
-          "Residents aged 15 and over who work or look for work.", "activity-condition", (1, 2),
+          "Residents who work or look for work", RESIDENTS_15, "activity-condition", (1, 2),
           LABOR, WORKERS),
     Definition("unemployment-rate", "Unemployment rate, ages 15 and over",
-               "Unemployed residents as a share of the labor force aged 15 and over.",
-               "activity-condition", {0: (2,)}, {0: (1, 2), 1: (WORK_AGE,)}, LABOR),
-    share("self-employed", "Self-employed workers",
-          "Employed residents aged 15 and over who work on their own account.",
-          "employment-category", (1,), LABOR, WORKERS),
-    share("public-employees", "Public employees",
-          "Employed residents aged 15 and over who work for the public sector.",
-          "employment-category", (3,), LABOR, WORKERS),
+               "Unemployed residents", "the labor force aged 15 and over", "activity-condition",
+               {0: (2,)}, {0: (1, 2), 1: (WORK_AGE,)}, LABOR),
+    share("self-employed", "Self-employed workers", "Residents who work on their own account",
+          EMPLOYED, "employment-category", (1,), LABOR, WORKERS),
+    share("public-employees", "Public employees", "Residents who work for the public sector",
+          EMPLOYED, "employment-category", (3,), LABOR, WORKERS),
     share("professionals-and-managers", "Managers and professionals",
-          "Employed residents aged 15 and over who are managers or science and intellectual "
-          "professionals.", "occupation", (1, 2), WORK, WORKERS),
+          "Managers, and science and intellectual professionals", EMPLOYED, "occupation",
+          (1, 2), WORK, WORKERS),
     share("elementary-occupations", "Elementary occupations",
-          "Employed residents aged 15 and over in elementary occupations.", "occupation", (9,),
-          WORK, WORKERS),
+          "Workers in elementary occupations", EMPLOYED, "occupation", (9,), WORK, WORKERS),
     share("works-in-agriculture", "Work in agriculture",
-          "Employed residents aged 15 and over in agriculture, livestock, forestry, or fishing.",
-          "industry", (1,), WORK, WORKERS),
+          "Workers in agriculture, livestock, forestry, or fishing", EMPLOYED, "industry", (1,),
+          WORK, WORKERS),
     share("works-in-commerce", "Work in commerce",
-          "Employed residents aged 15 and over in wholesale or retail trade and vehicle repair.",
-          "industry", (7,), WORK, WORKERS),
-    share("born-abroad", "Born abroad", "Residents born in another country.", "birthplace", (3,)),
+          "Workers in wholesale or retail trade and vehicle repair", EMPLOYED, "industry", (7,),
+          WORK, WORKERS),
+    share("born-abroad", "Born abroad", "Residents born in another country", RESIDENTS,
+          "birthplace", (3,)),
     share("born-in-other-district", "Born in another district",
-          "Residents born in another district of Paraguay.", "birthplace", (2,)),
+          "Residents born in another district of Paraguay", RESIDENTS, "birthplace", (2,)),
     share("moved-since-2017", "Lived elsewhere in 2017",
-          "Residents aged 5 and over who lived in another district or country in 2017.",
-          "residence-2017", (2, 3)),
-    share("speaks-guarani", "Speaks Guaraní",
-          "Residents aged 3 and over who speak Guaraní. The indigenous census did not ask this.",
-          "speaks-guarani", (1,), LANGUAGES),
-    share("speaks-spanish", "Speaks Spanish",
-          "Residents aged 3 and over who speak Spanish. The indigenous census did not ask this.",
-          "speaks-spanish", (2,), LANGUAGES),
-    share("speaks-portuguese", "Speaks Portuguese",
-          "Residents aged 3 and over who speak Portuguese. The indigenous census did not ask this.",
-          "speaks-portuguese", (4,), LANGUAGES),
-    share("speaks-english", "Speaks English",
-          "Residents aged 3 and over who speak English. The indigenous census did not ask this.",
-          "speaks-english", (6,), LANGUAGES),
+          "Residents who lived in another district or country in 2017",
+          "residents aged 5 and over", "residence-2017", (2, 3)),
+    language("Guaraní", 1),
+    language("Spanish", 2),
+    language("Portuguese", 4),
+    language("English", 6),
     share("indigenous-residents", "Indigenous residents",
-          "Residents who belong to an indigenous people.", "indigenous-belonging", (1,)),
+          "Residents who belong to an indigenous people", RESIDENTS, "indigenous-belonging",
+          (1,)),
     share("nbi-any", "At least one unmet basic need",
-          "Households with at least one of INE's four unmet basic needs.", "nbi-any", (1,), NBI),
+          "Households with at least one of INE's four unmet basic needs", PRIVATE, "nbi-any",
+          (1,), NBI),
     share("nbi-dwelling-quality", "Unmet need: dwelling quality",
-          "Households with an unmet need in dwelling quality.", "nbi-dwelling-quality", (1,), NBI),
+          "Households with an unmet need in dwelling quality", PRIVATE, "nbi-dwelling-quality",
+          (1,), NBI),
     share("nbi-sanitation", "Unmet need: sanitary infrastructure",
-          "Households with an unmet need in sanitary infrastructure.", "nbi-sanitation", (1,), NBI),
+          "Households with an unmet need in sanitary infrastructure", PRIVATE, "nbi-sanitation",
+          (1,), NBI),
     share("nbi-education", "Unmet need: access to education",
-          "Households with an unmet need in access to education.", "nbi-education", (1,), NBI),
+          "Households with an unmet need in access to education", PRIVATE, "nbi-education",
+          (1,), NBI),
     share("nbi-subsistence", "Unmet need: subsistence capacity",
-          "Households with an unmet need in subsistence capacity.", "nbi-subsistence", (1,), NBI),
+          "Households with an unmet need in subsistence capacity", PRIVATE, "nbi-subsistence",
+          (1,), NBI),
     share("households-with-death-2021", "Households with a death in 2021",
-          "Households that reported a member's death between January and December 2021.",
-          "household-deaths", (1,)),
+          "Households that reported a member's death between January and December 2021",
+          PRIVATE, "household-deaths", (1,)),
 )
+
+# What a reader has to know about one table. ``Table.notes`` is for data work.
+MOVED_NOTE = "People are counted where the census found them, not where they usually live."
+LANGUAGE_NOTE = "The indigenous census form did not ask which languages a person speaks."
+NBI_NOTE = "INE's published table is up to 0.05 percentage points higher for Asunción."
+READER_NOTES: dict[str, str] = {
+    "children-ever-born": (
+        "The average rises with the age of the women, so read it together with the age groups."
+    ),
+    "birthplace": MOVED_NOTE,
+    "residence-2017": MOVED_NOTE,
+    "speaks-guarani": LANGUAGE_NOTE,
+    "speaks-spanish": LANGUAGE_NOTE,
+    "speaks-portuguese": LANGUAGE_NOTE,
+    "speaks-english": LANGUAGE_NOTE,
+    "nbi-any": NBI_NOTE,
+    "nbi-dwelling-quality": NBI_NOTE,
+}
+# The rule would hide two thirds of the country's neighborhoods for deaths.
+NOT_MAPPED: dict[str, Collection[str]] = {"paraguay-neighborhood": ("household-deaths",)}
+AREA_NOUNS = {"barrio": "neighborhoods", "district": "districts"}
 
 
 def accepts(condition: Condition | None, key: Key) -> bool:
@@ -241,6 +273,11 @@ class Estimate:
     base: int
     cases: int
     not_reported: int
+
+    @property
+    def non_response(self) -> float:
+        asked = self.base + self.not_reported
+        return self.not_reported / asked if asked else 0.0
 
 
 def estimate(
@@ -269,7 +306,7 @@ def estimate(
 
 
 def disclosure_reason(item: Estimate, sensitive: bool) -> str | None:
-    """Why a published value could point to a few people, or None."""
+    """Why a value could point to a few people, or None."""
     if item.value is None:
         return None
     if item.base < (MIN_BASE_SENSITIVE if sensitive else MIN_BASE):
@@ -277,21 +314,6 @@ def disclosure_reason(item: Estimate, sensitive: bool) -> str | None:
     if sensitive and 0 < item.cases < MIN_CASES_SENSITIVE:
         return "few_cases"
     return None
-
-
-def apply_minimum_count(payload: Mapping[str, Any], reason: str) -> dict[str, Any]:
-    """``build_indicator`` arguments with the flagged areas set to missing.
-
-    ``reason`` has to be registered in ``MISSING_REASONS``. "suppressed" means that the
-    source withheld the value, which is not the case here, so register one for our rule.
-    """
-    arguments = dict(payload["build_indicator"])
-    flagged = payload["disclosure"]["flagged"]
-    arguments["values"] = {
-        code: None if code in flagged else value for code, value in arguments["values"].items()
-    }
-    arguments["missing"] = arguments["missing"] | dict.fromkeys(flagged, reason)
-    return arguments
 
 
 def read_tidy(path: Path) -> dict[str, Counter[Key]]:
@@ -315,6 +337,42 @@ def read_reasons(path: Path) -> dict[str, str]:
         }
 
 
+def capitalized(text: str) -> str:
+    return text[0].upper() + text[1:]
+
+
+def count_details(
+    definition: Definition, estimates: Mapping[str, Estimate], hidden: Collection[str],
+    *, answers_missing: bool,
+) -> list[dict[str, Any]]:
+    """Counts behind the value. A hidden area has none, or its value could be recomputed."""
+    unit = "households" if TABLES_BY_ID[definition.table].entity == "HOGAR" else "people"
+    shown = {
+        area: None if item.value is None or area in hidden else item
+        for area, item in estimates.items()
+    }
+
+    def detail(name: str, label: str, value: Callable[[Estimate], float], unit: str = unit,
+               decimals: int = 0) -> dict[str, Any]:
+        return {
+            "id": name, "label": label, "unit": unit, "decimals": decimals,
+            "values": {area: None if item is None else value(item) for area, item in shown.items()},
+        }
+
+    details = []
+    if not definition.mean:
+        details.append(detail("cases", definition.who, lambda item: item.cases))
+    answered = " who answered" if answers_missing else ""
+    details.append(
+        detail("base", capitalized(definition.whole) + answered, lambda item: item.base)
+    )
+    if answers_missing:
+        # One decimal: an exact share would give the size of the universe back.
+        details.append(detail("not-answered", "Did not answer",
+                              lambda item: rounded(item.non_response * 100, 1), "percent", 1))
+    return details
+
+
 def build_payload(
     definition: Definition,
     geography: str,
@@ -322,34 +380,60 @@ def build_payload(
     reasons: Mapping[str, str],
     statuses: Mapping[int, str],
     source: Mapping[str, str],
-    reference: Mapping[str, Any],
+    reference_label: str,
+    overall: Estimate,
+    retrieved: str,
 ) -> dict[str, Any]:
     table = TABLES_BY_ID[definition.table]
     estimates = {area: estimate(definition, item, statuses) for area, item in counts.items()}
     values: dict[str, float | int | None] = {}
     missing: dict[str, str] = {}
-    flagged: dict[str, str] = {}
+    hidden: dict[str, str] = {}
     high_non_response: dict[str, float] = {}
     for area, item in estimates.items():
-        if item.value is None:
-            reason = reasons.get(area, "not_applicable")
+        problem = disclosure_reason(item, table.sensitive)
+        if item.value is None or problem:
+            reason = SMALL_COUNT if problem else reasons.get(area, "not_applicable")
             values[area] = None
             missing[area] = FORMAT_REASONS.get(reason, reason)
+            if problem:
+                hidden[area] = problem
             continue
         values[area] = rounded(item.value)
-        problem = disclosure_reason(item, table.sensitive)
-        if problem:
-            flagged[area] = problem
-        rate = item.not_reported / (item.base + item.not_reported)
-        if rate > HIGH_NON_RESPONSE:
-            high_non_response[area] = rounded(rate * 100, 1)
+        if item.non_response > HIGH_NON_RESPONSE:
+            high_non_response[area] = rounded(item.non_response * 100, 1)
 
-    classified = [value for area, value in values.items() if area not in flagged]
-    entity = ENTITY_LABELS[table.entity]
-    notes = [f"Universe: {table.universe}."]
-    if any(item.not_reported for item in estimates.values()):
-        notes.append(f"{entity.capitalize()} that did not answer are left out of the base.")
-    notes += table.notes
+    entity = "households" if table.entity == "HOGAR" else "people"
+    nouns = AREA_NOUNS[GEOGRAPHY_LEVELS[geography]]
+    shown = len(values) - len(missing)
+    answers_missing = overall.non_response >= 0.01
+    limit = f"{HIGH_NON_RESPONSE:.0%}"
+    notes = [f"Universe: {definition.whole}."]
+    warning = None
+    if answers_missing:
+        notes.append(
+            f"The {overall.non_response:.1%} of {entity} who did not answer are left out."
+        )
+    if overall.non_response > HIGH_NON_RESPONSE:
+        warning = (
+            f"{overall.non_response:.0%} of {definition.whole} did not answer, and more than "
+            f"{limit} in {len(high_non_response)} of {shown} {nouns}. Compare with care."
+        )
+    elif high_non_response:
+        notes.append(
+            f"More than {limit} did not answer in {len(high_non_response)} of {shown} {nouns}. "
+            "The popup shows the share."
+        )
+    if table.id in READER_NOTES:
+        notes.append(READER_NOTES[table.id])
+    if hidden:
+        notes.append(
+            f"Hidden where fewer than {MIN_BASE_SENSITIVE if table.sensitive else MIN_BASE} "
+            f"{entity} answered"
+            + (f" or where there are 1 to {MIN_CASES_SENSITIVE - 1} cases." if table.sensitive
+               else ".")
+        )
+    notes.append(f"Counted with INE's public REDATAM service on {retrieved}.")
     return {
         "build_indicator": {
             "indicator_id": definition.id,
@@ -365,19 +449,28 @@ def build_payload(
             "source": dict(source),
             "values": values,
             "missing": missing,
-            "breaks": quantile_breaks(classified, decimals=definition.decimals),
+            "breaks": quantile_breaks(values.values(), decimals=definition.decimals),
             "notes": notes,
-            "reference": dict(reference),
+            "reference": {
+                "label": reference_label,
+                # The exact total and the visible counts would give the sum of the hidden ones.
+                "value": rounded(overall.value or 0, definition.decimals if hidden else 4),
+                "note": f"The {reference_label} figure is computed from the same table.",
+            },
+            "details": count_details(
+                definition, estimates, hidden, answers_missing=answers_missing
+            ),
+            "warning": warning,
         },
         "disclosure": {
             "sensitive": table.sensitive,
             "minimum_base": MIN_BASE_SENSITIVE if table.sensitive else MIN_BASE,
             "minimum_cases": MIN_CASES_SENSITIVE if table.sensitive else None,
-            "flagged": flagged,
+            "hidden": hidden,
         },
         "quality": {
+            "non_response_percent": rounded(overall.non_response * 100, 1),
             "high_non_response_percent": high_non_response,
-            "base": {area: item.base for area, item in estimates.items() if item.base},
         },
     }
 
@@ -392,7 +485,7 @@ def deficit_payloads(raw: Path, districts: Iterable[str]) -> dict[str, dict[str,
         row["values"][0]: [int(value) for value in row["values"][2:]]
         for row in raw_payload["tables"]["DEFICIT"]["data"]
     }
-    source = source_for(path, "Déficit habitacional", ", ".join(DEFICIT_FIELDS))
+    source = source_for(path, ", ".join(DEFICIT_FIELDS))
     labels = {
         "DCUANV": ("housing-deficit-new-dwellings", "Housing deficit: new dwellings needed",
                    "Estimated number of new dwellings needed (quantitative deficit)."),
@@ -419,20 +512,20 @@ def deficit_payloads(raw: Path, districts: Iterable[str]) -> dict[str, dict[str,
                 "reference": None,
             },
             "disclosure": {"sensitive": False, "minimum_base": None, "minimum_cases": None,
-                           "flagged": {}},
-            "quality": {"high_non_response_percent": {}, "base": {}},
+                           "hidden": {}},
+            "quality": {"non_response_percent": 0, "high_non_response_percent": {}},
         }
     return payloads
 
 
-def source_for(path: Path, title: str, variables: str) -> dict[str, str]:
+def source_for(path: Path, variables: str) -> dict[str, str]:
     return {
-        "name": "INE, Censo Nacional de Población y Viviendas 2022 (REDATAM)",
-        "table": f"REDATAM cen22: {title} ({variables})",
+        "name": "INE, Censo Nacional de Población y Viviendas 2022",
+        "table": f"REDATAM database cen22, {variables}",
         "url": QUERY_URL,
         "publication_url": PORTAL_URL,
-        # REDATAM gives no publication date, so this is the day of the query.
-        "last_modified": read_gzip_json(path)["retrieved_at"][:10],
+        # REDATAM gives no publication date. The notes state the day of the query.
+        "last_modified": "",
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
     }
 
@@ -476,7 +569,7 @@ def main(argv: list[str] | None = None) -> int:
                 **{reason: reasons[reason] for reason in (
                     "uninhabited", "not_published", "not_applicable", NOT_INVESTIGATED)},
                 "sensitive": payload["disclosure"]["sensitive"],
-                "flagged_by_minimum_count": len(payload["disclosure"]["flagged"]),
+                "hidden_by_minimum_count": len(payload["disclosure"]["hidden"]),
                 "high_non_response": len(payload["quality"]["high_non_response_percent"]),
                 "national_value": (arguments["reference"] or {}).get("value", ""),
             }
@@ -489,9 +582,10 @@ def main(argv: list[str] | None = None) -> int:
         columns = codebook[table_id]["columns"]
         first = next(iter(columns.values()))["categories"]
         statuses = {int(code): item["status"] for code, item in first.items()}
+        raw_path = raw / "national" / f"{table_id}.json.gz"
+        retrieved = read_gzip_json(raw_path)["retrieved_at"][:10]
         source = source_for(
-            raw / "national" / f"{table_id}.json.gz",
-            codebook[table_id]["title"],
+            raw_path,
             ", ".join(item["redatam_variable"] for item in columns.values()),
         )
         levels = {
@@ -506,19 +600,18 @@ def main(argv: list[str] | None = None) -> int:
         city = levels["district"][0]["0000"]
         for definition in definitions:
             for geography, level in GEOGRAPHY_LEVELS.items():
+                if table_id in NOT_MAPPED.get(geography, ()):
+                    continue
                 counts, reasons = levels[level]
                 selected = {code: item for code, item in counts.items() if keep[geography](code)}
                 is_city = geography == "asuncion-neighborhood"
-                overall = estimate(definition, city if is_city else country, statuses).value
-                reference = {
-                    "label": "Asunción" if is_city else "Paraguay",
-                    "value": rounded(overall or 0),
-                    "note": "Computed from the same REDATAM table.",
-                }
                 save(
                     geography,
                     build_payload(
-                        definition, geography, selected, reasons, statuses, source, reference
+                        definition, geography, selected, reasons, statuses, source,
+                        "Asunción" if is_city else "Paraguay",
+                        estimate(definition, city if is_city else country, statuses),
+                        retrieved,
                     ),
                 )
         print(table_id, flush=True)

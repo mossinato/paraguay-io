@@ -1,0 +1,623 @@
+{
+ "geography": "asuncion-neighborhood",
+ "indicators": [
+  {
+   "id": "share-aged-00-04",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "share-aged-05-09",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "share-aged-10-14",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "share-aged-15-19",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "share-aged-20-29",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "share-aged-30-44",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "share-aged-45-64",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "share-aged-65-79",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "share-aged-80-plus",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "households-with-children",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "households-with-3-plus-children",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "grandchildren-of-head",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "mean-children-ever-born",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 7.2,
+   "areas_above_20_percent_non_response": 1
+  },
+  {
+   "id": "households-6-plus-members",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "tertiary-education-25-plus",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 10.9,
+   "areas_above_20_percent_non_response": 2
+  },
+  {
+   "id": "up-to-primary-25-plus",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 10.9,
+   "areas_above_20_percent_non_response": 2
+  },
+  {
+   "id": "mean-years-of-study",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 10.9,
+   "areas_above_20_percent_non_response": 2
+  },
+  {
+   "id": "illiteracy-15-plus",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 7,
+   "areas_above_20_percent_non_response": 1
+  },
+  {
+   "id": "labor-force-participation",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "unemployment-rate",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "self-employed",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 13.9,
+   "areas_above_20_percent_non_response": 9
+  },
+  {
+   "id": "public-employees",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 13.9,
+   "areas_above_20_percent_non_response": 9
+  },
+  {
+   "id": "professionals-and-managers",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 21.8,
+   "areas_above_20_percent_non_response": 41
+  },
+  {
+   "id": "elementary-occupations",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 21.8,
+   "areas_above_20_percent_non_response": 41
+  },
+  {
+   "id": "works-in-agriculture",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 22.7,
+   "areas_above_20_percent_non_response": 48
+  },
+  {
+   "id": "works-in-commerce",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 22.7,
+   "areas_above_20_percent_non_response": 48
+  },
+  {
+   "id": "born-abroad",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 8.3,
+   "areas_above_20_percent_non_response": 1
+  },
+  {
+   "id": "born-in-other-district",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 8.3,
+   "areas_above_20_percent_non_response": 1
+  },
+  {
+   "id": "moved-since-2017",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 13.4,
+   "areas_above_20_percent_non_response": 6
+  },
+  {
+   "id": "speaks-guarani",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 7.6,
+   "areas_above_20_percent_non_response": 1
+  },
+  {
+   "id": "speaks-spanish",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 7.6,
+   "areas_above_20_percent_non_response": 1
+  },
+  {
+   "id": "speaks-portuguese",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 7.6,
+   "areas_above_20_percent_non_response": 1
+  },
+  {
+   "id": "speaks-english",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 7.6,
+   "areas_above_20_percent_non_response": 1
+  },
+  {
+   "id": "indigenous-residents",
+   "values": 53,
+   "hidden_by_small_count": 14,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "nbi-any",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "nbi-dwelling-quality",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "nbi-sanitation",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "nbi-education",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "nbi-subsistence",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  },
+  {
+   "id": "households-with-death-2021",
+   "values": 67,
+   "hidden_by_small_count": 0,
+   "non_response_percent": 0,
+   "areas_above_20_percent_non_response": 0
+  }
+ ],
+ "city_checks": [
+  {
+   "table": "nbi-any",
+   "measure": "households",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "nbi 1",
+   "ok": true
+  },
+  {
+   "table": "nbi-any",
+   "measure": "percent with the need",
+   "computed": 17.39745508982036,
+   "published": 17.437125748502993,
+   "source": "nbi 1",
+   "ok": false
+  },
+  {
+   "table": "nbi-dwelling-quality",
+   "measure": "households",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "nbi 1",
+   "ok": true
+  },
+  {
+   "table": "nbi-dwelling-quality",
+   "measure": "percent with the need",
+   "computed": 4.288173652694611,
+   "published": 4.333083832335329,
+   "source": "nbi 1",
+   "ok": false
+  },
+  {
+   "table": "nbi-sanitation",
+   "measure": "households",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "nbi 1",
+   "ok": true
+  },
+  {
+   "table": "nbi-sanitation",
+   "measure": "percent with the need",
+   "computed": 5.526197604790419,
+   "published": 5.526197604790419,
+   "source": "nbi 1",
+   "ok": true
+  },
+  {
+   "table": "nbi-education",
+   "measure": "households",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "nbi 1",
+   "ok": true
+  },
+  {
+   "table": "nbi-education",
+   "measure": "percent with the need",
+   "computed": 4.957335329341317,
+   "published": 4.957335329341317,
+   "source": "nbi 1",
+   "ok": true
+  },
+  {
+   "table": "nbi-subsistence",
+   "measure": "households",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "nbi 1",
+   "ok": true
+  },
+  {
+   "table": "nbi-subsistence",
+   "measure": "percent with the need",
+   "computed": 5.049401197604791,
+   "published": 5.049401197604791,
+   "source": "nbi 1",
+   "ok": true
+  },
+  {
+   "table": "education-level",
+   "measure": "ages 5+, level 1",
+   "computed": 6200.0,
+   "published": 6200.0,
+   "source": "edu Cuadro 3",
+   "ok": true
+  },
+  {
+   "table": "education-level",
+   "measure": "ages 5+, level 3",
+   "computed": 10039.0,
+   "published": 10039.0,
+   "source": "edu Cuadro 3",
+   "ok": true
+  },
+  {
+   "table": "education-level",
+   "measure": "ages 5+, level 4",
+   "computed": 75198.0,
+   "published": 75198.0,
+   "source": "edu Cuadro 3",
+   "ok": true
+  },
+  {
+   "table": "education-level",
+   "measure": "ages 5+, level 5",
+   "computed": 41817.0,
+   "published": 41817.0,
+   "source": "edu Cuadro 3",
+   "ok": true
+  },
+  {
+   "table": "education-level",
+   "measure": "ages 5+, level 6",
+   "computed": 104689.0,
+   "published": 104689.0,
+   "source": "edu Cuadro 3",
+   "ok": true
+  },
+  {
+   "table": "education-level",
+   "measure": "ages 5+, level 7",
+   "computed": 152543.0,
+   "published": 152543.0,
+   "source": "edu Cuadro 3",
+   "ok": true
+  },
+  {
+   "table": "education-level",
+   "measure": "ages 5+, level 2",
+   "computed": 1219.0,
+   "published": 1219.0,
+   "source": "edu Cuadro 3",
+   "ok": true
+  },
+  {
+   "table": "education-level",
+   "measure": "ages 5+, level 9",
+   "computed": 44584.0,
+   "published": 44584.0,
+   "source": "edu Cuadro 3",
+   "ok": true
+  },
+  {
+   "table": "years-of-study",
+   "measure": "ages 15+, mean years",
+   "computed": 12.563874838077549,
+   "published": 12.563874838077691,
+   "source": "edu Cuadro 3",
+   "ok": true
+  },
+  {
+   "table": "literacy",
+   "measure": "ages 15+, answer 1",
+   "computed": 343078.0,
+   "published": 343078.0,
+   "source": "edu Cuadro 3.2",
+   "ok": true
+  },
+  {
+   "table": "literacy",
+   "measure": "ages 15+, answer 6",
+   "computed": 4555.0,
+   "published": 4555.0,
+   "source": "edu Cuadro 3.2",
+   "ok": true
+  },
+  {
+   "table": "literacy",
+   "measure": "ages 15+, answer 9",
+   "computed": 25979.0,
+   "published": 25979.0,
+   "source": "edu Cuadro 3.2",
+   "ok": true
+  },
+  {
+   "table": "birthplace",
+   "measure": "usual residents, answer 1",
+   "computed": 303874.0,
+   "published": 303874.0,
+   "source": "mig Cuadro 7.1",
+   "ok": true
+  },
+  {
+   "table": "birthplace",
+   "measure": "usual residents, answer 2",
+   "computed": 98255.0,
+   "published": 98255.0,
+   "source": "mig Cuadro 7.1",
+   "ok": true
+  },
+  {
+   "table": "birthplace",
+   "measure": "usual residents, answer 3",
+   "computed": 19437.0,
+   "published": 19437.0,
+   "source": "mig Cuadro 7.1",
+   "ok": true
+  },
+  {
+   "table": "birthplace",
+   "measure": "usual residents, answer 9",
+   "computed": 21275.0,
+   "published": 21275.0,
+   "source": "mig Cuadro 7.1",
+   "ok": true
+  },
+  {
+   "table": "activity-condition",
+   "measure": "employed",
+   "computed": 264603.0,
+   "published": 264603.0,
+   "source": "labor Cuadro 4.1",
+   "ok": true
+  },
+  {
+   "table": "activity-condition",
+   "measure": "unemployed",
+   "computed": 4867.0,
+   "published": 4867.0,
+   "source": "labor Cuadro 4.1",
+   "ok": true
+  },
+  {
+   "table": "activity-condition",
+   "measure": "outside the labor force",
+   "computed": 104136.0,
+   "published": 104136.0,
+   "source": "labor Cuadro 4.1",
+   "ok": true
+  },
+  {
+   "table": "activity-condition",
+   "measure": "not reported",
+   "computed": 6.0,
+   "published": 6.0,
+   "source": "labor Cuadro 4.1",
+   "ok": true
+  },
+  {
+   "table": "age-sex",
+   "measure": "universe",
+   "computed": 462241.0,
+   "published": 462241.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "activity-condition",
+   "measure": "universe",
+   "computed": 373612.0,
+   "published": 373612.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "employment-category",
+   "measure": "universe",
+   "computed": 264603.0,
+   "published": 264603.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "occupation",
+   "measure": "universe",
+   "computed": 264603.0,
+   "published": 264603.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "industry",
+   "measure": "universe",
+   "computed": 264603.0,
+   "published": 264603.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "birthplace",
+   "measure": "universe",
+   "computed": 462241.0,
+   "published": 462241.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "nbi-any",
+   "measure": "universe",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "nbi-dwelling-quality",
+   "measure": "universe",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "nbi-sanitation",
+   "measure": "universe",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "nbi-education",
+   "measure": "universe",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "nbi-subsistence",
+   "measure": "universe",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "universe",
+   "ok": true
+  },
+  {
+   "table": "household-deaths",
+   "measure": "universe",
+   "computed": 133600.0,
+   "published": 133600.0,
+   "source": "universe",
+   "ok": true
+  }
+ ]
+}

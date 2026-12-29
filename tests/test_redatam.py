@@ -24,6 +24,7 @@ from scripts.redatam import (
     extract,
     geoportal,
     indicators,
+    publish,
     tables,
     tidy,
     validate,
@@ -323,12 +324,6 @@ def test_definitions_use_known_tables_themes_and_units() -> None:
         assert max(positions, default=0) < len(catalog.TABLES_BY_ID[definition.table].variables)
 
 
-def test_new_indicators_do_not_replace_published_ones() -> None:
-    folder = indicator_format.indicators_dir("asuncion") / "values"
-    published = {path.stem for path in folder.rglob("*.json")}
-    assert not published & {definition.id for definition in indicators.DEFINITIONS}
-
-
 def test_non_answers_are_left_out_of_the_base() -> None:
     definition = next(item for item in indicators.DEFINITIONS if item.id == "households-with-death-2021")
     statuses = {code: catalog.category_status(label) for code, label in LABELS.items()}
@@ -360,34 +355,149 @@ def test_minimum_count_rule(base: int, cases: int, sensitive: bool, reason: str 
     assert indicators.disclosure_reason(item, sensitive) == reason
 
 
-def test_payload_passes_the_shared_format_unchanged() -> None:
-    codes = indicator_format.area_codes("asuncion-neighborhood")
-    definition = next(item for item in indicators.DEFINITIONS if item.id == "indigenous-residents")
+ASUNCION_CODES = indicator_format.area_codes("asuncion-neighborhood")
+SOURCE = {
+    "name": "INE", "table": "REDATAM", "url": indicators.QUERY_URL,
+    "publication_url": client.PORTAL_URL, "last_modified": "", "sha256": "0",
+}
+
+
+def payload_for(
+    indicator_id: str, counts: dict[str, Counter[Any]], statuses: dict[int, str]
+) -> dict[str, Any]:
+    definition = next(item for item in indicators.DEFINITIONS if item.id == indicator_id)
+    overall = indicators.estimate(
+        definition, indicators.total_counts(counts.values()), statuses
+    )
+    return indicators.build_payload(
+        definition, "asuncion-neighborhood", counts, {ASUNCION_CODES[0]: "uninhabited"},
+        statuses, SOURCE, "Asunción", overall, "2026-12-29",
+    )
+
+
+def test_hidden_areas_lose_every_number() -> None:
     counts = {
-        code: Counter({(1,): index % 7, (2,): 90 + index}) for index, code in enumerate(codes)
+        code: Counter({(1,): index % 7, (2,): 90 + index})
+        for index, code in enumerate(ASUNCION_CODES)
     }
-    counts[codes[0]] = Counter()
-    payload = indicators.build_payload(
-        definition,
-        "asuncion-neighborhood",
-        counts,
-        {codes[0]: "uninhabited"},
-        {1: catalog.VALID, 2: catalog.VALID},
-        {
-            "name": "INE", "table": "REDATAM", "url": indicators.QUERY_URL,
-            "publication_url": client.PORTAL_URL, "last_modified": "2026-12-29", "sha256": "0",
-        },
-        {"label": "Asunción", "value": 1.0},
+    counts[ASUNCION_CODES[0]] = Counter()
+    payload = payload_for(
+        "indigenous-residents", counts, {1: catalog.VALID, 2: catalog.VALID}
     )
     built = indicator_format.build_indicator(**payload["build_indicator"])
-    assert built["values"][codes[0]] is None
-    assert built["missing"] == {codes[0]: "uninhabited"}
+    publish.check_hidden_areas(payload, built)
+    hidden = {code for code, reason in built["missing"].items() if reason == "small_count"}
+    small = {
+        code for code, item in counts.items()
+        if item and (item.total() < 100 or 0 < item[(1,)] < 5)
+    }
+    assert hidden == small
+    assert built["missing"][ASUNCION_CODES[0]] == "uninhabited"
+    assert all(detail["values"][code] is None for detail in built["details"] for code in hidden)
+    assert built["reference"]["value"] == round(built["reference"]["value"], built["decimals"])
+    assert any(value == 0 for value in built["values"].values())
 
-    flagged = payload["disclosure"]["flagged"]
-    assert flagged
-    masked = indicators.apply_minimum_count(payload, "suppressed")
-    built = indicator_format.build_indicator(**masked)
-    assert all(built["values"][code] is None for code in flagged)
+    built["details"][0]["values"][min(hidden)] = 3
+    with pytest.raises(indicator_format.IndicatorFormatError, match="still has a number"):
+        publish.check_hidden_areas(payload, built)
+
+
+def test_high_non_response_is_a_visible_warning() -> None:
+    statuses = {1: catalog.VALID, 9: catalog.VALID, 99: catalog.NOT_REPORTED}
+    answers = {code: Counter({(1, 2): 100, (9, 2): 100}) for code in ASUNCION_CODES[1:]}
+    quiet = {ASUNCION_CODES[0]: Counter(), **answers}
+    assert payload_for("elementary-occupations", quiet, statuses)["build_indicator"][
+        "warning"
+    ] is None
+    loud = {code: item + Counter({(99, 2): 100 if item else 0}) for code, item in quiet.items()}
+    arguments = payload_for("elementary-occupations", loud, statuses)["build_indicator"]
+    assert "33% of employed residents aged 15 and over did not answer" in arguments["warning"]
+    assert "67 of 67 neighborhoods" in arguments["warning"]
+    not_answered = next(item for item in arguments["details"] if item["id"] == "not-answered")
+    assert not_answered["values"][ASUNCION_CODES[1]] == 33.3
+
+
+# Published files
+
+
+def published_indicator(indicator_id: str) -> dict[str, Any]:
+    folder = indicator_format.indicators_dir("asuncion") / "values" / "neighborhood"
+    return json.loads((folder / f"{indicator_id}.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("definition", indicators.DEFINITIONS, ids=lambda item: item.id)
+def test_published_values_match_their_counts(definition: indicators.Definition) -> None:
+    indicator = published_indicator(definition.id)
+    details = {item["id"]: item["values"] for item in indicator["details"]}
+    sensitive = catalog.TABLES_BY_ID[definition.table].sensitive
+    for code, value in indicator["values"].items():
+        if value is None:
+            assert indicator["missing"][code] in {"uninhabited", "small_count"}
+            assert all(values[code] is None for values in details.values())
+            continue
+        base = details["base"][code]
+        assert base >= (100 if sensitive else 50)
+        if not definition.mean:
+            cases = details["cases"][code]
+            assert value == pytest.approx(cases / base * 100, abs=1e-4)
+            assert not sensitive or cases == 0 or cases >= 5
+    assert indicator["notes"][0].startswith("Universe: ")
+    assert indicator["missing"]["00001064"] == "uninhabited"
+
+
+def test_city_total_does_not_reveal_the_hidden_counts() -> None:
+    """Even with the exact population, the rounded city rate allows any count from 1 to 4."""
+    residents = published_indicator("population-total")["values"]
+    population = sum(value for value in residents.values() if value)
+    checked = 0
+    for definition in indicators.DEFINITIONS:
+        indicator = published_indicator(definition.id)
+        hidden = [code for code, reason in indicator["missing"].items() if reason == "small_count"]
+        if not hidden:
+            continue
+        checked += 1
+        cases = next(item["values"] for item in indicator["details"] if item["id"] == "cases")
+        visible = sum(value for value in cases.values() if value)
+        half_step = 10 ** -indicator["decimals"] / 2
+        rate = indicator["reference"]["value"]
+        assert (rate - half_step) / 100 * population <= visible + len(hidden)
+        assert (rate + half_step) / 100 * population >= visible + 4 * len(hidden)
+    assert checked == 1
+
+
+def test_report_omits_city_counts_of_tables_with_hidden_areas() -> None:
+    path = indicator_format.indicators_dir("asuncion") / "reports" / publish.REPORT_NAME
+    report = json.loads(path.read_text(encoding="utf-8"))
+    hidden = {item["id"] for item in report["indicators"] if item["hidden_by_small_count"]}
+    tables = {item.table for item in indicators.DEFINITIONS if item.id in hidden}
+    assert hidden == {"indigenous-residents"}
+    assert not tables & {check["table"] for check in report["city_checks"]}
+
+
+def test_only_occupation_and_industry_carry_the_warning() -> None:
+    warned = {
+        definition.table for definition in indicators.DEFINITIONS
+        if published_indicator(definition.id).get("warning")
+    }
+    assert warned == {"occupation", "industry"}
+
+
+def test_no_two_neighborhood_indicators_show_the_same_measure() -> None:
+    """Exports from different sources must not publish one measure under two ids."""
+    folder = indicator_format.indicators_dir("asuncion") / "values" / "neighborhood"
+    seen: dict[tuple[Any, ...], str] = {}
+    for path in sorted(folder.glob("*.json")):
+        indicator = json.loads(path.read_text(encoding="utf-8"))
+        key = tuple(
+            None if value is None else round(value, 1)
+            for _, value in sorted(indicator["values"].items())
+        )
+        assert key not in seen, f"{path.stem} repeats {seen.get(key)}"
+        seen[key] = path.stem
+
+
+def test_deaths_are_not_mapped_for_national_neighborhoods() -> None:
+    assert "household-deaths" in indicators.NOT_MAPPED["paraguay-neighborhood"]
 
 
 def test_proposed_geography_has_the_registry_fields() -> None:
