@@ -228,9 +228,9 @@ def check_source(
         rounded(sum(trip.weight for trip in trips), 0),
         PUBLISHED_TRIPS,
     )
-    matrix: Counter[tuple[int, int]] = Counter()
+    matrix: defaultdict[tuple[int, int], float] = defaultdict(float)
     for trip in trips:
-        matrix[trip.origin_zone, trip.destination_zone] += trip.weight  # type: ignore[assignment]
+        matrix[trip.origin_zone, trip.destination_zone] += trip.weight
     gaps = [
         abs(matrix[origin, destination] - published)
         for origin, row in zip(zones.ids, zones.published_matrix, strict=True)

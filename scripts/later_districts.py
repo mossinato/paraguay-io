@@ -144,11 +144,15 @@ def shares_of_2012(old: gpd.GeoDataFrame, new: gpd.GeoDataFrame) -> dict[str, di
         new.reset_index().rename(columns={"code": "new"}),
         old.reset_index().rename(columns={"code": "old"}),
         how="intersection",
+        keep_geom_type=True,
     )
     pieces["share"] = 100 * pieces.area / pieces["new"].map(new.area)
     result: dict[str, dict[str, float]] = {code: {} for code in new.index}
-    for row in pieces.sort_values("share", ascending=False).itertuples():
-        result[row.new][row.old] = round(row.share, 1)
+    ordered = pieces.sort_values("share", ascending=False)
+    for code, donor, share in zip(
+        ordered["new"], ordered["old"], ordered["share"], strict=True
+    ):
+        result[code][donor] = round(share, 1)
     return result
 
 
