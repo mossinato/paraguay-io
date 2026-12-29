@@ -1,4 +1,4 @@
-export type MapLayerKind = "fill" | "line" | "circle" | "raster";
+export type MapLayerKind = "fill" | "line" | "circle" | "raster" | "vector";
 
 export type MapLayerDefinition = {
   id: string;
@@ -8,6 +8,8 @@ export type MapLayerDefinition = {
   fillColor?: string;
   fillOpacity?: number;
   defaultVisible?: boolean;
+  /** Source and year, shown under the sidebar label. */
+  note?: string;
 };
 
 export const MAP_LAYERS: readonly MapLayerDefinition[] = [
@@ -55,7 +57,18 @@ export const MAP_LAYERS: readonly MapLayerDefinition[] = [
     dataUrl: "/data/paraguay/population_districts.geojson",
     defaultVisible: false,
   },
-  { id: "poi-commercial", label: "Commercial POIs", kind: "circle" },
+  {
+    id: "poi-commercial",
+    label: "Commercial POIs",
+    kind: "vector",
+    note: "Businesses in Asunción · INE Census 2022",
+  },
+  {
+    id: "occupied-dwellings",
+    label: "Occupied dwellings",
+    kind: "vector",
+    note: "Asunción, street level only · INE Census 2022",
+  },
   { id: "competitors", label: "Competitors", kind: "circle" },
   {
     id: "road-network",

@@ -22,6 +22,7 @@ import {
   zoomIfFarOff,
   zoomToGeography,
 } from "@/lib/indicators/map-layers";
+import { businessAt } from "@/lib/point-layers";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 
 type IndicatorOverlayProps = {
@@ -49,7 +50,7 @@ export function IndicatorOverlay({
     let popup: Popup | null = null;
     const onClick = (event: MapLayerMouseEvent): void => {
       const feature = event.features?.[0];
-      if (!feature) {
+      if (!feature || businessAt(map, event.point)) {
         return;
       }
       const area = areaFromProperties(feature.properties, geography);

@@ -13,6 +13,7 @@ import {
 import "maplibre-gl/dist/maplibre-gl.css";
 
 import { IndicatorOverlay } from "@/components/indicator-overlay";
+import { PointOverlay } from "@/components/point-overlay";
 import { PopulationLegend } from "@/components/population-legend";
 import {
   MAP_LAYERS,
@@ -45,6 +46,13 @@ import {
   populationSubLayerIds,
 } from "@/lib/population-choropleth";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
+import {
+  POINT_LAYER_IDS,
+  businessAt,
+  type BusinessFilter,
+  type PointLayerId,
+  type PointsMeta,
+} from "@/lib/point-layers";
 
 setWorkerUrl(MAPLIBRE_WORKER_URL);
 
@@ -319,6 +327,10 @@ type AsuncionMapProps = {
   activeIndicator: ActiveIndicator | null;
   onClearIndicator: () => void;
   onIndicatorError: () => void;
+  businessFilter: BusinessFilter;
+  /** Point layers whose location file is on this server. */
+  availablePoints: readonly PointLayerId[];
+  pointsMeta: PointsMeta | null;
 };
 
 export function AsuncionMap({
@@ -326,6 +338,9 @@ export function AsuncionMap({
   activeIndicator,
   onClearIndicator,
   onIndicatorError,
+  businessFilter,
+  availablePoints,
+  pointsMeta,
 }: AsuncionMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -408,7 +423,7 @@ export function AsuncionMap({
 
     const onPopulationClick = (event: MapLayerMouseEvent): void => {
       const feature = event.features?.[0];
-      if (!feature?.properties) {
+      if (!feature?.properties || businessAt(map, event.point)) {
         return;
       }
 
@@ -441,7 +456,9 @@ export function AsuncionMap({
         console.error(error);
       }
 
-      const overlayLayers = MAP_LAYERS.filter((layer) => !isRasterLayer(layer));
+      const overlayLayers = MAP_LAYERS.filter(
+        (layer) => !isRasterLayer(layer) && layer.kind !== "vector",
+      );
 
       for (const layer of overlayLayers) {
         const existing = map.getSource(layer.id);
@@ -578,12 +595,27 @@ export function AsuncionMap({
         besideRoadLegend={roadsOn}
         onShowAllParaguay={showAllParaguay}
       />
-      {satelliteOn ? (
-        <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
-          <p>Capture date {satelliteCaptureDate}</p>
-          <p>{SATELLITE_LICENSE_NOTICE}</p>
-        </div>
-      ) : null}
+      <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-4.5rem))] space-y-2 text-[11px] leading-snug text-zinc-800 md:top-3">
+        {satelliteOn ? (
+          <div className="rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 shadow-sm">
+            <p>Capture date {satelliteCaptureDate}</p>
+            <p>{SATELLITE_LICENSE_NOTICE}</p>
+          </div>
+        ) : null}
+        {loadedMap
+          ? POINT_LAYER_IDS.filter(
+              (id) => visibility[id] && availablePoints.includes(id),
+            ).map((id) => (
+              <PointOverlay
+                key={id}
+                map={loadedMap}
+                layerId={id}
+                filter={businessFilter}
+                meta={pointsMeta}
+              />
+            ))
+          : null}
+      </div>
       {loadedMap && activeIndicator ? (
         <IndicatorOverlay
           key={activeIndicator.key}

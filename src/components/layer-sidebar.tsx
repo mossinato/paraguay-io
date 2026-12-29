@@ -1,12 +1,18 @@
 "use client";
 
+import { PointLayerPanel } from "@/components/point-layer-panel";
 import { IndicatorPicker } from "@/components/indicator-picker";
 import type { IndicatorSelection } from "@/lib/indicators/use-indicator-selection";
 import { MAP_LAYERS, type LayerVisibility } from "@/lib/layers";
+import { isPointLayerId, type BusinessFilter } from "@/lib/point-layers";
+import type { PointLayers } from "@/lib/use-point-layers";
 
 type LayerSidebarProps = {
   visibility: LayerVisibility;
   indicators: IndicatorSelection;
+  points: PointLayers;
+  businessFilter: BusinessFilter;
+  onBusinessFilter: (filter: BusinessFilter) => void;
   onToggle: (layerId: string) => void;
   onClose: () => void;
 };
@@ -14,6 +20,9 @@ type LayerSidebarProps = {
 export function LayerSidebar({
   visibility,
   indicators,
+  points,
+  businessFilter,
+  onBusinessFilter,
   onToggle,
   onClose,
 }: LayerSidebarProps) {
@@ -49,12 +58,27 @@ export function LayerSidebar({
                 <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm text-zinc-800 hover:bg-zinc-50">
                   <input
                     type="checkbox"
-                    className="h-4 w-4 rounded border-zinc-300"
+                    className="h-4 w-4 shrink-0 rounded border-zinc-300"
                     checked={checked}
                     onChange={() => onToggle(layer.id)}
                   />
-                  <span>{layer.label}</span>
+                  <span>
+                    {layer.label}
+                    {layer.note ? (
+                      <span className="block text-xs leading-snug text-zinc-500">
+                        {layer.note}
+                      </span>
+                    ) : null}
+                  </span>
                 </label>
+                {checked && isPointLayerId(layer.id) ? (
+                  <PointLayerPanel
+                    layerId={layer.id}
+                    points={points}
+                    filter={businessFilter}
+                    onFilter={onBusinessFilter}
+                  />
+                ) : null}
               </li>
             );
           })}
