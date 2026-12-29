@@ -34,7 +34,6 @@ import json
 import os
 import re
 import sys
-import unicodedata
 from dataclasses import dataclass
 from datetime import date
 from io import BytesIO
@@ -50,7 +49,11 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from district_codes import DistrictCodes  # noqa: E402
+from district_codes import (  # noqa: E402
+    DEPARTMENT_CODES,
+    DistrictCodes,
+    normalize_label,
+)
 
 OUTPUT_DIR = ROOT / "data" / "interim" / "ine-census"
 
@@ -72,27 +75,6 @@ CANONICAL_TITLE = (
 EXPECTED_NATIONAL_POPULATION = 6_109_903
 CENSUS_YEAR = 2022
 
-DEPARTMENT_CODES: dict[str, str] = {
-    "ASUNCION": "00",
-    "CONCEPCION": "01",
-    "SAN PEDRO": "02",
-    "CORDILLERA": "03",
-    "GUAIRA": "04",
-    "CAAGUAZU": "05",
-    "CAAZAPA": "06",
-    "ITAPUA": "07",
-    "MISIONES": "08",
-    "PARAGUARI": "09",
-    "ALTO PARANA": "10",
-    "CENTRAL": "11",
-    "NEEMBUCU": "12",
-    "AMAMBAY": "13",
-    "CANINDEYU": "14",
-    "PRESIDENTE HAYES": "15",
-    "BOQUERON": "16",
-    "ALTO PARAGUAY": "17",
-}
-
 
 @dataclass
 class FetchResult:
@@ -103,14 +85,6 @@ class FetchResult:
     source_urls: list[str]
     parser: str
     notes: list[str]
-
-
-def normalize_label(value: str) -> str:
-    text = unicodedata.normalize("NFKD", value)
-    text = "".join(char for char in text if not unicodedata.combining(char))
-    text = text.replace("'", "").replace("`", "")
-    text = re.sub(r"[^A-Za-z0-9]+", " ", text).upper().strip()
-    return text
 
 
 def department_code_from_row(label: str) -> str:

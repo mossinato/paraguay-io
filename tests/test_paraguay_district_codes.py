@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -38,6 +39,29 @@ CHACO_DISTRICTS = {
     "1705": ("Carmelo Peralta", 4_402),
 }
 
+# Longitude and latitude of each district's main town, from the "Ciudades
+# Paraguay_2022" layer of INE's Cartografía Digital 2022.
+CHACO_TOWNS = {
+    "1502": (-57.5568, -24.9985),
+    "1503": (-57.8408, -22.6457),
+    "1504": (-57.5308, -25.0893),
+    "1505": (-57.7017, -25.2961),
+    "1506": (-57.7131, -25.2184),
+    "1507": (-59.5849, -22.8143),
+    "1508": (-59.8003, -24.0834),
+    "1509": (-58.8208, -24.7529),
+    "1510": (-59.7663, -23.2006),
+    "1511": (-57.6419, -25.2513),
+    "1602": (-60.5989, -22.0238),
+    "1604": (-60.0321, -22.3545),
+    "1605": (-59.8318, -22.3815),
+    "1606": (-60.1199, -22.6458),
+    "1701": (-57.8733, -21.0452),
+    "1702": (-57.9456, -22.2847),
+    "1704": (-58.1677, -20.2350),
+    "1705": (-57.9142, -21.6724),
+}
+
 
 def _published() -> dict[str, dict]:
     payload = json.loads(DISTRICTS_PATH.read_text(encoding="utf-8"))
@@ -63,6 +87,32 @@ def test_chaco_districts_keep_their_official_codes_and_population() -> None:
         if code[:2] in {"15", "16", "17"}
     }
     assert chaco == CHACO_DISTRICTS
+
+
+def _contains(geometry: dict, point: tuple[float, float]) -> bool:
+    """Even-odd rule over every ring, so holes count as outside."""
+    assert geometry["type"] == "Polygon"
+    x, y = point
+    inside = False
+    for ring in geometry["coordinates"]:
+        for (x1, y1), (x2, y2) in pairwise(ring):
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                inside = not inside
+    return inside
+
+
+def test_chaco_codes_sit_on_the_polygon_that_holds_their_town() -> None:
+    payload = json.loads(DISTRICTS_PATH.read_text(encoding="utf-8"))
+    polygons = {
+        item["properties"]["department_code"] + item["properties"]["district_code"]: item["geometry"]
+        for item in payload["features"]
+        if item["properties"]["department_code"] in {"15", "16", "17"}
+    }
+    found = {
+        code: [key for key, polygon in polygons.items() if _contains(polygon, town)]
+        for code, town in CHACO_TOWNS.items()
+    }
+    assert found == {code: [code] for code in CHACO_TOWNS}
 
 
 def test_same_name_resolves_inside_its_department() -> None:

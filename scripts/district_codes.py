@@ -9,12 +9,36 @@ up inside its department and raises when the exact spelling was not reviewed.
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
 CROSSWALK_PATH = Path(__file__).resolve().parent / "crosswalks" / "paraguay_districts.json"
 DISTRICT_COUNT = 263
+
+# Department names as ``normalize_label`` returns them.
+DEPARTMENT_CODES: dict[str, str] = {
+    "ASUNCION": "00",
+    "CONCEPCION": "01",
+    "SAN PEDRO": "02",
+    "CORDILLERA": "03",
+    "GUAIRA": "04",
+    "CAAGUAZU": "05",
+    "CAAZAPA": "06",
+    "ITAPUA": "07",
+    "MISIONES": "08",
+    "PARAGUARI": "09",
+    "ALTO PARANA": "10",
+    "CENTRAL": "11",
+    "NEEMBUCU": "12",
+    "AMAMBAY": "13",
+    "CANINDEYU": "14",
+    "PRESIDENTE HAYES": "15",
+    "BOQUERON": "16",
+    "ALTO PARAGUAY": "17",
+}
 
 
 class DistrictCodeError(ValueError):
@@ -23,6 +47,14 @@ class DistrictCodeError(ValueError):
 
 def clean_name(value: Any) -> str:
     return " ".join(str(value).split()) if value is not None else ""
+
+
+def normalize_label(value: str) -> str:
+    text = unicodedata.normalize("NFKD", value)
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = text.replace("'", "").replace("`", "")
+    text = re.sub(r"[^A-Za-z0-9]+", " ", text).upper().strip()
+    return text
 
 
 class DistrictCodes:

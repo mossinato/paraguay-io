@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, ClassVar
 
-from district_codes import DistrictCodes, clean_name
+from district_codes import DEPARTMENT_CODES, DistrictCodes, clean_name, normalize_label
 from export_asuncion_indicators import (
     DEPRIVATIONS,
     IPM_IDENTITY_TOLERANCE,
@@ -25,7 +25,6 @@ from export_asuncion_indicators import (
     SourceTableError,
     number,
 )
-from fetch_ine_census_population import DEPARTMENT_CODES, normalize_label
 
 CAPITAL = "0000"
 Numbers = tuple[float | None, ...]

@@ -15,7 +15,6 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import export_district_indicators as export  # noqa: E402
-import export_population_geojson as population_export  # noqa: E402
 from district_codes import DistrictCodes  # noqa: E402
 from export_asuncion_indicators import DEPRIVATIONS, Report, SourceTableError  # noqa: E402
 from ine_district_tables import (  # noqa: E402
@@ -27,7 +26,8 @@ from ine_district_tables import (  # noqa: E402
     add_table_checks,
 )
 
-INDICATORS_DIR = ROOT / "public" / "data" / "paraguay" / "indicators"
+DATA_DIR = ROOT / "public" / "data" / "paraguay"
+INDICATORS_DIR = DATA_DIR / "indicators"
 REPORT = json.loads(
     (INDICATORS_DIR / "reports" / "ine-district-tables.json").read_text(encoding="utf-8")
 )
@@ -137,7 +137,9 @@ def test_report_covers_every_published_district_indicator() -> None:
 
 
 def test_population_equals_the_published_map_layer_and_the_census_total() -> None:
-    collection = json.loads(population_export.OUT_DISTRICTS.read_text(encoding="utf-8"))
+    collection = json.loads(
+        (DATA_DIR / "population_districts.geojson").read_text(encoding="utf-8")
+    )
     layer = {
         item["properties"]["department_code"] + item["properties"]["district_code"]: item[
             "properties"
@@ -260,27 +262,35 @@ def test_national_projection_equals_the_sum_of_districts() -> None:
 
 # Manifest
 
+CARTOGRAPHY_LAYERS = [
+    {"id": name, "path": f"cartography/{name}.pmtiles", "kind": "vector"}
+    for name in ("ine-districts", "ine-barrios", "ine-census-blocks", "ine-main-roads")
+]
 
-def test_exports_change_only_their_own_manifest_layers(
+
+def test_export_changes_only_its_own_manifest_layer(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    others = [
-        {"id": name, "path": f"cartography/{name}.pmtiles", "kind": "vector"}
-        for name in ("ine-districts", "ine-barrios", "ine-census-blocks", "ine-main-roads")
-    ]
+    path = tmp_path / "manifest.json"
+    monkeypatch.setattr(export, "OUT_MANIFEST", path)
+    before = {"region_id": "paraguay", "crs": "EPSG:4326", "layers": CARTOGRAPHY_LAYERS}
+    path.write_text(json.dumps(before), encoding="utf-8")
+    for _run in range(2):
+        export.list_index_in_manifest()
+        written = json.loads(path.read_text(encoding="utf-8"))
+        assert written["region_id"] == "paraguay"
+        assert written["layers"] == [*CARTOGRAPHY_LAYERS, export.MANIFEST_LAYER]
+
+
+def test_population_export_keeps_the_layers_of_other_exports(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pytest.importorskip("geopandas")
+    import export_population_geojson as population_export
+
     path = tmp_path / "manifest.json"
     monkeypatch.setattr(population_export, "OUT_MANIFEST", path)
-    monkeypatch.setattr(export, "OUT_MANIFEST", path)
     own = population_export.build_manifest()["layers"]
-    path.write_text(
-        json.dumps({"region_id": "paraguay", "crs": "EPSG:4326", "layers": [*own, *others]}),
-        encoding="utf-8",
-    )
-
-    export.list_index_in_manifest()
-    export.list_index_in_manifest()
-    written = json.loads(path.read_text(encoding="utf-8"))
-    assert written["region_id"] == "paraguay"
-    assert written["layers"] == [*own, *others, export.MANIFEST_LAYER]
-    kept = population_export.layers_of_other_exports(own)
-    assert kept == [*others, export.MANIFEST_LAYER]
+    others = [*CARTOGRAPHY_LAYERS, export.MANIFEST_LAYER]
+    path.write_text(json.dumps({"layers": [*own, *others]}), encoding="utf-8")
+    assert population_export.layers_of_other_exports(own) == others
