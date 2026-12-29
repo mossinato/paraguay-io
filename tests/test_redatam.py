@@ -5,7 +5,6 @@ from __future__ import annotations
 import http.client
 import io
 import json
-import re
 import sys
 import urllib.error
 from collections import Counter
@@ -466,7 +465,7 @@ def test_city_total_does_not_reveal_the_hidden_counts() -> None:
 
 
 def test_report_omits_city_counts_of_tables_with_hidden_areas() -> None:
-    path = indicator_format.indicators_dir("asuncion") / "reports" / publish.REPORT_NAME
+    path = indicator_format.indicators_dir("asuncion") / "reports" / "redatam-asuncion.json"
     report = json.loads(path.read_text(encoding="utf-8"))
     hidden = {item["id"] for item in report["indicators"] if item["hidden_by_small_count"]}
     tables = {item.table for item in indicators.DEFINITIONS if item.id in hidden}
@@ -496,11 +495,130 @@ def test_no_two_neighborhood_indicators_show_the_same_measure() -> None:
         seen[key] = path.stem
 
 
+# National neighborhoods and districts
+
+
+def test_cover_hides_the_next_smallest_area_of_the_same_district() -> None:
+    sizes = {"a1": 10, "a2": 60, "a3": 900, "b1": 20, "b2": 40, "c1": 500}
+    parents = {area: area[0] for area in sizes}
+    cover = indicators.cover_hidden({"a1", "b1", "b2"}, sizes, parents, indicators.enough_answers)
+    assert cover == {"a2"}
+
+
+def test_hidden_zeros_need_no_cover() -> None:
+    sizes = {"a1": 0, "a2": 700}
+    parents = dict.fromkeys(sizes, "a")
+    assert not indicators.cover_hidden({"a1"}, sizes, parents, indicators.enough_cases)
+
+
+@pytest.mark.parametrize(
+    ("cases", "safe"),
+    [
+        ([3], False),
+        ([1, 1], False),
+        ([4, 4, 4], False),
+        ([1, 3], True),
+        ([0, 1], True),
+    ],
+)
+def test_hidden_cases_must_fit_more_than_one_split(cases: list[int], safe: bool) -> None:
+    assert indicators.enough_cases(cases) is safe
+
+
+def test_a_lone_hidden_area_gets_cover_only_where_district_totals_are_public() -> None:
+    estimates = {
+        "a1": indicators.Estimate(1.0, 200, 2, 0),
+        "a2": indicators.Estimate(5.0, 200, 10, 0),
+        "a3": indicators.Estimate(50.0, 200, 100, 0),
+    }
+    assert indicators.hidden_areas(estimates, True, {}) == {"a1": "few_cases"}
+    parents = dict.fromkeys(estimates, "a")
+    assert indicators.hidden_areas(estimates, True, parents) == {"a1": "few_cases", "a2": "cover"}
+
+
+def paraguay_indicator(level: str, indicator_id: str) -> dict[str, Any]:
+    folder = indicator_format.indicators_dir("paraguay") / "values" / level
+    return json.loads((folder / f"{indicator_id}.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("indicator_id", publish.mapped_ids("paraguay-neighborhood"))
+def test_national_neighborhoods_follow_the_minimum_count_rule(indicator_id: str) -> None:
+    definition = next(item for item in indicators.DEFINITIONS if item.id == indicator_id)
+    sensitive = catalog.TABLES_BY_ID[definition.table].sensitive
+    indicator = paraguay_indicator("neighborhood", indicator_id)
+    details = {item["id"]: item["values"] for item in indicator["details"]}
+    assert len(indicator["values"]) == 7994
+    hidden: Counter[str] = Counter()
+    for code, value in indicator["values"].items():
+        if value is None:
+            assert all(values[code] is None for values in details.values())
+            hidden[code[:4]] += indicator["missing"][code] == "small_count"
+            continue
+        assert details["base"][code] >= (100 if sensitive else 50)
+        if not definition.mean:
+            cases = details["cases"][code]
+            assert value == pytest.approx(cases / details["base"][code] * 100, abs=1e-4)
+            assert not sensitive or cases == 0 or cases >= 5
+    if not sensitive:
+        # The sensitive table can leave one area alone when it has zero cases.
+        assert 1 not in hidden.values()
+
+
+@pytest.mark.parametrize("indicator_id", publish.mapped_ids("paraguay-district"))
+def test_district_files_cover_every_district(indicator_id: str) -> None:
+    indicator = paraguay_indicator("district", indicator_id)
+    assert len(indicator["values"]) == 263
+    assert "REDATAM" in indicator["source"]["table"]
+    assert any(note.startswith("Counted with INE's public REDATAM") for note in indicator["notes"])
+
+
+def test_district_indigenous_rate_does_not_give_the_number_of_cases() -> None:
+    indicator = paraguay_indicator("district", "indigenous-residents")
+    assert [item["id"] for item in indicator["details"]] == ["base"]
+    assert all(value is None or value == round(value, 1) for value in indicator["values"].values())
+
+
 def test_deaths_are_not_mapped_for_national_neighborhoods() -> None:
-    assert "household-deaths" in indicators.NOT_MAPPED["paraguay-neighborhood"]
+    assert indicators.DEATHS not in publish.mapped_ids("paraguay-neighborhood")
+    assert indicators.DEATHS in publish.mapped_ids("paraguay-district")
+    folder = indicator_format.indicators_dir("paraguay") / "values" / "neighborhood"
+    assert not [path for path in folder.glob("*.json") if "death" in path.stem]
 
 
-def test_proposed_geography_has_the_registry_fields() -> None:
-    registered = indicator_format.GEOGRAPHIES["paraguay-district"]
-    assert set(indicators.PROPOSED_GEOGRAPHY) == set(registered)
-    assert re.fullmatch(r"[a-z-]+", str(indicators.PROPOSED_GEOGRAPHY["id"]))
+def test_no_two_district_indicators_show_the_same_measure() -> None:
+    """Two sources round differently, so near-equal maps count as the same measure."""
+    folder = indicator_format.indicators_dir("paraguay") / "values" / "district"
+    files = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob("*.json"))]
+    ours = set(publish.mapped_ids("paraguay-district"))
+    for indicator in (item for item in files if item["id"] in ours):
+        for other in files:
+            if other["id"] == indicator["id"] or other["unit"] != indicator["unit"]:
+                continue
+            pairs = [
+                (value, other["values"].get(code))
+                for code, value in indicator["values"].items() if value is not None
+            ]
+            differences = [abs(a - b) for a, b in pairs if b is not None]
+            assert not differences or max(differences) > 0.5, (indicator["id"], other["id"])
+
+
+def test_large_files_keep_one_line_per_field(tmp_path: Path) -> None:
+    indicator = paraguay_indicator("neighborhood", "share-aged-00-04")
+    path = tmp_path / "values" / "x.json"
+    indicator_format.write_indicator(path, indicator)
+    text = path.read_text(encoding="utf-8")
+    assert json.loads(text) == indicator
+    assert len(text.splitlines()) == len(indicator) + 2
+
+
+def test_index_has_what_the_map_needs_for_tiled_areas() -> None:
+    index = json.loads(
+        (indicator_format.indicators_dir("paraguay") / "index.json").read_text(encoding="utf-8")
+    )
+    geography = next(
+        item for item in index["geographies"] if item["id"] == "paraguay-neighborhood"
+    )
+    assert geography["vector_tiles"] == {"source_layer": "barrios", "min_zoom": 6}
+    parents = {code[:4] for code in indicator_format.area_codes("paraguay-neighborhood")}
+    assert parents <= set(geography["parent_names"])
+    assert "area_index" not in geography
