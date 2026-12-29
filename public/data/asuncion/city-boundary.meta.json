@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.ine.gov.py/microdatos/register/CARTOGRAFIA%20CENSAL%202022/CARTOGRAFIA%20CENSAL_GeoJSON/00%20ASUNCION.rar",
+  "publication_url": "https://www.ine.gov.py/microdatos/cartografia-digital-2022.php",
+  "capture_date": "2026-12-29",
+  "source_layer": "Distrito_Asuncion",
+  "source_package": "geojson",
+  "source_archive_member": "00 ASUNCION/Distrito_Asuncion.geojson",
+  "source_origin": "download",
+  "source_crs": "EPSG:4674",
+  "metric_crs": "EPSG:32721",
+  "publication_crs": "EPSG:4326",
+  "coordinate_decimal_places": 6,
+  "feature_count": 1,
+  "geometry_type": "MultiPolygon",
+  "bbox": [
+    -57.673858,
+    -25.380903,
+    -57.524805,
+    -25.224638
+  ],
+  "simplification": null,
+  "files": {
+    "city-boundary.geojson": {
+      "bytes": 78522,
+      "feature_count": 1
+    }
+  }
+}
