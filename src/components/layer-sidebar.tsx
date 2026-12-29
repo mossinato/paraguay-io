@@ -55,6 +55,13 @@ export function LayerSidebar({
                   />
                   <span>
                     {layer.label}
+                    {layer.swatch ? (
+                      <span
+                        className="ml-1.5 inline-block h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: layer.swatch }}
+                        aria-hidden
+                      />
+                    ) : null}
                     {layer.note ? (
                       <span className="block text-xs leading-snug text-zinc-500">
                         {layer.note}

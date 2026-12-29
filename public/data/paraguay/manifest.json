@@ -64,7 +64,28 @@
       "path": "cartography/indigenous-communities.pmtiles",
       "kind": "vector",
       "meta_path": "cartography/indigenous-communities.meta.json"
+    },
+    {
+      "id": "ine-health-2012",
+      "label": "Health facilities (2012)",
+      "path": "cartography/health-facilities-2012.pmtiles",
+      "kind": "vector",
+      "meta_path": "cartography/public-facilities-2012.meta.json"
+    },
+    {
+      "id": "ine-schools-2012",
+      "label": "Schools (2012)",
+      "path": "cartography/schools-2012.pmtiles",
+      "kind": "vector",
+      "meta_path": "cartography/public-facilities-2012.meta.json"
+    },
+    {
+      "id": "ine-police-2012",
+      "label": "Police stations (2012)",
+      "path": "cartography/police-stations-2012.pmtiles",
+      "kind": "vector",
+      "meta_path": "cartography/public-facilities-2012.meta.json"
     }
   ],
-  "updated_at": "2026-12-29T13:25:20Z"
+  "updated_at": "2026-12-29T14:06:32Z"
 }

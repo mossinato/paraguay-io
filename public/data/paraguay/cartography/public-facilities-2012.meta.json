@@ -1,0 +1,141 @@
+{
+  "source": "INE Cartografía Digital 2012",
+  "source_url": "https://www.ine.gov.py/microdato/cartografia-digital-2012-locales-de-salud-policiales-y-educacion",
+  "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+  },
+  "year": 2012,
+  "use_note": "Locations of 2012. A place may have moved, closed, or changed its name since.",
+  "publication_crs": "EPSG:4326",
+  "district_note": "district_code is today's district (2022) at the point. district_2012 is the district INE's file states, where it differs.",
+  "layers": {
+    "ine-health-2012": {
+      "label": "Health facilities",
+      "file": {
+        "url": "https://www.ine.gov.py/microdatos/register/CARTOGRAFIA%20LOCALES%202012/GEOJSON/LOCALES_DE_SALUD_DGEEC2012.geojson",
+        "retrieved": "2026-12-29",
+        "last_modified": "2019-04-05",
+        "sha256": "bd2baf254a12803215d0658dab90bf0c47534a6ebf1b3135ab76bcb57c1fa6f1"
+      },
+      "source_layer": "LOCALES_DE_SALUD_DGEEC2012",
+      "path": "health-facilities-2012.pmtiles",
+      "tile_layer": "health_facilities",
+      "min_zoom": 5,
+      "max_zoom": 13,
+      "bytes": 791115,
+      "largest_tile_bytes": 19719,
+      "source_feature_count": 1629,
+      "published_count": 1618,
+      "left_out": {
+        "exact_copies": 3,
+        "not_working": [
+          "FUTURO PUESTO DE SALUD",
+          "FUTURO PUESTO DE SALUD",
+          "FUTURO PUESTO DE SALUD",
+          "FUTURO PUESTO DE SALUD",
+          "FUTURO PUESTO DE SALUD",
+          "FUTURO PUESTO DE SALUD",
+          "FUTURO PUESTO DE SALUD",
+          "PUESTO DE SALUD ABANDONADO"
+        ]
+      },
+      "names_withheld": 24,
+      "names_with_lost_characters": 47,
+      "position_check": {
+        "inside_stated_district": 1617,
+        "stated_under_former_district": 12,
+        "near_border": 0,
+        "largest_gap_to_coordinate_fields_degrees": 5e-06
+      },
+      "todays_districts_without_a_point": [
+        "0726",
+        "0914",
+        "1015"
+      ]
+    },
+    "ine-schools-2012": {
+      "label": "Schools",
+      "file": {
+        "url": "https://www.ine.gov.py/microdatos/register/CARTOGRAFIA%20LOCALES%202012/GEOJSON/LOCALES_EDUCATIVOS_DGEEC2012.geojson",
+        "retrieved": "2026-12-29",
+        "last_modified": "2019-04-05",
+        "sha256": "600021eaf925d654249e7e6a91a41f8ba280c948453246432f4f81f3b0327f1f"
+      },
+      "source_layer": "LOCALES_EDUCATIVOS_DGEEC2012",
+      "path": "schools-2012.pmtiles",
+      "tile_layer": "schools",
+      "min_zoom": 5,
+      "max_zoom": 13,
+      "bytes": 3055851,
+      "largest_tile_bytes": 104455,
+      "source_feature_count": 9117,
+      "published_count": 9079,
+      "left_out": {
+        "exact_copies": 18,
+        "not_working": [
+          "COLEGIO EL DIVINO MAESTRO (CERRADO)",
+          "ESCUELA ABANDONADA",
+          "ESCUELA ABANDONADA",
+          "ESCUELA ABANDONADA",
+          "ESCUELA CLAUSURADA",
+          "ESCUELA CONSTRUCCION",
+          "ESCUELA EN CONSTRUCCION",
+          "ESCUELA EN CONSTRUCCION",
+          "ESCUELA INACTIVA",
+          "EX ESCUELA",
+          "EX ESCUELA",
+          "EX ESCUELA",
+          "EX ESCUELA N° 13579",
+          "EX ESCUELA N° 2021",
+          "EX ESCUELA N° 2586 JOSE ASUNCION FLORES",
+          "EX ESCUELA N° 296 VISTA ALEGRE",
+          "FUTURA ESCUELA",
+          "FUTURA ESCUELA",
+          "FUTURA ESCUELA AGRICOLA",
+          "FUTURO COLEGIO"
+        ]
+      },
+      "names_withheld": 0,
+      "names_with_lost_characters": 5545,
+      "position_check": {
+        "inside_stated_district": 9055,
+        "stated_under_former_district": 60,
+        "near_border": 2,
+        "largest_gap_to_coordinate_fields_degrees": 5e-06
+      },
+      "todays_districts_without_a_point": []
+    },
+    "ine-police-2012": {
+      "label": "Police stations",
+      "file": {
+        "url": "https://www.ine.gov.py/microdatos/register/CARTOGRAFIA%20LOCALES%202012/GEOJSON/LOCALES_POLICIALES_DGEEC2012.geojson",
+        "retrieved": "2026-12-29",
+        "last_modified": "2019-04-01",
+        "sha256": "3d68e86d31cc123888689a8d6d754072a5cdec710026292fcde01352fb3e6561"
+      },
+      "source_layer": "LOCALES_POLICIALES_DGEEC2012",
+      "path": "police-stations-2012.pmtiles",
+      "tile_layer": "police_stations",
+      "min_zoom": 5,
+      "max_zoom": 13,
+      "bytes": 679175,
+      "largest_tile_bytes": 17003,
+      "source_feature_count": 1082,
+      "published_count": 1080,
+      "left_out": {
+        "exact_copies": 2,
+        "not_working": []
+      },
+      "names_withheld": 0,
+      "names_with_lost_characters": 0,
+      "position_check": {
+        "inside_stated_district": 1072,
+        "stated_under_former_district": 10,
+        "near_border": 0,
+        "largest_gap_to_coordinate_fields_degrees": 5e-06
+      },
+      "todays_districts_without_a_point": []
+    }
+  }
+}

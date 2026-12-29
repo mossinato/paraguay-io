@@ -30,6 +30,10 @@ import {
   type MapLayerDefinition,
 } from "@/lib/layers";
 import {
+  FACILITY_LAYER_IDS,
+  formatFacilityPopupHtml,
+} from "@/lib/public-facilities";
+import {
   ROAD_CASING_WIDTH,
   ROAD_LINE_WIDTH,
   ROAD_NETWORK_CASING_LAYER_ID,
@@ -356,6 +360,14 @@ const POPULATION_INTERACTIVE_LAYERS = [
   `${POPULATION_DISTRICTS_LAYER_ID}-points`,
 ] as const;
 
+/** Layers whose popup must close when they are turned off. */
+const POPUP_LAYER_IDS = [
+  POPULATION_DEPARTMENTS_LAYER_ID,
+  POPULATION_DISTRICTS_LAYER_ID,
+  INDIGENOUS_COMMUNITIES_LAYER_ID,
+  ...FACILITY_LAYER_IDS,
+];
+
 type AsuncionMapProps = {
   visibility: LayerVisibility;
   activeIndicator: ActiveIndicator | null;
@@ -372,11 +384,7 @@ export function AsuncionMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const visibilityRef = useRef(visibility);
-  const populationVisibilityRef = useRef({
-    departments: visibility[POPULATION_DEPARTMENTS_LAYER_ID],
-    districts: visibility[POPULATION_DISTRICTS_LAYER_ID],
-  });
-  const communitiesVisibleRef = useRef(false);
+  const popupLayersOnRef = useRef<string[]>([]);
   const layerDataRef = useRef<Record<string, GeoJSON.FeatureCollection>>({});
   const popupRef = useRef<Popup | null>(null);
   const [satelliteCaptureDate, setSatelliteCaptureDate] = useState(
@@ -475,6 +483,11 @@ export function AsuncionMap({
       event.preventDefault();
       showPopup(event, formatIndigenousCommunityPopupHtml);
     };
+    const onFacilityClick = (event: MapLayerMouseEvent): void => {
+      event.preventDefault();
+      const layerId = event.features?.[0]?.layer.id ?? "";
+      showPopup(event, (properties) => formatFacilityPopupHtml(layerId, properties));
+    };
 
     const setPointerCursor = (): void => {
       map.getCanvas().style.cursor = "pointer";
@@ -547,6 +560,10 @@ export function AsuncionMap({
       map.on("click", INDIGENOUS_COMMUNITIES_FILL_ID, onCommunityClick);
       map.on("mouseenter", INDIGENOUS_COMMUNITIES_FILL_ID, setPointerCursor);
       map.on("mouseleave", INDIGENOUS_COMMUNITIES_FILL_ID, clearPointerCursor);
+      // Points come after every area, for the same reason.
+      map.on("click", FACILITY_LAYER_IDS, onFacilityClick);
+      map.on("mouseenter", FACILITY_LAYER_IDS, setPointerCursor);
+      map.on("mouseleave", FACILITY_LAYER_IDS, clearPointerCursor);
 
       void Promise.all(
         overlayLayers.map(async (layer) => {
@@ -595,6 +612,9 @@ export function AsuncionMap({
       map.off("click", INDIGENOUS_COMMUNITIES_FILL_ID, onCommunityClick);
       map.off("mouseenter", INDIGENOUS_COMMUNITIES_FILL_ID, setPointerCursor);
       map.off("mouseleave", INDIGENOUS_COMMUNITIES_FILL_ID, clearPointerCursor);
+      map.off("click", FACILITY_LAYER_IDS, onFacilityClick);
+      map.off("mouseenter", FACILITY_LAYER_IDS, setPointerCursor);
+      map.off("mouseleave", FACILITY_LAYER_IDS, clearPointerCursor);
       popupRef.current?.remove();
       setLoadedMap(null);
       map.remove();
@@ -609,24 +629,11 @@ export function AsuncionMap({
     }
     applyVisibility(map, visibility);
 
-    const departmentsOn = Boolean(visibility[POPULATION_DEPARTMENTS_LAYER_ID]);
-    const districtsOn = Boolean(visibility[POPULATION_DISTRICTS_LAYER_ID]);
-    const communitiesOn = Boolean(visibility[INDIGENOUS_COMMUNITIES_LAYER_ID]);
-    const prev = populationVisibilityRef.current;
-    if (
-      (communitiesVisibleRef.current && !communitiesOn) ||
-      (prev.departments && !departmentsOn) ||
-      (prev.districts && !districtsOn) ||
-      (!departmentsOn && !districtsOn)
-    ) {
+    if (popupLayersOnRef.current.some((id) => !visibility[id])) {
       popupRef.current?.remove();
       popupRef.current = null;
     }
-    communitiesVisibleRef.current = communitiesOn;
-    populationVisibilityRef.current = {
-      departments: departmentsOn,
-      districts: districtsOn,
-    };
+    popupLayersOnRef.current = POPUP_LAYER_IDS.filter((id) => visibility[id]);
   }, [visibility]);
 
   // The neighborhoods tint would change the indicator colors, so keep only the

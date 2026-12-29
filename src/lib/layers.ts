@@ -1,3 +1,5 @@
+import { FACILITY_LAYERS } from "./public-facilities.ts";
+
 export type MapLayerKind = "fill" | "line" | "circle" | "raster" | "vector";
 
 export type MapLayerDefinition = {
@@ -10,6 +12,8 @@ export type MapLayerDefinition = {
   defaultVisible?: boolean;
   /** Source and year, shown under the sidebar label. */
   note?: string;
+  /** Point color, shown in the sidebar where several point layers can be mixed. */
+  swatch?: string;
 };
 
 const INE_CARTOGRAPHY_NOTE = "National · INE Cartografía Digital 2022";
@@ -58,6 +62,11 @@ export const CARTOGRAPHY_LAYERS = [
     dataUrl: "/data/paraguay/cartography/indigenous-communities.pmtiles",
     note: "National · INE Censo 2022. Approximate limits, no legal standing. INE: for statistical use only.",
   },
+  ...FACILITY_LAYERS.map((layer) => ({
+    ...layer,
+    kind: "vector" as const,
+    note: "National · INE 2012. Dated: places may have moved or closed.",
+  })),
 ] as const satisfies readonly MapLayerDefinition[];
 
 export type CartographyLayerId = (typeof CARTOGRAPHY_LAYERS)[number]["id"];

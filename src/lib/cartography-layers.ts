@@ -16,6 +16,10 @@ import {
   type LayerVisibility,
 } from "@/lib/layers";
 import { SharedRangeSource } from "@/lib/pmtiles-source";
+import {
+  FACILITIES_ATTRIBUTION,
+  facilityStyleLayers,
+} from "@/lib/public-facilities";
 
 const ATTRIBUTION =
   '<a href="https://www.ine.gov.py/microdatos/cartografia-digital-2022.php" target="_blank" rel="noreferrer">INE Cartografía Digital 2022</a>';
@@ -173,11 +177,17 @@ const STYLE_LAYERS: Record<CartographyLayerId, readonly StyleLayer[]> = {
       paint: { "text-color": "#0c4a6e", ...LABEL_HALO },
     },
   ],
+  "ine-health-2012": facilityStyleLayers("ine-health-2012"),
+  "ine-schools-2012": facilityStyleLayers("ine-schools-2012"),
+  "ine-police-2012": facilityStyleLayers("ine-police-2012"),
 };
 
 /** Sources that are not part of Cartografía Digital 2022. */
 const OTHER_ATTRIBUTIONS: Partial<Record<CartographyLayerId, string>> = {
   [INDIGENOUS_COMMUNITIES_LAYER_ID]: INDIGENOUS_COMMUNITIES_ATTRIBUTION,
+  "ine-health-2012": FACILITIES_ATTRIBUTION,
+  "ine-schools-2012": FACILITIES_ATTRIBUTION,
+  "ine-police-2012": FACILITIES_ATTRIBUTION,
 };
 
 /** From bottom to top. */
@@ -187,6 +197,10 @@ const DRAW_ORDER: readonly CartographyLayerId[] = [
   "ine-districts",
   "ine-indigenous-communities",
   "ine-main-roads",
+  // Schools are the most numerous, so they go below the other places.
+  "ine-schools-2012",
+  "ine-health-2012",
+  "ine-police-2012",
   "ine-district-cities",
 ];
 
