@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Popup, type Map as MapLibreMap, type MapLayerMouseEvent } from "maplibre-gl";
 
+import { showPointerCursor, updateCursorOnLeave } from "@/lib/map-cursor";
+import { keepPopupInView } from "@/lib/map-popup";
 import {
   BUSINESSES_LAYER_ID,
   DWELLINGS_MIN_ZOOM,
@@ -68,26 +70,21 @@ export function PointOverlay({ map, layerId, filter, meta }: PointOverlayProps) 
         .setLngLat(event.lngLat)
         .setDOMContent(popupContent(feature.properties, latest.current.meta))
         .addTo(map);
-    };
-    const onEnter = (): void => {
-      map.getCanvas().style.cursor = "pointer";
-    };
-    const onLeave = (): void => {
-      map.getCanvas().style.cursor = "";
+      keepPopupInView(map, popup);
     };
 
     addPointLayer(map, layerId, latest.current.filter);
     if (isBusinesses) {
       map.on("click", layerId, onClick);
-      map.on("mouseenter", layerId, onEnter);
-      map.on("mouseleave", layerId, onLeave);
+      map.on("mouseenter", layerId, showPointerCursor);
+      map.on("mouseleave", layerId, updateCursorOnLeave);
     }
     return () => {
       if (isBusinesses) {
         map.off("click", layerId, onClick);
-        map.off("mouseenter", layerId, onEnter);
-        map.off("mouseleave", layerId, onLeave);
-        onLeave();
+        map.off("mouseenter", layerId, showPointerCursor);
+        map.off("mouseleave", layerId, updateCursorOnLeave);
+        map.getCanvas().style.cursor = "";
       }
       popup?.remove();
       removePointLayer(map, layerId);

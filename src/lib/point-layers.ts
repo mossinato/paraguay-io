@@ -1,13 +1,13 @@
-import {
-  addProtocol,
-  type ExpressionSpecification,
-  type FilterSpecification,
-  type LayerSpecification,
-  type Map as MapLibreMap,
-  type PointLike,
+import type {
+  ExpressionSpecification,
+  FilterSpecification,
+  LayerSpecification,
+  Map as MapLibreMap,
+  PointLike,
 } from "maplibre-gl";
-import { Protocol } from "pmtiles";
 import { z } from "zod";
+
+import { pmtilesSourceUrl } from "./pmtiles-source.ts";
 
 /**
  * Single business and dwelling locations from INE, built by
@@ -128,21 +128,15 @@ function styleLayer(id: PointLayerId, filter: BusinessFilter): LayerSpecificatio
   };
 }
 
-let protocolRegistered = false;
-
 export function addPointLayer(
   map: MapLibreMap,
   id: PointLayerId,
   filter: BusinessFilter,
 ): void {
-  if (!protocolRegistered) {
-    addProtocol("pmtiles", new Protocol().tile);
-    protocolRegistered = true;
-  }
   if (!map.getSource(id)) {
     map.addSource(id, {
       type: "vector",
-      url: `pmtiles://${window.location.origin}${TILES[id].url}`,
+      url: pmtilesSourceUrl(`${window.location.origin}${TILES[id].url}`),
       attribution:
         '<a href="https://portalgeoestad.ine.gov.py/" target="_blank" rel="noreferrer">INE, Portal Geoestadístico 2022</a>',
     });
