@@ -38,13 +38,9 @@ def mapped_definitions(geography: str) -> list[Definition]:
 
 
 def check_hidden_areas(payload: dict[str, Any], indicator: dict[str, Any]) -> None:
-    """Stop if a hidden area still shows a value or a count."""
     hidden = {code for code, reason in indicator["missing"].items() if reason == SMALL_COUNT}
     if hidden != set(payload["disclosure"]["hidden"]):
         raise IndicatorFormatError(f"{indicator['id']}: hidden areas do not match the rule.")
-    series = [indicator["values"], *(item["values"] for item in indicator.get("details", []))]
-    if any(values[code] is not None for values in series for code in hidden):
-        raise IndicatorFormatError(f"{indicator['id']}: a hidden area still has a number.")
 
 
 def city_checks(output: Path, tables: set[str]) -> list[dict[str, Any]]:

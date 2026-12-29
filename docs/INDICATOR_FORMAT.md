@@ -75,31 +75,31 @@ Never publish zero for missing data. Use `null` and one reason:
 | `uninhabited` | No resident population, such as Ñu Guasú |
 | `not_published` | The source does not give a value |
 | `suppressed` | Withheld for confidentiality |
-| `small_count` | We hide the value because it rests on too few people or households. See "Small counts". |
 | `not_investigated` | The question was not asked there, such as items skipped in the indigenous census |
+| `small_count` | We hide the value because the numbers are small. See [Small numbers](#small-numbers) |
 | `not_applicable` | The measure is not defined, such as an average over an empty group |
 | `unmatched` | The source row could not be joined |
-
-## Small counts
-
-INE publishes counts of any size. This is our own rule for rates and means, for reliability and privacy:
-
-- Hide a value when fewer than 50 people or households answered.
-- For deaths, indigenous belonging, and disability, hide it when fewer than 100 answered or when there are 1 to 4 cases. Zero stays visible.
-- Map deaths only by district and by Asunción neighborhood.
-
-Use `null` with the reason `small_count`. A hidden value must not be recoverable from other published fields:
-
-- Set every `details` entry of the hidden area to `null`.
-- Round `reference` to the displayed decimals. The exact total and the visible counts would give the sum of the hidden ones.
-- Compute the class breaks from the visible values only.
-- Do not write the hidden numbers in a report, a note, or a commit.
-
-[`scripts/redatam/indicators.py`](../scripts/redatam/indicators.py) applies the rule.
 
 ## Rates
 
 Use the denominator the source publishes for that table, and publish the numerator and denominator as `details`. If a table has counts but no denominator, say in `label` and `description` which other denominator is used.
+
+## Small numbers
+
+INE publishes counts of any size. Hiding small numbers is our own rule, for reliability and privacy. Use the reason `small_count`:
+
+- Hide every rate or mean whose denominator is under 50 people, households, or dwellings.
+- For deaths, indigenous belonging, and disability, hide it when the denominator is under 100 or when there are 1 to 4 cases. Zero stays visible.
+- Map deaths only by district and by Asunción neighborhood.
+
+A hidden value must not be recoverable:
+
+- Leave every `details` entry of that area `null`. Validation rejects the file otherwise.
+- Round `reference` to the displayed decimals. The exact total minus the visible counts would give the sum of the hidden ones.
+- Compute the class breaks from the visible values only.
+- Do not write the hidden numbers, or a total that gives them, in a report or note.
+
+[`scripts/redatam/indicators.py`](../scripts/redatam/indicators.py) applies the rule to the REDATAM tables.
 
 ## Add indicators
 

@@ -63,8 +63,8 @@
   "uninhabited": "No resident population",
   "not_published": "Not published by the source",
   "suppressed": "Withheld by the source for confidentiality",
-  "small_count": "Hidden because too few people or households are involved",
   "not_investigated": "Question not asked in this area",
+  "small_count": "Hidden to protect small numbers",
   "not_applicable": "Not defined for this area",
   "unmatched": "Source row could not be matched to this area"
  },

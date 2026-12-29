@@ -64,7 +64,7 @@ PROPOSED_GEOGRAPHY = {
 }
 
 # INE releases counts of any size, so this rule is ours. It is documented in
-# docs/INDICATOR_FORMAT.md under "Small counts".
+# docs/INDICATOR_FORMAT.md under "Small numbers".
 MIN_BASE = 50
 MIN_BASE_SENSITIVE = 100
 MIN_CASES_SENSITIVE = 5

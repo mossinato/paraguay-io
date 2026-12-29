@@ -398,8 +398,8 @@ def test_hidden_areas_lose_every_number() -> None:
     assert any(value == 0 for value in built["values"].values())
 
     built["details"][0]["values"][min(hidden)] = 3
-    with pytest.raises(indicator_format.IndicatorFormatError, match="still has a number"):
-        publish.check_hidden_areas(payload, built)
+    with pytest.raises(indicator_format.IndicatorFormatError, match="reveals the hidden area"):
+        indicator_format.validate_indicator(built)
 
 
 def test_high_non_response_is_a_visible_warning() -> None:
