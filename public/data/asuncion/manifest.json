@@ -29,7 +29,14 @@
       "path": "satellite/{z}/{x}/{y}.jpg",
       "kind": "raster",
       "meta_path": "satellite.meta.json"
+    },
+    {
+      "id": "indicators",
+      "label": "INE indicators",
+      "path": "indicators/index.json",
+      "kind": "indicators",
+      "meta_path": "indicators/index.json"
     }
   ],
-  "updated_at": "2026-12-29T02:37:10Z"
+  "updated_at": "2026-12-29T05:01:51Z"
 }
