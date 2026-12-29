@@ -1,5 +1,3 @@
-import { escapeHtml } from "@/lib/population-choropleth";
-
 export const INDIGENOUS_COMMUNITIES_LAYER_ID = "ine-indigenous-communities";
 export const INDIGENOUS_COMMUNITIES_FILL_ID = `${INDIGENOUS_COMMUNITIES_LAYER_ID}-fill`;
 
@@ -7,6 +5,14 @@ const SOURCE_LINK =
   '<a href="https://geonode.ine.gov.py/catalogue/#/dataset/458" target="_blank" rel="noreferrer">INE Comunidades indígenas, Censo 2022</a>';
 
 export const INDIGENOUS_COMMUNITIES_ATTRIBUTION = SOURCE_LINK;
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
 
 /** Names, codes, source, and INE's terms only: no census or poverty figures. */
 export function formatIndigenousCommunityPopupHtml(

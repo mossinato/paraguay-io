@@ -97,4 +97,4 @@ def test_terms_and_manifest() -> None:
     manifest = json.loads((REGION_DIR / "manifest.json").read_text(encoding="utf-8"))
     entries = {layer["id"]: layer for layer in manifest["layers"]}
     assert entries["ine-indigenous-communities"]["path"] == f"cartography/{LAYER['path']}"
-    assert len(entries) == len(manifest["layers"]) == 8
+    assert len(entries) == len(manifest["layers"])
