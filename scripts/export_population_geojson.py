@@ -46,7 +46,6 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from asuncion_manifest import upsert_manifest_layer  # noqa: E402
 from district_codes import DistrictCodes  # noqa: E402
 
 CENSUS_DIR = ROOT / "data" / "interim" / "ine-census"
@@ -633,35 +632,36 @@ def build_manifest(*, retrieved_at: str | None = None) -> dict[str, Any]:
     stamp = manifest_updated_at_from_retrieved(
         retrieved_at or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     )
-    layers = (
-        {
-            "id": "population-departments",
-            "label": "Population by department",
-            "path": OUT_DEPARTMENTS.name,
-            "kind": "fill",
-            "meta_path": OUT_META.name,
-        },
-        {
-            "id": "population-districts",
-            "label": "Population by district",
-            "path": OUT_DISTRICTS.name,
-            "kind": "fill",
-            "meta_path": OUT_META.name,
-        },
-    )
+    return {
+        "region_id": "paraguay",
+        "crs": PUBLICATION_CRS,
+        "layers": [
+            {
+                "id": "population-departments",
+                "label": "Population by department",
+                "path": OUT_DEPARTMENTS.name,
+                "kind": "fill",
+                "meta_path": OUT_META.name,
+            },
+            {
+                "id": "population-districts",
+                "label": "Population by district",
+                "path": OUT_DISTRICTS.name,
+                "kind": "fill",
+                "meta_path": OUT_META.name,
+            },
+        ],
+        "updated_at": stamp,
+    }
+
+
+def layers_of_other_exports(own: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Manifest layers published by other scripts, which a rebuild must keep."""
     if not OUT_MANIFEST.is_file():
-        return {
-            "region_id": "paraguay",
-            "crs": PUBLICATION_CRS,
-            "layers": list(layers),
-            "updated_at": stamp,
-        }
-    manifest: dict[str, Any] = {}
-    for layer in layers:
-        manifest = upsert_manifest_layer(
-            manifest_path=OUT_MANIFEST, layer=layer, updated_at=stamp
-        )
-    return manifest
+        return []
+    own_ids = {layer["id"] for layer in own}
+    published = json.loads(OUT_MANIFEST.read_text(encoding="utf-8"))["layers"]
+    return [layer for layer in published if layer["id"] not in own_ids]
 
 
 def correct_published_codes() -> dict[str, Any]:
@@ -768,6 +768,7 @@ def export_population(
     OUT_META.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     manifest = build_manifest(retrieved_at=str(meta.get("retrieved_at", "")))
+    manifest["layers"].extend(layers_of_other_exports(manifest["layers"]))
     OUT_MANIFEST.write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

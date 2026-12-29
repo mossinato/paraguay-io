@@ -58,7 +58,9 @@ UNITS: dict[str, str] = {
     "years": " years",
     "men_per_100_women": " men per 100 women",
     "people_per_household": " people per household",
+    "people_per_dwelling": " people per dwelling",
     "children_per_woman": " children per woman",
+    "per_thousand": " per 1,000 residents",
     "guaranies": " PYG",
     "index": "",
 }
