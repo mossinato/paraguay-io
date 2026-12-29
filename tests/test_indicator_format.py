@@ -85,6 +85,17 @@ def test_value_outside_its_interval_is_rejected() -> None:
         make_indicator(intervals={CODES[1]: [2, 3]}, interval_label="Limits")
 
 
+def test_warning_reaches_the_index(tmp_path: Path) -> None:
+    indicator = make_indicator(warning="Do not compare.")
+    entry = fmt.publish_indicators("paraguay", [indicator], base_dir=tmp_path)["indicators"][0]
+    assert entry["warning"] == "Do not compare."
+
+
+def test_empty_warning_is_rejected() -> None:
+    with pytest.raises(fmt.IndicatorFormatError, match="warning is empty"):
+        make_indicator(warning="")
+
+
 def test_quantile_breaks_split_evenly_and_collapse_repeats() -> None:
     assert fmt.quantile_breaks(range(101), classes=5) == [20, 40, 60, 80]
     assert fmt.quantile_breaks([0, 0, 0, 0, 10], classes=5) == [2]

@@ -83,6 +83,8 @@ const metadataSchema = z.object({
   classification: z.object({ breaks: z.array(z.number()).min(1).max(6) }),
   reference: referenceSchema.nullable(),
   interval_label: z.string().optional(),
+  /** Shown in the legend without opening the notes. */
+  warning: z.string().optional(),
 });
 
 export const indicatorSummarySchema = metadataSchema.extend({

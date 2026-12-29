@@ -43,6 +43,7 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `missing` | Official code to a reason id, for exactly the areas whose value is `null` |
 | `intervals`, `interval_label` | Lower and upper limits by code. Required for `model_estimate`. |
 | `details` | Extra popup rows, each with `id`, `label`, `unit`, `unit_suffix`, `decimals`, and `values`. Use them for numerators, denominators, and companion figures. |
+| `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared. The legend shows it without opening the notes. |
 
 ## Official codes
 
@@ -74,9 +75,27 @@ Never publish zero for missing data. Use `null` and one reason:
 | `uninhabited` | No resident population, such as Ñu Guasú |
 | `not_published` | The source does not give a value |
 | `suppressed` | Withheld for confidentiality |
+| `small_count` | We hide the value because it rests on too few people or households. See "Small counts". |
 | `not_investigated` | The question was not asked there, such as items skipped in the indigenous census |
 | `not_applicable` | The measure is not defined, such as an average over an empty group |
 | `unmatched` | The source row could not be joined |
+
+## Small counts
+
+INE publishes counts of any size. This is our own rule for rates and means, for reliability and privacy:
+
+- Hide a value when fewer than 50 people or households answered.
+- For deaths, indigenous belonging, and disability, hide it when fewer than 100 answered or when there are 1 to 4 cases. Zero stays visible.
+- Map deaths only by district and by Asunción neighborhood.
+
+Use `null` with the reason `small_count`. A hidden value must not be recoverable from other published fields:
+
+- Set every `details` entry of the hidden area to `null`.
+- Round `reference` to the displayed decimals. The exact total and the visible counts would give the sum of the hidden ones.
+- Compute the class breaks from the visible values only.
+- Do not write the hidden numbers in a report, a note, or a commit.
+
+[`scripts/redatam/indicators.py`](../scripts/redatam/indicators.py) applies the rule.
 
 ## Rates
 

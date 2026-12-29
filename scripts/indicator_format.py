@@ -74,6 +74,7 @@ MISSING_REASONS: dict[str, str] = {
     "uninhabited": "No resident population",
     "not_published": "Not published by the source",
     "suppressed": "Withheld by the source for confidentiality",
+    "small_count": "Hidden because too few people or households are involved",
     "not_investigated": "Question not asked in this area",
     "not_applicable": "Not defined for this area",
     "unmatched": "Source row could not be matched to this area",
@@ -142,7 +143,7 @@ REQUIRED_FIELDS = (
     "values",
     "missing",
 )
-OPTIONAL_FIELDS = ("intervals", "interval_label", "details")
+OPTIONAL_FIELDS = ("intervals", "interval_label", "details", "warning")
 SOURCE_FIELDS = ("name", "table", "url", "publication_url", "last_modified", "sha256")
 # Dropped from index.json; the picker loads them with the indicator file.
 VALUE_FIELDS = ("values", "missing", "intervals", "details")
@@ -237,6 +238,7 @@ def build_indicator(
     intervals: Mapping[str, list[float | int]] | None = None,
     interval_label: str | None = None,
     details: Iterable[Mapping[str, Any]] = (),
+    warning: str | None = None,
     license_info: Mapping[str, str] = INE_LICENSE,
 ) -> dict[str, Any]:
     """Assemble one indicator in field order and validate it."""
@@ -282,6 +284,8 @@ def build_indicator(
     ]
     if detail_list:
         indicator["details"] = detail_list
+    if warning is not None:
+        indicator["warning"] = warning
     validate_indicator(indicator)
     return indicator
 
@@ -381,6 +385,8 @@ def validate_indicator(
         for code, value in detail["values"].items():
             if value is not None and not _is_number(value):
                 problems.append(f"detail {detail['id']} {code} is not a finite number")
+    if "warning" in indicator and not str(indicator["warning"]).strip():
+        problems.append("warning is empty")
 
     if problems:
         raise IndicatorFormatError(f"{name}: " + "; ".join(problems))

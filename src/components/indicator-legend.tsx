@@ -79,6 +79,9 @@ export function IndicatorLegend({
         {BASIS_LABELS[indicator.basis]}, {indicator.year}. {geography.label}
         {unit && unit !== "%" ? `, ${unit}` : ""}.
       </p>
+      {indicator.warning ? (
+        <p className="mt-1 font-medium text-amber-800">{indicator.warning}</p>
+      ) : null}
       <ul className="mt-2" aria-label="Filter by class">
         {rows.map((row) => {
           const pressed = selectedClass === row.index;
