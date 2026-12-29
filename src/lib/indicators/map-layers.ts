@@ -1,5 +1,4 @@
 import type {
-  FilterSpecification,
   LayerSpecification,
   Map as MapLibreMap,
   SourceSpecification,
@@ -10,18 +9,9 @@ import type { IndicatorGeography } from "./schema";
 import type { ActiveIndicator } from "./use-indicator-selection";
 
 const FILL_LAYER_ID = "indicator-fill";
-const POINTS_LAYER_ID = "indicator-points";
 const OUTLINE_LAYER_ID = "indicator-outline";
-const LAYER_IDS = [FILL_LAYER_ID, OUTLINE_LAYER_ID, POINTS_LAYER_ID] as const;
-export const INDICATOR_CLICK_LAYER_IDS = [FILL_LAYER_ID, POINTS_LAYER_ID];
-
-const POLYGONS: FilterSpecification = [
-  "in",
-  ["geometry-type"],
-  ["literal", ["Polygon", "MultiPolygon"]],
-];
-// Six districts have no INE polygon and are published as points.
-const POINTS: FilterSpecification = ["==", ["geometry-type"], "Point"];
+const LAYER_IDS = [FILL_LAYER_ID, OUTLINE_LAYER_ID] as const;
+export const INDICATOR_CLICK_LAYER_IDS = [FILL_LAYER_ID];
 
 type BoundarySource = { source: SourceSpecification; sourceLayer?: string };
 
@@ -60,28 +50,13 @@ export function addIndicatorLayers(
       ...shared,
       id: FILL_LAYER_ID,
       type: "fill",
-      filter: POLYGONS,
       paint: { "fill-color": color, "fill-opacity": opacity },
     },
     {
       ...shared,
       id: OUTLINE_LAYER_ID,
       type: "line",
-      filter: POLYGONS,
       paint: { "line-color": "#3f3f46", "line-width": 0.75 },
-    },
-    {
-      ...shared,
-      id: POINTS_LAYER_ID,
-      type: "circle",
-      filter: POINTS,
-      paint: {
-        "circle-color": color,
-        "circle-opacity": opacity,
-        "circle-radius": 7,
-        "circle-stroke-color": "#3f3f46",
-        "circle-stroke-width": 1.5,
-      },
     },
   ];
   const before = beforeId && map.getLayer(beforeId) ? beforeId : undefined;
@@ -109,7 +84,6 @@ export function highlightClass(
 ): void {
   const opacity = areaOpacityExpression(geography, classes, selectedClass);
   map.setPaintProperty(FILL_LAYER_ID, "fill-opacity", opacity);
-  map.setPaintProperty(POINTS_LAYER_ID, "circle-opacity", opacity);
 }
 
 export function zoomToGeography(

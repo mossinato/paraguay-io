@@ -6,7 +6,6 @@ import {
   NavigationControl,
   Popup,
   setWorkerUrl,
-  type FilterSpecification,
   type GeoJSONSource,
   type MapLayerMouseEvent,
 } from "maplibre-gl";
@@ -59,8 +58,6 @@ import {
   featureCollectionBounds,
   formatPopulationPopupHtml,
   isPopulationLayerId,
-  pointPopulationColorExpression,
-  pointPopulationRadiusExpression,
   populationSubLayerIds,
 } from "@/lib/population-choropleth";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
@@ -71,18 +68,6 @@ const EMPTY_COLLECTION: GeoJSON.FeatureCollection = {
   type: "FeatureCollection",
   features: [],
 };
-
-const POLYGON_GEOMETRY_FILTER: FilterSpecification = [
-  "in",
-  ["geometry-type"],
-  ["literal", ["Polygon", "MultiPolygon"]],
-];
-
-const POINT_GEOMETRY_FILTER: FilterSpecification = [
-  "==",
-  ["geometry-type"],
-  "Point",
-];
 
 const NEIGHBORHOODS_LAYER_ID = "neighborhoods";
 const NEIGHBORHOODS_FILL_OPACITY =
@@ -278,7 +263,6 @@ function addPopulationLayers(
       id: fillId,
       type: "fill",
       source: layerId,
-      filter: POLYGON_GEOMETRY_FILTER,
       paint: {
         "fill-color": densityFillColorExpression(),
         "fill-opacity": 0.42,
@@ -292,7 +276,6 @@ function addPopulationLayers(
       id: outlineId,
       type: "line",
       source: layerId,
-      filter: POLYGON_GEOMETRY_FILTER,
       paint: {
         "line-color": "#334155",
         "line-width": layerId === POPULATION_DEPARTMENTS_LAYER_ID ? 1.25 : 0.75,
@@ -300,24 +283,6 @@ function addPopulationLayers(
     },
     beforeId,
   );
-
-  if (layerId === POPULATION_DISTRICTS_LAYER_ID) {
-    map.addLayer(
-      {
-        id: `${layerId}-points`,
-        type: "circle",
-        source: layerId,
-        filter: POINT_GEOMETRY_FILTER,
-        paint: {
-          "circle-color": pointPopulationColorExpression(),
-          "circle-radius": pointPopulationRadiusExpression(),
-          "circle-stroke-color": "#334155",
-          "circle-stroke-width": 1.5,
-        },
-      },
-      beforeId,
-    );
-  }
 }
 
 function setLayerGroupVisibility(

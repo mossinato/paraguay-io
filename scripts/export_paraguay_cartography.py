@@ -77,7 +77,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from asuncion_manifest import upsert_manifest_layer  # noqa: E402
-from prepare_ine_boundaries import extract_archive_member  # noqa: E402
+from ine_archives import extract_archive_member  # noqa: E402
 from vector_tiles import features_by_id, tile_sizes  # noqa: E402
 
 DEFAULT_WORK_DIR = ROOT / "data" / "interim" / "ine-national"

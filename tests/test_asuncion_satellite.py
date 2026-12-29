@@ -46,10 +46,10 @@ UNCHANGED_SHA256 = {
     DATA_DIR / "road-network.meta.json": (
         "34a7bf0311a1fd5df7d6a763123b5219828f8eb2974a2a0373cf9b8923fa2d02"
     ),
-    POPULATION_DEPARTMENTS: "1063b3d9cfefa1410f5788d75efbb4e375cebf69e8daabe7257d397ba90150f0",
-    POPULATION_DISTRICTS: "53b14767eb94b418a572a4c75f38023b4a3fa4cec4101ae3bfefd8ce5678cb28",
+    POPULATION_DEPARTMENTS: "15ac7f6b91d7a7c88b23d0faff91aae2a160aaa15aa4ef3deeb409b83bfb8cc2",
+    POPULATION_DISTRICTS: "c849d8d2cf8143e57c37c90f2d2a9dc32257b6142791d2ac4a331e2a4d9c24f3",
     ROOT / "public" / "data" / "paraguay" / "population.meta.json": (
-        "6b9764fa29e4e3ac09ec54ef34ae6d670dedbecbf76a57e06fc3b22630273aae"
+        "ef7443e30996afabe80c8ec7d32feb14ae22b8f92097da59a248accba492214c"
     ),
 }
 

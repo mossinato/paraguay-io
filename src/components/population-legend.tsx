@@ -54,12 +54,9 @@ export function PopulationLegend({
         <span>0</span>
         <span>{DENSITY_BREAKS[DENSITY_BREAKS.length - 1]}+ per km²</span>
       </div>
-      {districtsOn ? (
-        <p className="mt-2 text-[11px] leading-snug text-zinc-600">
-          Six districts without INE polygons appear as circles sized by total
-          population (density not shown).
-        </p>
-      ) : null}
+      <p className="mt-2 text-[11px] leading-snug text-zinc-600">
+        Population: INE Censo 2022. Boundaries: INE Cartografía Digital 2022.
+      </p>
       <button
         type="button"
         className="mt-3 w-full rounded-md border border-zinc-300 bg-white px-2 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50"

@@ -1,7 +1,4 @@
-import type {
-  DataDrivenPropertyValueSpecification,
-  ExpressionSpecification,
-} from "maplibre-gl";
+import type { ExpressionSpecification } from "maplibre-gl";
 
 import { escapeHtml } from "@/lib/indicators/choropleth";
 
@@ -10,7 +7,6 @@ export const POPULATION_DISTRICTS_LAYER_ID = "population-districts";
 export const POPULATION_CLICK_LAYER_IDS = [
   `${POPULATION_DEPARTMENTS_LAYER_ID}-fill`,
   `${POPULATION_DISTRICTS_LAYER_ID}-fill`,
-  `${POPULATION_DISTRICTS_LAYER_ID}-points`,
 ] as const;
 
 /** Stepped breaks (residents per km²) from rural departments to Asunción. */
@@ -29,28 +25,10 @@ export const DENSITY_COLORS = [
   "#4a0000",
 ] as const;
 
-export const POINT_POPULATION_BREAKS = [3000, 6000, 9000, 12000] as const;
-
-export const POINT_POPULATION_COLORS = [
-  "#fee8c8",
-  "#fdbb84",
-  "#ef6548",
-  "#b30000",
-  "#4a0000",
-] as const;
-
 export function populationSubLayerIds(layerId: string): string[] {
-  if (layerId === POPULATION_DEPARTMENTS_LAYER_ID) {
-    return [`${layerId}-fill`, `${layerId}-outline`];
-  }
-  if (layerId === POPULATION_DISTRICTS_LAYER_ID) {
-    return [
-      `${layerId}-fill`,
-      `${layerId}-outline`,
-      `${layerId}-points`,
-    ];
-  }
-  return [layerId];
+  return isPopulationLayerId(layerId)
+    ? [`${layerId}-fill`, `${layerId}-outline`]
+    : [layerId];
 }
 
 export function isPopulationLayerId(layerId: string): boolean {
@@ -70,36 +48,6 @@ export function densityFillColorExpression(): ExpressionSpecification {
     ["coalesce", ["get", "population_density_per_km2"], 0],
     DENSITY_COLORS[0],
     ...stops,
-  ];
-}
-
-export function pointPopulationColorExpression(): DataDrivenPropertyValueSpecification<string> {
-  return [
-    "step",
-    ["get", "population_total"],
-    POINT_POPULATION_COLORS[0],
-    POINT_POPULATION_BREAKS[0],
-    POINT_POPULATION_COLORS[1],
-    POINT_POPULATION_BREAKS[1],
-    POINT_POPULATION_COLORS[2],
-    POINT_POPULATION_BREAKS[2],
-    POINT_POPULATION_COLORS[3],
-    POINT_POPULATION_BREAKS[3],
-    POINT_POPULATION_COLORS[4],
-  ];
-}
-
-export function pointPopulationRadiusExpression(): DataDrivenPropertyValueSpecification<number> {
-  return [
-    "step",
-    ["get", "population_total"],
-    6,
-    4000,
-    8,
-    7000,
-    10,
-    10000,
-    12,
   ];
 }
 
@@ -141,13 +89,9 @@ export function formatPopulationPopupHtml(
       `<p ${row}><span ${label}>Population:</span> ${numberFormatter.format(total)}</p>`,
     );
   }
-  if (density != null && typeof density === "number") {
+  if (typeof density === "number") {
     rows.push(
       `<p ${row}><span ${label}>Density:</span> ${densityFormatter.format(density)} per km²</p>`,
-    );
-  } else {
-    rows.push(
-      `<p ${row}><span ${label}>Density:</span> Not available (no INE district polygon)</p>`,
     );
   }
   if (typeof censusYear === "number") {

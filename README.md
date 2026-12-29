@@ -26,11 +26,9 @@ The sidebar **Indicators** section lists every indicator by theme and shows one 
 
 INE 2022 indicators for the 263 districts are published under `public/data/paraguay/indicators/`: age groups, households, housing and services, education, labor force, migration, disability, unsatisfied basic needs (NBI), monetary poverty, multidimensional poverty (IPM), and the 2025 revision of the population projections. Rebuild them with `python scripts/export_district_indicators.py` after `uv pip install openpyxl requests`. The export reads eleven official INE workbooks, resolves each printed name to its official code through the reviewed `scripts/crosswalks/paraguay_districts.json`, and stops if a name, title, header, or total does not match. `reports/ine-district-tables.json` records the joins, every check, and the corrections of figures INE misprinted. Projections are a separate group and are not comparable with the census counts. The monetary poverty rates of Boquerón and Alto Paraguay are marked as synthetic, because the household survey did not cover those departments.
 
-The district codes in `population_districts.geojson` are INE's official ones. `python scripts/export_population_geojson.py --codes-only` checks and corrects them against the crosswalk and the interim census tables without rebuilding the geometry.
-
 Sentinel-2 true-color imagery for the December 2026 flood window is published as JPEG tiles under `public/data/asuncion/satellite/{z}/{x}/{y}.jpg` for zooms 10–14, with metadata in `satellite.meta.json`. Rebuild it with `python scripts/export_asuncion_satellite.py` after `uv pip install rasterio numpy requests pillow`. The export queries Earth Search, reads the public TCI and SCL Cloud Optimized GeoTIFFs, and writes only the clipped tile pyramid. The published scene is `S2C_21JVN_20261213_0_L2A`, acquired 2026-12-13, unless a later `21JVN` scene has flood-bbox SCL cloud or shadow of at most 5%. Raw COGs stay out of git. Re-running the city-boundary, neighborhoods, or road-network export keeps the satellite entry in `manifest.json`. Satellite imagery starts off. The left sidebar **Satellite imagery** checkbox draws the local tiles as a MapLibre raster below the GeoJSON overlays. While the layer is on, the map shows the capture date and `Contains modified Copernicus Sentinel data 2026`.
 
-National INE 2022 population layers (department and district choropleths) are published under `public/data/paraguay/` with an index in `public/data/paraguay/manifest.json`. Regenerate GeoJSON, metadata, and the manifest with `python scripts/export_population_geojson.py` after refreshing interim census tables and cartography (see below).
+INE 2022 population by department and district is published under `public/data/paraguay/`, with metadata in `population.meta.json` and an index in `manifest.json`. Both layers, and every department and district indicator, are drawn on the district polygons of INE *Cartografía Digital 2022* (layer `Distritos Paraguay_2022`), the same source as the **District boundaries** layer. Rebuild them with `python scripts/export_population_geojson.py` after fetching the [census tables](#ine-censo-2022-population-interim-tables). The export joins the 263 districts by official code, simplifies each shared border once so neighbors never leave a gap (no border moves more than 60 m), and builds the departments from the published districts so their borders match. It stops if a code, a name, or the national total of 6,109,903 residents does not match. The page loads both files when it opens, so each must stay under 2 MB. The District boundaries tiles are more detailed, so the two lines can differ slightly at street zoom.
 
 Income, poverty, inequality, and labor indicators by department are published under `public/data/paraguay/indicators/` in the [shared indicator format](docs/INDICATOR_FORMAT.md). Rebuild them with `python scripts/export_department_survey_indicators.py`. The export reads tables INE publishes from its household survey (EPHC): 2025 with 2022 to 2024 where INE states the years are comparable, and 2019 for labor force, employment, and unemployment rates, the latest year INE publishes by department. The survey does not cover Boquerón or Alto Paraguay, so both stay without data.
 
@@ -81,17 +79,6 @@ The **Indigenous communities** checkbox draws 781 of the 782 outlines in INE's p
 
 The file is `indigenous-communities.pmtiles`, with tile layers `indigenous_communities` and `indigenous_community_labels`. `clave_dist` and `clave_bar` are built like those of the barrios, but `clave_bar` is not unique: 3 codes cover 8 rows. Five codes are missing from the barrio layer. Some outlines carry the name of the barrio around them, and five names contain `?` where INE lost a character. `indigenous-communities.meta.json` lists these cases.
 
-## INE Cartografía 2022 boundaries (interim GeoJSON)
-
-Build national department and district polygons from INE *Cartografía Digital 2022* into `data/interim/ine-cartography/` (gitignored). Departments `00`–`09` use read-only archives under `data/raw/`; `10`–`17` are downloaded into `data/interim/ine-cartography/downloads/`.
-
-```bash
-uv pip install geopandas pyogrio shapely requests rarfile
-python3 scripts/prepare_ine_boundaries.py
-```
-
-RAR departmental packages require an `unrar` binary on `PATH` or `UNRAR_TOOL` pointing to it.
-
 ## INE Censo 2022 population (interim tables)
 
 Fetch official Cuadro A1 population by department and district into `data/interim/ine-census/` (gitignored):
@@ -140,12 +127,11 @@ python scripts/export_asuncion_road_network.py
 python scripts/export_asuncion_satellite.py
 python scripts/export_district_indicators.py
 python scripts/export_asuncion_indicators.py
+python scripts/fetch_ine_census_population.py
 python scripts/export_population_geojson.py
 python scripts/export_paraguay_cartography.py
 python scripts/export_indigenous_communities.py
 python scripts/export_department_survey_indicators.py
-python3 scripts/prepare_ine_boundaries.py
-python scripts/fetch_ine_census_population.py
 uv run paraguay-geo all --city asuncion
 ```
 
