@@ -101,7 +101,7 @@ function addSimpleOverlayLayer(
         source: layer.id,
         paint: {
           "line-color": "#1e3a8a",
-          "line-width": 2,
+          "line-width": 2.5,
         },
       },
       beforeId,
@@ -354,19 +354,21 @@ export function AsuncionMap({ visibility }: AsuncionMapProps) {
 
       void Promise.all(
         MAP_LAYERS.map(async (layer) => {
-          const data = await loadLayerData(layer);
-          if (mapRef.current !== map) {
-            return;
-          }
-          layerDataRef.current[layer.id] = data;
-          const source = map.getSource(layer.id);
-          if (source) {
-            (source as GeoJSONSource).setData(data);
+          try {
+            const data = await loadLayerData(layer);
+            if (mapRef.current !== map) {
+              return;
+            }
+            layerDataRef.current[layer.id] = data;
+            const source = map.getSource(layer.id);
+            if (source) {
+              (source as GeoJSONSource).setData(data);
+            }
+          } catch (error: unknown) {
+            console.error(error);
           }
         }),
-      ).catch((error: unknown) => {
-        console.error(error);
-      });
+      );
     });
 
     return () => {

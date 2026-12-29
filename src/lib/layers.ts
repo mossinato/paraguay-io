@@ -20,7 +20,13 @@ export const MAP_LAYERS: readonly MapLayerDefinition[] = [
     fillOpacity: 0.4,
     defaultVisible: true,
   },
-  { id: "city-boundary", label: "City boundary", kind: "line" },
+  {
+    id: "city-boundary",
+    label: "City boundary",
+    kind: "line",
+    dataUrl: "/data/asuncion/city-boundary.geojson",
+    defaultVisible: true,
+  },
   { id: "neighborhoods", label: "Neighborhoods", kind: "fill" },
   {
     id: "population-departments",
