@@ -14,8 +14,9 @@
   "simplification": {
     "metric_crs": "EPSG:32721",
     "preserve_topology": true,
-    "tolerance_m_departments": 250.0,
-    "tolerance_m_districts": 250.0
+    "max_output_bytes_per_file": 2097152,
+    "tolerance_m_departments": 40.0,
+    "tolerance_m_districts": 58.0
   },
   "expected_national_population_total": 6109903,
   "census_department_population_sum": 6109903,
@@ -30,11 +31,11 @@
   "district_population_sum_tolerance_percent": 0.1,
   "files": {
     "population_departments.geojson": {
-      "bytes": 188733,
+      "bytes": 773689,
       "feature_count": 18
     },
     "population_districts.geojson": {
-      "bytes": 645029,
+      "bytes": 1995766,
       "feature_count": 263
     }
   },
