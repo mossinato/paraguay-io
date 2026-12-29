@@ -57,6 +57,13 @@
       "path": "cartography/district-cities.geojson",
       "kind": "circle",
       "meta_path": "cartography/cartography.meta.json"
+    },
+    {
+      "id": "ine-indigenous-communities",
+      "label": "Indigenous communities",
+      "path": "cartography/indigenous-communities.pmtiles",
+      "kind": "vector",
+      "meta_path": "cartography/indigenous-communities.meta.json"
     }
   ],
   "updated_at": "2026-12-29T13:25:20Z"

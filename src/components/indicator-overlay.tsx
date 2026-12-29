@@ -49,7 +49,8 @@ export function IndicatorOverlay({
     let popup: Popup | null = null;
     const onClick = (event: MapLayerMouseEvent): void => {
       const feature = event.features?.[0];
-      if (!feature) {
+      // A layer drawn above the areas has already answered this click.
+      if (!feature || event.defaultPrevented) {
         return;
       }
       const area = areaFromProperties(feature.properties, geography);

@@ -51,6 +51,13 @@ export const CARTOGRAPHY_LAYERS = [
     dataUrl: "/data/paraguay/cartography/main-roads.pmtiles",
     note: INE_CARTOGRAPHY_NOTE,
   },
+  {
+    id: "ine-indigenous-communities",
+    label: "Indigenous communities",
+    kind: "vector",
+    dataUrl: "/data/paraguay/cartography/indigenous-communities.pmtiles",
+    note: "National · INE Censo 2022. Approximate limits, no legal standing. INE: for statistical use only.",
+  },
 ] as const satisfies readonly MapLayerDefinition[];
 
 export type CartographyLayerId = (typeof CARTOGRAPHY_LAYERS)[number]["id"];
