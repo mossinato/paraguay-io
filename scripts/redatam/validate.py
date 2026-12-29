@@ -121,9 +121,11 @@ def published_rows(
         if not started:
             started = label.lower() == "total"
             continue
-        if not label:
+        # The migration workbook ends with people whose usual district is unknown.
+        if not label or plain(label) == plain("Distrito no informado"):
             continue
-        if label.startswith(("Fuente", "(", "Nota")):
+        # The labor workbook lists the districts again after "Urbana" and "Rural".
+        if label.startswith(("Fuente", "(", "Nota", "Urbana")):
             break
         key = aliases.get(plain(label), plain(label))
         if key not in names:
@@ -199,7 +201,9 @@ NBI_COLUMNS = {
 }
 
 # Published spellings that differ from the official district list by more than accents.
-DISTRICT_ALIASES: dict[str, str] = {}
+DISTRICT_ALIASES = {
+    plain("Tte. 1ro Manuel Irala Fernández"): plain("Tte. 1° Manuel Irala Fernández"),
+}
 
 
 def deficit_by_district(raw: Path) -> dict[str, dict[str, int]]:
@@ -389,7 +393,8 @@ def compare_nbi(
             name = plain(label.removeprefix("Departamento "))
             department = f"{[plain(item) for item in DEPARTMENTS].index(name):02d}"
             continue
-        code = "0000" if label == "Asunción" else names_by_department[department].get(plain(label))
+        name = DISTRICT_ALIASES.get(plain(label), plain(label))
+        code = "0000" if label == "Asunción" else names_by_department[department].get(name)
         if code is None:
             raise PublishedTableError(f"NBI table: no official district is called {label!r}")
         for column, table_id in NBI_COLUMNS.items():
@@ -556,8 +561,10 @@ def national_lists(
             national(table_id, label, data.total(table_id, aged_15_working(code)),
                      labelled("labor.xlsx", sheet, label, 2), f"labor {sheet}")
     countries: Counter[int] = Counter()
-    for (_, country), count in cells(residence["COUNTRY"]):
-        countries[country] += count
+    for (department, country), count in cells(residence["COUNTRY"]):
+        # 88 is people who live abroad and 99 is an unknown usual residence.
+        if department < 88:
+            countries[country] += count
     names = {
         plain(str(label)): int(code)
         for code, label in zip(

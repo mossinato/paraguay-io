@@ -160,6 +160,9 @@ def _person(
     table_id: str, theme: str, title: str, variable: str, min_age: int | None, **extra: object
 ) -> Table:
     default = ALL_PERSONS if not min_age else f"Persons aged {min_age} and over"
+    # A custom universe without an age is a subset that ages cannot rebuild.
+    if min_age is None and "universe" not in extra:
+        min_age = 0
     return Table(
         id=table_id,
         item=8,
@@ -168,7 +171,7 @@ def _person(
         entity="PERSONA",
         variables=(f"PERSONA.{variable}",),
         universe=str(extra.pop("universe", default)),
-        min_age=min_age or 0,
+        min_age=min_age,
         **extra,  # type: ignore[arg-type]
     )
 
