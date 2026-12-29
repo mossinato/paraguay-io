@@ -532,7 +532,13 @@ def write_features(frame: gpd.GeoDataFrame, path: Path) -> None:
             handle.write(json.dumps(feature, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
-def build_tiles(layer: TileLayer, work_dir: Path, inputs: dict[str, Path]) -> Path:
+def build_tiles(
+    layer: TileLayer,
+    work_dir: Path,
+    inputs: dict[str, Path],
+    *,
+    attribution: str = SOURCE_NAME,
+) -> Path:
     # Relative paths keep machine paths out of the metadata tippecanoe stores.
     output = work_dir / "tiles" / layer.file_name
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -542,7 +548,7 @@ def build_tiles(layer: TileLayer, work_dir: Path, inputs: dict[str, Path]) -> Pa
         f"--minimum-zoom={layer.min_zoom}",
         f"--maximum-zoom={layer.max_zoom}",
         f"--name={layer.label}",
-        f"--attribution={SOURCE_NAME}",
+        f"--attribution={attribution}",
         f"--output={output.relative_to(work_dir)}",
         *(f"--named-layer={name}:{path.relative_to(work_dir)}" for name, path in inputs.items()),
     ]

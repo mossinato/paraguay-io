@@ -161,7 +161,7 @@ export function formatPopulationPopupHtml(
   return rows.join("");
 }
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
