@@ -1362,6 +1362,402 @@
       "barrio_code_corrections": {
         "area_code_differs_from_barrio_layer": 4734,
         "reassigned_barrio_number": 103
+      },
+      "blocks_outside_their_barrio": {
+        "features": 546,
+        "in_another_district": 105,
+        "pairs": [
+          {
+            "clave_bar": "10011001",
+            "located_in": "10011049",
+            "features": 254
+          },
+          {
+            "clave_bar": "01031005",
+            "located_in": "13031005",
+            "features": 61
+          },
+          {
+            "clave_bar": "01031007",
+            "located_in": "13031007",
+            "features": 34
+          },
+          {
+            "clave_bar": "07231001",
+            "located_in": "07231004",
+            "features": 27
+          },
+          {
+            "clave_bar": "14111001",
+            "located_in": "14111004",
+            "features": 20
+          },
+          {
+            "clave_bar": "07231001",
+            "located_in": "07231002",
+            "features": 17
+          },
+          {
+            "clave_bar": "15041019",
+            "located_in": "15041022",
+            "features": 14
+          },
+          {
+            "clave_bar": "07231001",
+            "located_in": "07231003",
+            "features": 12
+          },
+          {
+            "clave_bar": "11101001",
+            "located_in": "11101008",
+            "features": 9
+          },
+          {
+            "clave_bar": "00001049",
+            "located_in": "00001048",
+            "features": 8
+          },
+          {
+            "clave_bar": "04171002",
+            "located_in": "04171001",
+            "features": 5
+          },
+          {
+            "clave_bar": "00001068",
+            "located_in": "11101017",
+            "features": 4
+          },
+          {
+            "clave_bar": "11081005",
+            "located_in": "11081021",
+            "features": 4
+          },
+          {
+            "clave_bar": "07011036",
+            "located_in": "07011038",
+            "features": 3
+          },
+          {
+            "clave_bar": "10011031",
+            "located_in": "10011003",
+            "features": 3
+          },
+          {
+            "clave_bar": "11071023",
+            "located_in": "11071022",
+            "features": 3
+          },
+          {
+            "clave_bar": "01013032",
+            "located_in": "01013033",
+            "features": 2
+          },
+          {
+            "clave_bar": "03011003",
+            "located_in": "03011008",
+            "features": 2
+          },
+          {
+            "clave_bar": "03181006",
+            "located_in": "03181007",
+            "features": 2
+          },
+          {
+            "clave_bar": "07141014",
+            "located_in": "07141018",
+            "features": 2
+          },
+          {
+            "clave_bar": "11071020",
+            "located_in": "11071022",
+            "features": 2
+          },
+          {
+            "clave_bar": "12011012",
+            "located_in": "12011014",
+            "features": 2
+          },
+          {
+            "clave_bar": "00001021",
+            "located_in": "00001026",
+            "features": 1
+          },
+          {
+            "clave_bar": "00001028",
+            "located_in": "00001011",
+            "features": 1
+          },
+          {
+            "clave_bar": "00001042",
+            "located_in": "00001045",
+            "features": 1
+          },
+          {
+            "clave_bar": "00001065",
+            "located_in": "00001063",
+            "features": 1
+          },
+          {
+            "clave_bar": "00001068",
+            "located_in": "11101020",
+            "features": 1
+          },
+          {
+            "clave_bar": "01011018",
+            "located_in": "01011031",
+            "features": 1
+          },
+          {
+            "clave_bar": "01013033",
+            "located_in": "01013032",
+            "features": 1
+          },
+          {
+            "clave_bar": "01021006",
+            "located_in": "01021001",
+            "features": 1
+          },
+          {
+            "clave_bar": "02121004",
+            "located_in": "02126300",
+            "features": 1
+          },
+          {
+            "clave_bar": "02151003",
+            "located_in": "02151002",
+            "features": 1
+          },
+          {
+            "clave_bar": "02161002",
+            "located_in": "02161004",
+            "features": 1
+          },
+          {
+            "clave_bar": "03011010",
+            "located_in": "03011009",
+            "features": 1
+          },
+          {
+            "clave_bar": "03011011",
+            "located_in": "03011009",
+            "features": 1
+          },
+          {
+            "clave_bar": "03181012",
+            "located_in": "03181013",
+            "features": 1
+          },
+          {
+            "clave_bar": "04051002",
+            "located_in": "04051001",
+            "features": 1
+          },
+          {
+            "clave_bar": "05111004",
+            "located_in": "05121004",
+            "features": 1
+          },
+          {
+            "clave_bar": "06021002",
+            "located_in": "06021003",
+            "features": 1
+          },
+          {
+            "clave_bar": "06021003",
+            "located_in": "06021002",
+            "features": 1
+          },
+          {
+            "clave_bar": "07011024",
+            "located_in": "07011026",
+            "features": 1
+          },
+          {
+            "clave_bar": "07011042",
+            "located_in": "07011026",
+            "features": 1
+          },
+          {
+            "clave_bar": "07031020",
+            "located_in": "07031016",
+            "features": 1
+          },
+          {
+            "clave_bar": "07141013",
+            "located_in": "07141018",
+            "features": 1
+          },
+          {
+            "clave_bar": "07141018",
+            "located_in": "07141014",
+            "features": 1
+          },
+          {
+            "clave_bar": "07141018",
+            "located_in": "07146160",
+            "features": 1
+          },
+          {
+            "clave_bar": "07151007",
+            "located_in": "07156180",
+            "features": 1
+          },
+          {
+            "clave_bar": "07201002",
+            "located_in": "07206120",
+            "features": 1
+          },
+          {
+            "clave_bar": "07291002",
+            "located_in": "07291001",
+            "features": 1
+          },
+          {
+            "clave_bar": "07291002",
+            "located_in": "07291007",
+            "features": 1
+          },
+          {
+            "clave_bar": "10011004",
+            "located_in": "10011003",
+            "features": 1
+          },
+          {
+            "clave_bar": "10011051",
+            "located_in": "10011050",
+            "features": 1
+          },
+          {
+            "clave_bar": "11021020",
+            "located_in": "11191013",
+            "features": 1
+          },
+          {
+            "clave_bar": "11021029",
+            "located_in": "11121012",
+            "features": 1
+          },
+          {
+            "clave_bar": "11041006",
+            "located_in": "11191007",
+            "features": 1
+          },
+          {
+            "clave_bar": "11071007",
+            "located_in": "11071006",
+            "features": 1
+          },
+          {
+            "clave_bar": "11071022",
+            "located_in": "11071027",
+            "features": 1
+          },
+          {
+            "clave_bar": "11071027",
+            "located_in": "11071021",
+            "features": 1
+          },
+          {
+            "clave_bar": "11071027",
+            "located_in": "11071022",
+            "features": 1
+          },
+          {
+            "clave_bar": "11091002",
+            "located_in": "11091008",
+            "features": 1
+          },
+          {
+            "clave_bar": "11091022",
+            "located_in": "11091012",
+            "features": 1
+          },
+          {
+            "clave_bar": "11091024",
+            "located_in": "03066170",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151003",
+            "located_in": "11151001",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151006",
+            "located_in": "11151002",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151008",
+            "located_in": "11151007",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151012",
+            "located_in": "11151011",
+            "features": 1
+          },
+          {
+            "clave_bar": "11151015",
+            "located_in": "11151013",
+            "features": 1
+          },
+          {
+            "clave_bar": "11181001",
+            "located_in": "11181026",
+            "features": 1
+          },
+          {
+            "clave_bar": "12011010",
+            "located_in": "12011009",
+            "features": 1
+          },
+          {
+            "clave_bar": "12141001",
+            "located_in": "12146120",
+            "features": 1
+          },
+          {
+            "clave_bar": "13011002",
+            "located_in": "13011003",
+            "features": 1
+          },
+          {
+            "clave_bar": "13011007",
+            "located_in": "13011003",
+            "features": 1
+          },
+          {
+            "clave_bar": "13011012",
+            "located_in": "13011008",
+            "features": 1
+          },
+          {
+            "clave_bar": "14011020",
+            "located_in": "14011018",
+            "features": 1
+          },
+          {
+            "clave_bar": "14071002",
+            "located_in": "14071001",
+            "features": 1
+          },
+          {
+            "clave_bar": "15063003",
+            "located_in": "15066240",
+            "features": 1
+          },
+          {
+            "clave_bar": "16021005",
+            "located_in": "16021004",
+            "features": 1
+          },
+          {
+            "clave_bar": "16041001",
+            "located_in": "16041007",
+            "features": 1
+          }
+        ]
       }
     },
     "ine-main-roads": {
