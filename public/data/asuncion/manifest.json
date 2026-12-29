@@ -17,6 +17,13 @@
       "meta_path": "neighborhoods.meta.json"
     },
     {
+      "id": "census-segments",
+      "label": "Census segments",
+      "path": "census-segments.geojson",
+      "kind": "fill",
+      "meta_path": "census-segments.meta.json"
+    },
+    {
       "id": "road-network",
       "label": "Road network",
       "path": "road-network.geojson",
@@ -38,5 +45,5 @@
       "meta_path": "indicators/index.json"
     }
   ],
-  "updated_at": "2026-12-29T05:10:56Z"
+  "updated_at": "2026-12-29T05:44:48Z"
 }

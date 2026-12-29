@@ -87,6 +87,7 @@ MANIFEST_LAYER = {
 MANIFEST_LAYER_ORDER = (
     "city-boundary",
     "neighborhoods",
+    "census-segments",
     "road-network",
     "satellite",
     "indicators",

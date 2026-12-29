@@ -20,7 +20,14 @@ The December 2026 flood overlay is published at `public/data/flood_2026_12.geojs
 
 INE 2022 indicators for the 68 Asunción neighborhoods are published under `public/data/asuncion/indicators/`: monetary poverty, multidimensional poverty (IPM) with its 13 deprivation rates, sex and median age, school attendance by age group, and disability. Rebuild them with `python scripts/export_asuncion_indicators.py` after `uv pip install openpyxl requests`. The export reads five official INE workbooks, caches them under `data/interim/ine-indicators/downloads/`, joins their neighborhood names to official codes through the reviewed `scripts/crosswalks/asuncion_neighborhoods.json`, and stops if a name, header, or city total does not match. `reports/ine-asuncion-tables.json` records the join and every check. Ñu Guasú has no residents and shows as "No data". Monetary poverty is an INE model estimate, so the popup shows its confidence limits.
 
-The sidebar **Indicators** section lists every indicator by theme and shows one at a time. It reads one shared format for neighborhoods, districts, and departments. See [`docs/INDICATOR_FORMAT.md`](docs/INDICATOR_FORMAT.md) to add more.
+The 1,480 INE census segments of Asunción, the finest level available, have their own indicators: socioeconomic level, occupied dwellings (count and density), and businesses (total, by sector, and by 14 activity groups). Rebuild them with `python scripts/export_asuncion_segments.py` after `uv pip install shapely pyproj requests`. The export reads public layers of the [INE geoportal](https://portalgeoestad.ine.gov.py/), caches them under `data/interim/ine-segments/downloads/` (gitignored), and counts the points in each segment. `reports/ine-asuncion-segments.json` records the sources, points outside every segment, the gap between the dwelling map and the census, and the businesses left unclassified. Know these limits before using them:
+
+- Socioeconomic levels are relative to Asunción. They are not income and cannot be compared with other departments.
+- INE calls the dwelling and business locations approximate and "exclusivo para fines estadísticos".
+- The segment id is ours, because INE publishes no segment code.
+- INE records business activity as free text. `scripts/crosswalks/asuncion_activity_groups.json` lists every accepted spelling. About half of the businesses are in none of the groups.
+
+The sidebar **Indicators** section lists every indicator by theme and shows one at a time. It reads one shared format for neighborhoods, census segments, districts, and departments. See [`docs/INDICATOR_FORMAT.md`](docs/INDICATOR_FORMAT.md) to add more.
 
 Sentinel-2 true-color imagery for the December 2026 flood window is published as JPEG tiles under `public/data/asuncion/satellite/{z}/{x}/{y}.jpg` for zooms 10–14, with metadata in `satellite.meta.json`. Rebuild it with `python scripts/export_asuncion_satellite.py` after `uv pip install rasterio numpy requests pillow`. The export queries Earth Search, reads the public TCI and SCL Cloud Optimized GeoTIFFs, and writes only the clipped tile pyramid. The published scene is `S2C_21JVN_20261213_0_L2A`, acquired 2026-12-13, unless a later `21JVN` scene has flood-bbox SCL cloud or shadow of at most 5%. Raw COGs stay out of git. Re-running the city-boundary, neighborhoods, or road-network export keeps the satellite entry in `manifest.json`. Satellite imagery starts off. The left sidebar **Satellite imagery** checkbox draws the local tiles as a MapLibre raster below the GeoJSON overlays. While the layer is on, the map shows the capture date and `Contains modified Copernicus Sentinel data 2026`.
 
@@ -86,6 +93,7 @@ python scripts/export_asuncion_neighborhoods.py
 python scripts/export_asuncion_road_network.py
 python scripts/export_asuncion_satellite.py
 python scripts/export_asuncion_indicators.py
+python scripts/export_asuncion_segments.py
 python scripts/export_population_geojson.py
 python3 scripts/prepare_ine_boundaries.py
 python scripts/fetch_ine_census_population.py
