@@ -15,6 +15,7 @@ import {
   classIndexOf,
   classLabels,
   classifyAreas,
+  formatAreaValue,
   formatValue,
   hasWholeValues,
   indicatorPopupHtml,
@@ -205,6 +206,49 @@ test("classes of whole values do not share a limit", () => {
   );
   assert.equal(hasWholeValues(medianAge), true);
   assert.equal(hasWholeValues(poverty), false);
+});
+
+test("rounding never shows a value in another class", () => {
+  const indicator: Indicator = {
+    ...districtIndicator,
+    decimals: 1,
+    unit_suffix: "%",
+    classification: { breaks: [0.1, 5, 10] },
+  };
+  assert.equal(formatAreaValue(0.0565, indicator), "0.06%");
+  assert.equal(formatAreaValue(9.96, indicator), "9.96%");
+  assert.equal(formatAreaValue(9.9996, indicator), "9.9996%");
+  assert.equal(formatAreaValue(10, indicator), "10.0%");
+  assert.equal(formatAreaValue(7.26, indicator), "7.3%");
+  assert.equal(formatAreaValue(0.03, indicator), "<0.1%");
+  assert.equal(formatAreaValue(0, indicator), "0.0%");
+
+  let extended = 0;
+  for (const directory of regions) {
+    const index = indicatorIndexSchema.parse(
+      readJson(join(directory, "index.json")),
+    );
+    for (const { path } of index.indicators) {
+      const published = indicatorSchema.parse(readJson(join(directory, path)));
+      const { breaks } = published.classification;
+      for (const value of Object.values(published.values)) {
+        if (value === null) {
+          continue;
+        }
+        const text = formatAreaValue(value, published);
+        extended += Number(text !== formatValue(value, published));
+        if (!text.startsWith("<")) {
+          const shown = Number.parseFloat(text.replaceAll(",", ""));
+          assert.equal(
+            classIndexOf(shown, breaks),
+            classIndexOf(value, breaks),
+            `${path}: ${value} prints as ${text}`,
+          );
+        }
+      }
+    }
+  }
+  assert.ok(extended > 100);
 });
 
 test("the popup shows the estimate, its limits, source, and year", () => {

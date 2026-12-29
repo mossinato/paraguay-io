@@ -26,7 +26,7 @@
  },
  "notes": [
   "Universe: residents aged 15 and over.",
-  "The 7.0% of people who did not answer are left out.",
+  "25,979 people (7.0%) did not answer and are left out.",
   "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
   "Counted with INE's public REDATAM service on 2026-12-29."
  ],
@@ -348,5 +348,10 @@
     "00001068": 8
    }
   }
- ]
+ ],
+ "reliability": {
+  "detail": "not-answered",
+  "limit": 20.0,
+  "label": "More than 20% did not answer"
+ }
 }

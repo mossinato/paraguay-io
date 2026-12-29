@@ -804,7 +804,8 @@ REGIONS: dict[str, Region] = {
         label="Paraguay",
         departments=None,
         district_geography="paraguay-district",
-        unreported_limit=10,
+        # Same limit as the REDATAM indicators of these areas.
+        unreported_limit=20,
         **NATIONAL_DIFFERENCES,
     ),
 }

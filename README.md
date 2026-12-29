@@ -26,6 +26,19 @@ The same 45 indicators are published for the country's 7,994 neighborhoods and l
 
 Another 40 census 2022 indicators for the same neighborhoods come from INE's public REDATAM service: detailed age groups, children, household size, education, employment, migration, languages, indigenous belonging, unmet basic needs, and households with a death. The same service gives 39 indicators for all 7,994 neighborhoods and localities of Paraguay and 30 for its districts, published with `--region paraguay`. The page loads one of those files only when someone opens the indicator. Rebuild them with the commands in [`scripts/redatam/publish.py`](scripts/redatam/publish.py) and the modules it follows (`extract`, `areas`, `tidy`, `validate`, `indicators`). Values that rest on very few people are hidden; see [Small numbers](docs/INDICATOR_FORMAT.md#small-numbers).
 
+Where INE prints the same measure for Asunción, the city figures are equal, with these exceptions:
+
+| Map | Here | INE | Reason |
+| --- | --- | --- | --- |
+| At least one unmet basic need | 17.40% | 17.44% | Unknown. REDATAM marks 60 fewer households |
+| Unmet need: dwelling quality | 4.29% | 4.33% | The same 60 households |
+| Labor force participation | 72.127% | 72.126% | INE keeps 6 people without an answer in the base |
+| Born abroad | 4.65% | 4.61% | Residents only, see below |
+| Born in another district | 22.34% | 23.31% | Residents only, see below |
+| Lived elsewhere in 2017 | 9.52% | about 10% | Residents only, see below |
+
+The three migration maps cover usual residents: people counted in the district where they usually live. INE's printed tables also include residents who were in another district on census day. Those people cannot be placed in a neighborhood.
+
 The sidebar **Indicators** section lists every indicator by theme and shows one at a time. Search looks in names, groups, and descriptions. It reads one shared format for neighborhoods, districts, and departments. See [`docs/INDICATOR_FORMAT.md`](docs/INDICATOR_FORMAT.md) to add more.
 
 INE 2022 indicators for the 263 districts are published under `public/data/paraguay/indicators/`: age groups, households, housing and services, education, labor force, migration, disability, unsatisfied basic needs (NBI), monetary poverty, multidimensional poverty (IPM), and the 2025 revision of the population projections. Rebuild them with `python scripts/export_district_indicators.py` after `uv pip install openpyxl requests`. The export reads eleven official INE workbooks, resolves each printed name to its official code through the reviewed `scripts/crosswalks/paraguay_districts.json`, and stops if a name, title, header, or total does not match. `reports/ine-district-tables.json` records the joins, every check, and the corrections of figures INE misprinted. Projections are a separate group and are not comparable with the census counts. The monetary poverty rates of Boquerón and Alto Paraguay are marked as synthetic, because the household survey did not cover those departments.

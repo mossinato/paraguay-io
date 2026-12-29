@@ -31,7 +31,7 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `geography` | Geography id from `GEOGRAPHIES`. It names the boundary file and its code properties. |
 | `geography_level` | `neighborhood`, `district`, or `department` |
 | `unit`, `unit_suffix` | Unit id from `UNITS` and the text printed after a value |
-| `decimals` | Decimals shown in the UI. Values may be stored with more. |
+| `decimals` | Decimals shown in the UI. Values may be stored with more. The popup shows more decimals when rounding would move a value into another class. |
 | `year` | Reference year of the data |
 | `basis` | `census`, `model_estimate`, `survey_estimate`, or `projection` |
 | `source` | `name`, `table`, `url` (the file), `publication_url` (the page), `last_modified` (HTTP date of the file, `YYYY-MM-DD`, or an empty string), `sha256` of the file |
@@ -43,8 +43,8 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `missing` | Official code to a reason id, for exactly the areas whose value is `null` |
 | `intervals`, `interval_label` | Lower and upper limits by code. Required for `model_estimate`. |
 | `details` | Extra popup rows, each with `id`, `label`, `unit`, `unit_suffix`, `decimals`, and `values`. Use them for numerators, denominators, and companion figures. |
-| `reliability` | Optional. `detail` (id of the detail that measures precision, such as a coefficient of variation), `limit`, and `label`. The popup shows `label` for each area above `limit`, and the legend counts those areas. Every area with a value needs the measure. Two optional keys: `flag_when: "below"` flags areas under `limit` instead, such as a number of cases, and `applies_to` names the detail the flag is about when that is not the mapped value. The popup then shows `label` under that row, and the legend leaves it out. |
-| `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared. The legend shows it without opening the notes. |
+| `reliability` | Optional. `detail` (id of the detail that measures how far to trust a value, such as a coefficient of variation or the share that did not answer), `limit`, and `label`. The popup shows `label` for each area above `limit`, and the legend counts those areas in the visible part of the map. Every area with a value needs the measure. Two optional keys: `flag_when: "below"` flags areas under `limit` instead, such as a number of cases, and `applies_to` names the detail the flag is about when that is not the mapped value. The popup then shows `label` under that row, and the legend leaves it out. |
+| `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared, or many people without an answer in the whole city or country. The legend shows it without opening the notes. |
 
 ## Official codes
 
@@ -94,6 +94,8 @@ Never publish zero for missing data. Use `null` and one reason:
 ## Rates
 
 Use the denominator the source publishes for that table, and publish the numerator and denominator as `details`. If the table counts people or homes that did not answer, leave them out of the denominator, publish their share as a detail, and use `reliability` to flag areas where it is high. Otherwise the map mostly shows where answers are missing. When non-answers cannot be told apart from a "no", say so in `notes`. If a table has counts but no denominator, say in `label` and `description` which other denominator is used.
+
+State the cases without an answer that are left out of the denominator, even when they are few. Give each area's share as a detail. Where it is above 20% in any area, add `reliability` so that the caution shows without opening the notes.
 
 ## Small numbers
 

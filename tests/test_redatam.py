@@ -331,6 +331,41 @@ def test_non_answers_are_left_out_of_the_base() -> None:
     assert indicators.estimate(definition, {(9,): 60}, statuses).value is None
 
 
+def test_migration_counts_only_usual_residents() -> None:
+    statuses = {1: catalog.VALID, 2: catalog.VALID, 3: catalog.VALID, 9: catalog.NOT_REPORTED}
+    counts = {
+        (1, 1): 80, (2, 1): 15, (3, 1): 5, (9, 1): 10,
+        (2, 2): 300, (3, 3): 40, (9, 2): 7,
+        (1, 9): 4, (9, 9): 6,
+    }
+    for indicator_id, cases in (
+        ("born-abroad", 5), ("born-in-other-district", 15), ("moved-since-2017", 20),
+    ):
+        definition = next(item for item in indicators.DEFINITIONS if item.id == indicator_id)
+        item = indicators.estimate(definition, counts, statuses)
+        # Visitors are left out; an unknown residence is a non-answer.
+        assert (item.base, item.cases, item.not_reported) == (100, cases, 20)
+
+
+@pytest.mark.parametrize(
+    ("indicator_id", "missing", "exact", "note"),
+    [
+        ("households-with-death-2021", 52, True,
+         "52 households (0.04%) did not answer and are left out."),
+        ("labor-force-participation", 6, True,
+         "6 people (under 0.01%) did not answer and are left out."),
+        ("illiteracy-15-plus", 13_000, False, "9.1% of people did not answer and are left out."),
+    ],
+)
+def test_unanswered_cases_are_always_stated(
+    indicator_id: str, missing: int, exact: bool, note: str
+) -> None:
+    definition = next(item for item in indicators.DEFINITIONS if item.id == indicator_id)
+    entity = "households" if indicator_id.startswith("households") else "people"
+    overall = indicators.Estimate(5.0, 130_000, 6_500, missing)
+    assert indicators.unanswered_note(definition, overall, entity, exact) == note
+
+
 def test_unemployment_uses_the_adult_labor_force() -> None:
     definition = next(item for item in indicators.DEFINITIONS if item.id == "unemployment-rate")
     statuses = {code: catalog.VALID for code in (1, 2, 3)}
@@ -411,7 +446,10 @@ def test_high_non_response_is_a_visible_warning() -> None:
     loud = {code: item + Counter({(99, 2): 100 if item else 0}) for code, item in quiet.items()}
     arguments = payload_for("elementary-occupations", loud, statuses)["build_indicator"]
     assert "33% of employed residents aged 15 and over did not answer" in arguments["warning"]
-    assert "67 of 67 neighborhoods" in arguments["warning"]
+    assert any("67 of 67 neighborhoods" in note for note in arguments["notes"])
+    assert arguments["reliability"] == {
+        "detail": "not-answered", "limit": 20, "label": "More than 20% did not answer",
+    }
     not_answered = next(item for item in arguments["details"] if item["id"] == "not-answered")
     assert not_answered["values"][ASUNCION_CODES[1]] == 33.3
 
@@ -479,6 +517,48 @@ def test_only_occupation_and_industry_carry_the_warning() -> None:
         if published_indicator(definition.id).get("warning")
     }
     assert warned == {"occupation", "industry"}
+
+
+@pytest.mark.parametrize(
+    ("region", "level"),
+    [("asuncion", "neighborhood"), ("paraguay", "neighborhood"), ("paraguay", "district")],
+)
+def test_every_map_with_high_non_response_has_an_open_caution(region: str, level: str) -> None:
+    folder = indicator_format.indicators_dir(region) / "values" / level
+    geography = f"{region}-{level}"
+    cautions = 0
+    for indicator_id in publish.mapped_ids(geography):
+        indicator = json.loads((folder / f"{indicator_id}.json").read_text(encoding="utf-8"))
+        shares = next(
+            (item["values"] for item in indicator.get("details", [])
+             if item["id"] == "not-answered"), {},
+        )
+        high = [code for code, share in shares.items() if share is not None and share > 20]
+        assert bool(high) == ("reliability" in indicator), indicator_id
+        if high:
+            cautions += 1
+            assert indicator["reliability"]["detail"] == "not-answered"
+            nouns = "districts" if level == "district" else "neighborhoods"
+            assert any(
+                f" {len(high):,} of " in note and nouns in note for note in indicator["notes"]
+            )
+    assert cautions > 10
+
+
+def test_migration_maps_match_the_count_of_usual_residents() -> None:
+    """Checked against REDATAM by district of usual residence, for people counted at home."""
+    expected = {"born-abroad": 4.6529, "born-in-other-district": 22.3416,
+                "moved-since-2017": 9.5194}
+    for indicator_id, value in expected.items():
+        indicator = published_indicator(indicator_id)
+        assert indicator["reference"]["value"] == value
+        assert "usual residents" in indicator["description"]
+        assert any("Visitors are left out" in note for note in indicator["notes"])
+
+
+def test_deaths_map_states_the_households_left_out() -> None:
+    notes = published_indicator("households-with-death-2021")["notes"]
+    assert "52 households (0.04%) did not answer and are left out." in notes
 
 
 def test_no_two_neighborhood_indicators_show_the_same_measure() -> None:

@@ -189,6 +189,7 @@
    },
    "notes": [
     "Universe: households in occupied private dwellings.",
+    "52 households (0.04%) did not answer and are left out.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -1318,7 +1319,7 @@
    },
    "notes": [
     "Universe: women aged 12 and over.",
-    "The 7.2% of people who did not answer are left out.",
+    "14,882 people (7.2%) did not answer and are left out.",
     "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
     "The average rises with the age of the women, so read it together with the age groups.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -1335,6 +1336,11 @@
     "label": "Asunción",
     "value": 1.6542,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/mean-children-ever-born.json"
   },
@@ -2552,7 +2558,7 @@
    },
    "notes": [
     "Universe: residents aged 15 and over.",
-    "The 7.0% of people who did not answer are left out.",
+    "25,979 people (7.0%) did not answer and are left out.",
     "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -2568,6 +2574,11 @@
     "label": "Asunción",
     "value": 1.3103,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/illiteracy-15-plus.json"
   },
@@ -2599,7 +2610,7 @@
    },
    "notes": [
     "Universe: residents aged 15 and over.",
-    "The 10.9% of people who did not answer are left out.",
+    "40,891 people (10.9%) did not answer and are left out.",
     "More than 20% did not answer in 2 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -2615,6 +2626,11 @@
     "label": "Asunción",
     "value": 12.5639,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/mean-years-of-study.json"
   },
@@ -2646,7 +2662,7 @@
    },
    "notes": [
     "Universe: residents aged 25 and over.",
-    "The 10.9% of people who did not answer are left out.",
+    "32,755 people (10.9%) did not answer and are left out.",
     "More than 20% did not answer in 2 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -2662,6 +2678,11 @@
     "label": "Asunción",
     "value": 49.39,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/tertiary-education-25-plus.json"
   },
@@ -2693,7 +2714,7 @@
    },
    "notes": [
     "Universe: residents aged 25 and over.",
-    "The 10.9% of people who did not answer are left out.",
+    "32,755 people (10.9%) did not answer and are left out.",
     "More than 20% did not answer in 2 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -2709,6 +2730,11 @@
     "label": "Asunción",
     "value": 23.2408,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/up-to-primary-25-plus.json"
   },
@@ -4534,6 +4560,7 @@
    },
    "notes": [
     "Universe: residents aged 15 and over.",
+    "6 people (under 0.01%) did not answer and are left out.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -4579,7 +4606,7 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 13.9% of people who did not answer are left out.",
+    "36,793 people (13.9%) did not answer and are left out.",
     "More than 20% did not answer in 9 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -4595,6 +4622,11 @@
     "label": "Asunción",
     "value": 16.2311,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/public-employees.json"
   },
@@ -4626,7 +4658,7 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 13.9% of people who did not answer are left out.",
+    "36,793 people (13.9%) did not answer and are left out.",
     "More than 20% did not answer in 9 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -4642,6 +4674,11 @@
     "label": "Asunción",
     "value": 29.9737,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/self-employed.json"
   },
@@ -4673,6 +4710,7 @@
    },
    "notes": [
     "Universe: the labor force aged 15 and over.",
+    "6 people (under 0.01%) did not answer and are left out.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -4718,7 +4756,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.8% of people who did not answer are left out.",
+    "57,691 people (21.8%) did not answer and are left out.",
+    "More than 20% did not answer in 41 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -4734,7 +4773,12 @@
     "value": 11.2744,
     "note": "The Asunción figure is computed from the same table."
    },
-   "warning": "22% of employed residents aged 15 and over did not answer, and more than 20% in 41 of 67 neighborhoods. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "22% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/neighborhood/elementary-occupations.json"
   },
   {
@@ -4765,7 +4809,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.8% of people who did not answer are left out.",
+    "57,691 people (21.8%) did not answer and are left out.",
+    "More than 20% did not answer in 41 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -4781,7 +4826,12 @@
     "value": 31.7014,
     "note": "The Asunción figure is computed from the same table."
    },
-   "warning": "22% of employed residents aged 15 and over did not answer, and more than 20% in 41 of 67 neighborhoods. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "22% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/neighborhood/professionals-and-managers.json"
   },
   {
@@ -4812,7 +4862,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 22.7% of people who did not answer are left out.",
+    "59,973 people (22.7%) did not answer and are left out.",
+    "More than 20% did not answer in 48 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -4828,7 +4879,12 @@
     "value": 1.3669,
     "note": "The Asunción figure is computed from the same table."
    },
-   "warning": "23% of employed residents aged 15 and over did not answer, and more than 20% in 48 of 67 neighborhoods. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "23% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/neighborhood/works-in-agriculture.json"
   },
   {
@@ -4859,7 +4915,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 22.7% of people who did not answer are left out.",
+    "59,973 people (22.7%) did not answer and are left out.",
+    "More than 20% did not answer in 48 of 67 neighborhoods. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -4875,14 +4932,19 @@
     "value": 21.2046,
     "note": "The Asunción figure is computed from the same table."
    },
-   "warning": "23% of employed residents aged 15 and over did not answer, and more than 20% in 48 of 67 neighborhoods. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "23% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/neighborhood/works-in-commerce.json"
   },
   {
    "format_version": 1,
    "id": "born-abroad",
    "label": "Born abroad",
-   "description": "Residents born in another country, as a share of all residents.",
+   "description": "Usual residents born in another country, as a share of usual residents.",
    "theme": "migration",
    "group": null,
    "geography": "asuncion-neighborhood",
@@ -4894,35 +4956,40 @@
    "basis": "census",
    "source": {
     "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "REDATAM database cen22, PERSONA.P11",
+    "table": "REDATAM database cen22, PERSONA.P11, PERSONA.P07",
     "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
     "publication_url": "https://redatam.ine.gov.py/",
     "last_modified": "",
-    "sha256": "759f049b44000a935b405200c5f7530b661e6d014128e88f27b1428b9400f02b"
+    "sha256": "9b581252542be01e30d6e121b8a5b3301749fe79123442c092e853e714543a7d"
    },
    "license": {
     "name": "INE Licencia de Uso de la Información Pública",
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Universe: all residents.",
-    "The 8.3% of people who did not answer are left out.",
+    "Universe: usual residents.",
+    "37,765 people (8.4%) did not answer or did not say where they usually live, and are left out.",
     "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
-    "People are counted where the census found them, not where they usually live.",
+    "Usual residents are people counted in the district where they usually live. Visitors are left out. INE's printed tables also count residents who were in another district on census day, so their figures differ.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
     "breaks": [
      1.8,
-     3.2,
+     3.1,
      5.9,
-     9.4
+     9.3
     ]
    },
    "reference": {
     "label": "Asunción",
-    "value": 4.7994,
+    "value": 4.6529,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/born-abroad.json"
   },
@@ -4930,7 +4997,7 @@
    "format_version": 1,
    "id": "born-in-other-district",
    "label": "Born in another district",
-   "description": "Residents born in another district of Paraguay, as a share of all residents.",
+   "description": "Usual residents born in another district of Paraguay, as a share of usual residents.",
    "theme": "migration",
    "group": null,
    "geography": "asuncion-neighborhood",
@@ -4942,35 +5009,40 @@
    "basis": "census",
    "source": {
     "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "REDATAM database cen22, PERSONA.P11",
+    "table": "REDATAM database cen22, PERSONA.P11, PERSONA.P07",
     "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
     "publication_url": "https://redatam.ine.gov.py/",
     "last_modified": "",
-    "sha256": "759f049b44000a935b405200c5f7530b661e6d014128e88f27b1428b9400f02b"
+    "sha256": "9b581252542be01e30d6e121b8a5b3301749fe79123442c092e853e714543a7d"
    },
    "license": {
     "name": "INE Licencia de Uso de la Información Pública",
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Universe: all residents.",
-    "The 8.3% of people who did not answer are left out.",
+    "Universe: usual residents.",
+    "37,765 people (8.4%) did not answer or did not say where they usually live, and are left out.",
     "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
-    "People are counted where the census found them, not where they usually live.",
+    "Usual residents are people counted in the district where they usually live. Visitors are left out. INE's printed tables also count residents who were in another district on census day, so their figures differ.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
     "breaks": [
-     19.7,
-     21.1,
-     24.1,
-     27.6
+     18.4,
+     20.2,
+     22.5,
+     26.9
     ]
    },
    "reference": {
     "label": "Asunción",
-    "value": 23.3358,
+    "value": 22.3416,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/born-in-other-district.json"
   },
@@ -4978,7 +5050,7 @@
    "format_version": 1,
    "id": "moved-since-2017",
    "label": "Lived elsewhere in 2017",
-   "description": "Residents who lived in another district or country in 2017, as a share of residents aged 5 and over.",
+   "description": "Usual residents who lived in another district or country in 2017, as a share of usual residents aged 5 and over.",
    "theme": "migration",
    "group": null,
    "geography": "asuncion-neighborhood",
@@ -4990,35 +5062,40 @@
    "basis": "census",
    "source": {
     "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "REDATAM database cen22, PERSONA.P20",
+    "table": "REDATAM database cen22, PERSONA.P20, PERSONA.P07",
     "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
     "publication_url": "https://redatam.ine.gov.py/",
     "last_modified": "",
-    "sha256": "da4a6be3564483f6923203efe7afc4a1fd713f1f938aeffd559be8544699ead3"
+    "sha256": "60682af299041b62459976b7e414e2248446ff62af7ef7a232c7da394d5a0f05"
    },
    "license": {
     "name": "INE Licencia de Uso de la Información Pública",
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Universe: residents aged 5 and over.",
-    "The 13.4% of people who did not answer are left out.",
-    "More than 20% did not answer in 6 of 67 neighborhoods. The popup shows the share.",
-    "People are counted where the census found them, not where they usually live.",
+    "Universe: usual residents aged 5 and over.",
+    "59,336 people (14.0%) did not answer or did not say where they usually live, and are left out.",
+    "More than 20% did not answer in 7 of 67 neighborhoods. The popup shows the share.",
+    "Usual residents are people counted in the district where they usually live. Visitors are left out. INE's printed tables also count residents who were in another district on census day, so their figures differ.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
     "breaks": [
-     7.5,
+     6.5,
+     9.4,
      11.1,
-     12.8,
-     15.7
+     13.7
     ]
    },
    "reference": {
     "label": "Asunción",
-    "value": 11.0563,
+    "value": 9.5194,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/moved-since-2017.json"
   },
@@ -5094,7 +5171,7 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 7.6% of people who did not answer are left out.",
+    "33,933 people (7.6%) did not answer and are left out.",
     "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -5111,6 +5188,11 @@
     "label": "Asunción",
     "value": 18.7929,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/speaks-english.json"
   },
@@ -5142,7 +5224,7 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 7.6% of people who did not answer are left out.",
+    "33,933 people (7.6%) did not answer and are left out.",
     "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -5159,6 +5241,11 @@
     "label": "Asunción",
     "value": 71.879,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/speaks-guarani.json"
   },
@@ -5190,7 +5277,7 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 7.6% of people who did not answer are left out.",
+    "33,933 people (7.6%) did not answer and are left out.",
     "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -5207,6 +5294,11 @@
     "label": "Asunción",
     "value": 7.6775,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/speaks-portuguese.json"
   },
@@ -5238,7 +5330,7 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 7.6% of people who did not answer are left out.",
+    "33,933 people (7.6%) did not answer and are left out.",
     "More than 20% did not answer in 1 of 67 neighborhoods. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -5255,6 +5347,11 @@
     "label": "Asunción",
     "value": 98.4407,
     "note": "The Asunción figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/speaks-spanish.json"
   }

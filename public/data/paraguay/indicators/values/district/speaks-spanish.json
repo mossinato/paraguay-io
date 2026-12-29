@@ -26,8 +26,8 @@
  },
  "notes": [
   "Universe: residents aged 3 and over counted with the national census form.",
-  "The 6.6% of people who did not answer are left out.",
-  "More than 20% did not answer in 2 of 263 districts. The popup shows the share.",
+  "380,268 people (6.6%) did not answer and are left out.",
+  "More than 20% did not answer in 1 of 263 districts. The popup shows the share.",
   "The indigenous census form did not ask which languages a person speaks.",
   "Counted with INE's public REDATAM service on 2026-12-29."
  ],
@@ -1127,5 +1127,10 @@
     "1705": 5.3
    }
   }
- ]
+ ],
+ "reliability": {
+  "detail": "not-answered",
+  "limit": 20.0,
+  "label": "More than 20% did not answer"
+ }
 }

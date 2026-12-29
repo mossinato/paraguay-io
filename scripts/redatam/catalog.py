@@ -126,6 +126,10 @@ WORK_AGE_DEFINES = (
     "DEFINE PERSONA.WORKAGE AS RECODE PERSONA.P04 (10:14=1) (15:HIGHEST=2) RANGE 1:2",
 )
 WORK_AGE_LABELS = {"PERSONA.WORKAGE": {1: "10 to 14 years", 2: "15 years and over"}}
+# Where a person usually lives: 1 the district of the census visit, 2 another
+# district, 3 another country, 9 not reported. The migration questions say "here",
+# which is the person's own district only for code 1.
+USUAL_RESIDENCE = "PERSONA.P07"
 WORK_NOTE = "INE publishes this for ages 15 and over: use age band 2 to match it."
 
 
@@ -173,6 +177,21 @@ def _person(
         universe=str(extra.pop("universe", default)),
         min_age=min_age,
         **extra,  # type: ignore[arg-type]
+    )
+
+
+def _migration(table_id: str, title: str, variable: str, min_age: int | None) -> Table:
+    return Table(
+        id=table_id,
+        item=8,
+        theme="migration",
+        title=title,
+        entity="PERSONA",
+        variables=(f"PERSONA.{variable}", USUAL_RESIDENCE),
+        universe=f"Persons aged {min_age} and over" if min_age else ALL_PERSONS,
+        min_age=min_age or 0,
+        notes=(("Counted where enumerated. Use usual residence 1 for residents. INE's published "
+                "migration tables also count residents who were elsewhere on census day."),),
     )
 
 
@@ -312,15 +331,14 @@ TABLES: tuple[Table, ...] = (
     _labor("industry", "Employed persons by industry and age band", "RECRAMA"),
     _labor("economic-sector", "Employed persons by economic sector and age band", "SECTORECON"),
     # Roadmap item 8: migration
-    _person("birthplace", "migration", "Persons by place of birth", "P11", None,
-            notes=(("Counted where enumerated. INE's published migration tables count persons "
-                   "where they usually live."),)),
+    _migration("birthplace", "Persons by place of birth and usual residence", "P11", None),
     _person("birth-department", "migration", "Persons by department of birth", "DPTONAC", None),
     _person("birth-country", "migration", "Persons by country of birth", "PAISNACGR", None),
     _person("arrival-period", "migration", "Foreign-born persons by arrival period", "P14P", None,
             universe="Persons born abroad or with no reported birthplace",
             notes=("Three of four cases have no reported year. Do not map it.",)),
-    _person("residence-2017", "migration", "Persons by place of residence in 2017", "P20", 5),
+    _migration("residence-2017", "Persons by place of residence in 2017 and usual residence",
+               "P20", 5),
     _person("residence-department-2017", "migration",
             "Persons by department of residence in 2017", "DPTOANT", 5),
     # Roadmap item 8: language and indigenous belonging

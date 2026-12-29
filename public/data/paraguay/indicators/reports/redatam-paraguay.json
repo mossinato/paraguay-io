@@ -146,91 +146,91 @@
     "values": 5397,
     "hidden_by_small_count": 2464,
     "non_response_percent": 14.6,
-    "areas_above_20_percent_non_response": 1003
+    "areas_above_20_percent_non_response": 1002
    },
    {
     "id": "public-employees",
     "values": 5397,
     "hidden_by_small_count": 2464,
     "non_response_percent": 14.6,
-    "areas_above_20_percent_non_response": 1003
+    "areas_above_20_percent_non_response": 1002
    },
    {
     "id": "professionals-and-managers",
     "values": 5311,
     "hidden_by_small_count": 2545,
     "non_response_percent": 21,
-    "areas_above_20_percent_non_response": 1798
+    "areas_above_20_percent_non_response": 1797
    },
    {
     "id": "elementary-occupations",
     "values": 5311,
     "hidden_by_small_count": 2545,
     "non_response_percent": 21,
-    "areas_above_20_percent_non_response": 1798
+    "areas_above_20_percent_non_response": 1797
    },
    {
     "id": "works-in-agriculture",
     "values": 5297,
     "hidden_by_small_count": 2558,
     "non_response_percent": 21.3,
-    "areas_above_20_percent_non_response": 1799
+    "areas_above_20_percent_non_response": 1796
    },
    {
     "id": "works-in-commerce",
     "values": 5297,
     "hidden_by_small_count": 2558,
     "non_response_percent": 21.3,
-    "areas_above_20_percent_non_response": 1799
+    "areas_above_20_percent_non_response": 1796
    },
    {
     "id": "born-abroad",
-    "values": 7153,
-    "hidden_by_small_count": 732,
+    "values": 7118,
+    "hidden_by_small_count": 764,
     "non_response_percent": 7.3,
-    "areas_above_20_percent_non_response": 303
+    "areas_above_20_percent_non_response": 311
    },
    {
     "id": "born-in-other-district",
-    "values": 7153,
-    "hidden_by_small_count": 732,
+    "values": 7118,
+    "hidden_by_small_count": 764,
     "non_response_percent": 7.3,
-    "areas_above_20_percent_non_response": 303
+    "areas_above_20_percent_non_response": 311
    },
    {
     "id": "moved-since-2017",
-    "values": 6995,
-    "hidden_by_small_count": 883,
-    "non_response_percent": 12,
-    "areas_above_20_percent_non_response": 857
+    "values": 6969,
+    "hidden_by_small_count": 903,
+    "non_response_percent": 12.5,
+    "areas_above_20_percent_non_response": 871
    },
    {
     "id": "speaks-guarani",
     "values": 6555,
     "hidden_by_small_count": 616,
     "non_response_percent": 6.6,
-    "areas_above_20_percent_non_response": 230
+    "areas_above_20_percent_non_response": 229
    },
    {
     "id": "speaks-spanish",
     "values": 6555,
     "hidden_by_small_count": 616,
     "non_response_percent": 6.6,
-    "areas_above_20_percent_non_response": 230
+    "areas_above_20_percent_non_response": 229
    },
    {
     "id": "speaks-portuguese",
     "values": 6555,
     "hidden_by_small_count": 616,
     "non_response_percent": 6.6,
-    "areas_above_20_percent_non_response": 230
+    "areas_above_20_percent_non_response": 229
    },
    {
     "id": "speaks-english",
     "values": 6555,
     "hidden_by_small_count": 616,
     "non_response_percent": 6.6,
-    "areas_above_20_percent_non_response": 230
+    "areas_above_20_percent_non_response": 229
    },
    {
     "id": "indigenous-residents",
@@ -386,14 +386,14 @@
     "values": 263,
     "hidden_by_small_count": 0,
     "non_response_percent": 14.6,
-    "areas_above_20_percent_non_response": 34
+    "areas_above_20_percent_non_response": 32
    },
    {
     "id": "public-employees",
     "values": 263,
     "hidden_by_small_count": 0,
     "non_response_percent": 14.6,
-    "areas_above_20_percent_non_response": 34
+    "areas_above_20_percent_non_response": 32
    },
    {
     "id": "professionals-and-managers",
@@ -414,20 +414,20 @@
     "values": 263,
     "hidden_by_small_count": 0,
     "non_response_percent": 21.3,
-    "areas_above_20_percent_non_response": 94
+    "areas_above_20_percent_non_response": 92
    },
    {
     "id": "works-in-commerce",
     "values": 263,
     "hidden_by_small_count": 0,
     "non_response_percent": 21.3,
-    "areas_above_20_percent_non_response": 94
+    "areas_above_20_percent_non_response": 92
    },
    {
     "id": "moved-since-2017",
     "values": 263,
     "hidden_by_small_count": 0,
-    "non_response_percent": 12,
+    "non_response_percent": 12.5,
     "areas_above_20_percent_non_response": 9
    },
    {
@@ -435,28 +435,28 @@
     "values": 263,
     "hidden_by_small_count": 0,
     "non_response_percent": 6.6,
-    "areas_above_20_percent_non_response": 2
+    "areas_above_20_percent_non_response": 1
    },
    {
     "id": "speaks-spanish",
     "values": 263,
     "hidden_by_small_count": 0,
     "non_response_percent": 6.6,
-    "areas_above_20_percent_non_response": 2
+    "areas_above_20_percent_non_response": 1
    },
    {
     "id": "speaks-portuguese",
     "values": 263,
     "hidden_by_small_count": 0,
     "non_response_percent": 6.6,
-    "areas_above_20_percent_non_response": 2
+    "areas_above_20_percent_non_response": 1
    },
    {
     "id": "speaks-english",
     "values": 263,
     "hidden_by_small_count": 0,
     "non_response_percent": 6.6,
-    "areas_above_20_percent_non_response": 2
+    "areas_above_20_percent_non_response": 1
    },
    {
     "id": "indigenous-residents",

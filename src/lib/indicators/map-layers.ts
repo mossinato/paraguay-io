@@ -11,7 +11,11 @@ import {
   pmtilesUrl,
 } from "@/lib/cartography-layers";
 
-import { areaColorExpression, areaOpacityExpression } from "./choropleth";
+import {
+  areaColorExpression,
+  areaFromProperties,
+  areaOpacityExpression,
+} from "./choropleth";
 import type { IndicatorGeography } from "./schema";
 import type { ActiveIndicator } from "./use-indicator-selection";
 
@@ -127,6 +131,21 @@ export function highlightClass(
   const opacity = areaOpacityExpression(geography, classes, selectedClass);
   map.setPaintProperty(FILL_LAYER_ID, "fill-opacity", opacity);
   map.setPaintProperty(POINTS_LAYER_ID, "circle-opacity", opacity);
+}
+
+/** Codes of the areas drawn on the visible part of the map. */
+export function areasInView(
+  map: MapLibreMap,
+  geography: IndicatorGeography,
+): Set<string> {
+  const features = map.queryRenderedFeatures({
+    layers: INDICATOR_CLICK_LAYER_IDS.filter((id) => map.getLayer(id)),
+  });
+  return new Set(
+    features.map(
+      ({ properties }) => areaFromProperties(properties, geography).code,
+    ),
+  );
 }
 
 /** `coveredLeft` is the width in pixels that a floating legend takes. */

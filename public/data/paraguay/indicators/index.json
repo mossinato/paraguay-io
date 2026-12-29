@@ -1447,7 +1447,7 @@
    },
    "notes": [
     "Universe: women aged 12 and over.",
-    "The 4.7% of people who did not answer are left out.",
+    "4.7% of people did not answer and are left out.",
     "More than 20% did not answer in 56 of 5,746 neighborhoods. The popup shows the share.",
     "The average rises with the age of the women, so read it together with the age groups.",
     "Hidden where fewer than 50 people answered.",
@@ -1466,6 +1466,11 @@
     "label": "Paraguay",
     "value": 2.08,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/mean-children-ever-born.json"
   },
@@ -1734,7 +1739,7 @@
    },
    "notes": [
     "Universe: residents aged 15 and over.",
-    "The 6.1% of people who did not answer are left out.",
+    "6.1% of people did not answer and are left out.",
     "More than 20% did not answer in 208 of 6,856 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -1752,6 +1757,11 @@
     "label": "Paraguay",
     "value": 3.9,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/illiteracy-15-plus.json"
   },
@@ -1783,7 +1793,7 @@
    },
    "notes": [
     "Universe: residents aged 15 and over.",
-    "The 9.5% of people who did not answer are left out.",
+    "9.5% of people did not answer and are left out.",
     "More than 20% did not answer in 436 of 6,808 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -1801,6 +1811,11 @@
     "label": "Paraguay",
     "value": 9.8,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/mean-years-of-study.json"
   },
@@ -1832,7 +1847,7 @@
    },
    "notes": [
     "Universe: residents aged 25 and over.",
-    "The 9.3% of people who did not answer are left out.",
+    "9.3% of people did not answer and are left out.",
     "More than 20% did not answer in 382 of 6,428 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -1850,6 +1865,11 @@
     "label": "Paraguay",
     "value": 25.1,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/tertiary-education-25-plus.json"
   },
@@ -1881,7 +1901,7 @@
    },
    "notes": [
     "Universe: residents aged 25 and over.",
-    "The 9.3% of people who did not answer are left out.",
+    "9.3% of people did not answer and are left out.",
     "More than 20% did not answer in 382 of 6,428 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -1899,6 +1919,11 @@
     "label": "Paraguay",
     "value": 49.7,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/up-to-primary-25-plus.json"
   },
@@ -2318,8 +2343,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-brick-floors.json"
   },
@@ -2369,8 +2394,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-cement-floors.json"
   },
@@ -2420,8 +2445,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-dirt-floors.json"
   },
@@ -2471,8 +2496,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-porcelain-stone-floors.json"
   },
@@ -2522,8 +2547,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-tile-floors.json"
   },
@@ -2574,8 +2599,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-on-owned-lot.json"
   },
@@ -2626,8 +2651,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-on-public-land.json"
   },
@@ -2678,8 +2703,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-on-rented-lot.json"
   },
@@ -2729,8 +2754,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-clay-tile-roof.json"
   },
@@ -2780,8 +2805,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-concrete-roof.json"
   },
@@ -2831,8 +2856,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-fiber-cement-roof.json"
   },
@@ -2882,8 +2907,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-zinc-roof.json"
   },
@@ -3532,8 +3557,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-brick-walls.json"
   },
@@ -3583,8 +3608,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-cement-block-walls.json"
   },
@@ -3634,8 +3659,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/neighborhood/dwellings-with-wood-walls.json"
   },
@@ -3667,6 +3692,7 @@
    },
    "notes": [
     "Universe: residents aged 15 and over.",
+    "0.2% of people did not answer and are left out.",
     "More than 20% did not answer in 40 of 6,875 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -3684,6 +3710,11 @@
     "label": "Paraguay",
     "value": 66.2,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/labor-force-participation.json"
   },
@@ -3715,8 +3746,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 14.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 1,003 of 5,397 neighborhoods. The popup shows the share.",
+    "14.6% of people did not answer and are left out.",
+    "More than 20% did not answer in 1,002 of 5,397 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -3733,6 +3764,11 @@
     "label": "Paraguay",
     "value": 11.1,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/public-employees.json"
   },
@@ -3764,8 +3800,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 14.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 1,003 of 5,397 neighborhoods. The popup shows the share.",
+    "14.6% of people did not answer and are left out.",
+    "More than 20% did not answer in 1,002 of 5,397 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -3782,6 +3818,11 @@
     "label": "Paraguay",
     "value": 39,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/self-employed.json"
   },
@@ -3813,6 +3854,7 @@
    },
    "notes": [
     "Universe: the labor force aged 15 and over.",
+    "0.3% of people did not answer and are left out.",
     "More than 20% did not answer in 39 of 5,822 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -3830,6 +3872,11 @@
     "label": "Paraguay",
     "value": 2.5,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/unemployment-rate.json"
   },
@@ -3861,7 +3908,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.0% of people who did not answer are left out.",
+    "21.0% of people did not answer and are left out.",
+    "More than 20% did not answer in 1,797 of 5,311 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -3879,7 +3927,12 @@
     "value": 13.6,
     "note": "The Paraguay figure is computed from the same table."
    },
-   "warning": "21% of employed residents aged 15 and over did not answer, and more than 20% in 1,798 of 5,311 neighborhoods. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "21% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/neighborhood/elementary-occupations.json"
   },
   {
@@ -3910,7 +3963,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.0% of people who did not answer are left out.",
+    "21.0% of people did not answer and are left out.",
+    "More than 20% did not answer in 1,797 of 5,311 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -3928,7 +3982,12 @@
     "value": 15.3,
     "note": "The Paraguay figure is computed from the same table."
    },
-   "warning": "21% of employed residents aged 15 and over did not answer, and more than 20% in 1,798 of 5,311 neighborhoods. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "21% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/neighborhood/professionals-and-managers.json"
   },
   {
@@ -3959,7 +4018,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.3% of people who did not answer are left out.",
+    "21.3% of people did not answer and are left out.",
+    "More than 20% did not answer in 1,796 of 5,297 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -3977,7 +4037,12 @@
     "value": 14,
     "note": "The Paraguay figure is computed from the same table."
    },
-   "warning": "21% of employed residents aged 15 and over did not answer, and more than 20% in 1,799 of 5,297 neighborhoods. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "21% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/neighborhood/works-in-agriculture.json"
   },
   {
@@ -4008,7 +4073,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.3% of people who did not answer are left out.",
+    "21.3% of people did not answer and are left out.",
+    "More than 20% did not answer in 1,796 of 5,297 neighborhoods. The popup shows the share.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
     "Counted with INE's public REDATAM service on 2026-12-29."
@@ -4026,14 +4092,19 @@
     "value": 23.8,
     "note": "The Paraguay figure is computed from the same table."
    },
-   "warning": "21% of employed residents aged 15 and over did not answer, and more than 20% in 1,799 of 5,297 neighborhoods. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "21% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/neighborhood/works-in-commerce.json"
   },
   {
    "format_version": 1,
    "id": "born-abroad",
    "label": "Born abroad",
-   "description": "Residents born in another country, as a share of all residents.",
+   "description": "Usual residents born in another country, as a share of usual residents.",
    "theme": "migration",
    "group": null,
    "geography": "paraguay-neighborhood",
@@ -4045,37 +4116,42 @@
    "basis": "census",
    "source": {
     "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "REDATAM database cen22, PERSONA.P11",
+    "table": "REDATAM database cen22, PERSONA.P11, PERSONA.P07",
     "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
     "publication_url": "https://redatam.ine.gov.py/",
     "last_modified": "",
-    "sha256": "759f049b44000a935b405200c5f7530b661e6d014128e88f27b1428b9400f02b"
+    "sha256": "9b581252542be01e30d6e121b8a5b3301749fe79123442c092e853e714543a7d"
    },
    "license": {
     "name": "INE Licencia de Uso de la Información Pública",
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Universe: all residents.",
-    "The 7.3% of people who did not answer are left out.",
-    "More than 20% did not answer in 303 of 7,153 neighborhoods. The popup shows the share.",
-    "People are counted where the census found them, not where they usually live.",
+    "Universe: usual residents.",
+    "7.3% of people did not answer or did not say where they usually live, and are left out.",
+    "More than 20% did not answer in 311 of 7,118 neighborhoods. The popup shows the share.",
+    "Usual residents are people counted in the district where they usually live. Visitors are left out. INE's printed tables also count residents who were in another district on census day, so their figures differ.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
     "breaks": [
-     0.3,
+     0.2,
      1,
      1.8,
-     3.2
+     3.1
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 2.9,
+    "value": 2.8,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/born-abroad.json"
   },
@@ -4083,7 +4159,7 @@
    "format_version": 1,
    "id": "born-in-other-district",
    "label": "Born in another district",
-   "description": "Residents born in another district of Paraguay, as a share of all residents.",
+   "description": "Usual residents born in another district of Paraguay, as a share of usual residents.",
    "theme": "migration",
    "group": null,
    "geography": "paraguay-neighborhood",
@@ -4095,37 +4171,42 @@
    "basis": "census",
    "source": {
     "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "REDATAM database cen22, PERSONA.P11",
+    "table": "REDATAM database cen22, PERSONA.P11, PERSONA.P07",
     "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
     "publication_url": "https://redatam.ine.gov.py/",
     "last_modified": "",
-    "sha256": "759f049b44000a935b405200c5f7530b661e6d014128e88f27b1428b9400f02b"
+    "sha256": "9b581252542be01e30d6e121b8a5b3301749fe79123442c092e853e714543a7d"
    },
    "license": {
     "name": "INE Licencia de Uso de la Información Pública",
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Universe: all residents.",
-    "The 7.3% of people who did not answer are left out.",
-    "More than 20% did not answer in 303 of 7,153 neighborhoods. The popup shows the share.",
-    "People are counted where the census found them, not where they usually live.",
+    "Universe: usual residents.",
+    "7.3% of people did not answer or did not say where they usually live, and are left out.",
+    "More than 20% did not answer in 311 of 7,118 neighborhoods. The popup shows the share.",
+    "Usual residents are people counted in the district where they usually live. Visitors are left out. INE's printed tables also count residents who were in another district on census day, so their figures differ.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
     "breaks": [
-     10.9,
-     19.3,
-     27.7,
-     39.3
+     10.3,
+     18.6,
+     27,
+     38.5
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 32.6,
+    "value": 31.9,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/born-in-other-district.json"
   },
@@ -4133,7 +4214,7 @@
    "format_version": 1,
    "id": "moved-since-2017",
    "label": "Lived elsewhere in 2017",
-   "description": "Residents who lived in another district or country in 2017, as a share of residents aged 5 and over.",
+   "description": "Usual residents who lived in another district or country in 2017, as a share of usual residents aged 5 and over.",
    "theme": "migration",
    "group": null,
    "geography": "paraguay-neighborhood",
@@ -4145,37 +4226,42 @@
    "basis": "census",
    "source": {
     "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "REDATAM database cen22, PERSONA.P20",
+    "table": "REDATAM database cen22, PERSONA.P20, PERSONA.P07",
     "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
     "publication_url": "https://redatam.ine.gov.py/",
     "last_modified": "",
-    "sha256": "da4a6be3564483f6923203efe7afc4a1fd713f1f938aeffd559be8544699ead3"
+    "sha256": "60682af299041b62459976b7e414e2248446ff62af7ef7a232c7da394d5a0f05"
    },
    "license": {
     "name": "INE Licencia de Uso de la Información Pública",
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Universe: residents aged 5 and over.",
-    "The 12.0% of people who did not answer are left out.",
-    "More than 20% did not answer in 857 of 6,995 neighborhoods. The popup shows the share.",
-    "People are counted where the census found them, not where they usually live.",
+    "Universe: usual residents aged 5 and over.",
+    "12.5% of people did not answer or did not say where they usually live, and are left out.",
+    "More than 20% did not answer in 871 of 6,969 neighborhoods. The popup shows the share.",
+    "Usual residents are people counted in the district where they usually live. Visitors are left out. INE's printed tables also count residents who were in another district on census day, so their figures differ.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
     "breaks": [
-     2.8,
-     5.7,
-     8.6,
-     12.8
+     2.3,
+     5,
+     7.6,
+     11.5
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 10.8,
+    "value": 9.7,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/moved-since-2017.json"
   },
@@ -4251,8 +4337,8 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 6.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 230 of 6,555 neighborhoods. The popup shows the share.",
+    "6.6% of people did not answer and are left out.",
+    "More than 20% did not answer in 229 of 6,555 neighborhoods. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -4268,6 +4354,11 @@
     "label": "Paraguay",
     "value": 4.5,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/speaks-english.json"
   },
@@ -4299,8 +4390,8 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 6.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 230 of 6,555 neighborhoods. The popup shows the share.",
+    "6.6% of people did not answer and are left out.",
+    "More than 20% did not answer in 229 of 6,555 neighborhoods. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -4318,6 +4409,11 @@
     "label": "Paraguay",
     "value": 87.1,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/speaks-guarani.json"
   },
@@ -4349,8 +4445,8 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 6.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 230 of 6,555 neighborhoods. The popup shows the share.",
+    "6.6% of people did not answer and are left out.",
+    "More than 20% did not answer in 229 of 6,555 neighborhoods. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -4367,6 +4463,11 @@
     "label": "Paraguay",
     "value": 9.2,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/speaks-portuguese.json"
   },
@@ -4398,8 +4499,8 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 6.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 230 of 6,555 neighborhoods. The popup shows the share.",
+    "6.6% of people did not answer and are left out.",
+    "More than 20% did not answer in 229 of 6,555 neighborhoods. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Hidden where fewer than 50 people answered.",
     "A few larger neighborhoods are also hidden where the district total would give a hidden number away.",
@@ -4417,6 +4518,11 @@
     "label": "Paraguay",
     "value": 86.1,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/neighborhood/speaks-spanish.json"
   },
@@ -4448,6 +4554,7 @@
    },
    "notes": [
     "Universe: households in occupied private dwellings.",
+    "9,990 households (0.6%) did not answer and are left out.",
     "More than 20% did not answer in 1 of 263 districts. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -4463,6 +4570,11 @@
     "label": "Paraguay",
     "value": 3.7735,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/district/households-with-death-2021.json"
   },
@@ -6009,7 +6121,7 @@
    },
    "notes": [
     "Universe: women aged 12 and over.",
-    "The 4.7% of people who did not answer are left out.",
+    "115,638 people (4.7%) did not answer and are left out.",
     "The average rises with the age of the women, so read it together with the age groups.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -8305,8 +8417,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-brick-floors.json"
   },
@@ -8354,8 +8466,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-cement-floors.json"
   },
@@ -8403,8 +8515,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-dirt-floors.json"
   },
@@ -8452,8 +8564,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-porcelain-stone-floors.json"
   },
@@ -8501,8 +8613,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-tile-floors.json"
   },
@@ -8635,8 +8747,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-on-owned-lot.json"
   },
@@ -8685,8 +8797,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-on-public-land.json"
   },
@@ -8735,8 +8847,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-on-rented-lot.json"
   },
@@ -8784,8 +8896,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-clay-tile-roof.json"
   },
@@ -8833,8 +8945,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-concrete-roof.json"
   },
@@ -8882,8 +8994,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-fiber-cement-roof.json"
   },
@@ -8931,8 +9043,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-zinc-roof.json"
   },
@@ -9564,8 +9676,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-brick-walls.json"
   },
@@ -9613,8 +9725,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-cement-block-walls.json"
   },
@@ -9662,8 +9774,8 @@
    },
    "reliability": {
     "detail": "not-reported",
-    "limit": 10,
-    "label": "Not reported by over 10% of homes"
+    "limit": 20,
+    "label": "Not reported by over 20% of homes"
    },
    "path": "values/district/dwellings-with-wood-walls.json"
   },
@@ -9695,8 +9807,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 14.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 34 of 263 districts. The popup shows the share.",
+    "430,445 people (14.6%) did not answer and are left out.",
+    "More than 20% did not answer in 32 of 263 districts. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -9711,6 +9823,11 @@
     "label": "Paraguay",
     "value": 11.0822,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/district/public-employees.json"
   },
@@ -9742,8 +9859,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 14.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 34 of 263 districts. The popup shows the share.",
+    "430,445 people (14.6%) did not answer and are left out.",
+    "More than 20% did not answer in 32 of 263 districts. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -9758,6 +9875,11 @@
     "label": "Paraguay",
     "value": 39.0399,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/district/self-employed.json"
   },
@@ -9789,6 +9911,7 @@
    },
    "notes": [
     "Universe: the labor force aged 15 and over.",
+    "7,703 people (0.3%) did not answer and are left out.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -9970,7 +10093,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.0% of people who did not answer are left out.",
+    "620,476 people (21.0%) did not answer and are left out.",
+    "More than 20% did not answer in 92 of 263 districts. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -9986,7 +10110,12 @@
     "value": 13.6481,
     "note": "The Paraguay figure is computed from the same table."
    },
-   "warning": "21% of employed residents aged 15 and over did not answer, and more than 20% in 92 of 263 districts. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "21% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/district/elementary-occupations.json"
   },
   {
@@ -10017,7 +10146,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.0% of people who did not answer are left out.",
+    "620,476 people (21.0%) did not answer and are left out.",
+    "More than 20% did not answer in 92 of 263 districts. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -10033,7 +10163,12 @@
     "value": 15.293,
     "note": "The Paraguay figure is computed from the same table."
    },
-   "warning": "21% of employed residents aged 15 and over did not answer, and more than 20% in 92 of 263 districts. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "21% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/district/professionals-and-managers.json"
   },
   {
@@ -10064,7 +10199,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.3% of people who did not answer are left out.",
+    "628,019 people (21.3%) did not answer and are left out.",
+    "More than 20% did not answer in 92 of 263 districts. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -10080,7 +10216,12 @@
     "value": 13.9992,
     "note": "The Paraguay figure is computed from the same table."
    },
-   "warning": "21% of employed residents aged 15 and over did not answer, and more than 20% in 94 of 263 districts. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "21% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/district/works-in-agriculture.json"
   },
   {
@@ -10111,7 +10252,8 @@
    },
    "notes": [
     "Universe: employed residents aged 15 and over.",
-    "The 21.3% of people who did not answer are left out.",
+    "628,019 people (21.3%) did not answer and are left out.",
+    "More than 20% did not answer in 92 of 263 districts. The popup shows the share.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
@@ -10127,14 +10269,19 @@
     "value": 23.7651,
     "note": "The Paraguay figure is computed from the same table."
    },
-   "warning": "21% of employed residents aged 15 and over did not answer, and more than 20% in 94 of 263 districts. Compare with care.",
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
+   },
+   "warning": "21% of employed residents aged 15 and over did not answer. Compare with care.",
    "path": "values/district/works-in-commerce.json"
   },
   {
    "format_version": 1,
    "id": "moved-since-2017",
    "label": "Lived elsewhere in 2017",
-   "description": "Residents who lived in another district or country in 2017, as a share of residents aged 5 and over.",
+   "description": "Usual residents who lived in another district or country in 2017, as a share of usual residents aged 5 and over.",
    "theme": "migration",
    "group": null,
    "geography": "paraguay-district",
@@ -10146,35 +10293,40 @@
    "basis": "census",
    "source": {
     "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "REDATAM database cen22, PERSONA.P20",
+    "table": "REDATAM database cen22, PERSONA.P20, PERSONA.P07",
     "url": "https://redatam.ine.gov.py/#/2/spc/spc/cen22",
     "publication_url": "https://redatam.ine.gov.py/",
     "last_modified": "",
-    "sha256": "da4a6be3564483f6923203efe7afc4a1fd713f1f938aeffd559be8544699ead3"
+    "sha256": "60682af299041b62459976b7e414e2248446ff62af7ef7a232c7da394d5a0f05"
    },
    "license": {
     "name": "INE Licencia de Uso de la Información Pública",
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Universe: residents aged 5 and over.",
-    "The 12.0% of people who did not answer are left out.",
+    "Universe: usual residents aged 5 and over.",
+    "690,468 people (12.5%) did not answer or did not say where they usually live, and are left out.",
     "More than 20% did not answer in 9 of 263 districts. The popup shows the share.",
-    "People are counted where the census found them, not where they usually live.",
+    "Usual residents are people counted in the district where they usually live. Visitors are left out. INE's printed tables also count residents who were in another district on census day, so their figures differ.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
    "classification": {
     "breaks": [
-     6.4,
-     7.8,
-     9.7,
-     12.9
+     5.6,
+     6.9,
+     8.5,
+     11.8
     ]
    },
    "reference": {
     "label": "Paraguay",
-    "value": 10.7677,
+    "value": 9.7274,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/district/moved-since-2017.json"
   },
@@ -10499,8 +10651,8 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 6.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 2 of 263 districts. The popup shows the share.",
+    "380,268 people (6.6%) did not answer and are left out.",
+    "More than 20% did not answer in 1 of 263 districts. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -10516,6 +10668,11 @@
     "label": "Paraguay",
     "value": 4.5243,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/district/speaks-english.json"
   },
@@ -10547,8 +10704,8 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 6.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 2 of 263 districts. The popup shows the share.",
+    "380,268 people (6.6%) did not answer and are left out.",
+    "More than 20% did not answer in 1 of 263 districts. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -10564,6 +10721,11 @@
     "label": "Paraguay",
     "value": 87.1452,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/district/speaks-guarani.json"
   },
@@ -10595,8 +10757,8 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 6.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 2 of 263 districts. The popup shows the share.",
+    "380,268 people (6.6%) did not answer and are left out.",
+    "More than 20% did not answer in 1 of 263 districts. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -10612,6 +10774,11 @@
     "label": "Paraguay",
     "value": 9.2326,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/district/speaks-portuguese.json"
   },
@@ -10643,8 +10810,8 @@
    },
    "notes": [
     "Universe: residents aged 3 and over counted with the national census form.",
-    "The 6.6% of people who did not answer are left out.",
-    "More than 20% did not answer in 2 of 263 districts. The popup shows the share.",
+    "380,268 people (6.6%) did not answer and are left out.",
+    "More than 20% did not answer in 1 of 263 districts. The popup shows the share.",
     "The indigenous census form did not ask which languages a person speaks.",
     "Counted with INE's public REDATAM service on 2026-12-29."
    ],
@@ -10660,6 +10827,11 @@
     "label": "Paraguay",
     "value": 86.1078,
     "note": "The Paraguay figure is computed from the same table."
+   },
+   "reliability": {
+    "detail": "not-answered",
+    "limit": 20.0,
+    "label": "More than 20% did not answer"
    },
    "path": "values/district/speaks-spanish.json"
   },
