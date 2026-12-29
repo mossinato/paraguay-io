@@ -69,6 +69,18 @@ Known limits of the source, all counted in `cartography.meta.json`:
 - 352 block codes appear more than once, on 733 rows. Most are exact copies; 49 codes are shared by different shapes. All rows are kept.
 - Every block says area 1, even inside barrios coded as area 3. `clave_bar` on blocks therefore comes from the barrio layer, matched by department, district, and barrio number. San Joaquín's 103 CENTRO blocks use barrio number 001 where the barrio layer has 002, and are corrected.
 
+## Indigenous communities
+
+```bash
+python scripts/export_indigenous_communities.py
+```
+
+The **Indigenous communities** checkbox draws 782 outlines from INE's public dataset [Comunidades indígenas](https://geonode.ine.gov.py/catalogue/#/dataset/458), made for the 2022 census. The layer starts off. Clicking an outline shows its name, codes, source, and INE's terms. It holds no personal, census, or poverty data, and the export stops if INE adds a column.
+
+**Terms.** INE marks the dataset as public domain, but its description says: "Los límites son aproximados, no tienen alcance legal y su uso es exclusivo para fines estadísticos" (approximate limits, no legal standing, statistical use only). Keep that note with the layer, and use the layer only for statistics.
+
+The file is `indigenous-communities.pmtiles`, with tile layers `indigenous_communities` and `indigenous_community_labels`. `clave_dist` and `clave_bar` are built like those of the barrios, but `clave_bar` is not unique: 3 codes cover 8 rows. Five codes are missing from the barrio layer. Some outlines carry the name of the barrio around them, and five names contain `?` where INE lost a character. `indigenous-communities.meta.json` lists these cases.
+
 ## INE Cartografía 2022 boundaries (interim GeoJSON)
 
 Build national department and district polygons from INE *Cartografía Digital 2022* into `data/interim/ine-cartography/` (gitignored). Departments `00`–`09` use read-only archives under `data/raw/`; `10`–`17` are downloaded into `data/interim/ine-cartography/downloads/`.
@@ -129,8 +141,9 @@ python scripts/export_asuncion_satellite.py
 python scripts/export_district_indicators.py
 python scripts/export_asuncion_indicators.py
 python scripts/export_population_geojson.py
-python scripts/export_department_survey_indicators.py
 python scripts/export_paraguay_cartography.py
+python scripts/export_indigenous_communities.py
+python scripts/export_department_survey_indicators.py
 python3 scripts/prepare_ine_boundaries.py
 python scripts/fetch_ine_census_population.py
 uv run paraguay-geo all --city asuncion
