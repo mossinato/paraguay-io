@@ -7,6 +7,7 @@ import json
 import struct
 import sys
 import zipfile
+from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -363,3 +364,106 @@ def test_report_records_the_join_checks_license_and_exclusions() -> None:
     assert report["license"]["use_note"] == export.USE_NOTE
     assert {source["license"] for source in report["sources"][:2]} == {"public_domain"}
     assert report["variables_left_out"]
+
+
+# Published national files
+
+
+COUNTRY = ROOT / "public" / "data" / "paraguay" / "indicators"
+
+
+@pytest.fixture(scope="module")
+def national() -> dict[str, dict[str, Any]]:
+    folder = COUNTRY / "values" / "neighborhood"
+    return {
+        path.stem: json.loads(path.read_text(encoding="utf-8")) for path in folder.glob("*.json")
+    }
+
+
+@pytest.fixture(scope="module")
+def country_report() -> dict[str, Any]:
+    path = COUNTRY / "reports" / "ine-barrio-layer.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def hidden_in(indicator: dict[str, Any]) -> set[str]:
+    return {code for code, text in indicator["missing"].items() if text == "small_count"}
+
+
+def details_of(indicator: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {item["id"]: item["values"] for item in indicator["details"]}
+
+
+def test_every_visible_national_rate_has_a_large_enough_base(
+    national: dict[str, dict[str, Any]], country_report: dict[str, Any]
+) -> None:
+    for share in export.SHARES:
+        indicator = national[share.id]
+        details = details_of(indicator)
+        base = details["answered" if share.answered_only else export.BASES[share.base][0]]
+        assert len(indicator["values"]) == 7994
+        for code, value in indicator["values"].items():
+            if value is None:
+                assert all(values[code] is None for values in details.values())
+            else:
+                assert base[code] >= export.MIN_RATE_BASE
+                assert value == pytest.approx(100 * details["count"][code] / base[code], abs=1e-3)
+        assert country_report["hidden_areas"][share.id] == len(hidden_in(indicator))
+
+
+def test_no_national_file_shows_the_size_that_another_hides(
+    national: dict[str, dict[str, Any]],
+) -> None:
+    for base in {share.base for share in export.SHARES}:
+        members = [share for share in export.SHARES if share.base == base]
+        size = export.BASES[base][0]
+        hidden = {
+            code
+            for share in members
+            if not share.answered_only
+            for code in hidden_in(national[share.id])
+        }
+        for share in members:
+            shown = details_of(national[share.id])[size]
+            assert all(shown[code] is None for code in hidden), share.id
+
+
+def test_no_district_leaves_a_single_hidden_area(national: dict[str, dict[str, Any]]) -> None:
+    for share in export.SHARES:
+        indicator = national[share.id]
+        areas = Counter(code[:4] for code in indicator["values"])
+        hidden = Counter(code[:4] for code in hidden_in(indicator))
+        assert all(count > 1 or areas[district] == 1 for district, count in hidden.items())
+
+
+def test_redatam_hides_the_same_areas(national: dict[str, dict[str, Any]]) -> None:
+    residents = hidden_in(national["population-aged-0-14"])
+    households = hidden_in(national["households-headed-by-women"])
+    ages = [item for name, item in national.items() if name.startswith("share-aged-")]
+    needs = [item for name, item in national.items() if name.startswith("nbi-")]
+    assert ages and needs
+    assert all(hidden_in(item) == residents for item in ages)
+    assert all(hidden_in(item) == households for item in needs)
+
+
+def test_districts_get_only_the_shares_without_a_printed_table(
+    country_report: dict[str, Any],
+) -> None:
+    folder = COUNTRY / "values" / "district"
+    added = country_report["district_indicators"]
+    assert added == [share.id for share in export.SHARES if share.published is None]
+    assert len(added) + len(export.DISTRICT_TABLES) == len(export.SHARES)
+    for share_id, (table_id, _) in export.DISTRICT_TABLES.items():
+        assert not (folder / f"{share_id}.json").exists()
+        assert (folder / f"{table_id}.json").is_file()
+    for share_id in added:
+        indicator = json.loads((folder / f"{share_id}.json").read_text(encoding="utf-8"))
+        assert len(indicator["values"]) == 263 and indicator["missing"] == {}
+
+
+def test_national_report_has_the_reviewed_join(country_report: dict[str, Any]) -> None:
+    join = country_report["join"]
+    assert (join["rows"], join["matched"], len(join["rows_without_values"])) == (7995, 7994, 23)
+    assert join["layer_codes_without_boundary"] == ["0701350"]
+    assert len(country_report["districts_with_other_totals"]) == 8
+    assert all(check["ok"] for check in country_report["checks"])

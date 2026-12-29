@@ -3,9 +3,10 @@
 
 INE's geoportal offers a layer with 2022 census counts for every barrio and
 localidad of the country: ``barloc_absoluto_16_12_25``. This script turns those
-counts into rates for one region and publishes them in the shared indicator
-format (``docs/INDICATOR_FORMAT.md``). Only Asunción is configured now. A
-national run needs one more entry in ``REGIONS`` and its geography.
+counts into rates and publishes them in the shared indicator format
+(``docs/INDICATOR_FORMAT.md``), for Asunción or, with ``--region paraguay``, for
+every neighborhood and locality of the country. The national run also publishes
+district rates, but only where ``export_district_indicators.py`` has none.
 
 The layer prints codes, so the join uses codes only. Its code has no area digit:
 ``CLAVE_BAR`` 00001064 (department, district, area, barrio) is 0000064 there.
@@ -13,7 +14,8 @@ Some rows lost the leading zeros of their district and barrio codes; the export
 pads them.
 
 Rates over fewer than 50 people, households, or dwellings are hidden with the
-reason ``small_count``, together with the counts that would reveal them.
+reason ``small_count``, together with the counts that would reveal them. Where a
+district total would give a hidden area away, larger areas are hidden too.
 
 Three INE sources check the figures:
 
@@ -21,11 +23,14 @@ Three INE sources check the figures:
 - the published dwelling and household tables, Cuadros 2.2 to 2.5
 - the published age groups, Cuadro A3
 
+The national run replaces the last two with the district tables that
+``export_district_indicators.py`` published, so run that script first.
+
 Files come from the Download links of the public portal and are cached under
 ``data/interim/ine-barrio-layer/`` (gitignored). Writes under
 ``public/data/<region>/indicators/``:
 
-- ``values/neighborhood/<id>.json``
+- ``values/neighborhood/<id>.json`` and, for the country, ``values/district/<id>.json``
 - ``index.json``
 - ``reports/ine-barrio-layer.json`` (license, join, and every check)
 
@@ -36,6 +41,7 @@ Dependencies (install once)::
 Reproduce::
 
     python scripts/export_ine_barrio_indicators.py
+    python scripts/export_ine_barrio_indicators.py --region paraguay
 """
 
 from __future__ import annotations
@@ -195,6 +201,8 @@ class Share:
     answered_only: bool = False
     # Row of a published Asunción table, as (sheet, label).
     published: tuple[str, str] | None = None
+    # Notes that hold only for Asunción or only for the country, by region id.
+    region_notes: tuple[tuple[str, str], ...] = ()
 
     @property
     def denominator(self) -> tuple[str, ...]:
@@ -277,7 +285,10 @@ def fuel_share(fuel: str, column: str) -> Share:
         "Count",
         notes=(
             "Homes that do not cook or did not answer stay in the denominator.",
-            "Charcoal and firewood are mapped under Income and poverty.",
+        ),
+        region_notes=(
+            ("asuncion", "Charcoal and firewood are mapped under Income and poverty."),
+            ("paraguay", "The popup also shows charcoal and firewood."),
         ),
         companions=(("solid-fuel", "Charcoal or firewood", ("viv61", "viv63")),),
         answers=FUELS,
@@ -586,6 +597,39 @@ SHARES: tuple[Share, ...] = (
     ),
 )
 
+# District indicators that ``export_district_indicators.py`` publishes from INE's
+# printed tables, with the detail that holds the same count. They check the national
+# run. INE prints no district table for the other shares, so those get district values.
+DISTRICT_TABLES: dict[str, tuple[str, str]] = {
+    "population-aged-0-14": ("age-0-14-share", "people"),
+    "population-aged-15-64": ("age-15-64-share", "people"),
+    "population-aged-65-plus": ("age-65-plus-share", "people"),
+    "households-headed-by-women": ("female-headed-households", "women"),
+    **{
+        f"dwellings-with-{suffix}": (f"dwellings-{table}", "count")
+        for suffix, table in (
+            ("piped-water", "piped-water"),
+            ("garbage-collection", "waste-collection"),
+            ("electricity", "electricity"),
+            ("internet", "internet"),
+            ("computer", "computer"),
+            ("tablet", "tablet"),
+            ("smartphone", "smartphone"),
+            ("flat-screen-tv", "flat-screen-tv"),
+            ("washing-machine", "washing-machine"),
+            ("clothes-dryer", "dryer"),
+            ("electric-shower", "electric-shower"),
+            ("water-heater", "water-heater"),
+            ("microwave", "microwave"),
+            ("air-conditioner", "air-conditioner"),
+            ("any-car-or-truck", "car"),
+            ("motorcycle", "motorcycle"),
+        )
+    },
+}
+# The district picker already has these groups.
+DISTRICT_GROUPS = {"Services": "Basic services", "Vehicles": "Vehicles and appliances"}
+
 # Published totals of the denominators, checked like the rates.
 PUBLISHED_TOTALS: tuple[tuple[tuple[str, ...], str, str], ...] = (
     (PERSONS, "CA3", "Asunción"),
@@ -612,7 +656,7 @@ LEFT_OUT: tuple[tuple[str, str], ...] = (
     (
         "VIV17, VIV18, VIV20 to VIV24, VIV30 to VIV33, VIV35, VIV38, VIV40 to VIV43, "
         "VIV65, VIV67, VIV68, VIV71 to VIV73",
-        "Fewer than 3% of Asunción's dwellings.",
+        "Fewer than 3% of Asunción's dwellings. The national map uses the same list.",
     ),
     ("VIV55", "Shown as a detail."),
     ("VIV60", "Dwellings with none of 'these goods'. INE does not list which goods."),
@@ -722,6 +766,10 @@ class Region:
     departments: frozenset[str] | None
     # Compare with the printed Asunción tables.
     check_asuncion_tables: bool = False
+    # Publish the shares that have no printed district table for these areas too.
+    district_geography: str | None = None
+    # Flag areas where more than this percentage of homes did not answer.
+    unreported_limit: int | None = None
     layer_codes_without_boundary: frozenset[str] = frozenset()
     districts_with_other_totals: frozenset[str] = frozenset()
     # Single empty cells, as (seven-digit code, column).
@@ -731,7 +779,7 @@ class Region:
         return self.departments is None or department in self.departments
 
 
-# A national region needs these reviewed differences (December 2026 files). Eight
+# Reviewed differences between INE's files of December 2026. Eight
 # districts differ because REDATAM code DDSS000 has residents but no barrio, or
 # because of the empty cell. The 23 rows with no value at all need no entry.
 NATIONAL_DIFFERENCES: dict[str, Any] = {
@@ -749,6 +797,15 @@ REGIONS: dict[str, Region] = {
         label="Asunción",
         departments=frozenset({"00"}),
         check_asuncion_tables=True,
+    ),
+    "paraguay": Region(
+        region_id="paraguay",
+        geography="paraguay-neighborhood",
+        label="Paraguay",
+        departments=None,
+        district_geography="paraguay-district",
+        unreported_limit=10,
+        **NATIONAL_DIFFERENCES,
     ),
 }
 
@@ -1020,6 +1077,39 @@ def check_tables(
         )
 
 
+def check_district_tables(
+    districts: Mapping[str, Counts], folder: Path, report: Report
+) -> dict[str, dict[str, list[int]]]:
+    """Compare the layer with the district tables INE printed.
+
+    The country must match. INE places some localities in another district in each
+    source, so single districts may differ. Returns those, as [layer, printed].
+    """
+    columns_by_id = {share.id: share.column for share in SHARES}
+    differences: dict[str, dict[str, list[int]]] = {}
+    for share_id, (table_id, detail_id) in DISTRICT_TABLES.items():
+        path = folder / f"{table_id}.json"
+        details = json.loads(path.read_text(encoding="utf-8"))["details"]
+        [printed] = [item["values"] for item in details if item["id"] == detail_id]
+        layer = {code: row[columns_by_id[share_id]] for code, row in districts.items()}
+        report.equal(
+            f"{table_id}: districts missing from either source",
+            sorted(layer.keys() ^ printed.keys()),
+            [],
+        )
+        report.equal(
+            f"{table_id}: national count and INE's printed district tables",
+            sum(layer.values()),
+            sum(printed.values()),
+        )
+        found = {
+            code: [layer[code], printed[code]] for code in layer if layer[code] != printed[code]
+        }
+        if found:
+            differences[table_id] = found
+    return differences
+
+
 # Indicators
 
 
@@ -1027,28 +1117,70 @@ def percent(part: int, whole: int) -> float | int:
     return rounded(100 * part / whole)
 
 
+def hidden_areas(
+    areas: Mapping[str, Counts | None], parent_digits: int = 4
+) -> dict[tuple[str, ...], set[str]]:
+    """Areas to hide for each denominator, so that no district total gives one away.
+
+    An area hidden for all its dwellings stays hidden for the dwellings that
+    answered, whose files also show the number of dwellings.
+    """
+    parents = {code: code[:parent_digits] for code in areas}
+
+    def small(base: tuple[str, ...], already_hidden: Iterable[str] = ()) -> set[str]:
+        return small_count_areas(
+            {
+                code: add_up(row, base) if row and has_counts(row, base) else None
+                for code, row in areas.items()
+            },
+            parents,
+            already_hidden=set(already_hidden),
+        )
+
+    hidden = {base: small(base) for base in dict.fromkeys(share.base for share in SHARES)}
+    for share in SHARES:
+        if share.denominator not in hidden:
+            hidden[share.denominator] = small(share.denominator, hidden[share.base])
+    return hidden
+
+
+def hidden_notes(
+    share: Share,
+    base_label: str,
+    areas: Mapping[str, Counts | None],
+    hidden: Iterable[str],
+) -> list[str]:
+    codes = set(hidden)
+    if not codes:
+        return []
+    who = "homes answered" if share.answered_only else f"{base_label.lower()} were counted"
+    notes = [f"Hidden where fewer than {MIN_RATE_BASE} {who}."]
+    if any(add_up(areas[code] or {}, share.denominator) >= MIN_RATE_BASE for code in codes):
+        notes.append(
+            "A few larger neighborhoods are also hidden where the district total would give a "
+            "hidden number away."
+        )
+    return notes
+
+
 def build_indicators(
-    barrios: Mapping[str, Counts | None],
+    areas: Mapping[str, Counts | None],
     districts: Mapping[str, Counts],
     region: Region,
     source: Mapping[str, str],
+    *,
+    layer: Layer = BARRIOS,
+    shares: Sequence[Share] = SHARES,
 ) -> list[dict[str, Any]]:
-    """Build every rate. ``barrios`` is keyed by official boundary code."""
-
-    parents = {code: code[:4] for code in barrios}
-    small = {
-        base: small_count_areas(
-            {
-                code: add_up(row, base) if row and has_counts(row, base) else None
-                for code, row in barrios.items()
-            },
-            parents,
-        )
-        for base in dict.fromkeys(share.denominator for share in SHARES)
-    }
+    """Build every rate. ``areas`` is keyed by official boundary code."""
+    by_district = layer is DISTRICTS
+    geography = region.district_geography if by_district else region.geography
+    if geography is None:
+        raise ValueError(f"{region.region_id} has no district geography.")
+    hidden = hidden_areas(areas, 2 if by_district else 4)
 
     def reason(code: str, share: Share) -> str | None:
-        counts = barrios[code]
+        counts = areas[code]
         if counts is None:
             return "not_published"
         if counts["pob1"] == 0:
@@ -1058,25 +1190,29 @@ def build_indicators(
             return "not_published"
         if add_up(counts, share.denominator) == 0:
             return "not_applicable"
-        return "small_count" if code in small[share.denominator] else None
+        return "small_count" if code in hidden[share.denominator] else None
+
+    def printed(column: str) -> str:
+        return (district_column(column) if by_district else column).upper()
 
     def series(
         pick: Callable[[Counts], float | int], missing: Mapping[str, str]
     ) -> dict[str, float | int | None]:
         return {
             code: pick(counts) if counts is not None and code not in missing else None
-            for code, counts in barrios.items()
+            for code, counts in areas.items()
         }
 
-    city = {
+    total = {
         column: sum(counts[column] for counts in districts.values())
         for column in COUNT_COLUMNS
     }
     indicators: list[dict[str, Any]] = []
-    for share in SHARES:
+    for share in shares:
         missing = {
-            code: text for code in barrios if (text := reason(code, share)) is not None
+            code: text for code in areas if (text := reason(code, share)) is not None
         }
+        small = [code for code, text in missing.items() if text == "small_count"]
 
         def detail(
             id_: str,
@@ -1105,28 +1241,42 @@ def build_indicators(
             details.insert(1, answered)
         for id_, label, names in share.companions:
             details.append(detail(id_, label, unit, lambda row, n=names: add_up(row, n)))
-        notes = list(share.notes)
+        notes = [
+            *share.notes,
+            *(text for region_id, text in share.region_notes if region_id == region.region_id),
+            *hidden_notes(share, base_label, areas, small),
+        ]
+        reliability = None
         if share.answers:
 
             def unreported(row: Counts, s: Share = share) -> float | int:
-                total = add_up(row, s.base)
-                return percent(total - add_up(row, s.answers), total)
+                base = add_up(row, s.base)
+                return percent(base - add_up(row, s.answers), base)
 
             details.append(
                 detail("not-reported", share.unreported_label, "percent", unreported)
             )
+            if share.answered_only and region.unreported_limit is not None:
+                reliability = {
+                    "detail": "not-reported",
+                    "limit": region.unreported_limit,
+                    "label": f"Not reported by over {region.unreported_limit}% of homes",
+                }
         values = series(
             lambda row, s=share: percent(row[s.column], add_up(row, s.denominator)), missing
         )
-        breaks = quantile_breaks(values.values())
+        breaks = quantile_breaks(values.values(), separate_zeros=True)
+        overall = percent(total[share.column], add_up(total, share.denominator))
         reference: dict[str, Any] = {
             "label": region.label,
-            "value": percent(city[share.column], add_up(city, share.denominator)),
+            # The exact rate and the visible counts would give the sum of the hidden ones.
+            "value": rounded(overall, 1) if small else overall,
         }
         if share.published is None or not region.check_asuncion_tables:
             reference["note"] = (
                 f"The {region.label} figure comes from INE's district layer in the same "
-                "geoportal. INE prints no table with it."
+                "geoportal."
+                + (" INE prints no table with it." if share.published is None else "")
             )
         indicators.append(
             build_indicator(
@@ -1134,8 +1284,10 @@ def build_indicators(
                 label=share.label,
                 description=share.description,
                 theme=share.theme,
-                group=share.group,
-                geography=region.geography,
+                group=(
+                    DISTRICT_GROUPS.get(share.group, share.group) if by_district else share.group
+                ),
+                geography=geography,
                 unit="percent",
                 decimals=1,
                 year=CENSUS_YEAR,
@@ -1143,15 +1295,15 @@ def build_indicators(
                 source={
                     **source,
                     "table": (
-                        f"geoportal layer {BARRIOS.title}, {share.column.upper()} / "
+                        f"geoportal layer {layer.title}, {printed(share.column)} / "
                         + (
-                            f"{share.answers[0].upper()} to {share.answers[-1].upper()}"
+                            f"{printed(share.answers[0])} to {printed(share.answers[-1])}"
                             if share.answered_only
-                            else " + ".join(name.upper() for name in share.base)
+                            else " + ".join(printed(name) for name in share.base)
                         )
                     ),
                 },
-                license_info=LICENSE,
+                license_info={**LICENSE, "url": layer.page_url},
                 values=values,
                 missing=missing,
                 # A class that starts at 100% would read "100% or more".
@@ -1159,9 +1311,15 @@ def build_indicators(
                 notes=notes,
                 reference=reference,
                 details=details,
+                reliability=reliability,
             )
         )
     return indicators
+
+
+def district_shares() -> list[Share]:
+    """Shares without a printed district table, which nothing else publishes."""
+    return [share for share in SHARES if share.id not in DISTRICT_TABLES]
 
 
 # Files
@@ -1257,19 +1415,44 @@ def export_indicators(
         )
 
     barrios, join = join_barrios(layer_rows, area_codes(region.geography), region)
+
+    def source_of(name: str, layer: Layer) -> dict[str, str]:
+        return {
+            "name": CENSUS_NAME,
+            "url": layer.url,
+            "publication_url": layer.page_url,
+            "last_modified": metadata[name]["last_modified"],
+            "sha256": records_sha256(tables[name]),
+        }
+
     indicators = build_indicators(
         barrios,
         districts,
         region,
-        {
-            "name": CENSUS_NAME,
-            "url": BARRIOS.url,
-            "publication_url": BARRIOS.page_url,
-            "last_modified": metadata["barrios"]["last_modified"],
-            "sha256": records_sha256(tables["barrios"]),
-        },
+        source_of("barrios", BARRIOS),
     )
-    publish_indicators(region.region_id, indicators)
+    district_indicators: list[dict[str, Any]] = []
+    printed_differences: dict[str, dict[str, list[int]]] = {}
+    if region.district_geography is not None:
+        printed_differences = check_district_tables(
+            districts,
+            indicators_dir(region.region_id) / "values" / "district",
+            report,
+        )
+        report.equal(
+            "Districts missing from the layer or its boundaries",
+            sorted(districts.keys() ^ set(area_codes(region.district_geography))),
+            [],
+        )
+        district_indicators = build_indicators(
+            districts,
+            districts,
+            region,
+            source_of("districts", DISTRICTS),
+            layer=DISTRICTS,
+            shares=district_shares(),
+        )
+    publish_indicators(region.region_id, [*indicators, *district_indicators])
 
     summary = {
         "geography": region.geography,
@@ -1312,6 +1495,20 @@ def export_indicators(
             )
         },
         "districts_with_other_totals": differences,
+        **(
+            {}
+            if region.district_geography is None
+            else {
+                "hidden_areas": {
+                    indicator["id"]: sum(
+                        text == "small_count" for text in indicator["missing"].values()
+                    )
+                    for indicator in indicators
+                },
+                "district_indicators": [item["id"] for item in district_indicators],
+                "districts_with_other_printed_counts": printed_differences,
+            }
+        ),
         "checks": report.checks,
         "variables_left_out": [
             {"variables": names, "reason": text} for names, text in LEFT_OUT
