@@ -195,9 +195,11 @@ def test_poverty_is_a_model_estimate_with_limits_and_marks_synthetic_districts()
     assert poverty["basis"] == "model_estimate"
     assert set(poverty["intervals"]) == set(CODES.labels)
     synthetic = details("monetary-poverty-rate")["synthetic"]
-    assert {code for code, value in synthetic.items() if value is not None} == SYNTHETIC
-    assert all(synthetic[code] == poverty["values"][code] for code in SYNTHETIC)
-    assert any("Synthetic" in note for note in poverty["notes"])
+    assert set(synthetic.values()) == {0, 1}
+    assert {code for code, value in synthetic.items() if value == 1} == SYNTHETIC
+    assert poverty["reliability"]["detail"] == "synthetic"
+    assert poverty["reliability"]["limit"] == 0
+    assert "Boquerón and Alto Paraguay" in poverty["warning"]
     assert set(REPORT["synthetic_estimates"]) == SYNTHETIC
 
 

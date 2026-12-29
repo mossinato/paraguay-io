@@ -1115,7 +1115,7 @@ def add_basic_needs(out: IndicatorList, tables: Tables) -> None:
 def add_monetary_poverty(out: IndicatorList, tables: Tables) -> None:
     rate, low, high = (tables.poverty.column(item) for item in ("rate", "low", "high"))
     synthetic = {
-        code: value if code[:2] in SYNTHETIC_DEPARTMENTS else None for code, value in rate.items()
+        code: 1 if code[:2] in SYNTHETIC_DEPARTMENTS else 0 for code in rate
     }
     out.add(
         "monetary-poverty-rate",
@@ -1133,22 +1133,26 @@ def add_monetary_poverty(out: IndicatorList, tables: Tables) -> None:
         },
         interval_label="Confidence limits",
         details=[
-            detail(
-                "synthetic",
-                "Synthetic estimate: no survey sample here",
-                synthetic,
-                "percent",
-                2,
-            )
+            detail("synthetic", "Synthetic estimate (1 = yes, 0 = no)", synthetic, "index")
         ],
+        # INE publishes no coefficient of variation here, only this distinction.
+        reliability={
+            "detail": "synthetic",
+            "limit": 0,
+            "label": "Synthetic estimate, no survey sample",
+        },
+        warning=(
+            "Boquerón and Alto Paraguay: rates come from the model alone, because the survey did "
+            "not cover them. Read them with caution."
+        ),
         notes=[
             (
                 "Estimate, not a count. INE models it from the 2022 census and the 2023 household "
                 "survey (EPHC). Classes are the ranges INE publishes."
             ),
             (
-                "Synthetic in all eight districts of Boquerón and Alto Paraguay: the survey did "
-                "not cover them, so those rates rest on the model alone."
+                "INE calls the rates of all eight districts of Boquerón and Alto Paraguay "
+                "synthetic. It publishes no coefficient of variation for any district."
             ),
             (
                 "Compare the confidence limits before ranking districts. INE publishes some lower "
