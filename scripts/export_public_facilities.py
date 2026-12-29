@@ -112,7 +112,7 @@ def facilities(
         file_name=f"{name}-{YEAR}.pmtiles",
         tile_layer=name.replace("-", "_"),
         expected_count=count,
-        min_zoom=5,
+        min_zoom=4,
         max_zoom=13,
     )
     return Facilities(tiles, source, sha256)
