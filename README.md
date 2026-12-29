@@ -27,7 +27,13 @@ The 1,480 INE census segments of Asunción, the finest level available, have the
 - The segment id is ours, because INE publishes no segment code.
 - INE records business activity as free text. `scripts/crosswalks/asuncion_activity_groups.json` lists every accepted spelling. About half of the businesses are in none of the groups.
 
-The sidebar can also show the single businesses (**Commercial POIs**, with sector and activity filters) and the occupied dwellings (from zoom 15). These locations are for internal statistical use, and this repository is public, so their vector tiles stay out of git under `public/data/asuncion/points/`. Without them the sidebar says that the locations are not on the server. To build them, install [tippecanoe](https://github.com/felt/tippecanoe), run `uv pip install shapely pyproj requests pmtiles mapbox-vector-tile`, then `python scripts/export_asuncion_points.py`. Build them before `docker compose up --build`, because the image copies `public/`. Do not publish that image or host the site publicly with them. Only sources and counts are committed, in `public/data/asuncion/points.meta.json`.
+The sidebar can also show the 21,041 single businesses (**Commercial POIs**, with sector and activity filters) and the 135,899 occupied dwellings (from zoom 15). Both are PMTiles under `public/data/asuncion/points/`, and both start off. `points.meta.json` records the source layers, dates, license marks, and counts.
+
+- Source: INE, Portal Geoestadístico, Census 2022, layers "Unidades económicas" and "Viviendas particulares ocupadas Asunción".
+- INE's use note: "Las ubicaciones son aproximadas y su uso es exclusivo para fines estadísticos." The locations are approximate and only for statistical use. Keep this note with any copy of the data.
+- Businesses have only a sector, an activity, and an activity group. Seven activity texts that may name a person are left out. Dwellings have no fields.
+
+To rebuild them, install [tippecanoe](https://github.com/felt/tippecanoe), run `uv pip install shapely pyproj requests pmtiles mapbox-vector-tile`, then `python scripts/export_asuncion_points.py`.
 
 The sidebar **Indicators** section lists every indicator by theme and shows one at a time. It reads one shared format for neighborhoods, census segments, districts, and departments. See [`docs/INDICATOR_FORMAT.md`](docs/INDICATOR_FORMAT.md) to add more.
 

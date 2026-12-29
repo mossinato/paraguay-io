@@ -1,13 +1,8 @@
-"""Check the point tiles export: fields, withheld texts, and tile contents.
-
-The tiles hold single locations and are not in the repository, so the tests that
-read them are skipped where they were not built.
-"""
+"""Check the published business and dwelling tiles: fields, withheld texts, contents."""
 
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -57,40 +52,53 @@ def test_a_text_that_may_name_a_person_is_left_out(
     assert properties == {"sector": "commerce", "group": "other"}
 
 
-def test_meta_counts_match_and_hold_no_location() -> None:
+def test_meta_states_counts_source_and_use_note() -> None:
     businesses = META["businesses"]
-    counts = businesses["counts"]
-    assert sum(sum(groups.values()) for groups in counts.values()) == 21_041
+    assert (
+        sum(sum(groups.values()) for groups in businesses["counts"].values()) == 21_041
+    )
     assert businesses["count"] == 21_041
     assert businesses["activity_withheld"] == len(export.WITHHELD_ACTIVITIES)
     assert META["dwellings"]["count"] == 135_899
+    assert META["year"] == 2022
+    assert META["location_accuracy"] == "approximate"
     assert "exclusivo para fines estadísticos" in META["use_note"]
-    assert '"coordinates"' not in export.OUT_META.read_text(encoding="utf-8")
+    assert businesses["source"]["license_mark"] == "public_domain"
+    # The layer of all dwellings has no license and must not be used.
+    assert META["dwellings"]["source"]["layer"] == "viviendas_asuncion"
 
 
-def test_single_locations_are_ignored_by_git() -> None:
-    for name in ("businesses.pmtiles", "dwellings.pmtiles"):
-        path = export.OUT_POINTS_DIR / name
-        result = subprocess.run(
-            ["git", "check-ignore", "-q", str(path)], cwd=ROOT, check=False
-        )
-        assert result.returncode == 0
+def test_manifest_lists_the_point_layers() -> None:
+    manifest = json.loads(export.OUT_MANIFEST.read_text(encoding="utf-8"))
+    layers = {layer["id"]: layer for layer in manifest["layers"]}
+    for expected in export.MANIFEST_LAYERS:
+        assert layers[expected["id"]] == expected
+        assert (export.OUT_DIR / expected["path"]).is_file()
 
 
-def test_built_tiles_hold_every_point_and_no_extra_field() -> None:
+def test_published_tiles_hold_every_point_and_no_extra_field() -> None:
     pytest.importorskip("pmtiles")
     pytest.importorskip("mapbox_vector_tile")
-    businesses = export.OUT_POINTS_DIR / "businesses.pmtiles"
-    dwellings = export.OUT_POINTS_DIR / "dwellings.pmtiles"
-    if not businesses.is_file() or not dwellings.is_file():
-        pytest.skip("The point tiles were not built on this machine")
+    from pmtiles.reader import MmapSource, Reader
     from vector_tiles import iter_tile_features
 
-    export.check_tiles(businesses, "businesses", 21_041)
-    export.check_tiles(dwellings, "dwellings", 135_899)
+    paths = {
+        name: export.OUT_POINTS_DIR / f"{name}.pmtiles"
+        for name in ("businesses", "dwellings")
+    }
+    export.check_tiles(paths["businesses"], "businesses", 21_041)
+    export.check_tiles(paths["dwellings"], "dwellings", 135_899)
+
     fields: Counter[str] = Counter()
-    for _, feature in iter_tile_features(businesses, export.TILE_MAX_ZOOM):
+    for _, feature in iter_tile_features(paths["businesses"], export.TILE_MAX_ZOOM):
         fields.update(feature["properties"])
+        activity = feature["properties"].get("activity", "")
+        assert export.text_hash(activity) not in export.WITHHELD_ACTIVITIES
     assert set(fields) == {"sector", "group", "activity"}
-    for _, feature in iter_tile_features(dwellings, export.TILE_MAX_ZOOM):
+    for _, feature in iter_tile_features(paths["dwellings"], export.TILE_MAX_ZOOM):
         assert feature["properties"] == {}
+
+    for path in paths.values():
+        with path.open("rb") as file:
+            command = Reader(MmapSource(file)).metadata()["generator_options"]
+        assert "/" not in command

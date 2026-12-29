@@ -43,7 +43,21 @@
       "path": "indicators/index.json",
       "kind": "indicators",
       "meta_path": "indicators/index.json"
+    },
+    {
+      "id": "occupied-dwellings",
+      "label": "Occupied dwellings",
+      "path": "points/dwellings.pmtiles",
+      "kind": "vector",
+      "meta_path": "points.meta.json"
+    },
+    {
+      "id": "poi-commercial",
+      "label": "Commercial POIs",
+      "path": "points/businesses.pmtiles",
+      "kind": "vector",
+      "meta_path": "points.meta.json"
     }
   ],
-  "updated_at": "2026-12-29T05:44:48Z"
+  "updated_at": "2026-12-29T13:21:23Z"
 }

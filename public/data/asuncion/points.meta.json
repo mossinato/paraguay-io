@@ -3,7 +3,7 @@
  "source_name": "INE, Portal Geoestadístico",
  "publication_url": "https://portalgeoestad.ine.gov.py/",
  "use_note": "Las ubicaciones son aproximadas y su uso es exclusivo para fines estadísticos.",
- "availability": "The tiles hold single locations and are not in the repository. Build them with scripts/export_asuncion_points.py.",
+ "location_accuracy": "approximate",
  "businesses": {
   "count": 21041,
   "activity_withheld": 7,
@@ -143,7 +143,7 @@
    "min_zoom": 10,
    "max_zoom": 14,
    "largest_tile_bytes": 143754,
-   "bytes": 964358
+   "bytes": 964302
   },
   "source": {
    "layer": "unidades_economicas_py_2022_40053f49c67dcde596eda4cd59b19430",
@@ -178,7 +178,7 @@
    "min_zoom": 14,
    "max_zoom": 14,
    "largest_tile_bytes": 43649,
-   "bytes": 569496
+   "bytes": 569446
   },
   "source": {
    "layer": "viviendas_asuncion",

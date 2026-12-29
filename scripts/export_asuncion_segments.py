@@ -1117,7 +1117,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=Path(
             os.environ.get("PARAGUAY_INE_SEGMENTS_DOWNLOAD_DIR", DEFAULT_DOWNLOAD_DIR)
         ),
-        help="Cache for the INE layers. Keep it out of git: it holds single locations.",
+        help="Cache for the INE layers. Keep it out of git: it holds the raw layers.",
     )
     parser.add_argument("--offline", action="store_true", help="Use cached layers only")
     return parser.parse_args(argv)

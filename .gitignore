@@ -2,10 +2,6 @@
 data/raw/
 data/interim/
 
-# Single business and dwelling locations. INE limits their use and this
-# repository is public, so they stay on the machine that builds them.
-public/data/asuncion/points/
-
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

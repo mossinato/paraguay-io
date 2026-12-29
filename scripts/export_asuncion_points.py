@@ -2,15 +2,14 @@
 """Build vector tiles of single business and dwelling locations in Asunción.
 
 INE states that these locations are approximate and "exclusivo para fines
-estadísticos". The tiles are for internal statistical use. They are written to
-``public/data/asuncion/points/``, which is gitignored, because this repository
-is public. Build them on the machine that serves the internal site.
+estadísticos". Keep that note, the source, and the year wherever they are shown.
+The tiles are written to ``public/data/asuncion/points/``:
 
 - ``businesses.pmtiles``: sector, activity text, and activity group
 - ``dwellings.pmtiles``: occupied private dwellings, with no fields at all
 
-The committed ``points.meta.json`` holds the sources and the counts that the
-sidebar shows. It has no locations.
+``points.meta.json`` holds the sources, the use note, and the counts that the
+sidebar shows.
 
 Neither layer has a field for a name, phone, or address. A few activity texts
 name what may be a person or family. The business stays on the map and its
@@ -32,11 +31,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -44,7 +45,12 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from export_asuncion_indicators import SourceTableError
+from asuncion_manifest import upsert_manifest_layer
+from export_asuncion_indicators import (
+    MANIFEST_LAYER_ORDER,
+    OUT_MANIFEST,
+    SourceTableError,
+)
 from export_asuncion_segments import (
     CENSUS_YEAR,
     DEFAULT_DOWNLOAD_DIR,
@@ -71,6 +77,19 @@ BUSINESS_MIN_ZOOM = 10
 # Below street level the dwellings merge into a blot, so no tiles are made.
 DWELLING_MIN_ZOOM = 14
 OTHER_GROUP = "other"
+MANIFEST_LAYERS = tuple(
+    {
+        "id": layer_id,
+        "label": label,
+        "path": f"points/{name}.pmtiles",
+        "kind": "vector",
+        "meta_path": OUT_META.name,
+    }
+    for layer_id, label, name in (
+        ("poi-commercial", "Commercial POIs", "businesses"),
+        ("occupied-dwellings", "Occupied dwellings", "dwellings"),
+    )
+)
 
 # First 16 hex digits of the SHA-256 of each normalized text.
 WITHHELD_ACTIVITIES = frozenset(
@@ -141,6 +160,7 @@ def write_tiles(
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         source = Path(folder) / f"{layer}.geojsonl"
+        built = Path(folder) / path.name
         source.write_text(
             "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in features),
             encoding="utf-8",
@@ -157,11 +177,14 @@ def write_tiles(
                 f"--maximum-zoom={TILE_MAX_ZOOM}",
                 f"--layer={layer}",
                 f"--name={layer}",
-                f"--output={path}",
-                str(source),
+                # The tileset records this command, so it must not hold local paths.
+                f"--output={built.name}",
+                source.name,
             ],
             check=True,
+            cwd=folder,
         )
+        shutil.move(built, path)
     return {
         "path": path.relative_to(OUT_DIR).as_posix(),
         "tile_layer": layer,
@@ -213,10 +236,7 @@ def build_meta(
         "publication_url": PORTAL_URL,
         "use_note": "Las ubicaciones son aproximadas y su uso es exclusivo para fines "
         "estadísticos.",
-        "availability": (
-            "The tiles hold single locations and are not in the repository. Build them "
-            "with scripts/export_asuncion_points.py."
-        ),
+        "location_accuracy": "approximate",
         "businesses": {
             "count": len(business_items),
             "activity_withheld": sum("activity" not in item for item in business_items),
@@ -274,6 +294,18 @@ def export_points(*, download_dir: Path, allow_network: bool) -> dict[str, Any]:
         tiles=tiles,
     )
     write_json(OUT_META, meta)
+
+    updated_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for layer in MANIFEST_LAYERS:
+        manifest = upsert_manifest_layer(
+            manifest_path=OUT_MANIFEST,
+            layer=layer,
+            updated_at=updated_at,
+            preferred_order=MANIFEST_LAYER_ORDER,
+        )
+        OUT_MANIFEST.write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
     return meta
 
 
