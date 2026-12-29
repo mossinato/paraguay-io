@@ -15,7 +15,42 @@
       "path": "population_districts.geojson",
       "kind": "fill",
       "meta_path": "population.meta.json"
+    },
+    {
+      "id": "ine-districts",
+      "label": "District boundaries",
+      "path": "cartography/districts.pmtiles",
+      "kind": "vector",
+      "meta_path": "cartography/cartography.meta.json"
+    },
+    {
+      "id": "ine-barrios",
+      "label": "Barrios and localities",
+      "path": "cartography/barrios.pmtiles",
+      "kind": "vector",
+      "meta_path": "cartography/cartography.meta.json"
+    },
+    {
+      "id": "ine-census-blocks",
+      "label": "Census blocks",
+      "path": "cartography/census-blocks.pmtiles",
+      "kind": "vector",
+      "meta_path": "cartography/cartography.meta.json"
+    },
+    {
+      "id": "ine-main-roads",
+      "label": "Main roads",
+      "path": "cartography/main-roads.pmtiles",
+      "kind": "vector",
+      "meta_path": "cartography/cartography.meta.json"
+    },
+    {
+      "id": "ine-district-cities",
+      "label": "District cities",
+      "path": "cartography/district-cities.geojson",
+      "kind": "circle",
+      "meta_path": "cartography/cartography.meta.json"
     }
   ],
-  "updated_at": "2026-12-23T00:00:00Z"
+  "updated_at": "2026-12-29T05:16:32Z"
 }

@@ -1,4 +1,4 @@
-export type MapLayerKind = "fill" | "line" | "circle" | "raster";
+export type MapLayerKind = "fill" | "line" | "circle" | "raster" | "vector";
 
 export type MapLayerDefinition = {
   id: string;
@@ -8,7 +8,52 @@ export type MapLayerDefinition = {
   fillColor?: string;
   fillOpacity?: number;
   defaultVisible?: boolean;
+  /** Source and year, shown under the sidebar label. */
+  note?: string;
 };
+
+const INE_CARTOGRAPHY_NOTE = "National · INE Cartografía Digital 2022";
+
+/** National reference layers, drawn by `cartography-layers.ts`. All start off. */
+export const CARTOGRAPHY_LAYERS = [
+  {
+    id: "ine-districts",
+    label: "District boundaries",
+    kind: "vector",
+    dataUrl: "/data/paraguay/cartography/districts.pmtiles",
+    note: INE_CARTOGRAPHY_NOTE,
+  },
+  {
+    id: "ine-district-cities",
+    label: "District cities",
+    kind: "vector",
+    dataUrl: "/data/paraguay/cartography/district-cities.geojson",
+    note: INE_CARTOGRAPHY_NOTE,
+  },
+  {
+    id: "ine-barrios",
+    label: "Barrios and localities",
+    kind: "vector",
+    dataUrl: "/data/paraguay/cartography/barrios.pmtiles",
+    note: INE_CARTOGRAPHY_NOTE,
+  },
+  {
+    id: "ine-census-blocks",
+    label: "Census blocks",
+    kind: "vector",
+    dataUrl: "/data/paraguay/cartography/census-blocks.pmtiles",
+    note: `${INE_CARTOGRAPHY_NOTE}. Outlines only, visible at city zoom.`,
+  },
+  {
+    id: "ine-main-roads",
+    label: "Main roads",
+    kind: "vector",
+    dataUrl: "/data/paraguay/cartography/main-roads.pmtiles",
+    note: INE_CARTOGRAPHY_NOTE,
+  },
+] as const satisfies readonly MapLayerDefinition[];
+
+export type CartographyLayerId = (typeof CARTOGRAPHY_LAYERS)[number]["id"];
 
 export const MAP_LAYERS: readonly MapLayerDefinition[] = [
   {
@@ -65,6 +110,7 @@ export const MAP_LAYERS: readonly MapLayerDefinition[] = [
   },
   { id: "accessibility", label: "Accessibility", kind: "fill" },
   { id: "opportunity-score", label: "Opportunity score", kind: "fill" },
+  ...CARTOGRAPHY_LAYERS,
 ] as const;
 
 export type LayerVisibility = Record<string, boolean>;

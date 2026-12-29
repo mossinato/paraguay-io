@@ -22,7 +22,39 @@ Sentinel-2 true-color imagery for the December 2026 flood window is published as
 
 National INE 2022 population layers (department and district choropleths) are published under `public/data/paraguay/` with an index in `public/data/paraguay/manifest.json`. Regenerate GeoJSON, metadata, and the manifest with `python scripts/export_population_geojson.py` after refreshing interim census tables and cartography (see below).
 
+National reference layers from INE *Cartografía Digital 2022* are published under `public/data/paraguay/cartography/`: district boundaries (263), district city points (263), barrios and localities (7,994), census blocks (106,535 source rows), and main roads (17,529 segments). They start off, and each has a sidebar checkbox. They do not replace the Asunción layers. See [National INE cartography](#national-ine-cartography).
+
 The production geospatial pipeline is not scaffolded yet.
+
+## National INE cartography
+
+```bash
+sudo apt install unrar tippecanoe
+uv pip install geopandas pyogrio shapely requests rarfile pmtiles mapbox-vector-tile
+python scripts/export_paraguay_cartography.py
+```
+
+The script downloads the country package (about 110 MB) into `data/interim/ine-national/` (gitignored), reprojects it from EPSG:4674 to EPSG:4326, and writes about 34 MB. Running it again on the same package produces identical tiles.
+
+**Format.** Polygons and roads are vector tiles in [PMTiles](https://docs.protomaps.com/pmtiles/) files. The same layers are more than 280 MB as GeoJSON, too much for a browser to load at once. A PMTiles file holds every tile of one layer, and the browser reads only the tiles in view with HTTP range requests, so any static host that supports ranges works and no tile server is needed.
+
+| Sidebar layer | File | Tile layer | Code property |
+| --- | --- | --- | --- |
+| District boundaries | `districts.pmtiles` | `districts` | `clave_dist` |
+| Barrios and localities | `barrios.pmtiles` | `barrios`, `barrio_labels` | `clave_bar` |
+| Census blocks | `census-blocks.pmtiles` | `census_blocks` | `clave_manz` (not unique) |
+| Main roads | `main-roads.pmtiles` | `main_roads` | none in the source |
+| District cities | `district-cities.geojson` | | `clave_dist` |
+
+Codes are strings with leading zeros. `clave_dist` (department and district, 4 digits) is on every feature. `clave_bar` (department, district, area, and barrio, 8 digits) is on barrios and blocks, and is the same key as in the Asunción neighborhoods. `barrios.index.json` lists every barrio with its `clave_bar`, `name`, `clave_dist`, and `bounds` (west, south, east, north), so indicators can be joined without reading geometry.
+
+Known limits of the source, all counted in `cartography.meta.json`:
+
+- INE describes the boundaries as referential.
+- Blocks have no census counts. Draw outlines only, never a demographic fill.
+- 214 blocks and 2 road segments have no visible shape: the source row is empty or degenerate, or measures less than about 1 m. They are listed under `undrawn_features`.
+- 352 block codes appear more than once, on 733 rows. Most are exact copies; 49 codes are shared by different shapes. All rows are kept.
+- Every block says area 1, even inside barrios coded as area 3. `clave_bar` on blocks therefore comes from the barrio layer, matched by department, district, and barrio number. San Joaquín's 103 CENTRO blocks use barrio number 001 where the barrio layer has 002, and are corrected.
 
 ## INE Cartografía 2022 boundaries (interim GeoJSON)
 
@@ -82,6 +114,7 @@ python scripts/export_asuncion_neighborhoods.py
 python scripts/export_asuncion_road_network.py
 python scripts/export_asuncion_satellite.py
 python scripts/export_population_geojson.py
+python scripts/export_paraguay_cartography.py
 python3 scripts/prepare_ine_boundaries.py
 python scripts/fetch_ine_census_population.py
 uv run paraguay-geo all --city asuncion
