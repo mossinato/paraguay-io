@@ -33,9 +33,9 @@ const TILES: Record<PointLayerId, { url: string; sourceLayer: string }> = {
 };
 
 export const SECTOR_COLORS: Record<string, string> = {
-  commerce: "#c2410c",
-  services: "#7c3aed",
-  industry: "#18181b",
+  commerce: "#be185d",
+  services: "#0f9d58",
+  industry: "#1e3a8a",
 };
 const UNKNOWN_SECTOR_COLOR = "#71717a";
 
