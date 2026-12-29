@@ -27,7 +27,14 @@ export const MAP_LAYERS: readonly MapLayerDefinition[] = [
     dataUrl: "/data/asuncion/city-boundary.geojson",
     defaultVisible: true,
   },
-  { id: "neighborhoods", label: "Neighborhoods", kind: "fill" },
+  {
+    id: "neighborhoods",
+    label: "Neighborhoods",
+    kind: "fill",
+    dataUrl: "/data/asuncion/neighborhoods.geojson",
+    fillColor: "#0f766e",
+    fillOpacity: 0.22,
+  },
   {
     id: "population-departments",
     label: "Population by department",
