@@ -1,0 +1,127 @@
+{
+ "format_version": 1,
+ "id": "per-capita-income",
+ "label": "Average monthly income per person",
+ "description": "Average monthly household income per resident, in guaraníes of 2025, from work and all other sources. Residents without income are left out.",
+ "theme": "income-poverty",
+ "group": "Income",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "guaranies",
+ "unit_suffix": " PYG",
+ "decimals": 0,
+ "year": 2025,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Promedio del ingreso mensual per cápita, por deciles",
+  "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_promedio%20y%20distribucion%20de%20los%20ingreso%20segun%20deciles_dpto_EPHC%202022_2025%20.xls",
+  "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+  "last_modified": "2026-05-05",
+  "sha256": "266a66606eff7c834f64cd53020ee8e06334b239dd95b1bddb8f02eb9477d49c"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "INE's table does not state whether earlier years are nominal or real, so only 2025 is shown.",
+  "A few very high incomes can move this figure. In Caaguazú and Canindeyú the 2025 Gini index is far above the version that limits extreme incomes.",
+  "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+  "Live-in domestic workers are also left out."
+ ],
+ "classification": {
+  "breaks": [
+   1800000,
+   1900000,
+   2200000,
+   2400000
+  ]
+ },
+ "reference": {
+  "label": "Paraguay",
+  "value": 2338037,
+  "note": "The national figure has the same coverage as the survey."
+ },
+ "values": {
+  "00": 3751287,
+  "01": 1646986,
+  "02": 1776782,
+  "03": 1797316,
+  "04": 1832447,
+  "05": 2725894,
+  "06": 1745814,
+  "07": 1871441,
+  "08": 2120903,
+  "09": 1752776,
+  "10": 2359417,
+  "11": 2463468,
+  "12": 2117474,
+  "13": 2232789,
+  "14": 2387750,
+  "15": 2326840,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "details": [
+  {
+   "id": "poorest-tenth",
+   "label": "Poorest 10% of residents",
+   "unit": "guaranies",
+   "unit_suffix": " PYG",
+   "decimals": 0,
+   "values": {
+    "00": 922265,
+    "01": 412436,
+    "02": 377332,
+    "03": 519389,
+    "04": 427131,
+    "05": 416038,
+    "06": 388781,
+    "07": 421629,
+    "08": 524107,
+    "09": 440069,
+    "10": 623474,
+    "11": 769570,
+    "12": 571636,
+    "13": 534040,
+    "14": 391946,
+    "15": 604586,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "richest-tenth",
+   "label": "Richest 10% of residents",
+   "unit": "guaranies",
+   "unit_suffix": " PYG",
+   "decimals": 0,
+   "values": {
+    "00": 15064745,
+    "01": 6125024,
+    "02": 6459573,
+    "03": 5845025,
+    "04": 6580501,
+    "05": 16216258,
+    "06": 5796670,
+    "07": 6304245,
+    "08": 8046489,
+    "09": 6409988,
+    "10": 9071581,
+    "11": 7934343,
+    "12": 6262203,
+    "13": 7976054,
+    "14": 14188507,
+    "15": 10083922,
+    "16": null,
+    "17": null
+   }
+  }
+ ]
+}

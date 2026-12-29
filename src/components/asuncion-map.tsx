@@ -14,11 +14,20 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 import { IndicatorOverlay } from "@/components/indicator-overlay";
 import { PopulationLegend } from "@/components/population-legend";
+import { RoadSurfaceLegend } from "@/components/road-surface-legend";
 import {
   MAP_LAYERS,
   type LayerVisibility,
   type MapLayerDefinition,
 } from "@/lib/layers";
+import {
+  ROAD_CASING_WIDTH,
+  ROAD_LINE_WIDTH,
+  ROAD_NETWORK_CASING_LAYER_ID,
+  ROAD_NETWORK_LAYER_ID,
+  roadSurfaceColorExpression,
+  roadSurfaceDashExpression,
+} from "@/lib/road-surface";
 import {
   ASUNCION_CENTER,
   ASUNCION_ZOOM,
@@ -71,7 +80,6 @@ const NEIGHBORHOODS_FILL_OPACITY =
 const NEIGHBORHOODS_OUTLINE_LAYER_ID = "neighborhoods-outline";
 const FLOOD_LAYER_ID = "flood-2026-12";
 const CITY_BOUNDARY_LAYER_ID = "city-boundary";
-const ROAD_NETWORK_LAYER_ID = "road-network";
 const SATELLITE_LAYER_ID = "satellite-imagery";
 
 type SatelliteMeta = {
@@ -181,16 +189,34 @@ function addSimpleOverlayLayer(
     if (isRoadNetwork) {
       map.addLayer(
         {
+          id: ROAD_NETWORK_CASING_LAYER_ID,
+          type: "line",
+          source: layer.id,
+          paint: {
+            "line-color": "#ffffff",
+            "line-width": ROAD_CASING_WIDTH,
+            "line-opacity": 0.8,
+          },
+          layout: {
+            "line-cap": "round",
+            "line-join": "round",
+          },
+        },
+        beforeId,
+      );
+      map.addLayer(
+        {
           id: layer.id,
           type: "line",
           source: layer.id,
           paint: {
-            "line-color": "#57534e",
-            "line-width": 1.05,
-            "line-opacity": 0.88,
+            "line-color": roadSurfaceColorExpression(),
+            "line-dasharray": roadSurfaceDashExpression(),
+            "line-width": ROAD_LINE_WIDTH,
+            "line-opacity": 0.94,
           },
           layout: {
-            "line-cap": "round",
+            "line-cap": "butt",
             "line-join": "round",
           },
         },
@@ -306,6 +332,12 @@ function applyVisibility(map: MapLibreMap, visibility: LayerVisibility): void {
   for (const layer of MAP_LAYERS) {
     setLayerGroupVisibility(map, layer.id, Boolean(visibility[layer.id]));
   }
+  // The light casing separates roads from imagery; the pale basemap needs none.
+  setLayerGroupVisibility(
+    map,
+    ROAD_NETWORK_CASING_LAYER_ID,
+    Boolean(visibility[ROAD_NETWORK_LAYER_ID] && visibility[SATELLITE_LAYER_ID]),
+  );
 }
 
 const POPULATION_INTERACTIVE_LAYERS = [
@@ -578,6 +610,7 @@ export function AsuncionMap({
         besideRoadLegend={roadsOn}
         onShowAllParaguay={showAllParaguay}
       />
+      <RoadSurfaceLegend visibility={visibility} />
       {satelliteOn ? (
         <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
           <p>Capture date {satelliteCaptureDate}</p>

@@ -1,0 +1,211 @@
+{
+ "format_version": 1,
+ "id": "informal-employment-rate",
+ "label": "Informal employment rate, outside agriculture",
+ "description": "Employed residents aged 15 and over whose main job is informal, as a share of all employed residents outside agriculture.",
+ "theme": "employment",
+ "group": "Informality",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "percent",
+ "unit_suffix": "%",
+ "decimals": 1,
+ "year": 2025,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Cuadro 11",
+  "url": "https://www.ine.gov.py/assets/documento/318/11_Empleo_ocupaci%C3%B3n%20informal%20seg%C3%BAn%20departamento_dpto_EPHC%202022-2025.xls",
+  "publication_url": "https://www.ine.gov.py/publication-single.php?codec=318",
+  "last_modified": "2026-05-28",
+  "sha256": "81feb99d5dcef8395afac161f00e3b722bc688d48eea36e1f08f9350089e05c1"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "Farm work is not counted. Jobs located outside Paraguay are not counted either.",
+  "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+  "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+ ],
+ "classification": {
+  "breaks": [
+   62.4,
+   67,
+   68.1,
+   69.4
+  ]
+ },
+ "reference": {
+  "label": "Paraguay",
+  "value": 60.1333,
+  "note": "The national figure has the same coverage as the survey.",
+  "interval": [
+   59.1094,
+   61.1571
+  ]
+ },
+ "values": {
+  "00": 43.9846,
+  "01": 68.5745,
+  "02": 67.5005,
+  "03": 71.27,
+  "04": 69.1389,
+  "05": 71.356,
+  "06": 66.9785,
+  "07": 67.8866,
+  "08": 62.3791,
+  "09": 69.444,
+  "10": 64.9697,
+  "11": 53.0366,
+  "12": 65.2479,
+  "13": 68.0619,
+  "14": 71.6359,
+  "15": 58.6157,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "details": [
+  {
+   "id": "informal",
+   "label": "Informally employed",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 105765,
+    "01": 50955,
+    "02": 80057,
+    "03": 81927,
+    "04": 53351,
+    "05": 122845,
+    "06": 32007,
+    "07": 122800,
+    "08": 28438,
+    "09": 54033,
+    "10": 242914,
+    "11": 548025,
+    "12": 23730,
+    "13": 44309,
+    "14": 49754,
+    "15": 22366,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "employed",
+   "label": "Employed outside agriculture",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 240459,
+    "01": 74306,
+    "02": 118602,
+    "03": 114953,
+    "04": 77165,
+    "05": 172158,
+    "06": 47787,
+    "07": 180890,
+    "08": 45589,
+    "09": 77808,
+    "10": 373888,
+    "11": 1033296,
+    "12": 36369,
+    "13": 65101,
+    "14": 69454,
+    "15": 38157,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2024",
+   "label": "In 2024",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 44.143,
+    "01": 67.9981,
+    "02": 69.452,
+    "03": 71.3717,
+    "04": 73.2077,
+    "05": 73.3756,
+    "06": 64.2162,
+    "07": 68.7421,
+    "08": 66.1338,
+    "09": 71.9854,
+    "10": 67.5592,
+    "11": 54.2396,
+    "12": 63.0767,
+    "13": 72.2884,
+    "14": 71.6851,
+    "15": 59.2815,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2023",
+   "label": "In 2023",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 43.6198,
+    "01": 69.5116,
+    "02": 67.612,
+    "03": 69.4449,
+    "04": 72.6103,
+    "05": 72.2573,
+    "06": 66.7961,
+    "07": 66.8803,
+    "08": 66.2568,
+    "09": 72.8398,
+    "10": 66.1513,
+    "11": 54.909,
+    "12": 64.9233,
+    "13": 72.1902,
+    "14": 73.0066,
+    "15": 58.5263,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2022",
+   "label": "In 2022",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 46.2547,
+    "01": 70.9755,
+    "02": 70.1808,
+    "03": 72.1507,
+    "04": 72.294,
+    "05": 73.5919,
+    "06": 66.0644,
+    "07": 65.2078,
+    "08": 66.0026,
+    "09": 71.5916,
+    "10": 67.5542,
+    "11": 57.0837,
+    "12": 65.7394,
+    "13": 72.2271,
+    "14": 76.2723,
+    "15": 59.7037,
+    "16": null,
+    "17": null
+   }
+  }
+ ]
+}
