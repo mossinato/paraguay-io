@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "occupied-dwelling-density",
  "label": "Occupied dwellings per hectare",
- "description": "Occupied private dwellings on the INE map, divided by the whole area of the segment, with its streets, parks, and water.",
+ "description": "Density of occupied private dwellings on the INE map: their number divided by the whole area of the segment, with its streets, parks, and water.",
  "theme": "housing",
  "group": "Occupied dwellings",
  "geography": "asuncion-segment",
@@ -27,7 +27,6 @@
  "notes": [
   "Some segments are a single building, so their density is very high.",
   "INE does not explain the gap. It differs by neighborhood, so the popup shows both totals for the neighborhood. They use the neighborhood INE recorded for each dwelling, which near a border can differ from the one of the segment.",
-  "Counted from locations that INE calls approximate and only for statistical use.",
   "Counts dwellings, not people. It leaves out dwellings of indigenous communities.",
   "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
  ],
@@ -7481,5 +7480,11 @@
    }
   }
  ],
- "warning": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more."
+ "warning": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
+ "key_notes": [
+  "Counted from approximate locations. INE allows only statistical use of them."
+ ],
+ "area_notes": {
+  "pyio-064-6f79e493": "There are no totals for Ñu Guasú, because INE records no occupied dwelling under that neighborhood, on its map or in the census. The 86 dwellings in this segment are recorded under Mbocayaty."
+ }
 }

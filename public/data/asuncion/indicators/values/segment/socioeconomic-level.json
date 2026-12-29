@@ -3017,5 +3017,8 @@
    }
   }
  ],
- "warning": "Levels are relative to Asunción. They are not income and cannot be compared with other departments."
+ "warning": "Levels are relative to Asunción. They are not income and cannot be compared with other departments.",
+ "key_notes": [
+  "The number of dwellings in the popup is counted from approximate locations. INE allows only statistical use of them."
+ ]
 }

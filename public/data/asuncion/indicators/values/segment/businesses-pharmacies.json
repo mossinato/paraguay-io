@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "businesses-pharmacies",
  "label": "Pharmacies",
- "description": "Pharmacies, including compounding pharmacies. Drug makers, importers, and distributors are not counted.",
+ "description": "Pharmacies and compounding laboratories. Drug makers, importers, and distributors are not counted.",
  "theme": "economy",
  "group": "Selected activities",
  "geography": "asuncion-segment",
@@ -25,9 +25,8 @@
   "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
  },
  "notes": [
-  "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+  "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
   "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-  "Counted from locations that INE calls approximate and only for statistical use.",
   "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
  ],
  "classification": {
@@ -47,7 +46,7 @@
  },
  "reference": {
   "label": "Asunción",
-  "value": 330,
+  "value": 333,
   "note": "The city total includes 1 outside every segment."
  },
  "values": {
@@ -497,7 +496,7 @@
   "pyio-016-32dd8cee": 1,
   "pyio-016-32f2abbe": 0,
   "pyio-016-42954e72": 0,
-  "pyio-016-49245f3e": 0,
+  "pyio-016-49245f3e": 1,
   "pyio-016-51bb42bc": 0,
   "pyio-016-609c48d6": 0,
   "pyio-016-645b51bd": 1,
@@ -1093,7 +1092,7 @@
   "pyio-044-48801be1": 0,
   "pyio-044-5263a745": 0,
   "pyio-044-59003f3c": 0,
-  "pyio-044-5c10f054": 0,
+  "pyio-044-5c10f054": 1,
   "pyio-044-61ad4359": 0,
   "pyio-044-6f135174": 0,
   "pyio-044-79f55e84": 0,
@@ -1259,7 +1258,7 @@
   "pyio-054-d2cab731": 0,
   "pyio-054-d49c025f": 0,
   "pyio-054-ebcef4f0": 0,
-  "pyio-054-ed51d050": 0,
+  "pyio-054-ed51d050": 1,
   "pyio-054-efbe9b7a": 0,
   "pyio-054-f890b7e7": 5,
   "pyio-055-15a2be51": 0,
@@ -3023,5 +3022,9 @@
     "pyio-068-fc015b12": 0
    }
   }
+ ],
+ "key_notes": [
+  "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+  "Counted from approximate locations. INE allows only statistical use of them."
  ]
 }

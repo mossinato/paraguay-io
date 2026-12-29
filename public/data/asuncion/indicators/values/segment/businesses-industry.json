@@ -26,7 +26,6 @@
  },
  "notes": [
   "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-  "Counted from locations that INE calls approximate and only for statistical use.",
   "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
  ],
  "classification": {
@@ -3021,5 +3020,8 @@
     "pyio-068-fc015b12": 0
    }
   }
+ ],
+ "key_notes": [
+  "Counted from approximate locations. INE allows only statistical use of them."
  ]
 }

@@ -5332,13 +5332,16 @@
    },
    "reference": null,
    "warning": "Levels are relative to Asunción. They are not income and cannot be compared with other departments.",
+   "key_notes": [
+    "The number of dwellings in the popup is counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/socioeconomic-level.json"
   },
   {
    "format_version": 1,
    "id": "occupied-dwelling-density",
    "label": "Occupied dwellings per hectare",
-   "description": "Occupied private dwellings on the INE map, divided by the whole area of the segment, with its streets, parks, and water.",
+   "description": "Density of occupied private dwellings on the INE map: their number divided by the whole area of the segment, with its streets, parks, and water.",
    "theme": "housing",
    "group": "Occupied dwellings",
    "geography": "asuncion-segment",
@@ -5363,7 +5366,6 @@
    "notes": [
     "Some segments are a single building, so their density is very high.",
     "INE does not explain the gap. It differs by neighborhood, so the popup shows both totals for the neighborhood. They use the neighborhood INE recorded for each dwelling, which near a border can differ from the one of the segment.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Counts dwellings, not people. It leaves out dwellings of indigenous communities.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
@@ -5377,6 +5379,9 @@
    },
    "reference": null,
    "warning": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/occupied-dwelling-density.json"
   },
   {
@@ -5408,7 +5413,6 @@
    "notes": [
     "INE drew segments to hold a similar number of dwellings. Use the density to compare how built-up they are.",
     "INE does not explain the gap. It differs by neighborhood, so the popup shows both totals for the neighborhood. They use the neighborhood INE recorded for each dwelling, which near a border can differ from the one of the segment.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Counts dwellings, not people. It leaves out dwellings of indigenous communities.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
@@ -5433,6 +5437,9 @@
     "note": "The city total includes 1 outside every segment."
    },
    "warning": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/occupied-dwellings.json"
   },
   {
@@ -5463,7 +5470,6 @@
    },
    "notes": [
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5486,6 +5492,9 @@
     "value": 21041,
     "note": "The city total includes 49 outside every segment."
    },
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-total.json"
   },
   {
@@ -5516,7 +5525,6 @@
    },
    "notes": [
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5539,6 +5547,9 @@
     "value": 11397,
     "note": "The city total includes 11 outside every segment."
    },
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-commerce.json"
   },
   {
@@ -5569,7 +5580,6 @@
    },
    "notes": [
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5591,6 +5601,9 @@
     "label": "Asunción",
     "value": 734
    },
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-industry.json"
   },
   {
@@ -5621,7 +5634,6 @@
    },
    "notes": [
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5644,6 +5656,9 @@
     "value": 8910,
     "note": "The city total includes 38 outside every segment."
    },
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-services.json"
   },
   {
@@ -5673,9 +5688,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5695,13 +5709,17 @@
     "label": "Asunción",
     "value": 188
    },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-bakeries.json"
   },
   {
    "format_version": 1,
    "id": "businesses-banks-payments",
    "label": "Banks, credit, and bill payment",
-   "description": "Banks, lenders, currency exchange, and bill payment points.",
+   "description": "Banks, lenders, financial service firms, currency exchange, and bill payment points. Pawnshops are not counted.",
    "theme": "economy",
    "group": "Selected activities",
    "geography": "asuncion-segment",
@@ -5724,9 +5742,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5746,8 +5763,12 @@
    },
    "reference": {
     "label": "Asunción",
-    "value": 323
+    "value": 326
    },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-banks-payments.json"
   },
   {
@@ -5777,9 +5798,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5802,6 +5822,10 @@
     "value": 417,
     "note": "The city total includes 2 outside every segment."
    },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-cafes-bars.json"
   },
   {
@@ -5831,9 +5855,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5853,8 +5876,12 @@
    },
    "reference": {
     "label": "Asunción",
-    "value": 1024
+    "value": 1033
    },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-clothing-shoes.json"
   },
   {
@@ -5884,9 +5911,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5906,6 +5932,10 @@
     "label": "Asunción",
     "value": 121
    },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-fuel-stations.json"
   },
   {
@@ -5935,9 +5965,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -5960,6 +5989,10 @@
     "value": 2520
    },
    "warning": "Drinks shops recorded only as \"BODEGA\" (406 in the city) are not counted.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-grocery-shops.json"
   },
   {
@@ -5989,9 +6022,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -6014,6 +6046,10 @@
     "value": 1365,
     "note": "The city total includes 2 outside every segment."
    },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-hair-beauty.json"
   },
   {
@@ -6043,9 +6079,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -6065,8 +6100,12 @@
    },
    "reference": {
     "label": "Asunción",
-    "value": 531
+    "value": 552
    },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-hardware-stores.json"
   },
   {
@@ -6096,9 +6135,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -6118,17 +6156,21 @@
    },
    "reference": {
     "label": "Asunción",
-    "value": 828,
+    "value": 856,
     "note": "The city total includes 1 outside every segment."
    },
    "warning": "Not a list of public health facilities. Businesses recorded only as \"CONSULTORIO\" or \"LABORATORIO\" are not counted.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-health-care.json"
   },
   {
    "format_version": 1,
    "id": "businesses-pharmacies",
    "label": "Pharmacies",
-   "description": "Pharmacies, including compounding pharmacies. Drug makers, importers, and distributors are not counted.",
+   "description": "Pharmacies and compounding laboratories. Drug makers, importers, and distributors are not counted.",
    "theme": "economy",
    "group": "Selected activities",
    "geography": "asuncion-segment",
@@ -6151,9 +6193,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -6173,9 +6214,13 @@
    },
    "reference": {
     "label": "Asunción",
-    "value": 330,
+    "value": 333,
     "note": "The city total includes 1 outside every segment."
    },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-pharmacies.json"
   },
   {
@@ -6205,9 +6250,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -6227,10 +6271,14 @@
    },
    "reference": {
     "label": "Asunción",
-    "value": 878,
+    "value": 880,
     "note": "The city total includes 2 outside every segment."
    },
    "warning": "Snack bars, takeaway food, cafés, and bars have their own groups.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-restaurants.json"
   },
   {
@@ -6260,9 +6308,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -6282,8 +6329,12 @@
    },
    "reference": {
     "label": "Asunción",
-    "value": 766
+    "value": 770
    },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-snack-bars.json"
   },
   {
@@ -6313,9 +6364,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -6336,6 +6386,10 @@
     "value": 127
    },
    "warning": "Minimarkets and self-service shops are counted under grocery shops.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-supermarkets.json"
   },
   {
@@ -6365,9 +6419,8 @@
     "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
    },
    "notes": [
-    "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
     "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-    "Counted from locations that INE calls approximate and only for statistical use.",
     "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
    ],
    "classification": {
@@ -6390,6 +6443,10 @@
     "value": 1184
    },
    "warning": "386 businesses in the city are recorded only as \"TALLER\" (workshop) and are not counted, so this is a low count.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
    "path": "values/segment/businesses-vehicle-repair.json"
   }
  ]

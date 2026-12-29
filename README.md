@@ -29,7 +29,7 @@ The 1,480 INE census segments of Asunción, the finest level available, have the
 - Socioeconomic levels are relative to Asunción. They are not income and cannot be compared with other departments.
 - INE calls the dwelling and business locations approximate and "exclusivo para fines estadísticos".
 - The segment id is ours, because INE publishes no segment code.
-- INE records business activity as free text. `scripts/crosswalks/asuncion_activity_groups.json` lists every accepted spelling. About half of the businesses are in none of the groups.
+- INE records business activity as free text. `scripts/crosswalks/asuncion_activity_groups.json` lists every accepted spelling. 49.3% of the businesses are in none of the groups; the legend and popup of each group say so.
 
 The sidebar can also show the 21,041 single businesses (**Commercial POIs**, with sector and activity filters) and the 135,899 occupied dwellings (from zoom 15). Both are PMTiles under `public/data/asuncion/points/`, and both start off. `points.meta.json` records the source layers, dates, license marks, and counts.
 

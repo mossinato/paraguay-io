@@ -88,21 +88,21 @@
     "pharmacies": 327,
     "supermarkets": 127,
     "grocery-shops": 2520,
-    "restaurants": 877,
-    "snack-bars": 766,
+    "restaurants": 879,
+    "snack-bars": 770,
     "cafes-bars": 413,
     "bakeries": 102,
-    "clothing-shoes": 1020,
+    "clothing-shoes": 1029,
     "hair-beauty": 3,
     "health-care": 1,
-    "hardware-stores": 530,
+    "hardware-stores": 551,
     "vehicle-repair": 18,
     "fuel-stations": 121,
     "banks-payments": 5,
-    "other": 4567
+    "other": 4531
    },
    "services": {
-    "pharmacies": 2,
+    "pharmacies": 4,
     "supermarkets": 0,
     "grocery-shops": 0,
     "restaurants": 1,
@@ -111,15 +111,15 @@
     "bakeries": 1,
     "clothing-shoes": 3,
     "hair-beauty": 1362,
-    "health-care": 827,
+    "health-care": 855,
     "hardware-stores": 0,
     "vehicle-repair": 1165,
     "fuel-stations": 0,
-    "banks-payments": 318,
-    "other": 5228
+    "banks-payments": 321,
+    "other": 5195
    },
    "industry": {
-    "pharmacies": 1,
+    "pharmacies": 2,
     "supermarkets": 0,
     "grocery-shops": 0,
     "restaurants": 0,
@@ -133,7 +133,7 @@
     "vehicle-repair": 1,
     "fuel-stations": 0,
     "banks-payments": 0,
-    "other": 644
+    "other": 643
    }
   },
   "tiles": {
@@ -142,8 +142,8 @@
    "points": 21041,
    "min_zoom": 10,
    "max_zoom": 14,
-   "largest_tile_bytes": 143754,
-   "bytes": 964302
+   "largest_tile_bytes": 143796,
+   "bytes": 964583
   },
   "source": {
    "layer": "unidades_economicas_py_2022_40053f49c67dcde596eda4cd59b19430",

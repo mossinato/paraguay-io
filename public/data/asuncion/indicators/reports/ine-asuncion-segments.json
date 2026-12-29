@@ -713,59 +713,59 @@
   "mapping": "scripts/crosswalks/asuncion_activity_groups.json",
   "all": {
    "businesses": 21041,
-   "in_a_group": 10602,
+   "in_a_group": 10672,
    "too_vague": 1149,
-   "other_activities": 9290,
-   "unclassified": 10439,
-   "unclassified_percent": 49.6
+   "other_activities": 9220,
+   "unclassified": 10369,
+   "unclassified_percent": 49.3
   },
   "by_sector": {
    "commerce": {
     "businesses": 11397,
-    "in_a_group": 6830,
+    "in_a_group": 6866,
     "too_vague": 482,
-    "other_activities": 4085,
-    "unclassified": 4567,
-    "unclassified_percent": 40.1
+    "other_activities": 4049,
+    "unclassified": 4531,
+    "unclassified_percent": 39.8
    },
    "services": {
     "businesses": 8910,
-    "in_a_group": 3682,
+    "in_a_group": 3715,
     "too_vague": 658,
-    "other_activities": 4570,
-    "unclassified": 5228,
-    "unclassified_percent": 58.7
+    "other_activities": 4537,
+    "unclassified": 5195,
+    "unclassified_percent": 58.3
    },
    "industry": {
     "businesses": 734,
-    "in_a_group": 90,
+    "in_a_group": 91,
     "too_vague": 9,
-    "other_activities": 635,
-    "unclassified": 644,
-    "unclassified_percent": 87.7
+    "other_activities": 634,
+    "unclassified": 643,
+    "unclassified_percent": 87.6
    }
   },
   "by_group": {
-   "pharmacies": 330,
+   "pharmacies": 333,
    "supermarkets": 127,
    "grocery-shops": 2520,
-   "restaurants": 878,
-   "snack-bars": 766,
+   "restaurants": 880,
+   "snack-bars": 770,
    "cafes-bars": 417,
    "bakeries": 188,
-   "clothing-shoes": 1024,
+   "clothing-shoes": 1033,
    "hair-beauty": 1365,
-   "health-care": 828,
-   "hardware-stores": 531,
+   "health-care": 856,
+   "hardware-stores": 552,
    "vehicle-repair": 1184,
    "fuel-stations": 121,
-   "banks-payments": 323
+   "banks-payments": 326
   },
   "distinct_spellings": {
    "all": 3441,
-   "in_a_group": 751,
+   "in_a_group": 820,
    "too_vague": 55,
-   "other_activities": 2635
+   "other_activities": 2566
   },
   "listed_but_absent_from_source": [],
   "largest_unclassified": [
@@ -1288,8 +1288,8 @@
   },
   {
    "check": "businesses-pharmacies: sum of segments plus points outside, and layer total",
-   "computed": 330,
-   "published": 330,
+   "computed": 333,
+   "published": 333,
    "ok": true
   },
   {
@@ -1306,14 +1306,14 @@
   },
   {
    "check": "businesses-restaurants: sum of segments plus points outside, and layer total",
-   "computed": 878,
-   "published": 878,
+   "computed": 880,
+   "published": 880,
    "ok": true
   },
   {
    "check": "businesses-snack-bars: sum of segments plus points outside, and layer total",
-   "computed": 766,
-   "published": 766,
+   "computed": 770,
+   "published": 770,
    "ok": true
   },
   {
@@ -1330,8 +1330,8 @@
   },
   {
    "check": "businesses-clothing-shoes: sum of segments plus points outside, and layer total",
-   "computed": 1024,
-   "published": 1024,
+   "computed": 1033,
+   "published": 1033,
    "ok": true
   },
   {
@@ -1342,14 +1342,14 @@
   },
   {
    "check": "businesses-health-care: sum of segments plus points outside, and layer total",
-   "computed": 828,
-   "published": 828,
+   "computed": 856,
+   "published": 856,
    "ok": true
   },
   {
    "check": "businesses-hardware-stores: sum of segments plus points outside, and layer total",
-   "computed": 531,
-   "published": 531,
+   "computed": 552,
+   "published": 552,
    "ok": true
   },
   {
@@ -1366,8 +1366,8 @@
   },
   {
    "check": "businesses-banks-payments: sum of segments plus points outside, and layer total",
-   "computed": 323,
-   "published": 323,
+   "computed": 326,
+   "published": 326,
    "ok": true
   }
  ]

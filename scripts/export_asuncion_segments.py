@@ -604,11 +604,44 @@ def gap_percent(points: int, census: int) -> float | int | None:
     return rounded(100 * (points - census) / census, 1) if census else None
 
 
+def missing_total_notes(
+    segments: Segments,
+    dwellings: Mapping[str, int],
+    recorded: Mapping[str, Counter[str]],
+    on_map: Mapping[str, int],
+    in_census: Mapping[str, int],
+) -> dict[str, str]:
+    """Say why a popup has no neighborhood totals, for each segment without them.
+
+    ``recorded`` counts the dwellings of each segment by the neighborhood INE wrote
+    down for them, which can differ from the neighborhood of the segment.
+    """
+    labels = neighborhood_labels()
+    notes: dict[str, str] = {}
+    for code, neighborhood in segments.neighborhoods.items():
+        if on_map[neighborhood] or in_census[neighborhood]:
+            continue
+        name = labels[neighborhood]
+        note = (
+            f"There are no totals for {name}, because INE records no occupied dwelling "
+            "under that neighborhood, on its map or in the census."
+        )
+        others = [labels[other] for other, _ in recorded[code].most_common()]
+        if others:
+            note += (
+                f" The {dwellings[code]:,} dwellings in this segment are recorded under "
+                f"{' and '.join(others)}."
+            )
+        notes[code] = note
+    return notes
+
+
 def build_indicators(
     *,
     segments: Segments,
     dwellings: Mapping[str, int],
     dwelling_points: int,
+    dwelling_neighborhoods: Mapping[str, Counter[str]],
     neighborhood_dwellings: Mapping[str, int],
     neighborhood_census: Mapping[str, int],
     businesses: Mapping[str, Mapping[str, int]],
@@ -667,7 +700,9 @@ def build_indicators(
         "Segments are INE census divisions of about 100 dwellings. INE publishes no "
         "segment code, so the id shown is ours."
     )
-    use_note = "Counted from locations that INE calls approximate and only for statistical use."
+    location_note = (
+        "Counted from approximate locations. INE allows only statistical use of them."
+    )
 
     add(
         "segments",
@@ -697,6 +732,12 @@ def build_indicators(
             "The level describes the segment as a whole. Households inside it can differ.",
             id_note,
         ],
+        key_notes=[
+            (
+                "The number of dwellings in the popup is counted from approximate "
+                "locations. INE allows only statistical use of them."
+            )
+        ],
         details=[
             detail(
                 "dwellings",
@@ -718,7 +759,6 @@ def build_indicators(
             "both totals for the neighborhood. They use the neighborhood INE recorded for "
             "each dwelling, which near a border can differ from the one of the segment."
         ),
-        use_note,
         "Counts dwellings, not people. It leaves out dwellings of indigenous communities.",
         id_note,
     ]
@@ -742,6 +782,13 @@ def build_indicators(
         "hectares",
         lambda code: rounded(segments.hectares(code), 2),
         2,
+    )
+    area_notes = missing_total_notes(
+        segments,
+        dwellings,
+        dwelling_neighborhoods,
+        neighborhood_dwellings,
+        neighborhood_census,
     )
     dwelling_breaks = count_breaks(dwellings.values())
     dwelling_outside = outside["dwellings"]
@@ -772,6 +819,8 @@ def build_indicators(
             "note": f"The city total includes {dwelling_outside} outside every segment.",
         },
         details=[area, *comparison],
+        area_notes=area_notes,
+        key_notes=[location_note],
     )
     density = series(lambda code: rounded(dwellings[code] / segments.hectares(code), 2))
     add(
@@ -779,8 +828,8 @@ def build_indicators(
         indicator_id="occupied-dwelling-density",
         label="Occupied dwellings per hectare",
         description=(
-            "Occupied private dwellings on the INE map, divided by the whole area of the "
-            "segment, with its streets, parks, and water."
+            "Density of occupied private dwellings on the INE map: their number divided by "
+            "the whole area of the segment, with its streets, parks, and water."
         ),
         theme="housing",
         group="Occupied dwellings",
@@ -801,9 +850,13 @@ def build_indicators(
             area,
             *comparison,
         ],
+        area_notes=area_notes,
+        key_notes=[location_note],
     )
 
-    def add_businesses(key: str, **arguments: Any) -> None:
+    def add_businesses(
+        key: str, *, key_notes: Sequence[str] = (), **arguments: Any
+    ) -> None:
         counts = {code: businesses[key].get(code, 0) for code in codes}
         breaks = count_breaks(counts.values())
         missed = outside.get(key, 0)
@@ -823,6 +876,7 @@ def build_indicators(
                 "value": business_totals[key],
                 **({"note": note} if missed else {}),
             },
+            key_notes=[*key_notes, location_note],
             **arguments,
         )
 
@@ -845,7 +899,7 @@ def build_indicators(
             "Economic units on the INE map, counted in each segment: commerce, services, "
             "and industry."
         ),
-        notes=[zero_note, use_note, id_note],
+        notes=[zero_note, id_note],
         details=[
             detail(
                 name,
@@ -862,17 +916,18 @@ def build_indicators(
             label=label,
             description=f"Economic units that INE files under “{spanish}”, counted in each segment.",
             group="By sector",
-            notes=[zero_note, use_note, id_note],
+            notes=[zero_note, id_note],
             details=[total_detail()],
         )
     grouped = sum(business_totals[group["id"]] for group in activities.groups)
     left = business_totals["total"] - grouped
     mapping_note = (
         "INE records the activity as free text. We grouped the spellings by hand. "
-        f"{left:,} of {business_totals['total']:,} businesses "
-        f"({100 * left / business_totals['total']:.1f}%) are in none of our "
-        f"{len(activities.groups)} groups, because they do something else or the text is "
-        "too vague."
+        "Businesses in no group do something else, or the text is too vague."
+    )
+    unclassified_note = (
+        f"{100 * left / business_totals['total']:.1f}% of all businesses in Asunción "
+        f"({left:,}) are in none of our {len(activities.groups)} activity groups."
     )
     for group in activities.groups:
         add_businesses(
@@ -881,7 +936,8 @@ def build_indicators(
             description=group["description"],
             group="Selected activities",
             warning=group["note"],
-            notes=[mapping_note, zero_note, use_note, id_note],
+            key_notes=[unclassified_note],
+            notes=[mapping_note, zero_note, id_note],
             details=[total_detail()],
         )
     return indicators
@@ -951,6 +1007,12 @@ def export_segments(*, download_dir: Path, allow_network: bool) -> dict[str, Any
     # Compare like with like: both totals use the neighborhood INE recorded.
     recorded = Counter(dwelling_codes)
     neighborhood_dwellings = {code: recorded[code] for code in names}
+    dwelling_neighborhoods: dict[str, Counter[str]] = {
+        code: Counter() for code in segments.shapes
+    }
+    for segment, neighborhood in zip(dwelling_segments, dwelling_codes, strict=True):
+        if segment is not None:
+            dwelling_neighborhoods[segment][neighborhood] += 1
     in_segments = Counter(
         segments.neighborhoods[code] for code in dwelling_segments if code is not None
     )
@@ -1016,6 +1078,7 @@ def export_segments(*, download_dir: Path, allow_network: bool) -> dict[str, Any
         segments=segments,
         dwellings=dwellings_by_segment,
         dwelling_points=len(dwelling_rows),
+        dwelling_neighborhoods=dwelling_neighborhoods,
         neighborhood_dwellings=neighborhood_dwellings,
         neighborhood_census=census,
         businesses=businesses,

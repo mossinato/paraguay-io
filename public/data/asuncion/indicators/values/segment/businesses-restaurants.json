@@ -25,9 +25,8 @@
   "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
  },
  "notes": [
-  "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+  "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
   "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-  "Counted from locations that INE calls approximate and only for statistical use.",
   "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
  ],
  "classification": {
@@ -47,7 +46,7 @@
  },
  "reference": {
   "label": "Asunción",
-  "value": 878,
+  "value": 880,
   "note": "The city total includes 2 outside every segment."
  },
  "values": {
@@ -238,7 +237,7 @@
   "pyio-008-f9269b07": 1,
   "pyio-009-141eb6b5": 0,
   "pyio-009-1af21be5": 0,
-  "pyio-009-2915593b": 0,
+  "pyio-009-2915593b": 1,
   "pyio-009-29e2c1f7": 0,
   "pyio-009-2ce9aa97": 1,
   "pyio-009-34a135a9": 2,
@@ -1308,7 +1307,7 @@
   "pyio-059-d593d7e0": 1,
   "pyio-059-f93c303a": 0,
   "pyio-060-139feb67": 0,
-  "pyio-060-15402afc": 2,
+  "pyio-060-15402afc": 3,
   "pyio-060-25eb90de": 0,
   "pyio-060-2d83232c": 0,
   "pyio-060-31ca19c5": 1,
@@ -3024,5 +3023,9 @@
    }
   }
  ],
- "warning": "Snack bars, takeaway food, cafés, and bars have their own groups."
+ "warning": "Snack bars, takeaway food, cafés, and bars have their own groups.",
+ "key_notes": [
+  "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+  "Counted from approximate locations. INE allows only statistical use of them."
+ ]
 }

@@ -25,9 +25,8 @@
   "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
  },
  "notes": [
-  "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+  "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
   "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-  "Counted from locations that INE calls approximate and only for statistical use.",
   "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
  ],
  "classification": {
@@ -3020,5 +3019,9 @@
     "pyio-068-fc015b12": 0
    }
   }
+ ],
+ "key_notes": [
+  "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+  "Counted from approximate locations. INE allows only statistical use of them."
  ]
 }

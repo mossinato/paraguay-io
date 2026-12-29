@@ -316,6 +316,21 @@ test("the segment popup shows the warning and says whose id it is", () => {
   assert.ok(html.includes(`${code} (Paraguay-io id, not an INE code)`));
 });
 
+test("popups show the key notes, and an area note only for its area", () => {
+  const dwellings = indicatorSchema.parse(
+    readJson(join(asuncion, "values/segment/occupied-dwellings.json")),
+  );
+  const popup = (code: string) =>
+    indicatorPopupHtml({ code, name: "Census segment", parent: null }, dwellings, {});
+  const [explained] = Object.keys(dwellings.area_notes!);
+  const other = Object.keys(dwellings.values).find((code) => code !== explained)!;
+  assert.match(popup(explained), /There are no totals for Ñu Guasú/);
+  assert.doesNotMatch(popup(other), /There are no totals/);
+  for (const code of [explained, other]) {
+    assert.match(popup(code), /approximate locations/);
+  }
+});
+
 test("classes need one label each", () => {
   const broken = {
     ...level,

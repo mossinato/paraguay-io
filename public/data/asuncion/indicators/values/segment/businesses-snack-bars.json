@@ -25,9 +25,8 @@
   "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
  },
  "notes": [
-  "INE records the activity as free text. We grouped the spellings by hand. 10,439 of 21,041 businesses (49.6%) are in none of our 14 groups, because they do something else or the text is too vague.",
+  "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
   "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
-  "Counted from locations that INE calls approximate and only for statistical use.",
   "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
  ],
  "classification": {
@@ -47,7 +46,7 @@
  },
  "reference": {
   "label": "Asunción",
-  "value": 766
+  "value": 770
  },
  "values": {
   "pyio-001-2c782c98": 0,
@@ -571,7 +570,7 @@
   "pyio-019-20561b9d": 0,
   "pyio-019-30825c5f": 0,
   "pyio-019-312005ce": 0,
-  "pyio-019-3a6748ce": 2,
+  "pyio-019-3a6748ce": 3,
   "pyio-019-3ad5c3f6": 1,
   "pyio-019-400fa1c1": 0,
   "pyio-019-695471bb": 0,
@@ -979,7 +978,7 @@
   "pyio-038-0f8516b8": 0,
   "pyio-038-180b3c53": 2,
   "pyio-038-2273069d": 5,
-  "pyio-038-2441af83": 2,
+  "pyio-038-2441af83": 3,
   "pyio-038-34fcc9fd": 0,
   "pyio-038-40fb9ba3": 0,
   "pyio-038-45a17938": 0,
@@ -1024,7 +1023,7 @@
   "pyio-040-fb86a35b": 0,
   "pyio-041-0190c01b": 1,
   "pyio-041-09396b5e": 1,
-  "pyio-041-1c874f58": 0,
+  "pyio-041-1c874f58": 1,
   "pyio-041-1e4b4218": 2,
   "pyio-041-2158ae1a": 0,
   "pyio-041-25e2696f": 0,
@@ -1274,7 +1273,7 @@
   "pyio-056-e26105ef": 1,
   "pyio-056-fdd831a5": 1,
   "pyio-057-084e6104": 0,
-  "pyio-057-13ea3a10": 4,
+  "pyio-057-13ea3a10": 5,
   "pyio-057-2945d892": 1,
   "pyio-057-32f7772b": 0,
   "pyio-057-56f71bbb": 1,
@@ -3022,5 +3021,9 @@
     "pyio-068-fc015b12": 0
    }
   }
+ ],
+ "key_notes": [
+  "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+  "Counted from approximate locations. INE allows only statistical use of them."
  ]
 }

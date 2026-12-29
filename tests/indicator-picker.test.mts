@@ -74,6 +74,9 @@ test("an empty search lists every indicator once, under its area type", () => {
 
 test("everyday words find the segment indicators", () => {
   for (const [query, id] of [
+    ["pharmacy", "businesses-pharmacies"],
+    ["grocery", "businesses-grocery-shops"],
+    ["bakery", "businesses-bakeries"],
     ["bank", "businesses-banks-payments"],
     ["density", "occupied-dwelling-density"],
     ["socioeconomic", "socioeconomic-level"],

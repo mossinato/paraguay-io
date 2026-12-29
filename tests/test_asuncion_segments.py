@@ -116,6 +116,14 @@ def test_each_listed_spelling_has_one_group() -> None:
         ("CLINICA VETERINARIA", None),
         ("DISTRIBUIDORA FARMACEUTICA", None),
         ("TALLER", None),
+        ("PREPARADOS MAGISTRALES", "pharmacies"),
+        ("SOLUCIONES FINANCIERAS", "banks-payments"),
+        ("CASA DE EMPEÑOS", None),
+        ("CENTRO DE HEMODIALISIS", "health-care"),
+        ("VENTAS DE MATERIALES ELECTRICOS", "hardware-stores"),
+        ("VENTA DE CAMISAS", "clothing-shoes"),
+        ("VENTA DE SUSHI", "restaurants"),
+        ("BODEGA", None),
     ],
 )
 def test_activity_match_is_exact(activity: str, group: str | None) -> None:
@@ -250,6 +258,42 @@ def test_businesses_add_up() -> None:
     for code, total in totals.items():
         assert sum(sector[code] for sector in sectors) == total
         assert sum(group[code] for group in groups) <= total
+
+
+def test_limits_show_without_opening_the_notes() -> None:
+    total = REPORT["activity_groups"]["all"]
+    share = f"{total['unclassified_percent']:.1f}%"
+    assert (total["unclassified"], share) == (10_369, "49.3%")
+    groups = {f"businesses-{group['id']}" for group in ACTIVITIES.groups}
+    index = json.loads(
+        (export.OUT_SEGMENTS.parent / "indicators/index.json").read_text()
+    )
+    entries = [
+        entry for entry in index["indicators"] if entry["geography"] == export.GEOGRAPHY
+    ]
+    assert len(entries) == 21
+    for entry in entries:
+        notes = " ".join(entry["key_notes"])
+        assert "approximate" in notes
+        assert "only statistical use" in notes
+        assert (share in notes and "10,369" in notes) == (entry["id"] in groups)
+
+
+def test_a_popup_without_neighborhood_totals_says_why() -> None:
+    for indicator_id in ("occupied-dwellings", "occupied-dwelling-density"):
+        indicator = published(indicator_id)
+        details = {item["id"]: item["values"] for item in indicator["details"]}
+        without = {
+            code
+            for code in indicator["values"]
+            if details["neighborhood-map"][code] is None
+            or details["neighborhood-census"][code] is None
+        }
+        assert len(without) == 1
+        assert set(indicator["area_notes"]) == without
+        (note,) = indicator["area_notes"].values()
+        assert "no totals for Ñu Guasú" in note
+        assert "86 dwellings in this segment are recorded under Mbocayaty" in note
 
 
 def test_every_check_passed_and_sources_are_recorded() -> None:
