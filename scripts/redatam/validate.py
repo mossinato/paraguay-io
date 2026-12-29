@@ -343,7 +343,8 @@ def compare(output: Path, published: Path) -> list[Check]:
         sheet = f"Cuadro {index + 7}.1"
         for district, values in by_district("mig.xlsx", sheet, code, (3, 4, 5, 6)).items():
             for answer, value in zip((1, 2, 3, 9), values, strict=True):
-                add("birthplace", "district", district, f"usual residents, answer {answer}",
+                add("birthplace", "district", district,
+                    f"residents wherever counted, answer {answer}",
                     birthplace.get(district, Counter())[(answer,)], value, f"mig {sheet}")
         sheet = f"Cuadro {index + 7}.2"
         for district, values in by_district("mig.xlsx", sheet, code, (2, 3)).items():
@@ -479,7 +480,7 @@ def compare_city_and_country(
         city_check("durable-goods", f"dwellings with {name}", controls[f"D{variable}"]["0000"][(1,)],
                    value, "housing Asunción 2.4 and 2.5")
     for answer, value in {1: 303874, 2: 98255, 3: 19437, 9: 21275}.items():
-        city_check("birthplace", f"usual residents, answer {answer}",
+        city_check("birthplace", f"residents wherever counted, answer {answer}",
                    birthplace["0000"][(answer,)], value, "mig Cuadro 7.1")
     for measure, codes, value in (("employed", (1,), 264603), ("unemployed", (2,), 4867),
                                   ("outside the labor force", (3,), 104136),

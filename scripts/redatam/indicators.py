@@ -86,6 +86,8 @@ class Definition:
     unit: str = "percent"
     decimals: int = 1
     mean: bool = False
+    # Cases that count as "did not answer" whatever their other answers are.
+    unknown: Condition | None = None
 
     @property
     def description(self) -> str:
@@ -109,6 +111,10 @@ LANGUAGES = "Languages spoken"
 NBI = "Unmet basic needs (NBI)"
 DEATHS = "households-with-death-2021"
 
+# Second column of the migration tables. People who did not say where they live may
+# be residents, so they count as non-answers instead of disappearing.
+USUAL_RESIDENTS = {1: (1,)}
+RESIDENCE_UNKNOWN = {1: (9,)}
 ADULTS = {1: AGE_15_PLUS}
 ADULTS_25 = {1: AGE_25_PLUS}
 WORKERS = {1: (WORK_AGE,)}
@@ -128,6 +134,13 @@ def age_share(first: int, last: int | None, codes: Collection[int]) -> Definitio
     suffix = f"{last:02d}" if last else "plus"
     return share(f"share-aged-{first:02d}-{suffix}", f"Residents aged {ages}",
                  f"Residents aged {ages}", RESIDENTS, "age-sex", codes, AGES)
+
+
+def migration(
+    indicator_id: str, label: str, who: str, whole: str, table: str, codes: Collection[int]
+) -> Definition:
+    return Definition(indicator_id, label, who, whole, table, {0: codes}, USUAL_RESIDENTS,
+                      unknown=RESIDENCE_UNKNOWN)
 
 
 def language(name: str, code: int) -> Definition:
@@ -194,13 +207,14 @@ DEFINITIONS: tuple[Definition, ...] = (
     share("works-in-commerce", "Work in commerce",
           "Workers in wholesale or retail trade and vehicle repair", EMPLOYED, "industry", (7,),
           WORK, WORKERS),
-    share("born-abroad", "Born abroad", "Residents born in another country", RESIDENTS,
-          "birthplace", (3,)),
-    share("born-in-other-district", "Born in another district",
-          "Residents born in another district of Paraguay", RESIDENTS, "birthplace", (2,)),
-    share("moved-since-2017", "Lived elsewhere in 2017",
-          "Residents who lived in another district or country in 2017",
-          "residents aged 5 and over", "residence-2017", (2, 3)),
+    migration("born-abroad", "Born abroad", "Usual residents born in another country",
+              "usual residents", "birthplace", (3,)),
+    migration("born-in-other-district", "Born in another district",
+              "Usual residents born in another district of Paraguay", "usual residents",
+              "birthplace", (2,)),
+    migration("moved-since-2017", "Lived elsewhere in 2017",
+              "Usual residents who lived in another district or country in 2017",
+              "usual residents aged 5 and over", "residence-2017", (2, 3)),
     language("Guaraní", 1),
     language("Spanish", 2),
     language("Portuguese", 4),
@@ -229,7 +243,11 @@ DEFINITIONS: tuple[Definition, ...] = (
 )
 
 # What a reader has to know about one table. ``Table.notes`` is for data work.
-MOVED_NOTE = "People are counted where the census found them, not where they usually live."
+MOVED_NOTE = (
+    "Usual residents are people counted in the district where they usually live. Visitors are "
+    "left out. INE's printed tables also count residents who were in another district on census "
+    "day, so their figures differ."
+)
 LANGUAGE_NOTE = "The indigenous census form did not ask which languages a person speaks."
 NBI_NOTE = "INE's published table is up to 0.05 percentage points higher for Asunción."
 READER_NOTES: dict[str, str] = {
@@ -289,6 +307,9 @@ def estimate(
     }
     for key, count in counts.items():
         status = statuses[key[0]]
+        if definition.unknown and accepts(definition.unknown, key):
+            not_reported += count
+            continue
         if status == NOT_REPORTED and accepts(age_only, key):
             not_reported += count
         if status != VALID or not accepts(definition.base, key):
@@ -413,6 +434,21 @@ def capitalized(text: str) -> str:
     return text[0].upper() + text[1:]
 
 
+def unanswered_note(definition: Definition, overall: Estimate, entity: str, exact: bool) -> str:
+    """How many cases are left out. With hidden areas the exact number stays out, because
+    the total base minus the visible bases would give the hidden ones."""
+    share = overall.non_response
+    percent = f"{share:.1%}" if share >= 0.001 else f"{max(share, 0.0001):.2%}"
+    if share < 0.0001:
+        percent = f"under {percent}"
+    who = (
+        f"{overall.not_reported:,} {entity} ({percent})" if exact
+        else f"{capitalized(percent)} of {entity}"
+    )
+    where = " or did not say where they usually live," if definition.unknown else ""
+    return f"{who} did not answer{where} and are left out."
+
+
 def count_details(
     definition: Definition, estimates: Mapping[str, Estimate], hidden: Collection[str],
     *, answers_missing: bool, show_cases: bool = True,
@@ -434,7 +470,8 @@ def count_details(
     details = []
     if show_cases and not definition.mean:
         details.append(detail("cases", definition.who, lambda item: item.cases))
-    answered = " who answered" if answers_missing else ""
+    pronoun = "that" if unit == "households" else "who"
+    answered = f" {pronoun} answered" if answers_missing else ""
     details.append(
         detail("base", capitalized(definition.whole) + answered, lambda item: item.base)
     )
@@ -477,26 +514,25 @@ def build_payload(
             missing[area] = FORMAT_REASONS.get(reason, reason)
             continue
         values[area] = rounded(item.value, definition.decimals if coarse else 4)
-        if item.non_response > HIGH_NON_RESPONSE:
-            high_non_response[area] = rounded(item.non_response * 100, 1)
+        # Rounded first, so that the count agrees with the share the popup shows.
+        percent = rounded(item.non_response * 100, 1)
+        if percent > HIGH_NON_RESPONSE * 100:
+            high_non_response[area] = percent
 
     entity = "households" if table.entity == "HOGAR" else "people"
     nouns = AREA_NOUNS[GEOGRAPHY_LEVELS[geography]]
     shown = len(values) - len(missing)
-    answers_missing = overall.non_response >= 0.01
+    answers_missing = overall.not_reported > 0
     limit = f"{HIGH_NON_RESPONSE:.0%}"
     notes = [f"Universe: {definition.whole}."]
     warning = None
     if answers_missing:
-        notes.append(
-            f"The {overall.non_response:.1%} of {entity} who did not answer are left out."
-        )
+        notes.append(unanswered_note(definition, overall, entity, exact=not hidden))
     if overall.non_response > HIGH_NON_RESPONSE:
         warning = (
-            f"{overall.non_response:.0%} of {definition.whole} did not answer, and more than "
-            f"{limit} in {len(high_non_response):,} of {shown:,} {nouns}. Compare with care."
+            f"{overall.non_response:.0%} of {definition.whole} did not answer. Compare with care."
         )
-    elif high_non_response:
+    if high_non_response:
         notes.append(
             f"More than {limit} did not answer in {len(high_non_response):,} of {shown:,} {nouns}. "
             "The popup shows the share."
@@ -545,6 +581,12 @@ def build_payload(
                 definition, estimates, hidden, answers_missing=answers_missing,
                 show_cases=not coarse,
             ),
+            # Shown openly in the legend and in the popup of each area above the limit.
+            "reliability": {
+                "detail": "not-answered",
+                "limit": HIGH_NON_RESPONSE * 100,
+                "label": f"More than {limit} did not answer",
+            } if high_non_response else None,
             "warning": warning,
         },
         "disclosure": {
