@@ -16,6 +16,10 @@ import { IndicatorOverlay } from "@/components/indicator-overlay";
 import { PopulationLegend } from "@/components/population-legend";
 import { RoadSurfaceLegend } from "@/components/road-surface-legend";
 import {
+  addCartographyLayers,
+  applyCartographyVisibility,
+} from "@/lib/cartography-layers";
+import {
   MAP_LAYERS,
   type LayerVisibility,
   type MapLayerDefinition,
@@ -338,6 +342,7 @@ function applyVisibility(map: MapLibreMap, visibility: LayerVisibility): void {
     ROAD_NETWORK_CASING_LAYER_ID,
     Boolean(visibility[ROAD_NETWORK_LAYER_ID] && visibility[SATELLITE_LAYER_ID]),
   );
+  applyCartographyVisibility(map, visibility);
 }
 
 const POPULATION_INTERACTIVE_LAYERS = [
@@ -473,7 +478,9 @@ export function AsuncionMap({
         console.error(error);
       }
 
-      const overlayLayers = MAP_LAYERS.filter((layer) => !isRasterLayer(layer));
+      const overlayLayers = MAP_LAYERS.filter(
+        (layer) => !isRasterLayer(layer) && layer.kind !== "vector",
+      );
 
       for (const layer of overlayLayers) {
         const existing = map.getSource(layer.id);
@@ -503,6 +510,11 @@ export function AsuncionMap({
         if (!map.getLayer(layer.id)) {
           addSimpleOverlayLayer(map, layer, labelLayerId);
         }
+      }
+      try {
+        addCartographyLayers(map, labelLayerId);
+      } catch (error: unknown) {
+        console.error(error);
       }
       if (map.getLayer(CITY_BOUNDARY_LAYER_ID)) {
         map.moveLayer(CITY_BOUNDARY_LAYER_ID, labelLayerId);
