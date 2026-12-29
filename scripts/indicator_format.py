@@ -47,6 +47,7 @@ THEMES: tuple[dict[str, str], ...] = (
     {"id": "migration", "label": "Migration", "palette": "blue"},
     {"id": "language-ethnicity", "label": "Language and ethnicity", "palette": "green"},
     {"id": "economy", "label": "Businesses and economy", "palette": "brown"},
+    {"id": "mobility", "label": "Daily trips", "palette": "purple"},
 )
 
 # Unit id -> suffix printed directly after a formatted value.
@@ -63,6 +64,11 @@ UNITS: dict[str, str] = {
     "per_thousand": " per 1,000 residents",
     "guaranies": " PYG",
     "index": "",
+    "businesses": "",
+    "workers": " workers",
+    "billion_guaranies": " billion PYG",
+    "trips": " trips",
+    "sampled_trips": "",
 }
 
 BASES: dict[str, str] = {
@@ -80,6 +86,8 @@ MISSING_REASONS: dict[str, str] = {
     "outside_sample": "Not covered by the survey sample",
     "not_applicable": "Not defined for this area",
     "unmatched": "Source row could not be matched to this area",
+    "not_listed": "Not a separate district in this source",
+    "small_sample": "Too few survey cases to publish",
 }
 
 # ``area_names`` is an optional file under ``scripts/crosswalks/`` whose labels
@@ -145,10 +153,17 @@ REQUIRED_FIELDS = (
     "values",
     "missing",
 )
-OPTIONAL_FIELDS = ("intervals", "interval_label", "details", "reliability", "warning")
+OPTIONAL_FIELDS = (
+    "intervals",
+    "interval_label",
+    "details",
+    "reliability",
+    "warning",
+    "area_notes",
+)
 SOURCE_FIELDS = ("name", "table", "url", "publication_url", "last_modified", "sha256")
 # Dropped from index.json; the picker loads them with the indicator file.
-VALUE_FIELDS = ("values", "missing", "intervals", "details")
+VALUE_FIELDS = ("values", "missing", "intervals", "details", "area_notes")
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MAX_CLASSES = 7
@@ -242,6 +257,7 @@ def build_indicator(
     details: Iterable[Mapping[str, Any]] = (),
     reliability: Mapping[str, Any] | None = None,
     warning: str | None = None,
+    area_notes: Mapping[str, str] | None = None,
     license_info: Mapping[str, str] = INE_LICENSE,
 ) -> dict[str, Any]:
     """Assemble one indicator in field order and validate it."""
@@ -291,6 +307,8 @@ def build_indicator(
         indicator["reliability"] = dict(reliability)
     if warning is not None:
         indicator["warning"] = warning
+    if area_notes:
+        indicator["area_notes"] = {code: area_notes[code] for code in sorted(area_notes)}
     validate_indicator(indicator)
     return indicator
 
@@ -416,6 +434,11 @@ def validate_indicator(
         problems.extend(_reliability_problems(indicator))
     if "warning" in indicator and not str(indicator["warning"]).strip():
         problems.append("warning is empty")
+    for code, note in indicator.get("area_notes", {}).items():
+        if code not in values:
+            problems.append(f"area_notes lists unknown area {code}")
+        if not str(note).strip():
+            problems.append(f"{code} has an empty area note")
 
     if problems:
         raise IndicatorFormatError(f"{name}: " + "; ".join(problems))

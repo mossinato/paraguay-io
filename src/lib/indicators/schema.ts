@@ -101,6 +101,8 @@ const areaValues = z.record(areaCode, z.number().nullable());
 export const indicatorSchema = metadataSchema.extend({
   values: areaValues,
   missing: z.record(areaCode, z.string()),
+  /** What a reader must know about one area, such as a boundary that changed. */
+  area_notes: z.record(areaCode, z.string()).optional(),
   intervals: z.record(areaCode, z.tuple([z.number(), z.number()])).optional(),
   details: z
     .array(

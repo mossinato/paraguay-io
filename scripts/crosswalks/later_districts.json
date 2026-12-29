@@ -1,0 +1,303 @@
+{
+  "description": "Districts on today's map that INE's 2011 economic census (reference year 2010) does not list, with the districts of 2010 whose figures include their area. 'shares_2012' is the percent of today's area that lay in each district of INE's 2012 cartography; shares under 10% are left out. A share can name a later district, which is then replaced by its own origins. 'redrawn' lists districts that existed in 2010 and gained at least 10% of today's area since 2012.",
+  "geography": "paraguay-district",
+  "reviewed": "2026-12-29",
+  "evidence": {
+    "maps-2012-2022": {
+      "method": "Overlay of the two district layers. scripts/later_districts.py recomputes it.",
+      "sources": [
+        "https://www.ine.gov.py/microdatos/register/CARTOGRAFIA-DIGITAL-2012-ZIP/GEOJSON/PAIS.ZIP",
+        "https://www.ine.gov.py/microdatos/register/CARTOGRAFIA%20CENSAL%202022/CARTOGRAFIA%20CENSAL_GeoJSON/territorio.rar"
+      ]
+    },
+    "atlas-2002": {
+      "method": "INE had already added the district by 2012. Its origin was read by eye from the district maps of the Atlas Censal del Paraguay 2002. For the four districts with more than one possible origin, the maps were placed on the 2012 polygons by their printed coordinate grid.",
+      "sources": [
+        "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/4%20Atlas%20Concepcion%20censo.pdf",
+        "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/5%20Atlas%20San%20Pedro%20censo.pdf",
+        "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/8%20Atlas%20Caaguazu%20censo.pdf",
+        "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/9%20Atlas%20Caazapa%20censo.pdf",
+        "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/13%20Atlas%20Alto%20Parana%20censo.pdf",
+        "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/16%20Atlas%20Amambay%20censo.pdf",
+        "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/17%20Atlas%20Canindeyu%20censo.pdf"
+      ]
+    }
+  },
+  "later": [
+    {
+      "code": "0109",
+      "name": "Sargento José Félix López",
+      "origins": [
+        "0101"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "0110",
+      "name": "San Alfredo",
+      "origins": [
+        "0101"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "0111",
+      "name": "Paso Barreto",
+      "origins": [
+        "0101"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "0112",
+      "name": "Arroyito",
+      "origins": [
+        "0103"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "0103": 99.8
+      }
+    },
+    {
+      "code": "0113",
+      "name": "Paso Horqueta",
+      "origins": [
+        "0101"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "0101": 56.9,
+        "0110": 43.1
+      }
+    },
+    {
+      "code": "0114",
+      "name": "Itacuá",
+      "origins": [
+        "0101"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "0110": 99.5
+      }
+    },
+    {
+      "code": "0220",
+      "name": "Liberación",
+      "origins": [
+        "0203",
+        "0216"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "0221",
+      "name": "San Vicente Pancholo",
+      "origins": [
+        "0214"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "0214": 100.0
+      }
+    },
+    {
+      "code": "0222",
+      "name": "San José del Rosario",
+      "origins": [
+        "0204",
+        "0213"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "0213": 71.8,
+        "0204": 26.4
+      }
+    },
+    {
+      "code": "0522",
+      "name": "Nueva Toledo",
+      "origins": [
+        "0514",
+        "0516"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "0611",
+      "name": "3 de Mayo",
+      "origins": [
+        "0610"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "0918",
+      "name": "María Antonia",
+      "origins": [
+        "0908"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "0908": 100.0
+      }
+    },
+    {
+      "code": "1021",
+      "name": "Tavapy",
+      "origins": [
+        "1015"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "1022",
+      "name": "Dr. Raúl Peña",
+      "origins": [
+        "1014"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "1304",
+      "name": "Zanja Pytã",
+      "origins": [
+        "1301"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "1305",
+      "name": "Karapaí",
+      "origins": [
+        "1303"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "1306",
+      "name": "Cerro Corá",
+      "origins": [
+        "1301"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "1301": 100.0
+      }
+    },
+    {
+      "code": "1412",
+      "name": "Ybyrarobaná",
+      "origins": [
+        "1402",
+        "1403",
+        "1408"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "1413",
+      "name": "Yby Pytá",
+      "origins": [
+        "1402",
+        "1403",
+        "1404"
+      ],
+      "evidence": "atlas-2002"
+    },
+    {
+      "code": "1414",
+      "name": "Maracaná",
+      "origins": [
+        "1403"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "1403": 100.0
+      }
+    },
+    {
+      "code": "1415",
+      "name": "Puerto Adela",
+      "origins": [
+        "1401"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "1401": 100.0
+      }
+    },
+    {
+      "code": "1416",
+      "name": "Laurel",
+      "origins": [
+        "1402",
+        "1403",
+        "1408",
+        "1410"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "1410": 75.7,
+        "1412": 24.3
+      }
+    },
+    {
+      "code": "1510",
+      "name": "Campo Aceval",
+      "origins": [
+        "1507"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "1507": 100.0
+      }
+    },
+    {
+      "code": "1511",
+      "name": "Nueva Asunción",
+      "origins": [
+        "1504"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "1504": 100.0
+      }
+    },
+    {
+      "code": "1606",
+      "name": "Boquerón",
+      "origins": [
+        "1602"
+      ],
+      "evidence": "maps-2012-2022",
+      "shares_2012": {
+        "1602": 100.0
+      }
+    }
+  ],
+  "redrawn": [
+    {
+      "code": "0309",
+      "name": "Itacurubí de la Cordillera",
+      "shares_2012": {
+        "0510": 10.0
+      }
+    },
+    {
+      "code": "1505",
+      "name": "Nanawa",
+      "shares_2012": {
+        "1504": 76.6
+      }
+    },
+    {
+      "code": "1701",
+      "name": "Fuerte Olimpo",
+      "shares_2012": {
+        "1702": 18.4
+      }
+    }
+  ]
+}

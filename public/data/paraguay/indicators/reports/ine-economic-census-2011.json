@@ -1,0 +1,585 @@
+{
+ "geography": "paraguay-district",
+ "areas": 263,
+ "indicators": [
+  {
+   "id": "businesses-2010",
+   "year": 2010,
+   "with_value": 238,
+   "suppressed": 0,
+   "not_listed": 25
+  },
+  {
+   "id": "businesses-2010-industry",
+   "year": 2010,
+   "with_value": 218,
+   "suppressed": 20,
+   "not_listed": 25
+  },
+  {
+   "id": "businesses-2010-commerce",
+   "year": 2010,
+   "with_value": 229,
+   "suppressed": 9,
+   "not_listed": 25
+  },
+  {
+   "id": "businesses-2010-services",
+   "year": 2010,
+   "with_value": 213,
+   "suppressed": 25,
+   "not_listed": 25
+  },
+  {
+   "id": "workers-2010",
+   "year": 2010,
+   "with_value": 238,
+   "suppressed": 0,
+   "not_listed": 25
+  },
+  {
+   "id": "workers-2010-industry",
+   "year": 2010,
+   "with_value": 218,
+   "suppressed": 20,
+   "not_listed": 25
+  },
+  {
+   "id": "workers-2010-commerce",
+   "year": 2010,
+   "with_value": 229,
+   "suppressed": 9,
+   "not_listed": 25
+  },
+  {
+   "id": "workers-2010-services",
+   "year": 2010,
+   "with_value": 213,
+   "suppressed": 25,
+   "not_listed": 25
+  },
+  {
+   "id": "revenue-2010",
+   "year": 2010,
+   "with_value": 238,
+   "suppressed": 0,
+   "not_listed": 25
+  },
+  {
+   "id": "revenue-2010-industry",
+   "year": 2010,
+   "with_value": 218,
+   "suppressed": 20,
+   "not_listed": 25
+  },
+  {
+   "id": "revenue-2010-commerce",
+   "year": 2010,
+   "with_value": 229,
+   "suppressed": 9,
+   "not_listed": 25
+  },
+  {
+   "id": "revenue-2010-services",
+   "year": 2010,
+   "with_value": 213,
+   "suppressed": 25,
+   "not_listed": 25
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.ine.gov.py/assets/documento/21177CEN2011_DIST_CUADRO_5.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2019-10-03",
+   "sha256": "3af8be1124a3eef21c8187b16c42dc6abc8b7ec5dfbe6e7d13f010c5ad4cbf1c"
+  },
+  {
+   "url": "https://www.ine.gov.py/assets/documento/f590eCEN2011_DIST_CUADRO_6.xlsx",
+   "retrieved": "2026-12-29",
+   "last_modified": "2019-10-03",
+   "sha256": "92df52bc1c26094c51727dbb7b314c3aa8afe3db94b36c64797ac0043113a579"
+  }
+ ],
+ "not_listed": [
+  {
+   "code": "0109",
+   "name": "Sargento José Félix López",
+   "counted_in": [
+    "0101"
+   ]
+  },
+  {
+   "code": "0110",
+   "name": "San Alfredo",
+   "counted_in": [
+    "0101"
+   ]
+  },
+  {
+   "code": "0111",
+   "name": "Paso Barreto",
+   "counted_in": [
+    "0101"
+   ]
+  },
+  {
+   "code": "0112",
+   "name": "Arroyito",
+   "counted_in": [
+    "0103"
+   ]
+  },
+  {
+   "code": "0113",
+   "name": "Paso Horqueta",
+   "counted_in": [
+    "0101"
+   ]
+  },
+  {
+   "code": "0114",
+   "name": "Itacuá",
+   "counted_in": [
+    "0101"
+   ]
+  },
+  {
+   "code": "0220",
+   "name": "Liberación",
+   "counted_in": [
+    "0203",
+    "0216"
+   ]
+  },
+  {
+   "code": "0221",
+   "name": "San Vicente Pancholo",
+   "counted_in": [
+    "0214"
+   ]
+  },
+  {
+   "code": "0222",
+   "name": "San José del Rosario",
+   "counted_in": [
+    "0204",
+    "0213"
+   ]
+  },
+  {
+   "code": "0522",
+   "name": "Nueva Toledo",
+   "counted_in": [
+    "0514",
+    "0516"
+   ]
+  },
+  {
+   "code": "0611",
+   "name": "3 de Mayo",
+   "counted_in": [
+    "0610"
+   ]
+  },
+  {
+   "code": "0918",
+   "name": "María Antonia",
+   "counted_in": [
+    "0908"
+   ]
+  },
+  {
+   "code": "1021",
+   "name": "Tavapy",
+   "counted_in": [
+    "1015"
+   ]
+  },
+  {
+   "code": "1022",
+   "name": "Dr. Raúl Peña",
+   "counted_in": [
+    "1014"
+   ]
+  },
+  {
+   "code": "1304",
+   "name": "Zanja Pytã",
+   "counted_in": [
+    "1301"
+   ]
+  },
+  {
+   "code": "1305",
+   "name": "Karapaí",
+   "counted_in": [
+    "1303"
+   ]
+  },
+  {
+   "code": "1306",
+   "name": "Cerro Corá",
+   "counted_in": [
+    "1301"
+   ]
+  },
+  {
+   "code": "1412",
+   "name": "Ybyrarobaná",
+   "counted_in": [
+    "1402",
+    "1403",
+    "1408"
+   ]
+  },
+  {
+   "code": "1413",
+   "name": "Yby Pytá",
+   "counted_in": [
+    "1402",
+    "1403",
+    "1404"
+   ]
+  },
+  {
+   "code": "1414",
+   "name": "Maracaná",
+   "counted_in": [
+    "1403"
+   ]
+  },
+  {
+   "code": "1415",
+   "name": "Puerto Adela",
+   "counted_in": [
+    "1401"
+   ]
+  },
+  {
+   "code": "1416",
+   "name": "Laurel",
+   "counted_in": [
+    "1402",
+    "1403",
+    "1408",
+    "1410"
+   ]
+  },
+  {
+   "code": "1510",
+   "name": "Campo Aceval",
+   "counted_in": [
+    "1507"
+   ]
+  },
+  {
+   "code": "1511",
+   "name": "Nueva Asunción",
+   "counted_in": [
+    "1504"
+   ]
+  },
+  {
+   "code": "1606",
+   "name": "Boquerón",
+   "counted_in": [
+    "1602"
+   ]
+  }
+ ],
+ "joins": [
+  {
+   "table": "Cuadro 5",
+   "rows": 238,
+   "matched": 238
+  },
+  {
+   "table": "Cuadro 6",
+   "rows": 238,
+   "matched": 238
+  }
+ ],
+ "checks": [
+  {
+   "check": "Cuadro 5, businesses, total: sum of departments and country",
+   "computed": 224242,
+   "published": 224242,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, businesses, industry: sum of departments and country",
+   "computed": 24704,
+   "published": 24704,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, businesses, commerce: sum of departments and country",
+   "computed": 122503,
+   "published": 122503,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, businesses, services: sum of departments and country",
+   "computed": 77035,
+   "published": 77035,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, workers, total: sum of departments and country",
+   "computed": 799153,
+   "published": 799153,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, workers, industry: sum of departments and country",
+   "computed": 152764,
+   "published": 152764,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, workers, commerce: sum of departments and country",
+   "computed": 347058,
+   "published": 347058,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, workers, services: sum of departments and country",
+   "computed": 299331,
+   "published": 299331,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, men, total: sum of departments and country",
+   "computed": 479337,
+   "published": 479337,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, men, industry: sum of departments and country",
+   "computed": 119012,
+   "published": 119012,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, men, commerce: sum of departments and country",
+   "computed": 197242,
+   "published": 197242,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, men, services: sum of departments and country",
+   "computed": 163083,
+   "published": 163083,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, women, total: sum of departments and country",
+   "computed": 319816,
+   "published": 319816,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, women, industry: sum of departments and country",
+   "computed": 33752,
+   "published": 33752,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, women, commerce: sum of departments and country",
+   "computed": 149816,
+   "published": 149816,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, women, services: sum of departments and country",
+   "computed": 136248,
+   "published": 136248,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, pay, total: sum of departments and country",
+   "computed": 13942155030.4339,
+   "published": 13942155030.434,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, pay, industry: sum of departments and country",
+   "computed": 4564732940.526,
+   "published": 4564732940.526,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, pay, commerce: sum of departments and country",
+   "computed": 4007654693.477,
+   "published": 4007654693.477,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5, pay, services: sum of departments and country",
+   "computed": 5369767396.431,
+   "published": 5369767396.431,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5: department totals that differ from their districts",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 5: rows whose sectors do not add up, or whose withheld sector can be derived",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, businesses, total: sum of departments and country",
+   "computed": 224242,
+   "published": 224242,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, businesses, industry: sum of departments and country",
+   "computed": 24704,
+   "published": 24704,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, businesses, commerce: sum of departments and country",
+   "computed": 122503,
+   "published": 122503,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, businesses, services: sum of departments and country",
+   "computed": 77035,
+   "published": 77035,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, purchases, total: sum of departments and country",
+   "computed": 177518876566.5352,
+   "published": 177518876566.5331,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, purchases, industry: sum of departments and country",
+   "computed": 27734184118.758,
+   "published": 27734184118.7579,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, purchases, commerce: sum of departments and country",
+   "computed": 111501652082.5191,
+   "published": 111501652082.5182,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, purchases, services: sum of departments and country",
+   "computed": 38283040365.2579,
+   "published": 38283040365.258,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, revenue, total: sum of departments and country",
+   "computed": 240997246341.0114,
+   "published": 240997246341.0111,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, revenue, industry: sum of departments and country",
+   "computed": 48950397229.247,
+   "published": 48950397229.2471,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, revenue, commerce: sum of departments and country",
+   "computed": 136084427534.3623,
+   "published": 136084427534.3611,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6, revenue, services: sum of departments and country",
+   "computed": 55962421577.4009,
+   "published": 55962421577.4019,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6: department totals that differ from their districts",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 6: rows whose sectors do not add up, or whose withheld sector can be derived",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Districts whose number of businesses differs between the two tables",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Districts of today without a census row, all listed in later_districts.json",
+   "computed": [
+    "0109",
+    "0110",
+    "0111",
+    "0112",
+    "0113",
+    "0114",
+    "0220",
+    "0221",
+    "0222",
+    "0522",
+    "0611",
+    "0918",
+    "1021",
+    "1022",
+    "1304",
+    "1305",
+    "1306",
+    "1412",
+    "1413",
+    "1414",
+    "1415",
+    "1416",
+    "1510",
+    "1511",
+    "1606"
+   ],
+   "published": [
+    "0109",
+    "0110",
+    "0111",
+    "0112",
+    "0113",
+    "0114",
+    "0220",
+    "0221",
+    "0222",
+    "0522",
+    "0611",
+    "0918",
+    "1021",
+    "1022",
+    "1304",
+    "1305",
+    "1306",
+    "1412",
+    "1413",
+    "1414",
+    "1415",
+    "1416",
+    "1510",
+    "1511",
+    "1606"
+   ],
+   "ok": true
+  }
+ ]
+}

@@ -247,11 +247,20 @@ export function indicatorPopupHtml(
     }
   }
 
+  const areaNote = indicator.area_notes?.[area.code];
+  if (areaNote) {
+    rows.push(
+      `<p style="margin:0.25rem 0;font-size:0.8125rem;line-height:1.35;font-weight:600;color:#92400e">${escapeHtml(areaNote)}</p>`,
+    );
+  }
+
   for (const detail of indicator.details ?? []) {
     const detailValue = detail.values[area.code];
     if (detailValue !== null && detailValue !== undefined) {
       // The label already says who is counted.
-      const suffix = detail.unit === "people" ? "" : detail.unit_suffix;
+      const suffix = ["people", "workers", "trips"].includes(detail.unit)
+        ? ""
+        : detail.unit_suffix;
       rows.push(row(detail.label, formatValue(detailValue, { ...detail, unit_suffix: suffix })));
     }
   }
@@ -263,8 +272,15 @@ export function indicatorPopupHtml(
       ),
     );
   }
+  const small = (text: string) =>
+    `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(text)}</p>`;
+  if (indicator.warning) {
+    rows.push(small(indicator.warning));
+  }
   rows.push(
-    `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(`${BASIS_LABELS[indicator.basis]}, ${indicator.year}. ${indicator.source.name}, ${indicator.source.table}.`)}</p>`,
+    small(
+      `${BASIS_LABELS[indicator.basis]}, ${indicator.year}. ${indicator.source.name}, ${indicator.source.table}.`,
+    ),
   );
   return rows.join("");
 }
