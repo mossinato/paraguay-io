@@ -3,13 +3,14 @@ import {
   type LayerSpecification,
   type Map as MapLibreMap,
 } from "maplibre-gl";
-import { Protocol } from "pmtiles";
+import { PMTiles, Protocol } from "pmtiles";
 
 import {
   CARTOGRAPHY_LAYERS,
   type CartographyLayerId,
   type LayerVisibility,
 } from "@/lib/layers";
+import { SharedRangeSource } from "@/lib/pmtiles-source";
 
 const ATTRIBUTION =
   '<a href="https://www.ine.gov.py/microdatos/cartografia-digital-2022.php" target="_blank" rel="noreferrer">INE Cartografía Digital 2022</a>';
@@ -142,14 +143,14 @@ const DRAW_ORDER: readonly CartographyLayerId[] = [
   "ine-district-cities",
 ];
 
-let protocolRegistered = false;
+let protocol: Protocol | undefined;
 
-function registerPmtilesProtocol(): void {
-  if (protocolRegistered) {
-    return;
+function pmtilesProtocol(): Protocol {
+  if (!protocol) {
+    protocol = new Protocol();
+    addProtocol("pmtiles", protocol.tile);
   }
-  addProtocol("pmtiles", new Protocol().tile);
-  protocolRegistered = true;
+  return protocol;
 }
 
 /**
@@ -158,15 +159,16 @@ function registerPmtilesProtocol(): void {
  * until someone turns a layer on.
  */
 export function addCartographyLayers(map: MapLibreMap, beforeId?: string): void {
-  registerPmtilesProtocol();
   for (const { id, dataUrl } of CARTOGRAPHY_LAYERS) {
     if (map.getSource(id)) {
       continue;
     }
     if (dataUrl.endsWith(".pmtiles")) {
+      const url = `${window.location.origin}${dataUrl}`;
+      pmtilesProtocol().add(new PMTiles(new SharedRangeSource(url)));
       map.addSource(id, {
         type: "vector",
-        url: `pmtiles://${window.location.origin}${dataUrl}`,
+        url: `pmtiles://${url}`,
         attribution: ATTRIBUTION,
         ...(JOIN_KEYS[id] ? { promoteId: JOIN_KEYS[id] } : {}),
       });
