@@ -48,9 +48,6 @@ UNCHANGED_SHA256 = {
     ),
     POPULATION_DEPARTMENTS: "1063b3d9cfefa1410f5788d75efbb4e375cebf69e8daabe7257d397ba90150f0",
     POPULATION_DISTRICTS: "57dbc01df3cdaa1a3390b069a445470d73d15c896154f4bd09440795c1f30b9b",
-    ROOT / "public" / "data" / "paraguay" / "manifest.json": (
-        "74a768819fb1c1b36ceaacd03f085efe1a77d2b91bbdd3ff5163f2ecb111584f"
-    ),
     ROOT / "public" / "data" / "paraguay" / "population.meta.json": (
         "5ccd735db584ce6684191b4c8204981ff2be9df4b5708d98326e7f6b73e84c80"
     ),

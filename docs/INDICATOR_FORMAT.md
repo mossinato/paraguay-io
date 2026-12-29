@@ -75,6 +75,7 @@ Never publish zero for missing data. Use `null` and one reason:
 | `not_published` | The source does not give a value |
 | `suppressed` | Withheld for confidentiality |
 | `not_investigated` | The question was not asked there, such as items skipped in the indigenous census |
+| `outside_sample` | The survey does not cover the area, such as Boquerón and Alto Paraguay in the EPHC |
 | `not_applicable` | The measure is not defined, such as an average over an empty group |
 | `unmatched` | The source row could not be joined |
 

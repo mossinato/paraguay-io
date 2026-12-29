@@ -26,6 +26,8 @@ Sentinel-2 true-color imagery for the December 2026 flood window is published as
 
 National INE 2022 population layers (department and district choropleths) are published under `public/data/paraguay/` with an index in `public/data/paraguay/manifest.json`. Regenerate GeoJSON, metadata, and the manifest with `python scripts/export_population_geojson.py` after refreshing interim census tables and cartography (see below).
 
+Income, poverty, inequality, and labor indicators by department are published under `public/data/paraguay/indicators/` in the [shared indicator format](docs/INDICATOR_FORMAT.md). Rebuild them with `python scripts/export_department_survey_indicators.py`. The export reads tables INE publishes from its household survey (EPHC): 2025 with 2022 to 2024 where INE states the years are comparable, and 2019 for labor force, employment, and unemployment rates, the latest year INE publishes by department. The survey does not cover Boquerón or Alto Paraguay, so both stay without data.
+
 The production geospatial pipeline is not scaffolded yet.
 
 ## INE Cartografía 2022 boundaries (interim GeoJSON)
@@ -87,6 +89,7 @@ python scripts/export_asuncion_road_network.py
 python scripts/export_asuncion_satellite.py
 python scripts/export_asuncion_indicators.py
 python scripts/export_population_geojson.py
+python scripts/export_department_survey_indicators.py
 python3 scripts/prepare_ine_boundaries.py
 python scripts/fetch_ine_census_population.py
 uv run paraguay-geo all --city asuncion

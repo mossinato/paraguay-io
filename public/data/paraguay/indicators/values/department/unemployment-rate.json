@@ -1,0 +1,176 @@
+{
+ "format_version": 1,
+ "id": "unemployment-rate",
+ "label": "Unemployment rate",
+ "description": "Residents aged 15 and over who look for work and have none, as a share of the labor force.",
+ "theme": "employment",
+ "group": "Labor market, 2019",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "percent",
+ "unit_suffix": "%",
+ "decimals": 1,
+ "year": 2019,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Cuadro 1",
+  "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/44d4_PRINCIPALES%20RESULTADOS%20DEPARTAMENTAL%20EPHC%202017-2019_1%20AL%2019.xls",
+  "publication_url": "https://www.ine.gov.py/publication-single.php?codec=141",
+  "last_modified": "2020-10-01",
+  "sha256": "4431b3ad80c02d5ca56ad1a46f48d98eb3bdb818259139c5740ae6ed4f93e7a3"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "2019 is the latest year INE publishes by department. Do not compare it with the 2022 to 2025 indicators: they use newer population weights.",
+  "Annual average. INE prints no national figure in this table.",
+  "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+ ],
+ "classification": {
+  "breaks": [
+   4.9,
+   5.5,
+   6.4,
+   6.9
+  ]
+ },
+ "reference": null,
+ "values": {
+  "00": 6.6072,
+  "01": 6.2717,
+  "02": 3.8311,
+  "03": 6.8108,
+  "04": 5.8993,
+  "05": 4.2383,
+  "06": 3.8386,
+  "07": 5.3072,
+  "08": 6.4155,
+  "09": 6.9174,
+  "10": 7.253,
+  "11": 7.602,
+  "12": 4.8653,
+  "13": 5.5427,
+  "14": 5.469,
+  "15": 9.0766,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "details": [
+  {
+   "id": "unemployed",
+   "label": "Unemployed",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 19461,
+    "01": 7363,
+    "02": 7893,
+    "03": 10473,
+    "04": 6994,
+    "05": 11683,
+    "06": 3752,
+    "07": 16806,
+    "08": 4180,
+    "09": 9092,
+    "10": 28353,
+    "11": 87207,
+    "12": 2508,
+    "13": 4421,
+    "14": 6307,
+    "15": 5552,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "labor_force",
+   "label": "In the labor force",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 294544,
+    "01": 117400,
+    "02": 206022,
+    "03": 153771,
+    "04": 118557,
+    "05": 275654,
+    "06": 97744,
+    "07": 316667,
+    "08": 65155,
+    "09": 131436,
+    "10": 390915,
+    "11": 1147156,
+    "12": 51549,
+    "13": 79763,
+    "14": 115322,
+    "15": 61168,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2018",
+   "label": "In 2018",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 6.3459,
+    "01": 4.8183,
+    "02": 2.8363,
+    "03": 7.7121,
+    "04": 4.0959,
+    "05": 5.0288,
+    "06": 3.9596,
+    "07": 4.0967,
+    "08": 6.4226,
+    "09": 6.606,
+    "10": 6.2804,
+    "11": 8.1994,
+    "12": 3.8511,
+    "13": 5.179,
+    "14": 2.8979,
+    "15": 9.8629,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2017",
+   "label": "In 2017",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "values": {
+    "00": 6.3638,
+    "01": 7.016,
+    "02": 3.5367,
+    "03": 4.8125,
+    "04": 4.9737,
+    "05": 4.5169,
+    "06": 3.5064,
+    "07": 5.7641,
+    "08": 4.8829,
+    "09": 6.4006,
+    "10": 5.6214,
+    "11": 7.201,
+    "12": 5.9544,
+    "13": 6.0329,
+    "14": 3.6552,
+    "15": 6.7861,
+    "16": null,
+    "17": null
+   }
+  }
+ ]
+}

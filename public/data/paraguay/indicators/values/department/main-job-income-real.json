@@ -1,0 +1,151 @@
+{
+ "format_version": 1,
+ "id": "main-job-income-real",
+ "label": "Average monthly income, main job (2025 prices)",
+ "description": "Average usual monthly income from the main job, in guaraníes at constant 2025 prices, among employed residents aged 10 and over.",
+ "theme": "income-poverty",
+ "group": "Income",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "guaranies",
+ "unit_suffix": " PYG",
+ "decimals": 0,
+ "year": 2025,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Principales indicadores de ingresos, ocupación principal",
+  "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_dpto_EPHC_%202022_2025.xls",
+  "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+  "last_modified": "2026-05-05",
+  "sha256": "5bd86e2592d1d09f2c93e7b75981154b8c6c6164398444e6fafa90ec53743774"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "Real amounts: inflation is removed, so the years can be compared.",
+  "INE replaces outlying incomes with the median. It prints no national figure here.",
+  "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+  "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings.",
+  "Live-in domestic workers are also left out."
+ ],
+ "classification": {
+  "breaks": [
+   2500000,
+   2600000,
+   3000000,
+   3400000
+  ]
+ },
+ "reference": null,
+ "values": {
+  "00": 4489996,
+  "01": 2645547,
+  "02": 2514393,
+  "03": 2462794,
+  "04": 2385542,
+  "05": 2999820,
+  "06": 2452277,
+  "07": 2724784,
+  "08": 3047360,
+  "09": 2410178,
+  "10": 3382321,
+  "11": 3422624,
+  "12": 2485430,
+  "13": 3372820,
+  "14": 3401767,
+  "15": 3547396,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "details": [
+  {
+   "id": "year-2024",
+   "label": "In 2024",
+   "unit": "guaranies",
+   "unit_suffix": " PYG",
+   "decimals": 0,
+   "values": {
+    "00": 4462874,
+    "01": 2587093,
+    "02": 2575804,
+    "03": 2546495,
+    "04": 2368837,
+    "05": 2839625,
+    "06": 2332142,
+    "07": 2490457,
+    "08": 2807343,
+    "09": 2382543,
+    "10": 3550571,
+    "11": 3526796,
+    "12": 2434970,
+    "13": 3184157,
+    "14": 3506519,
+    "15": 3728794,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2023",
+   "label": "In 2023",
+   "unit": "guaranies",
+   "unit_suffix": " PYG",
+   "decimals": 0,
+   "values": {
+    "00": 4524204,
+    "01": 2599727,
+    "02": 2623065,
+    "03": 2678696,
+    "04": 2142460,
+    "05": 2580384,
+    "06": 2203881,
+    "07": 2681411,
+    "08": 2870605,
+    "09": 2320377,
+    "10": 3324087,
+    "11": 3302729,
+    "12": 2581148,
+    "13": 3323094,
+    "14": 3097615,
+    "15": 3176279,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2022",
+   "label": "In 2022",
+   "unit": "guaranies",
+   "unit_suffix": " PYG",
+   "decimals": 0,
+   "values": {
+    "00": 4573979,
+    "01": 2452812,
+    "02": 2542671,
+    "03": 2427109,
+    "04": 2246657,
+    "05": 2451164,
+    "06": 2173991,
+    "07": 2393255,
+    "08": 2932894,
+    "09": 2105199,
+    "10": 3186538,
+    "11": 3325367,
+    "12": 2478496,
+    "13": 2996903,
+    "14": 2792986,
+    "15": 3142537,
+    "16": null,
+    "17": null
+   }
+  }
+ ]
+}

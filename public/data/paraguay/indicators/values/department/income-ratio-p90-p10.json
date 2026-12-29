@@ -1,0 +1,152 @@
+{
+ "format_version": 1,
+ "id": "income-ratio-p90-p10",
+ "label": "Income ratio, top to bottom (P90/P10)",
+ "description": "Income at the 90th percentile divided by income at the 10th percentile. At 5, the higher income is five times the lower one.",
+ "theme": "income-poverty",
+ "group": "Inequality",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "index",
+ "unit_suffix": "",
+ "decimals": 1,
+ "year": 2025,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Indicadores de desigualdad de ingresos según departamento",
+  "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_Indicadores%20de%20desigualdad%20de%20ingresos%20seg%C3%BAn%20departamento_dpto_EPHC_2022-2025.xls",
+  "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+  "last_modified": "2026-05-08",
+  "sha256": "7f3042901bd63f817575f58811110f9bf8a4e852041e47be0c41903bdcec0470"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+  "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+ ],
+ "classification": {
+  "breaks": [
+   5.1,
+   5.9,
+   6.2,
+   7.1
+  ]
+ },
+ "reference": {
+  "label": "Paraguay",
+  "value": 5.9173,
+  "note": "The national figure has the same coverage as the survey."
+ },
+ "values": {
+  "00": 6.2459,
+  "01": 6.1782,
+  "02": 7.5302,
+  "03": 4.6807,
+  "04": 5.875,
+  "05": 6.9531,
+  "06": 7.4185,
+  "07": 7.0674,
+  "08": 6.0455,
+  "09": 6.5575,
+  "10": 5.1765,
+  "11": 4.6647,
+  "12": 5.2202,
+  "13": 5.0598,
+  "14": 7.1296,
+  "15": 5.0135,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "details": [
+  {
+   "id": "year-2024",
+   "label": "In 2024",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 1,
+   "values": {
+    "00": 5.811,
+    "01": 7.8465,
+    "02": 8.8895,
+    "03": 7.7215,
+    "04": 5.9458,
+    "05": 6.606,
+    "06": 8.394,
+    "07": 6.5295,
+    "08": 7.6489,
+    "09": 5.6983,
+    "10": 6.0369,
+    "11": 5.096,
+    "12": 7.0172,
+    "13": 4.829,
+    "14": 9.4513,
+    "15": 5.866,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2023",
+   "label": "In 2023",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 1,
+   "values": {
+    "00": 9.0613,
+    "01": 6.7548,
+    "02": 10.0775,
+    "03": 6.231,
+    "04": 7.0602,
+    "05": 6.9555,
+    "06": 8.4419,
+    "07": 9.1522,
+    "08": 5.4769,
+    "09": 8.2343,
+    "10": 5.9383,
+    "11": 4.8546,
+    "12": 5.8698,
+    "13": 6.4854,
+    "14": 8.7769,
+    "15": 5.8417,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2022",
+   "label": "In 2022",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 1,
+   "values": {
+    "00": 6.5572,
+    "01": 8.4419,
+    "02": 10.7326,
+    "03": 5.8735,
+    "04": 6.7243,
+    "05": 7.9571,
+    "06": 8.5724,
+    "07": 6.8368,
+    "08": 6.4982,
+    "09": 9.8112,
+    "10": 6.9482,
+    "11": 5.4746,
+    "12": 7.5344,
+    "13": 6.4691,
+    "14": 10.1713,
+    "15": 6.2063,
+    "16": null,
+    "17": null
+   }
+  }
+ ]
+}

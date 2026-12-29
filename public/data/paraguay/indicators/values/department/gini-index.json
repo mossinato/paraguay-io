@@ -1,0 +1,180 @@
+{
+ "format_version": 1,
+ "id": "gini-index",
+ "label": "Gini index of income inequality",
+ "description": "Income inequality from 0, where everyone has the same income, to 1, where one person has it all.",
+ "theme": "income-poverty",
+ "group": "Inequality",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "index",
+ "unit_suffix": "",
+ "decimals": 3,
+ "year": 2025,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Indicadores de desigualdad de ingresos según departamento",
+  "url": "https://www.ine.gov.py/assets/documento/28/Ingresos_Indicadores%20de%20desigualdad%20de%20ingresos%20seg%C3%BAn%20departamento_dpto_EPHC_2022-2025.xls",
+  "publication_url": "https://www.ine.gov.py/publicacion/5/ingresos",
+  "last_modified": "2026-05-08",
+  "sha256": "7f3042901bd63f817575f58811110f9bf8a4e852041e47be0c41903bdcec0470"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "A few very high incomes can move this figure. In Caaguazú and Canindeyú the 2025 Gini index is far above the version that limits extreme incomes.",
+  "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+  "INE recalculated 2022 to 2025 with its 2025 population revision, so these years can be compared. Earlier publications cannot be compared with them.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+ ],
+ "classification": {
+  "breaks": [
+   0.4,
+   0.41,
+   0.43,
+   0.44
+  ]
+ },
+ "reference": {
+  "label": "Paraguay",
+  "value": 0.4312,
+  "note": "The national figure has the same coverage as the survey."
+ },
+ "values": {
+  "00": 0.4466,
+  "01": 0.4149,
+  "02": 0.4409,
+  "03": 0.3621,
+  "04": 0.4195,
+  "05": 0.6052,
+  "06": 0.4272,
+  "07": 0.4151,
+  "08": 0.4376,
+  "09": 0.4058,
+  "10": 0.4086,
+  "11": 0.3586,
+  "12": 0.366,
+  "13": 0.3995,
+  "14": 0.545,
+  "15": 0.4336,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "details": [
+  {
+   "id": "top-coded",
+   "label": "With extreme incomes limited",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 3,
+   "values": {
+    "00": 0.4338,
+    "01": 0.406,
+    "02": 0.4246,
+    "03": 0.3538,
+    "04": 0.3982,
+    "05": 0.4684,
+    "06": 0.4081,
+    "07": 0.3933,
+    "08": 0.4206,
+    "09": 0.3869,
+    "10": 0.389,
+    "11": 0.3446,
+    "12": 0.3539,
+    "13": 0.3713,
+    "14": 0.4407,
+    "15": 0.4068,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2024",
+   "label": "In 2024",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 3,
+   "values": {
+    "00": 0.4377,
+    "01": 0.4368,
+    "02": 0.455,
+    "03": 0.3907,
+    "04": 0.4169,
+    "05": 0.5116,
+    "06": 0.4762,
+    "07": 0.4394,
+    "08": 0.4646,
+    "09": 0.4083,
+    "10": 0.449,
+    "11": 0.3781,
+    "12": 0.4227,
+    "13": 0.4015,
+    "14": 0.5026,
+    "15": 0.4572,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2023",
+   "label": "In 2023",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 3,
+   "values": {
+    "00": 0.4627,
+    "01": 0.4591,
+    "02": 0.4704,
+    "03": 0.4067,
+    "04": 0.4042,
+    "05": 0.484,
+    "06": 0.4771,
+    "07": 0.4577,
+    "08": 0.4617,
+    "09": 0.4211,
+    "10": 0.4324,
+    "11": 0.364,
+    "12": 0.4319,
+    "13": 0.4384,
+    "14": 0.5221,
+    "15": 0.4095,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "year-2022",
+   "label": "In 2022",
+   "unit": "index",
+   "unit_suffix": "",
+   "decimals": 3,
+   "values": {
+    "00": 0.4422,
+    "01": 0.4759,
+    "02": 0.5047,
+    "03": 0.3948,
+    "04": 0.4514,
+    "05": 0.4963,
+    "06": 0.4621,
+    "07": 0.4572,
+    "08": 0.4682,
+    "09": 0.3943,
+    "10": 0.4547,
+    "11": 0.3697,
+    "12": 0.426,
+    "13": 0.4309,
+    "14": 0.5008,
+    "15": 0.4123,
+    "16": null,
+    "17": null
+   }
+  }
+ ]
+}

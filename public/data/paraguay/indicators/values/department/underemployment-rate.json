@@ -1,0 +1,123 @@
+{
+ "format_version": 1,
+ "id": "underemployment-rate",
+ "label": "Underemployment rate, too few hours",
+ "description": "Employed residents aged 15 and over who work few hours and want to work more, as a share of the labor force.",
+ "theme": "employment",
+ "group": "Labor market, 2019",
+ "geography": "paraguay-department",
+ "geography_level": "department",
+ "unit": "percent",
+ "unit_suffix": "%",
+ "decimals": 1,
+ "year": 2019,
+ "basis": "survey_estimate",
+ "source": {
+  "name": "INE, Encuesta Permanente de Hogares Continua (EPHC)",
+  "table": "Cuadro 1",
+  "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/44d4_PRINCIPALES%20RESULTADOS%20DEPARTAMENTAL%20EPHC%202017-2019_1%20AL%2019.xls",
+  "publication_url": "https://www.ine.gov.py/publication-single.php?codec=141",
+  "last_modified": "2020-10-01",
+  "sha256": "4431b3ad80c02d5ca56ad1a46f48d98eb3bdb818259139c5740ae6ed4f93e7a3"
+ },
+ "license": {
+  "name": "INE Licencia de Uso de la Información Pública",
+  "url": "https://www.ine.gov.py/microdatos/license.php"
+ },
+ "notes": [
+  "2019 is the latest year INE publishes by department. Do not compare it with the 2022 to 2025 indicators: they use newer population weights.",
+  "INE changed how it counts hours in 2019, so earlier years are not shown.",
+  "Annual average. INE prints no national figure in this table.",
+  "INE publishes no margin of error by department for this figure. Small differences between departments may not be real.",
+  "The survey covers Asunción and 15 departments. It leaves out Boquerón, Alto Paraguay, indigenous communities, and collective dwellings."
+ ],
+ "classification": {
+  "breaks": [
+   6.1,
+   8,
+   8.8,
+   10.8
+  ]
+ },
+ "reference": null,
+ "values": {
+  "00": 4.2418,
+  "01": 11.5775,
+  "02": 11.8609,
+  "03": 7.4943,
+  "04": 8.8304,
+  "05": 13.3356,
+  "06": 8.4036,
+  "07": 8.0444,
+  "08": 8.2618,
+  "09": 10.771,
+  "10": 2.8853,
+  "11": 4.8725,
+  "12": 7.4027,
+  "13": 9.0681,
+  "14": 9.8377,
+  "15": 6.0882,
+  "16": null,
+  "17": null
+ },
+ "missing": {
+  "16": "outside_sample",
+  "17": "outside_sample"
+ },
+ "details": [
+  {
+   "id": "underemployed",
+   "label": "Underemployed",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 12494,
+    "01": 13592,
+    "02": 24436,
+    "03": 11524,
+    "04": 10469,
+    "05": 36760,
+    "06": 8214,
+    "07": 25474,
+    "08": 5383,
+    "09": 14157,
+    "10": 11279,
+    "11": 55895,
+    "12": 3816,
+    "13": 7233,
+    "14": 11345,
+    "15": 3724,
+    "16": null,
+    "17": null
+   }
+  },
+  {
+   "id": "labor_force",
+   "label": "In the labor force",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00": 294544,
+    "01": 117400,
+    "02": 206022,
+    "03": 153771,
+    "04": 118557,
+    "05": 275654,
+    "06": 97744,
+    "07": 316667,
+    "08": 65155,
+    "09": 131436,
+    "10": 390915,
+    "11": 1147156,
+    "12": 51549,
+    "13": 79763,
+    "14": 115322,
+    "15": 61168,
+    "16": null,
+    "17": null
+   }
+  }
+ ]
+}
