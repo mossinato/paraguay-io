@@ -1370,7 +1370,6 @@ def build_indicators(
             group="Inequality",
             unit="index",
             decimals=decimals,
-            break_decimals=min(decimals, 2),
             values=column(inequality[measure], YEAR),
             reference=reference(inequality[measure]["national"][YEAR]),
             details=[*details, *earlier(inequality[measure], "index", decimals, EARLIER_YEARS)],

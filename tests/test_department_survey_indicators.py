@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import bisect
 import json
 import sys
 from pathlib import Path
@@ -272,3 +273,12 @@ def test_every_check_in_the_report_passed() -> None:
     report = json.loads(path.read_text(encoding="utf-8"))
     assert report["checks"] and all(check["ok"] for check in report["checks"])
     assert {join["matched"] for join in report["joins"]} == {export.SURVEY_AREAS}
+
+
+@pytest.mark.parametrize("indicator_id", EVERY_ID)
+def test_every_legend_class_holds_a_department(indicator_id: str) -> None:
+    indicator = published(indicator_id)
+    breaks = indicator["classification"]["breaks"]
+    values = [value for value in indicator["values"].values() if value is not None]
+    used = {bisect.bisect_right(breaks, value) for value in values}
+    assert used == set(range(len(breaks) + 1))
