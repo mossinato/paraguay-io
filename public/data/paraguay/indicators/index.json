@@ -405,6 +405,141 @@
  "indicators": [
   {
    "format_version": 1,
+   "id": "population-aged-0-14",
+   "label": "Residents aged 0 to 14",
+   "description": "Residents aged 0 to 14, as a share of all residents.",
+   "theme": "population",
+   "group": "Age groups",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, POB4 / POB1"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Hidden where fewer than 50 residents were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     21.2,
+     24.5,
+     27.5,
+     31.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 25,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/population-aged-0-14.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-aged-15-64",
+   "label": "Residents aged 15 to 64",
+   "description": "Residents aged 15 to 64, as a share of all residents.",
+   "theme": "population",
+   "group": "Age groups",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, POB5 / POB1"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Hidden where fewer than 50 residents were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     59.7,
+     62.7,
+     65.1,
+     68
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 66.4,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/population-aged-15-64.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-aged-65-plus",
+   "label": "Residents aged 65 and over",
+   "description": "Residents aged 65 and over, as a share of all residents.",
+   "theme": "population",
+   "group": "Age groups",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, POB6 / POB1"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Hidden where fewer than 50 residents were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     5.1,
+     7.6,
+     10.3,
+     13.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 8.6,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/population-aged-65-plus.json"
+  },
+  {
+   "format_version": 1,
    "id": "share-aged-00-04",
    "label": "Residents aged 0 to 4",
    "description": "Residents aged 0 to 4, as a share of all residents.",
@@ -828,6 +963,51 @@
   },
   {
    "format_version": 1,
+   "id": "households-headed-by-women",
+   "label": "Households headed by women",
+   "description": "Households whose head is a woman, as a share of private households. The head is the person aged 14 or over whom the household names.",
+   "theme": "households",
+   "group": "Household head",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG12 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Hidden where fewer than 50 private households were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     30.6,
+     37.6,
+     42.2,
+     47.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 41,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/households-headed-by-women.json"
+  },
+  {
+   "format_version": 1,
    "id": "households-6-plus-members",
    "label": "Households with 6 or more members",
    "description": "Households with at least six members, as a share of all households, including those in collective dwellings.",
@@ -872,6 +1052,231 @@
     "note": "The Paraguay figure is computed from the same table."
    },
    "path": "values/neighborhood/households-6-plus-members.json"
+  },
+  {
+   "format_version": 1,
+   "id": "composite-households",
+   "label": "Households with non-relatives",
+   "description": "Households with a family and people not related to the head (composite), as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG10 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Hidden where fewer than 50 private households were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     1.1,
+     1.8,
+     2.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 2.2,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/composite-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "extended-households",
+   "label": "Extended-family households",
+   "description": "Households with a family and other relatives, such as grandparents or nephews, as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG9 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Hidden where fewer than 50 private households were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     17.8,
+     21.8,
+     25.5,
+     29.9
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 26.7,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/extended-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nuclear-complete-households",
+   "label": "Couples, with or without children",
+   "description": "Households of a couple, with or without their children, and nobody else (nuclear complete), as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG7 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Hidden where fewer than 50 private households were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     38.9,
+     44,
+     48.6,
+     54.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 44.5,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/nuclear-complete-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nuclear-incomplete-households",
+   "label": "Single-parent households",
+   "description": "Households of one parent and unmarried children, and nobody else (nuclear incomplete), as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG8 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Hidden where fewer than 50 private households were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     7.9,
+     10.1,
+     11.8,
+     14
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 11.2,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/nuclear-incomplete-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "one-person-households",
+   "label": "One-person households",
+   "description": "Households of one person living alone, as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG6 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Hidden where fewer than 50 private households were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     11.5,
+     14.4,
+     17.2,
+     20.9
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 15.5,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/one-person-households.json"
   },
   {
    "format_version": 1,
@@ -1496,6 +1901,1743 @@
     "note": "The Paraguay figure is computed from the same table."
    },
    "path": "values/neighborhood/up-to-primary-25-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-air-conditioner",
+   "label": "Homes with an air conditioner",
+   "description": "Occupied private dwellings with an air conditioner, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV59 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     12.7,
+     24.5,
+     41.5,
+     62.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 53.2,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-air-conditioner.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-clothes-dryer",
+   "label": "Homes with a clothes dryer",
+   "description": "Occupied private dwellings with a clothes dryer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV50 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     15.7,
+     25,
+     32.6,
+     42.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 34.9,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-clothes-dryer.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-electric-shower",
+   "label": "Homes with an electric shower",
+   "description": "Occupied private dwellings with an electric shower, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV51 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     35.4,
+     51.1,
+     64.2,
+     77.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 66.1,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-electric-shower.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-microwave",
+   "label": "Homes with a microwave",
+   "description": "Occupied private dwellings with a microwave oven, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV58 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     7,
+     13.5,
+     22.3,
+     36.5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 35.8,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-microwave.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-washing-machine",
+   "label": "Homes with a washing machine",
+   "description": "Occupied private dwellings with an automatic washing machine, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV49 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     37.7,
+     50,
+     60,
+     70.5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 63.3,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-washing-machine.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-water-heater",
+   "label": "Homes with a water heater",
+   "description": "Occupied private dwellings with a tank water heater (termocalefón), as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV52 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     6.2,
+     11.3,
+     16.1,
+     21.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 20.2,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-water-heater.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-cooking-with-electricity",
+   "label": "Homes that cook mainly with electricity",
+   "description": "Occupied private dwellings whose main cooking fuel is electricity, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Cooking fuel",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV64 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that do not cook or did not answer stay in the denominator.",
+    "The popup also shows charcoal and firewood.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     7.1,
+     12.9,
+     18.8,
+     24.9
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 19.6,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-cooking-with-electricity.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-cooking-with-gas",
+   "label": "Homes that cook mainly with gas",
+   "description": "Occupied private dwellings whose main cooking fuel is gas, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Cooking fuel",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV62 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that do not cook or did not answer stay in the denominator.",
+    "The popup also shows charcoal and firewood.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     9.5,
+     20.2,
+     38.7,
+     58.9
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 49.1,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-cooking-with-gas.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-brick-floors",
+   "label": "Homes with brick floors",
+   "description": "Occupied private dwellings with a brick floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV26 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     2.8,
+     5.5,
+     8.5,
+     14.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 8.1,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-brick-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-cement-floors",
+   "label": "Homes with cement floors",
+   "description": "Occupied private dwellings with a cement floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV28 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     18.2,
+     30.2,
+     39.6,
+     49.2
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 27.7,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-cement-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-dirt-floors",
+   "label": "Homes with dirt floors",
+   "description": "Occupied private dwellings with a dirt floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV25 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     3,
+     7.4,
+     13.7,
+     23.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 9.5,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-dirt-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-porcelain-stone-floors",
+   "label": "Homes with porcelain, marble, or granite floors",
+   "description": "Occupied private dwellings with a porcelain tile, marble, or granite floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV29 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     0.9,
+     1.7,
+     3.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 3.1,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-porcelain-stone-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-tile-floors",
+   "label": "Homes with tile floors",
+   "description": "Occupied private dwellings with a floor of common, mosaic, or ceramic tile, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV27 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     15.1,
+     27.7,
+     43,
+     60
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 49.4,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-tile-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-on-owned-lot",
+   "label": "Homes on an owned lot",
+   "description": "Occupied private dwellings on a lot that is owned outright, as a share of those that reported the lot's tenure.",
+   "theme": "housing",
+   "group": "Lot tenure",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV66 / VIV66 to VIV73"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The census asks about the lot, not the building.",
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     50.6,
+     62.7,
+     70.9,
+     79.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 62.1,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-on-owned-lot.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-on-public-land",
+   "label": "Homes on state or municipal land",
+   "description": "Occupied private dwellings on a lot that is state or municipal land, as a share of those that reported the lot's tenure.",
+   "theme": "housing",
+   "group": "Lot tenure",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV69 / VIV66 to VIV73"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The census asks about the lot, not the building.",
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     1.5,
+     5,
+     16.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 7.3,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-on-public-land.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-on-rented-lot",
+   "label": "Homes on a rented lot",
+   "description": "Occupied private dwellings on a lot that is rented, as a share of those that reported the lot's tenure.",
+   "theme": "housing",
+   "group": "Lot tenure",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV70 / VIV66 to VIV73"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The census asks about the lot, not the building.",
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     1.9,
+     4.6,
+     11.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 12.1,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-on-rented-lot.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-clay-tile-roof",
+   "label": "Homes with clay tile roofs",
+   "description": "Occupied private dwellings with a clay tile roof, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV34 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     8.3,
+     20.5,
+     40.7,
+     67.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 46.7,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-clay-tile-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-concrete-roof",
+   "label": "Homes with concrete slab roofs",
+   "description": "Occupied private dwellings with a roof of reinforced concrete, slab, or vault, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV39 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     0.9,
+     1.7,
+     4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 4.6,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-concrete-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-fiber-cement-roof",
+   "label": "Homes with fiber cement roofs",
+   "description": "Occupied private dwellings with a roof of fiber cement or similar sheets (eternit), as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV36 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.5,
+     1.8,
+     5.4,
+     13.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 7.9,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-fiber-cement-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-zinc-roof",
+   "label": "Homes with zinc sheet roofs",
+   "description": "Occupied private dwellings with a zinc sheet roof, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV37 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     20.3,
+     39.2,
+     55.5,
+     71.2
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 36.2,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-zinc-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-electricity",
+   "label": "Homes with electricity",
+   "description": "Occupied private dwellings with electric power, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Services",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV4 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     98,
+     99.1,
+     99.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 98.6,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-electricity.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-garbage-collection",
+   "label": "Homes with garbage collection",
+   "description": "Occupied private dwellings with public or private garbage (trash) collection, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Services",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV7 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     3.4,
+     42.9,
+     81.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 55.2,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-garbage-collection.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-piped-water",
+   "label": "Homes with piped water",
+   "description": "Occupied private dwellings with piped water from a public, community, or private network, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Services",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV5 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     56.5,
+     84.5,
+     92.5,
+     96.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 79.3,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-piped-water.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-sewer",
+   "label": "Homes connected to a sewer",
+   "description": "Occupied private dwellings with a bathroom that drains to the public sewer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Services",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV6 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     1.6,
+     4.7,
+     35.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 11.8,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-sewer.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-computer",
+   "label": "Homes with a computer",
+   "description": "Occupied private dwellings with a desktop or laptop computer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV46 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     4.2,
+     8.5,
+     16,
+     29.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 28.3,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-computer.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-flat-screen-tv",
+   "label": "Homes with a flat-screen TV",
+   "description": "Occupied private dwellings with a flat-screen television, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV45 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     45.8,
+     57.1,
+     66.9,
+     75.9
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 68.9,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-flat-screen-tv.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-internet",
+   "label": "Homes with internet",
+   "description": "Occupied private dwellings with an internet connection, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV48 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     14.9,
+     34.6,
+     51.9,
+     68.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 55.8,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-internet.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-smartphone",
+   "label": "Homes with a smartphone",
+   "description": "Occupied private dwellings with a touchscreen mobile phone, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV44 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     71.6,
+     79.4,
+     85.6,
+     90.9
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 86,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-smartphone.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-tablet",
+   "label": "Homes with a tablet",
+   "description": "Occupied private dwellings with a tablet or similar device, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV47 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.5,
+     2.1,
+     4.7,
+     9.9
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 11,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-tablet.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-any-car-or-truck",
+   "label": "Homes with a car, pickup, or truck",
+   "description": "Occupied private dwellings with at least one car, pickup, or truck, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV57 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     14.2,
+     22.2,
+     32.3,
+     47.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 41.3,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-any-car-or-truck.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-car",
+   "label": "Homes with a car",
+   "description": "Occupied private dwellings with a car (automóvil), as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV54 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Pickups and trucks are counted separately.",
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     10.7,
+     17.9,
+     27.4,
+     41.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 36.5,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-car.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-motorcycle",
+   "label": "Homes with a motorcycle",
+   "description": "Occupied private dwellings with a motorcycle, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV53 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     47.7,
+     58.2,
+     64.7,
+     71.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 49.5,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal."
+   },
+   "path": "values/neighborhood/dwellings-with-motorcycle.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-pickup",
+   "label": "Homes with a pickup",
+   "description": "Occupied private dwellings with a pickup (camioneta), as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV56 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Cars and trucks are counted separately.",
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it.",
+    "Hidden where fewer than 50 occupied private dwellings were counted.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     2.6,
+     5.3,
+     8.2,
+     13.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 11.9,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-pickup.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-brick-walls",
+   "label": "Homes with brick walls",
+   "description": "Occupied private dwellings with brick outer walls, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Wall material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV15 / VIV15 to VIV24"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     46.8,
+     67.1,
+     84.7,
+     95.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 81.5,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-brick-walls.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-cement-block-walls",
+   "label": "Homes with cement block walls",
+   "description": "Occupied private dwellings with cement block outer walls, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Wall material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV19 / VIV15 to VIV24"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     0.6,
+     1.1,
+     2.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 1.4,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-cement-block-walls.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-wood-walls",
+   "label": "Homes with wood walls",
+   "description": "Occupied private dwellings with wood outer walls, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Wall material",
+   "geography": "paraguay-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV16 / VIV15 to VIV24"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings.",
+    "Hidden where fewer than 50 homes answered.",
+    "A few larger neighborhoods are also hidden where the district total would give a hidden number away."
+   ],
+   "classification": {
+    "breaks": [
+     1.6,
+     10.7,
+     28.4,
+     49.2
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 15.5,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/neighborhood/dwellings-with-wood-walls.json"
   },
   {
    "format_version": 1,
@@ -3493,6 +5635,216 @@
     "note": "The Paraguay figure is computed from the same table."
    },
    "path": "values/district/households-6-plus-members.json"
+  },
+  {
+   "format_version": 1,
+   "id": "composite-households",
+   "label": "Households with non-relatives",
+   "description": "Households with a family and people not related to the head (composite), as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, HOG11 / HOG12 + HOG13"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     1.1,
+     1.4,
+     1.7,
+     2.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 2.1629,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/composite-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "extended-households",
+   "label": "Extended-family households",
+   "description": "Households with a family and other relatives, such as grandparents or nephews, as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, HOG10 / HOG12 + HOG13"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     19.8,
+     22.2,
+     24.5,
+     27.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 26.7174,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/extended-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nuclear-complete-households",
+   "label": "Couples, with or without children",
+   "description": "Households of a couple, with or without their children, and nobody else (nuclear complete), as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, HOG8 / HOG12 + HOG13"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     41.1,
+     43.9,
+     47.2,
+     51.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 44.5148,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/nuclear-complete-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nuclear-incomplete-households",
+   "label": "Single-parent households",
+   "description": "Households of one parent and unmarried children, and nobody else (nuclear incomplete), as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, HOG9 / HOG12 + HOG13"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     10.1,
+     10.9,
+     11.6,
+     12.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 11.1528,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/nuclear-incomplete-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "one-person-households",
+   "label": "One-person households",
+   "description": "Households of one person living alone, as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, HOG7 / HOG12 + HOG13"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     14.1,
+     16,
+     17.8,
+     20.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 15.452,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/one-person-households.json"
   },
   {
    "format_version": 1,
@@ -5582,6 +7934,140 @@
   },
   {
    "format_version": 1,
+   "id": "dwellings-with-sewer",
+   "label": "Homes connected to a sewer",
+   "description": "Occupied private dwellings with a bathroom that drains to the public sewer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Basic services",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV6 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     10.6,
+     15.3,
+     27.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 11.8422,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/dwellings-with-sewer.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-cooking-with-electricity",
+   "label": "Homes that cook mainly with electricity",
+   "description": "Occupied private dwellings whose main cooking fuel is electricity, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Cooking fuel",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV64 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that do not cook or did not answer stay in the denominator.",
+    "The popup also shows charcoal and firewood."
+   ],
+   "classification": {
+    "breaks": [
+     10.3,
+     13.7,
+     17.3,
+     22.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 19.6336,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/dwellings-cooking-with-electricity.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-cooking-with-gas",
+   "label": "Homes that cook mainly with gas",
+   "description": "Occupied private dwellings whose main cooking fuel is gas, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Cooking fuel",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV62 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that do not cook or did not answer stay in the denominator.",
+    "The popup also shows charcoal and firewood."
+   ],
+   "classification": {
+    "breaks": [
+     19.3,
+     27.5,
+     36.5,
+     52.2
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 49.116,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/dwellings-cooking-with-gas.json"
+  },
+  {
+   "format_version": 1,
    "id": "dwelling-type-apartment",
    "label": "Apartments",
    "description": "Occupied private dwellings that are apartments, as a share of all occupied private dwellings.",
@@ -5777,6 +8263,251 @@
   },
   {
    "format_version": 1,
+   "id": "dwellings-with-brick-floors",
+   "label": "Homes with brick floors",
+   "description": "Occupied private dwellings with a brick floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV26 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     4.5,
+     6.7,
+     9.6,
+     13.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 8.1341,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-brick-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-cement-floors",
+   "label": "Homes with cement floors",
+   "description": "Occupied private dwellings with a cement floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV28 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     24.5,
+     31.6,
+     37.4,
+     43
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 27.6743,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-cement-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-dirt-floors",
+   "label": "Homes with dirt floors",
+   "description": "Occupied private dwellings with a dirt floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV25 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     7.1,
+     11.5,
+     16,
+     22.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 9.4966,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-dirt-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-porcelain-stone-floors",
+   "label": "Homes with porcelain, marble, or granite floors",
+   "description": "Occupied private dwellings with a porcelain tile, marble, or granite floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV29 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     0.3,
+     0.5,
+     0.9,
+     1.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 3.1072,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-porcelain-stone-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-tile-floors",
+   "label": "Homes with tile floors",
+   "description": "Occupied private dwellings with a floor of common, mosaic, or ceramic tile, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV27 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     22.7,
+     32.1,
+     40.3,
+     51
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 49.3961,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-tile-floors.json"
+  },
+  {
+   "format_version": 1,
    "id": "housing-deficit-new-dwellings",
    "label": "Housing deficit: new dwellings needed",
    "description": "Estimated number of new dwellings needed (quantitative deficit).",
@@ -5858,6 +8589,352 @@
    },
    "reference": null,
    "path": "values/district/housing-deficit-to-improve.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-on-owned-lot",
+   "label": "Homes on an owned lot",
+   "description": "Occupied private dwellings on a lot that is owned outright, as a share of those that reported the lot's tenure.",
+   "theme": "housing",
+   "group": "Lot tenure",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV66 / VIV66 to VIV73"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "The census asks about the lot, not the building.",
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     53.3,
+     60.8,
+     65.9,
+     71.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 62.1266,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-on-owned-lot.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-on-public-land",
+   "label": "Homes on state or municipal land",
+   "description": "Occupied private dwellings on a lot that is state or municipal land, as a share of those that reported the lot's tenure.",
+   "theme": "housing",
+   "group": "Lot tenure",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV69 / VIV66 to VIV73"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "The census asks about the lot, not the building.",
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     1.2,
+     3.8,
+     7.9,
+     16.5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 7.2684,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-on-public-land.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-on-rented-lot",
+   "label": "Homes on a rented lot",
+   "description": "Occupied private dwellings on a lot that is rented, as a share of those that reported the lot's tenure.",
+   "theme": "housing",
+   "group": "Lot tenure",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV70 / VIV66 to VIV73"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "The census asks about the lot, not the building.",
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     2.2,
+     3.3,
+     5.1,
+     8.9
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 12.101,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-on-rented-lot.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-clay-tile-roof",
+   "label": "Homes with clay tile roofs",
+   "description": "Occupied private dwellings with a clay tile roof, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV34 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     13,
+     21.5,
+     40.2,
+     64.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 46.7032,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-clay-tile-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-concrete-roof",
+   "label": "Homes with concrete slab roofs",
+   "description": "Occupied private dwellings with a roof of reinforced concrete, slab, or vault, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV39 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     0.2,
+     0.5,
+     0.8,
+     1.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 4.6479,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-concrete-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-fiber-cement-roof",
+   "label": "Homes with fiber cement roofs",
+   "description": "Occupied private dwellings with a roof of fiber cement or similar sheets (eternit), as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV36 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     1.1,
+     2.2,
+     5,
+     13.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 7.8884,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-fiber-cement-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-zinc-roof",
+   "label": "Homes with zinc sheet roofs",
+   "description": "Occupied private dwellings with a zinc sheet roof, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV37 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     26,
+     40.6,
+     53.5,
+     66.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 36.2443,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-zinc-roof.json"
   },
   {
    "format_version": 1,
@@ -6352,6 +9429,243 @@
    },
    "reference": null,
    "path": "values/district/dwellings-water-heater.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-car",
+   "label": "Homes with a car",
+   "description": "Occupied private dwellings with a car (automóvil), as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV54 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Pickups and trucks are counted separately.",
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     15.7,
+     20.4,
+     26.1,
+     36.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 36.52,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/dwellings-with-car.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-pickup",
+   "label": "Homes with a pickup",
+   "description": "Occupied private dwellings with a pickup (camioneta), as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV56 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Cars and trucks are counted separately.",
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     5.5,
+     7.3,
+     8.9,
+     12.5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 11.9157,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/district/dwellings-with-pickup.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-brick-walls",
+   "label": "Homes with brick walls",
+   "description": "Occupied private dwellings with brick outer walls, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Wall material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV15 / VIV15 to VIV24"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     52.1,
+     67.8,
+     81.8,
+     93.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 81.4648,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-brick-walls.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-cement-block-walls",
+   "label": "Homes with cement block walls",
+   "description": "Occupied private dwellings with cement block outer walls, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Wall material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV19 / VIV15 to VIV24"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     0.2,
+     0.4,
+     0.7,
+     1.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 1.3692,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-cement-block-walls.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-wood-walls",
+   "label": "Homes with wood walls",
+   "description": "Occupied private dwellings with wood outer walls, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Wall material",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+    "last_modified": "2026-08-13",
+    "sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621",
+    "table": "geoportal layer Distritos con indicadores Censo 2022, VIV16 / VIV15 to VIV24"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/878"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     3.9,
+     12.5,
+     29.3,
+     44.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 15.4587,
+    "note": "The Paraguay figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Not reported by over 10% of homes"
+   },
+   "path": "values/district/dwellings-with-wood-walls.json"
   },
   {
    "format_version": 1,
