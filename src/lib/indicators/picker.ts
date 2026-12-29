@@ -27,11 +27,15 @@ function words(text: string): string[] {
     .filter(Boolean);
 }
 
-/** Drop a plural "s" so that "cars" finds "car". */
+/** One form for singular and plural: "cars" and "car", "pharmacies" and "pharmacy". */
 function singular(word: string): string {
-  return word.length > 3 && word.endsWith("s") && !word.endsWith("ss")
-    ? word.slice(0, -1)
-    : word;
+  if (word.length <= 3) {
+    return word;
+  }
+  if (/(ies|y)$/.test(word)) {
+    return word.replace(/(ies|y)$/, "i");
+  }
+  return word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : word;
 }
 
 function entryWords(entry: CatalogEntry, themeLabel: string): string[] {
