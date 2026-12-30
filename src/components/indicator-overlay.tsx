@@ -22,6 +22,7 @@ import {
   zoomIfFarOff,
   zoomToGeography,
 } from "@/lib/indicators/map-layers";
+import { businessAt } from "@/lib/point-layers";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 import { showPointerCursor, updateCursorOnLeave } from "@/lib/map-cursor";
 import { keepPopupInView } from "@/lib/map-popup";
@@ -54,8 +55,8 @@ export function IndicatorOverlay({
     let popup: Popup | null = null;
     const onClick = (event: MapLayerMouseEvent): void => {
       const feature = event.features?.[0];
-      // A layer drawn above the areas has already answered this click.
-      if (!feature || event.defaultPrevented) {
+      // A layer drawn above the areas answers this click instead.
+      if (!feature || event.defaultPrevented || businessAt(map, event.point)) {
         return;
       }
       const area = areaFromProperties(feature.properties, geography);
@@ -64,7 +65,12 @@ export function IndicatorOverlay({
       popup = new Popup({ closeButton: true, maxWidth: "280px" })
         .setLngLat(event.lngLat)
         .setHTML(
-          indicatorPopupHtml(area, active.indicator, active.missingReasons),
+          indicatorPopupHtml(
+            area,
+            active.indicator,
+            active.missingReasons,
+            geography.code_note,
+          ),
         )
         .addTo(map);
       keepPopupInView(map, popup);

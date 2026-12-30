@@ -26,10 +26,10 @@ const entries: CatalogEntry[] = index.indicators.map((entry) => ({
   key: entry.id,
   url: entry.path,
 }));
-const search = (query: string) =>
-  pickerThemes(index.themes, entries, "asuncion-neighborhood", query);
-const found = (query: string) =>
-  search(query).flatMap(({ groups }) =>
+const search = (query: string, geography = "asuncion-neighborhood") =>
+  pickerThemes(index.themes, entries, geography, query);
+const found = (query: string, geography?: string) =>
+  search(query, geography).flatMap(({ groups }) =>
     groups.flatMap((group) => group.entries.map(({ id }) => id)),
   );
 
@@ -65,8 +65,24 @@ test("everyday words find the household and service indicators", () => {
   }
 });
 
-test("an empty search lists every indicator once", () => {
-  assert.deepEqual(found("").toSorted(), entries.map(({ id }) => id).toSorted());
+test("an empty search lists every indicator once, under its area type", () => {
+  assert.deepEqual(
+    index.geographies.flatMap(({ id }) => found("", id)).toSorted(),
+    entries.map(({ id }) => id).toSorted(),
+  );
+});
+
+test("everyday words find the segment indicators", () => {
+  for (const [query, id] of [
+    ["pharmacy", "businesses-pharmacies"],
+    ["grocery", "businesses-grocery-shops"],
+    ["bakery", "businesses-bakeries"],
+    ["bank", "businesses-banks-payments"],
+    ["density", "occupied-dwelling-density"],
+    ["socioeconomic", "socioeconomic-level"],
+  ]) {
+    assert.ok(found(query, "asuncion-segment").includes(id), `${query} finds ${id}`);
+  }
 });
 
 test("only long themes close their groups", () => {

@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 
-import { SharedRangeSource } from "../src/lib/pmtiles-source.ts";
+import { config } from "maplibre-gl";
+
+import { SharedRangeSource, pmtilesSourceUrl } from "../src/lib/pmtiles-source.ts";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -123,4 +125,13 @@ test("a failed request is not remembered", async () => {
   const source = newSource();
   await assert.rejects(source.getBytes(0, 4));
   assert.equal((await source.getBytes(0, 4)).data.byteLength, 4);
+});
+
+test("every tile file goes through one shared handler", () => {
+  const url = (name: string) => `https://example.test/${name}.pmtiles`;
+  assert.equal(pmtilesSourceUrl(url("roads")), `pmtiles://${url("roads")}`);
+  const handler = config.REGISTERED_PROTOCOLS.pmtiles;
+  pmtilesSourceUrl(url("businesses"));
+  pmtilesSourceUrl(url("roads"));
+  assert.equal(config.REGISTERED_PROTOCOLS.pmtiles, handler);
 });

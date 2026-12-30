@@ -7,10 +7,9 @@ import {
   BASIS_LABELS,
   NO_DATA_CLASS,
   NO_DATA_COLOR,
-  classLabels,
+  formatIndicatorValue,
   formatRange,
-  formatValue,
-  hasWholeValues,
+  legendLabels,
   unreliableAreas,
 } from "@/lib/indicators/choropleth";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
@@ -44,11 +43,7 @@ export function IndicatorLegend({
     ? 0
     : unreliableAreas(indicator).length;
   const valueCount = classes.byClass.flat().length;
-  const rows = classLabels(
-    indicator.classification.breaks,
-    indicator.unit_suffix,
-    hasWholeValues(indicator),
-  ).map((label, index) => ({
+  const rows = legendLabels(indicator).map((label, index) => ({
     index,
     label,
     color: colors[index],
@@ -159,13 +154,18 @@ export function IndicatorLegend({
             <p className="mt-2">
               {reference.label} overall:{" "}
               <span className="font-medium">
-                {formatValue(reference.value, indicator)}
+                {formatIndicatorValue(reference.value, indicator)}
               </span>
               {reference.interval
                 ? ` (limits ${formatRange(reference.interval, indicator)})`
                 : null}
             </p>
           ) : null}
+          {indicator.key_notes?.map((note) => (
+            <p key={note} className="mt-1">
+              {note}
+            </p>
+          ))}
           <p className="mt-1 text-[11px] leading-snug text-zinc-600">
             Source:{" "}
             <a

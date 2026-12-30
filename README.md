@@ -24,7 +24,22 @@ Another 45 indicators for the same neighborhoods come from INE's geoportal layer
 
 Another 40 census 2022 indicators for the same neighborhoods come from INE's public REDATAM service: detailed age groups, children, household size, education, employment, migration, languages, indigenous belonging, unmet basic needs, and households with a death. Rebuild them with the commands in [`scripts/redatam/publish.py`](scripts/redatam/publish.py) and the modules it follows (`extract`, `areas`, `tidy`, `validate`, `indicators`). Values that rest on very few people are hidden; see [Small numbers](docs/INDICATOR_FORMAT.md#small-numbers).
 
-The sidebar **Indicators** section lists every indicator by theme and shows one at a time. Search looks in names, groups, and descriptions. It reads one shared format for neighborhoods, districts, and departments. See [`docs/INDICATOR_FORMAT.md`](docs/INDICATOR_FORMAT.md) to add more.
+The 1,480 INE census segments of Asunción, the finest level available, have their own indicators: socioeconomic level, occupied dwellings (count and density), and businesses (total, by sector, and by 14 activity groups). Rebuild them with `python scripts/export_asuncion_segments.py` after `uv pip install shapely pyproj requests`. The export reads public layers of the [INE geoportal](https://portalgeoestad.ine.gov.py/), caches them under `data/interim/ine-segments/downloads/` (gitignored), and counts the points in each segment. `reports/ine-asuncion-segments.json` records the sources, points outside every segment, the gap between the dwelling map and the census, and the businesses left unclassified. Know these limits before using them:
+
+- Socioeconomic levels are relative to Asunción. They are not income and cannot be compared with other departments.
+- INE calls the dwelling and business locations approximate and "exclusivo para fines estadísticos".
+- The segment id is ours, because INE publishes no segment code.
+- INE records business activity as free text. `scripts/crosswalks/asuncion_activity_groups.json` lists every accepted spelling. 49.3% of the businesses are in none of the groups; the legend and popup of each group say so.
+
+The sidebar can also show the 21,041 single businesses (**Commercial POIs**, with sector and activity filters) and the 135,899 occupied dwellings (from zoom 15). Both are PMTiles under `public/data/asuncion/points/`, and both start off. `points.meta.json` records the source layers, dates, license marks, and counts.
+
+- Source: INE, Portal Geoestadístico, Census 2022, layers "Unidades económicas" and "Viviendas particulares ocupadas Asunción".
+- INE's use note: "Las ubicaciones son aproximadas y su uso es exclusivo para fines estadísticos." The locations are approximate and only for statistical use. Keep this note with any copy of the data.
+- Businesses have only a sector, an activity, and an activity group. Seven activity texts that may name a person are left out. Dwellings have no fields.
+
+To rebuild them, install [tippecanoe](https://github.com/felt/tippecanoe), run `uv pip install shapely pyproj requests pmtiles mapbox-vector-tile`, then `python scripts/export_asuncion_points.py`.
+
+The sidebar **Indicators** section lists every indicator by theme and shows one at a time. Search looks in names, groups, and descriptions. It reads one shared format for neighborhoods, census segments, districts, and departments. See [`docs/INDICATOR_FORMAT.md`](docs/INDICATOR_FORMAT.md) to add more.
 
 Sentinel-2 true-color imagery for the December 2026 flood window is published as JPEG tiles under `public/data/asuncion/satellite/{z}/{x}/{y}.jpg` for zooms 10–14, with metadata in `satellite.meta.json`. Rebuild it with `python scripts/export_asuncion_satellite.py` after `uv pip install rasterio numpy requests pillow`. The export queries Earth Search, reads the public TCI and SCL Cloud Optimized GeoTIFFs, and writes only the clipped tile pyramid. The published scene is `S2C_21JVN_20261213_0_L2A`, acquired 2026-12-13, unless a later `21JVN` scene has flood-bbox SCL cloud or shadow of at most 5%. Raw COGs stay out of git. Re-running the city-boundary, neighborhoods, or road-network export keeps the satellite entry in `manifest.json`. Satellite imagery starts off. The left sidebar **Satellite imagery** checkbox draws the local tiles as a MapLibre raster below the GeoJSON overlays. While the layer is on, the map shows the capture date and `Contains modified Copernicus Sentinel data 2026`.
 
@@ -138,6 +153,8 @@ python scripts/export_asuncion_road_network.py
 python scripts/export_asuncion_satellite.py
 python scripts/export_asuncion_indicators.py
 python scripts/export_ine_barrio_indicators.py
+python scripts/export_asuncion_segments.py
+python scripts/export_asuncion_points.py
 python scripts/export_population_geojson.py
 python scripts/export_paraguay_cartography.py
 python scripts/export_indigenous_communities.py

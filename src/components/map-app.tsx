@@ -9,6 +9,8 @@ import {
   type IndicatorSelection,
 } from "@/lib/indicators/use-indicator-selection";
 import { defaultLayerVisibility } from "@/lib/layers";
+import { ALL_BUSINESSES } from "@/lib/point-layers";
+import { usePointLayers } from "@/lib/use-point-layers";
 import {
   POPULATION_DEPARTMENTS_LAYER_ID,
   POPULATION_DISTRICTS_LAYER_ID,
@@ -30,6 +32,9 @@ const AsuncionMap = dynamic(
 export function MapApp() {
   const [visibility, setVisibility] = useState(defaultLayerVisibility);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+  const [businessFilter, setBusinessFilter] = useState(ALL_BUSINESSES);
+  const points = usePointLayers(visibility);
 
   const selection = useIndicatorSelection();
   const { select } = selection;
@@ -70,6 +75,9 @@ export function MapApp() {
         <LayerSidebar
           visibility={visibility}
           indicators={indicators}
+          points={points}
+          businessFilter={businessFilter}
+          onBusinessFilter={setBusinessFilter}
           onToggle={onToggle}
           onClose={() => setMobileSidebarOpen(false)}
         />
@@ -89,6 +97,9 @@ export function MapApp() {
           activeIndicator={selection.active}
           onClearIndicator={() => select(null)}
           onIndicatorError={selection.fail}
+          businessFilter={businessFilter}
+          availablePoints={points.available}
+          pointsMeta={points.meta}
         />
       </main>
     </div>

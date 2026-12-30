@@ -17,6 +17,13 @@
       "meta_path": "neighborhoods.meta.json"
     },
     {
+      "id": "census-segments",
+      "label": "Census segments",
+      "path": "census-segments.geojson",
+      "kind": "fill",
+      "meta_path": "census-segments.meta.json"
+    },
+    {
       "id": "road-network",
       "label": "Road network",
       "path": "road-network.geojson",
@@ -36,7 +43,21 @@
       "path": "indicators/index.json",
       "kind": "indicators",
       "meta_path": "indicators/index.json"
+    },
+    {
+      "id": "occupied-dwellings",
+      "label": "Occupied dwellings",
+      "path": "points/dwellings.pmtiles",
+      "kind": "vector",
+      "meta_path": "points.meta.json"
+    },
+    {
+      "id": "poi-commercial",
+      "label": "Commercial POIs",
+      "path": "points/businesses.pmtiles",
+      "kind": "vector",
+      "meta_path": "points.meta.json"
     }
   ],
-  "updated_at": "2026-12-29T13:26:13Z"
+  "updated_at": "2026-12-29T14:38:23Z"
 }

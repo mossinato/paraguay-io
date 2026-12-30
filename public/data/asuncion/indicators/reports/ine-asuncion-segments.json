@@ -1,0 +1,1374 @@
+{
+ "geography": "asuncion-segment",
+ "areas": 1480,
+ "indicators": [
+  "socioeconomic-level",
+  "occupied-dwellings",
+  "occupied-dwelling-density",
+  "businesses-total",
+  "businesses-commerce",
+  "businesses-services",
+  "businesses-industry",
+  "businesses-pharmacies",
+  "businesses-supermarkets",
+  "businesses-grocery-shops",
+  "businesses-restaurants",
+  "businesses-snack-bars",
+  "businesses-cafes-bars",
+  "businesses-bakeries",
+  "businesses-clothing-shoes",
+  "businesses-hair-beauty",
+  "businesses-health-care",
+  "businesses-hardware-stores",
+  "businesses-vehicle-repair",
+  "businesses-fuel-stations",
+  "businesses-banks-payments"
+ ],
+ "sources": {
+  "segments": {
+   "layer": "_asuncion___urbano",
+   "title": "Asunción",
+   "published": "2026-02-06",
+   "last_updated": "2026-02-09",
+   "license_mark": "public_domain",
+   "attribution": "Instituto Nacional de Estadística",
+   "description": "La estratificación del Marco Muestral consiste en agrupar las divisiones censales en conjuntos homogéneos según sus características socioeconómicas. Las características de cada división se obtienen a partir de la valiosa información recolectada en el Censo Nacional de Población y Viviendas 2022, referentes a indicadores sociodemográficos y de acceso a servicios, calidad de la vivienda y tenencia de bienes. Si bien su objetivo es mejorar la eficiencia de las muestras de viviendas que el INE utiliza para diferentes operativos estadísticos, posibilita una lectura más precisa de las desigualdades estructurales y territoriales.",
+   "retrieved": "2026-12-29",
+   "catalogue_url": "https://geonode.ine.gov.py/catalogue/#/dataset/828",
+   "wfs_url": "https://geonode.ine.gov.py/geoserver/wfs",
+   "wfs_parameters": {
+    "service": "WFS",
+    "version": "2.0.0",
+    "request": "GetFeature",
+    "typeNames": "geonode:_asuncion___urbano",
+    "outputFormat": "application/json",
+    "srsName": "EPSG:32721"
+   },
+   "features": 1480,
+   "records_sha256": "85982b41886d069f9cb05726165db05a1ff029c2b502ffc564ad031326111efa"
+  },
+  "dwellings": {
+   "layer": "viviendas_asuncion",
+   "title": "Viviendas particulares ocupadas Asunción",
+   "published": "2026-09-09",
+   "last_updated": "2026-09-10",
+   "license_mark": "public_domain",
+   "attribution": "Instituto Nacional de Estadística",
+   "description": "La capa Viviendas particulares ocupadas fue elaborada en el marco del Censo Nacional de Población y Viviendas 2022 para que sirva de soporte a las tareas de campo y para la representación de resultados estadísticos de los diversos operativos generados por el INE. Las ubicaciones son aproximadas y su uso es exclusivo para fines estadísticos. No incluye viviendas de comunidades indígenas.",
+   "retrieved": "2026-12-29",
+   "catalogue_url": "https://geonode.ine.gov.py/catalogue/#/dataset/887",
+   "wfs_url": "https://geonode.ine.gov.py/geoserver/wfs",
+   "wfs_parameters": {
+    "service": "WFS",
+    "version": "2.0.0",
+    "request": "GetFeature",
+    "typeNames": "geonode:viviendas_asuncion",
+    "outputFormat": "application/json",
+    "srsName": "EPSG:32721"
+   },
+   "features": 135899,
+   "records_sha256": "3da17dc210373cbae308244c98b8e8229162b006f3182adad275418541fc420c"
+  },
+  "businesses": {
+   "layer": "unidades_economicas_py_2022_40053f49c67dcde596eda4cd59b19430",
+   "title": "Unidades económicas",
+   "published": "2026-02-25",
+   "last_updated": "2026-02-25",
+   "license_mark": "public_domain",
+   "attribution": "Instituto Nacional de Estadística",
+   "description": "La capa Unidades económicas fue elaborada en el marco del Censo Nacional de Población y Viviendas 2022 para que sirva de soporte a las tareas de campo y para la representación de resultados estadísticos de los diversos operativos generados por el INE. Las ubicaciones son aproximadas y su uso es exclusivo para fines estadísticos",
+   "retrieved": "2026-12-29",
+   "catalogue_url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+   "wfs_url": "https://geonode.ine.gov.py/geoserver/wfs",
+   "wfs_parameters": {
+    "service": "WFS",
+    "version": "2.0.0",
+    "request": "GetFeature",
+    "typeNames": "geonode:unidades_economicas_py_2022_40053f49c67dcde596eda4cd59b19430",
+    "outputFormat": "application/json",
+    "srsName": "EPSG:32721",
+    "cql_filter": "dpto='00' OR BBOX(geometry,432175,7192719,447147,7210055)"
+   },
+   "features": 41384,
+   "records_sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+  },
+  "neighborhoods": {
+   "layer": "barloc_absoluto_16_12_25",
+   "title": "Barrios/Localidades con indicadores Censo 2022",
+   "published": "2025-12-17",
+   "last_updated": "2026-03-25",
+   "license_mark": "public_domain",
+   "attribution": "Instituto Nacional de Estadística",
+   "description": "Esta capa contiene información detallada de los resultados finales del Censo de Población y Viviendas 2022. Diccionario de variables",
+   "retrieved": "2026-12-29",
+   "catalogue_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+   "wfs_url": "https://geonode.ine.gov.py/geoserver/wfs",
+   "wfs_parameters": {
+    "service": "WFS",
+    "version": "2.0.0",
+    "request": "GetFeature",
+    "typeNames": "geonode:barloc_absoluto_16_12_25",
+    "outputFormat": "application/json",
+    "srsName": "EPSG:32721",
+    "propertyName": "ogc_fid,cod_dep,cod_bar_lo,viv2",
+    "cql_filter": "cod_dep='00'"
+   },
+   "features": 68,
+   "records_sha256": "483183407fe5101cdcb98821ddd77369e55a94fdf6fe6b0909dadfadfe303152"
+  }
+ },
+ "segments": {
+  "area_ha": {
+   "smallest": 0.0092,
+   "largest": 979.5,
+   "total": 12735.3
+  },
+  "without_dwellings": 0,
+  "without_businesses": 28
+ },
+ "border_rule": "A point that touches several segments goes to the one in the neighborhood INE recorded for the point, then to the lowest segment_id. A point outside every segment is counted in none and is not moved.",
+ "dwelling_points": {
+  "points": 135899,
+  "assigned": 135898,
+  "on_a_shared_border": 0,
+  "outside_every_segment": 1,
+  "outside_farthest_m": 4.3,
+  "neighborhood_code_differs_from_segment": 781
+ },
+ "business_points": {
+  "points": 21041,
+  "assigned": 20992,
+  "on_a_shared_border": 0,
+  "outside_every_segment": 49,
+  "outside_farthest_m": 23.7,
+  "neighborhood_code_differs_from_segment": 185,
+  "outside_by_indicator": {
+   "total": 49,
+   "commerce": 11,
+   "services": 38,
+   "pharmacies": 1,
+   "restaurants": 2,
+   "cafes-bars": 2,
+   "hair-beauty": 2,
+   "health-care": 1
+  },
+  "other_departments_checked": 20343
+ },
+ "dwelling_gap": {
+  "census_source": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+  "census_table": "Cuadro 2.1, viviendas particulares ocupadas",
+  "map_points": 135899,
+  "census": 129806,
+  "difference": 6093,
+  "percent": 4.7,
+  "by_neighborhood_note": "map_points and census use the neighborhood INE recorded for each dwelling. map_points_in_its_segments counts by polygon instead, and differs near neighborhood borders.",
+  "by_neighborhood": [
+   {
+    "code": "001",
+    "name": "Sajonia",
+    "map_points": 556,
+    "census": 567,
+    "percent": -1.9,
+    "map_points_in_its_segments": 556
+   },
+   {
+    "code": "002",
+    "name": "San Antonio",
+    "map_points": 2652,
+    "census": 2698,
+    "percent": -1.7,
+    "map_points_in_its_segments": 2834
+   },
+   {
+    "code": "003",
+    "name": "Dr. Gaspar Rodríguez de Francia",
+    "map_points": 2513,
+    "census": 2552,
+    "percent": -1.5,
+    "map_points_in_its_segments": 2473
+   },
+   {
+    "code": "004",
+    "name": "Itá Pytã Punta",
+    "map_points": 766,
+    "census": 680,
+    "percent": 12.6,
+    "map_points_in_its_segments": 667
+   },
+   {
+    "code": "005",
+    "name": "La Encarnación",
+    "map_points": 1684,
+    "census": 1492,
+    "percent": 12.9,
+    "map_points_in_its_segments": 1644
+   },
+   {
+    "code": "006",
+    "name": "Tacumbú",
+    "map_points": 5862,
+    "census": 5482,
+    "percent": 6.9,
+    "map_points_in_its_segments": 5911
+   },
+   {
+    "code": "007",
+    "name": "Jukyty",
+    "map_points": 1140,
+    "census": 1213,
+    "percent": -6,
+    "map_points_in_its_segments": 1235
+   },
+   {
+    "code": "008",
+    "name": "La Catedral",
+    "map_points": 1244,
+    "census": 1006,
+    "percent": 23.7,
+    "map_points_in_its_segments": 1332
+   },
+   {
+    "code": "009",
+    "name": "General José Eduvigis Díaz",
+    "map_points": 1949,
+    "census": 1702,
+    "percent": 14.5,
+    "map_points_in_its_segments": 1900
+   },
+   {
+    "code": "010",
+    "name": "Obrero Intendente B. Guggiari",
+    "map_points": 5329,
+    "census": 4608,
+    "percent": 15.6,
+    "map_points_in_its_segments": 5329
+   },
+   {
+    "code": "011",
+    "name": "Roberto L. Petit",
+    "map_points": 3236,
+    "census": 2785,
+    "percent": 16.2,
+    "map_points_in_its_segments": 3237
+   },
+   {
+    "code": "012",
+    "name": "Ricardo Brugada",
+    "map_points": 4285,
+    "census": 3919,
+    "percent": 9.3,
+    "map_points_in_its_segments": 4281
+   },
+   {
+    "code": "013",
+    "name": "San Roque",
+    "map_points": 1944,
+    "census": 1954,
+    "percent": -0.5,
+    "map_points_in_its_segments": 1900
+   },
+   {
+    "code": "014",
+    "name": "Tte. Silvio Pettirossi",
+    "map_points": 2561,
+    "census": 2446,
+    "percent": 4.7,
+    "map_points_in_its_segments": 2561
+   },
+   {
+    "code": "015",
+    "name": "San Vicente",
+    "map_points": 4305,
+    "census": 4375,
+    "percent": -1.6,
+    "map_points_in_its_segments": 4305
+   },
+   {
+    "code": "016",
+    "name": "Pinozá",
+    "map_points": 1748,
+    "census": 1943,
+    "percent": -10,
+    "map_points_in_its_segments": 1748
+   },
+   {
+    "code": "017",
+    "name": "Vista Alegre",
+    "map_points": 3339,
+    "census": 3501,
+    "percent": -4.6,
+    "map_points_in_its_segments": 3339
+   },
+   {
+    "code": "018",
+    "name": "Mburicaó",
+    "map_points": 1911,
+    "census": 1671,
+    "percent": 14.4,
+    "map_points_in_its_segments": 1911
+   },
+   {
+    "code": "019",
+    "name": "General Bernardino Caballero",
+    "map_points": 1706,
+    "census": 1634,
+    "percent": 4.4,
+    "map_points_in_its_segments": 1706
+   },
+   {
+    "code": "020",
+    "name": "Ciudad Nueva",
+    "map_points": 2747,
+    "census": 2518,
+    "percent": 9.1,
+    "map_points_in_its_segments": 2747
+   },
+   {
+    "code": "021",
+    "name": "Las Mercedes",
+    "map_points": 2542,
+    "census": 2252,
+    "percent": 12.9,
+    "map_points_in_its_segments": 2542
+   },
+   {
+    "code": "022",
+    "name": "Bañado Cara Cara",
+    "map_points": 892,
+    "census": 858,
+    "percent": 4,
+    "map_points_in_its_segments": 935
+   },
+   {
+    "code": "023",
+    "name": "Jara",
+    "map_points": 2441,
+    "census": 2491,
+    "percent": -2,
+    "map_points_in_its_segments": 2441
+   },
+   {
+    "code": "024",
+    "name": "Mariscal Francisco Solano López",
+    "map_points": 1269,
+    "census": 1179,
+    "percent": 7.6,
+    "map_points_in_its_segments": 1269
+   },
+   {
+    "code": "025",
+    "name": "Virgen del Huerto",
+    "map_points": 1161,
+    "census": 1155,
+    "percent": 0.5,
+    "map_points_in_its_segments": 1161
+   },
+   {
+    "code": "026",
+    "name": "Banco San Miguel",
+    "map_points": 807,
+    "census": 872,
+    "percent": -7.5,
+    "map_points_in_its_segments": 807
+   },
+   {
+    "code": "027",
+    "name": "San Cayetano",
+    "map_points": 3406,
+    "census": 3032,
+    "percent": 12.3,
+    "map_points_in_its_segments": 3406
+   },
+   {
+    "code": "028",
+    "name": "Republicano",
+    "map_points": 2218,
+    "census": 2124,
+    "percent": 4.4,
+    "map_points_in_its_segments": 2217
+   },
+   {
+    "code": "029",
+    "name": "Santa Ana",
+    "map_points": 1708,
+    "census": 1555,
+    "percent": 9.8,
+    "map_points_in_its_segments": 1708
+   },
+   {
+    "code": "030",
+    "name": "Itá Enramada",
+    "map_points": 1507,
+    "census": 1504,
+    "percent": 0.2,
+    "map_points_in_its_segments": 1507
+   },
+   {
+    "code": "031",
+    "name": "Santa Librada",
+    "map_points": 1507,
+    "census": 1465,
+    "percent": 2.9,
+    "map_points_in_its_segments": 1412
+   },
+   {
+    "code": "032",
+    "name": "San Juan",
+    "map_points": 751,
+    "census": 723,
+    "percent": 3.9,
+    "map_points_in_its_segments": 751
+   },
+   {
+    "code": "033",
+    "name": "Presidente Carlos Antonio López",
+    "map_points": 2934,
+    "census": 2876,
+    "percent": 2,
+    "map_points_in_its_segments": 2891
+   },
+   {
+    "code": "034",
+    "name": "Nazareth",
+    "map_points": 1913,
+    "census": 1850,
+    "percent": 3.4,
+    "map_points_in_its_segments": 1944
+   },
+   {
+    "code": "035",
+    "name": "Terminal",
+    "map_points": 957,
+    "census": 1022,
+    "percent": -6.4,
+    "map_points_in_its_segments": 957
+   },
+   {
+    "code": "036",
+    "name": "Hipódromo",
+    "map_points": 1873,
+    "census": 2026,
+    "percent": -7.6,
+    "map_points_in_its_segments": 1873
+   },
+   {
+    "code": "037",
+    "name": "San Pablo",
+    "map_points": 5124,
+    "census": 5099,
+    "percent": 0.5,
+    "map_points_in_its_segments": 5124
+   },
+   {
+    "code": "038",
+    "name": "Villa Aurelia",
+    "map_points": 2419,
+    "census": 2474,
+    "percent": -2.2,
+    "map_points_in_its_segments": 2419
+   },
+   {
+    "code": "039",
+    "name": "Los Laureles",
+    "map_points": 895,
+    "census": 893,
+    "percent": 0.2,
+    "map_points_in_its_segments": 895
+   },
+   {
+    "code": "040",
+    "name": "Tembetary",
+    "map_points": 722,
+    "census": 761,
+    "percent": -5.1,
+    "map_points_in_its_segments": 691
+   },
+   {
+    "code": "041",
+    "name": "Recoleta",
+    "map_points": 2371,
+    "census": 2325,
+    "percent": 2,
+    "map_points_in_its_segments": 2371
+   },
+   {
+    "code": "042",
+    "name": "Villa Morra",
+    "map_points": 1171,
+    "census": 1032,
+    "percent": 13.5,
+    "map_points_in_its_segments": 1212
+   },
+   {
+    "code": "043",
+    "name": "Mariscal José Félix Estigarribia",
+    "map_points": 1935,
+    "census": 1887,
+    "percent": 2.5,
+    "map_points_in_its_segments": 1935
+   },
+   {
+    "code": "044",
+    "name": "San Cristóbal",
+    "map_points": 1710,
+    "census": 1589,
+    "percent": 7.6,
+    "map_points_in_its_segments": 1716
+   },
+   {
+    "code": "045",
+    "name": "Ykuá Satí",
+    "map_points": 1741,
+    "census": 1666,
+    "percent": 4.5,
+    "map_points_in_its_segments": 1694
+   },
+   {
+    "code": "046",
+    "name": "Luis Alberto de Herrera",
+    "map_points": 1360,
+    "census": 1504,
+    "percent": -9.6,
+    "map_points_in_its_segments": 1360
+   },
+   {
+    "code": "047",
+    "name": "Santa María",
+    "map_points": 1034,
+    "census": 1088,
+    "percent": -5,
+    "map_points_in_its_segments": 1034
+   },
+   {
+    "code": "048",
+    "name": "Ytay",
+    "map_points": 935,
+    "census": 851,
+    "percent": 9.9,
+    "map_points_in_its_segments": 935
+   },
+   {
+    "code": "049",
+    "name": "San Jorge",
+    "map_points": 1668,
+    "census": 1515,
+    "percent": 10.1,
+    "map_points_in_its_segments": 1668
+   },
+   {
+    "code": "050",
+    "name": "Tablada Nueva",
+    "map_points": 2019,
+    "census": 1863,
+    "percent": 8.4,
+    "map_points_in_its_segments": 2019
+   },
+   {
+    "code": "051",
+    "name": "Virgen de Fátima",
+    "map_points": 1019,
+    "census": 996,
+    "percent": 2.3,
+    "map_points_in_its_segments": 1054
+   },
+   {
+    "code": "052",
+    "name": "Santa Rosa",
+    "map_points": 1095,
+    "census": 1104,
+    "percent": -0.8,
+    "map_points_in_its_segments": 1060
+   },
+   {
+    "code": "053",
+    "name": "Virgen de la Asunción",
+    "map_points": 1760,
+    "census": 1719,
+    "percent": 2.4,
+    "map_points_in_its_segments": 1799
+   },
+   {
+    "code": "054",
+    "name": "Bella Vista",
+    "map_points": 1792,
+    "census": 1772,
+    "percent": 1.1,
+    "map_points_in_its_segments": 1791
+   },
+   {
+    "code": "055",
+    "name": "Santo Domingo",
+    "map_points": 630,
+    "census": 559,
+    "percent": 12.7,
+    "map_points_in_its_segments": 630
+   },
+   {
+    "code": "056",
+    "name": "Cañada del Yvyray",
+    "map_points": 469,
+    "census": 433,
+    "percent": 8.3,
+    "map_points_in_its_segments": 469
+   },
+   {
+    "code": "057",
+    "name": "Santísima Trinidad",
+    "map_points": 1121,
+    "census": 1038,
+    "percent": 8,
+    "map_points_in_its_segments": 1082
+   },
+   {
+    "code": "058",
+    "name": "Manorá",
+    "map_points": 427,
+    "census": 421,
+    "percent": 1.4,
+    "map_points_in_its_segments": 427
+   },
+   {
+    "code": "059",
+    "name": "Las Lomas",
+    "map_points": 1607,
+    "census": 1470,
+    "percent": 9.3,
+    "map_points_in_its_segments": 1607
+   },
+   {
+    "code": "060",
+    "name": "Mburucuyá",
+    "map_points": 2769,
+    "census": 2447,
+    "percent": 13.2,
+    "map_points_in_its_segments": 2769
+   },
+   {
+    "code": "061",
+    "name": "Madame Elisa Alicia Lynch",
+    "map_points": 2352,
+    "census": 2217,
+    "percent": 6.1,
+    "map_points_in_its_segments": 2352
+   },
+   {
+    "code": "062",
+    "name": "Salvador del Mundo",
+    "map_points": 837,
+    "census": 722,
+    "percent": 15.9,
+    "map_points_in_its_segments": 837
+   },
+   {
+    "code": "063",
+    "name": "Mbocayaty",
+    "map_points": 1498,
+    "census": 1324,
+    "percent": 13.1,
+    "map_points_in_its_segments": 1412
+   },
+   {
+    "code": "064",
+    "name": "Ñu Guasú",
+    "map_points": 0,
+    "census": 0,
+    "percent": null,
+    "map_points_in_its_segments": 86
+   },
+   {
+    "code": "065",
+    "name": "Loma Pyta",
+    "map_points": 4282,
+    "census": 4043,
+    "percent": 5.9,
+    "map_points_in_its_segments": 4282
+   },
+   {
+    "code": "066",
+    "name": "San Blás",
+    "map_points": 1520,
+    "census": 1403,
+    "percent": 8.3,
+    "map_points_in_its_segments": 1520
+   },
+   {
+    "code": "067",
+    "name": "Botánico",
+    "map_points": 3434,
+    "census": 3267,
+    "percent": 5.1,
+    "map_points_in_its_segments": 3391
+   },
+   {
+    "code": "068",
+    "name": "Zeballos Cué",
+    "map_points": 4820,
+    "census": 4594,
+    "percent": 4.9,
+    "map_points_in_its_segments": 4820
+   }
+  ]
+ },
+ "activity_groups": {
+  "mapping": "scripts/crosswalks/asuncion_activity_groups.json",
+  "all": {
+   "businesses": 21041,
+   "in_a_group": 10672,
+   "too_vague": 1149,
+   "other_activities": 9220,
+   "unclassified": 10369,
+   "unclassified_percent": 49.3
+  },
+  "by_sector": {
+   "commerce": {
+    "businesses": 11397,
+    "in_a_group": 6866,
+    "too_vague": 482,
+    "other_activities": 4049,
+    "unclassified": 4531,
+    "unclassified_percent": 39.8
+   },
+   "services": {
+    "businesses": 8910,
+    "in_a_group": 3715,
+    "too_vague": 658,
+    "other_activities": 4537,
+    "unclassified": 5195,
+    "unclassified_percent": 58.3
+   },
+   "industry": {
+    "businesses": 734,
+    "in_a_group": 91,
+    "too_vague": 9,
+    "other_activities": 634,
+    "unclassified": 643,
+    "unclassified_percent": 87.6
+   }
+  },
+  "by_group": {
+   "pharmacies": 333,
+   "supermarkets": 127,
+   "grocery-shops": 2520,
+   "restaurants": 880,
+   "snack-bars": 770,
+   "cafes-bars": 417,
+   "bakeries": 188,
+   "clothing-shoes": 1033,
+   "hair-beauty": 1365,
+   "health-care": 856,
+   "hardware-stores": 552,
+   "vehicle-repair": 1184,
+   "fuel-stations": 121,
+   "banks-payments": 326
+  },
+  "distinct_spellings": {
+   "all": 3441,
+   "in_a_group": 820,
+   "too_vague": 55,
+   "other_activities": 2566
+  },
+  "listed_but_absent_from_source": [],
+  "largest_unclassified": [
+   {
+    "activity": "BODEGA",
+    "businesses": 406,
+    "too_vague": false
+   },
+   {
+    "activity": "TALLER",
+    "businesses": 386,
+    "too_vague": true
+   },
+   {
+    "activity": "ESTUDIO JURIDICO",
+    "businesses": 277,
+    "too_vague": false
+   },
+   {
+    "activity": "ESCRIBANIA Y NOTARIA",
+    "businesses": 231,
+    "too_vague": false
+   },
+   {
+    "activity": "COMERCIAL",
+    "businesses": 221,
+    "too_vague": true
+   },
+   {
+    "activity": "LAVANDERIA",
+    "businesses": 215,
+    "too_vague": false
+   },
+   {
+    "activity": "MERCERIA",
+    "businesses": 178,
+    "too_vague": false
+   },
+   {
+    "activity": "VETERINARIA",
+    "businesses": 175,
+    "too_vague": false
+   },
+   {
+    "activity": "LIBRERIA",
+    "businesses": 169,
+    "too_vague": false
+   },
+   {
+    "activity": "GIMNASIO",
+    "businesses": 163,
+    "too_vague": false
+   },
+   {
+    "activity": "OPTICA",
+    "businesses": 147,
+    "too_vague": false
+   },
+   {
+    "activity": "LAVADERO",
+    "businesses": 133,
+    "too_vague": false
+   },
+   {
+    "activity": "HERRERIA",
+    "businesses": 117,
+    "too_vague": false
+   },
+   {
+    "activity": "PLAYA DE VEHICULOS",
+    "businesses": 117,
+    "too_vague": false
+   },
+   {
+    "activity": "VENTA DE REPUESTOS",
+    "businesses": 115,
+    "too_vague": false
+   },
+   {
+    "activity": "IMPRENTA",
+    "businesses": 111,
+    "too_vague": false
+   },
+   {
+    "activity": "CONSTRUCTORA",
+    "businesses": 110,
+    "too_vague": false
+   },
+   {
+    "activity": "KIOSCO",
+    "businesses": 94,
+    "too_vague": false
+   },
+   {
+    "activity": "INMOBILIARIA",
+    "businesses": 92,
+    "too_vague": false
+   },
+   {
+    "activity": "ESTUDIO CONTABLE",
+    "businesses": 90,
+    "too_vague": false
+   },
+   {
+    "activity": "VENTA DE ELECTRODOMESTICOS",
+    "businesses": 87,
+    "too_vague": false
+   },
+   {
+    "activity": "ESTACIONAMIENTO",
+    "businesses": 82,
+    "too_vague": false
+   },
+   {
+    "activity": "SALON DE EVENTOS",
+    "businesses": 67,
+    "too_vague": false
+   },
+   {
+    "activity": "CONSULTORIA",
+    "businesses": 65,
+    "too_vague": true
+   },
+   {
+    "activity": "HOTEL",
+    "businesses": 64,
+    "too_vague": false
+   },
+   {
+    "activity": "RECICLADORA",
+    "businesses": 64,
+    "too_vague": false
+   },
+   {
+    "activity": "CERRAJERIA",
+    "businesses": 61,
+    "too_vague": false
+   },
+   {
+    "activity": "JOYERIA",
+    "businesses": 61,
+    "too_vague": false
+   },
+   {
+    "activity": "LABORATORIO",
+    "businesses": 58,
+    "too_vague": true
+   },
+   {
+    "activity": "AGENCIA DE VIAJES",
+    "businesses": 57,
+    "too_vague": false
+   },
+   {
+    "activity": "AGENCIA DE SEGUROS",
+    "businesses": 56,
+    "too_vague": false
+   },
+   {
+    "activity": "LAVADERO DE AUTOS",
+    "businesses": 55,
+    "too_vague": false
+   },
+   {
+    "activity": "SERVICIO DE ENCOMIENDAS",
+    "businesses": 55,
+    "too_vague": false
+   },
+   {
+    "activity": "TAPICERIA",
+    "businesses": 52,
+    "too_vague": false
+   },
+   {
+    "activity": "SALON DE VENTAS",
+    "businesses": 51,
+    "too_vague": true
+   },
+   {
+    "activity": "SERVICIO TECNICO",
+    "businesses": 50,
+    "too_vague": true
+   },
+   {
+    "activity": "JUGUETERIA",
+    "businesses": 47,
+    "too_vague": false
+   },
+   {
+    "activity": "DISTRIBUIDORA",
+    "businesses": 46,
+    "too_vague": true
+   },
+   {
+    "activity": "METALURGICA",
+    "businesses": 46,
+    "too_vague": false
+   },
+   {
+    "activity": "MUEBLERIA",
+    "businesses": 46,
+    "too_vague": false
+   },
+   {
+    "activity": "VENTA DE MUEBLES",
+    "businesses": 42,
+    "too_vague": false
+   },
+   {
+    "activity": "COMERCIO",
+    "businesses": 41,
+    "too_vague": true
+   },
+   {
+    "activity": "SERVICIO TECNICO DE CELULARES",
+    "businesses": 41,
+    "too_vague": false
+   },
+   {
+    "activity": "CONSULTORIO",
+    "businesses": 40,
+    "too_vague": true
+   },
+   {
+    "activity": "TIENDA DE ELECTRONICA",
+    "businesses": 39,
+    "too_vague": false
+   },
+   {
+    "activity": "ACADEMIA DE DANZA",
+    "businesses": 37,
+    "too_vague": false
+   },
+   {
+    "activity": "IMPORTADORA",
+    "businesses": 37,
+    "too_vague": true
+   },
+   {
+    "activity": "MODISTA",
+    "businesses": 35,
+    "too_vague": false
+   },
+   {
+    "activity": "COMPLEJO DEPORTIVO",
+    "businesses": 34,
+    "too_vague": false
+   },
+   {
+    "activity": "FOTOCOPIAS",
+    "businesses": 34,
+    "too_vague": false
+   },
+   {
+    "activity": "ALQUILER DE VESTIDOS",
+    "businesses": 31,
+    "too_vague": false
+   },
+   {
+    "activity": "SASTRERIA",
+    "businesses": 31,
+    "too_vague": false
+   },
+   {
+    "activity": "VENTA DE AUTOS",
+    "businesses": 31,
+    "too_vague": false
+   },
+   {
+    "activity": "CARPINTERIA",
+    "businesses": 30,
+    "too_vague": false
+   },
+   {
+    "activity": "TIENDA DE ELECTRODOMESTICOS",
+    "businesses": 30,
+    "too_vague": false
+   },
+   {
+    "activity": "VENTA DE VEHICULOS",
+    "businesses": 30,
+    "too_vague": false
+   },
+   {
+    "activity": "ABOGACIA",
+    "businesses": 29,
+    "too_vague": false
+   },
+   {
+    "activity": "CASA DE APUESTAS",
+    "businesses": 29,
+    "too_vague": false
+   },
+   {
+    "activity": "AGENCIA DE DESPACHO DE ADUANAS",
+    "businesses": 28,
+    "too_vague": false
+   },
+   {
+    "activity": "GRAFICA",
+    "businesses": 28,
+    "too_vague": false
+   },
+   {
+    "activity": "SEGURIDAD PRIVADA",
+    "businesses": 28,
+    "too_vague": false
+   },
+   {
+    "activity": "CASA DE EMPEÑOS",
+    "businesses": 26,
+    "too_vague": false
+   },
+   {
+    "activity": "CLINICA VETERINARIA",
+    "businesses": 26,
+    "too_vague": false
+   },
+   {
+    "activity": "TIENDA DE ARTICULOS PARA EL HOGAR",
+    "businesses": 26,
+    "too_vague": false
+   },
+   {
+    "activity": "VENTA DE REPUESTOS PARA VEHICULOS",
+    "businesses": 26,
+    "too_vague": false
+   },
+   {
+    "activity": "BAZAR",
+    "businesses": 25,
+    "too_vague": false
+   },
+   {
+    "activity": "FLORERIA",
+    "businesses": 25,
+    "too_vague": false
+   },
+   {
+    "activity": "CASINO",
+    "businesses": 24,
+    "too_vague": false
+   },
+   {
+    "activity": "FABRICA DE INDUMENTARIA",
+    "businesses": 24,
+    "too_vague": false
+   },
+   {
+    "activity": "ARQUITECTURA",
+    "businesses": 23,
+    "too_vague": false
+   },
+   {
+    "activity": "RECARGA DE SALDO",
+    "businesses": 23,
+    "too_vague": false
+   },
+   {
+    "activity": "FUNERARIA",
+    "businesses": 22,
+    "too_vague": false
+   },
+   {
+    "activity": "MOTEL",
+    "businesses": 22,
+    "too_vague": false
+   },
+   {
+    "activity": "SERIGRAFIA",
+    "businesses": 22,
+    "too_vague": false
+   },
+   {
+    "activity": "VENTA DE TELAS",
+    "businesses": 22,
+    "too_vague": false
+   },
+   {
+    "activity": "CONFECCIONES",
+    "businesses": 21,
+    "too_vague": false
+   },
+   {
+    "activity": "IMPRESIONES",
+    "businesses": 21,
+    "too_vague": false
+   },
+   {
+    "activity": "VENTA DE CELULARES",
+    "businesses": 21,
+    "too_vague": false
+   },
+   {
+    "activity": "VIVERO",
+    "businesses": 21,
+    "too_vague": false
+   },
+   {
+    "activity": "AGENCIA DE PUBLICIDAD",
+    "businesses": 20,
+    "too_vague": false
+   },
+   {
+    "activity": "AUTOREPUESTOS",
+    "businesses": 20,
+    "too_vague": false
+   },
+   {
+    "activity": "CONCESIONARIO DE AUTOMOVILES",
+    "businesses": 20,
+    "too_vague": false
+   },
+   {
+    "activity": "EQUIPAMIENTO PARA VEHICULOS",
+    "businesses": 20,
+    "too_vague": false
+   },
+   {
+    "activity": "TORNERIA",
+    "businesses": 20,
+    "too_vague": false
+   }
+  ]
+ },
+ "checks": [
+  {
+   "check": "Segments with an invalid polygon",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Segments by socioeconomic level and INE methodology, Cuadro 1",
+   "computed": {
+    "41": 103,
+    "42": 209,
+    "43": 431,
+    "44": 737
+   },
+   "published": {
+    "41": 103,
+    "42": 209,
+    "43": 431,
+    "44": 737
+   },
+   "ok": true
+  },
+  {
+   "check": "Neighborhood codes in the segment layer and in INE Cartografía 2022",
+   "computed": true,
+   "published": true,
+   "ok": true
+  },
+  {
+   "check": "Occupied dwellings: distinct record ids and records",
+   "computed": 135899,
+   "published": 135899,
+   "ok": true
+  },
+  {
+   "check": "Neighborhoods with a census total",
+   "computed": true,
+   "published": true,
+   "ok": true
+  },
+  {
+   "check": "Occupied private dwellings in the census, sum of neighborhoods and Cuadro 2.1",
+   "computed": 129806,
+   "published": 129806,
+   "ok": true
+  },
+  {
+   "check": "Economic units: distinct record ids and records",
+   "computed": 41384,
+   "published": 41384,
+   "ok": true
+  },
+  {
+   "check": "Economic units with an unknown sector",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "Economic units of other departments inside a segment",
+   "computed": 0,
+   "published": 0,
+   "ok": true
+  },
+  {
+   "check": "occupied-dwellings: sum of segments plus points outside, and layer total",
+   "computed": 135899,
+   "published": 135899,
+   "ok": true
+  },
+  {
+   "check": "businesses-total: sum of segments plus points outside, and layer total",
+   "computed": 21041,
+   "published": 21041,
+   "ok": true
+  },
+  {
+   "check": "businesses-commerce: sum of segments plus points outside, and layer total",
+   "computed": 11397,
+   "published": 11397,
+   "ok": true
+  },
+  {
+   "check": "businesses-services: sum of segments plus points outside, and layer total",
+   "computed": 8910,
+   "published": 8910,
+   "ok": true
+  },
+  {
+   "check": "businesses-industry: sum of segments plus points outside, and layer total",
+   "computed": 734,
+   "published": 734,
+   "ok": true
+  },
+  {
+   "check": "businesses-pharmacies: sum of segments plus points outside, and layer total",
+   "computed": 333,
+   "published": 333,
+   "ok": true
+  },
+  {
+   "check": "businesses-supermarkets: sum of segments plus points outside, and layer total",
+   "computed": 127,
+   "published": 127,
+   "ok": true
+  },
+  {
+   "check": "businesses-grocery-shops: sum of segments plus points outside, and layer total",
+   "computed": 2520,
+   "published": 2520,
+   "ok": true
+  },
+  {
+   "check": "businesses-restaurants: sum of segments plus points outside, and layer total",
+   "computed": 880,
+   "published": 880,
+   "ok": true
+  },
+  {
+   "check": "businesses-snack-bars: sum of segments plus points outside, and layer total",
+   "computed": 770,
+   "published": 770,
+   "ok": true
+  },
+  {
+   "check": "businesses-cafes-bars: sum of segments plus points outside, and layer total",
+   "computed": 417,
+   "published": 417,
+   "ok": true
+  },
+  {
+   "check": "businesses-bakeries: sum of segments plus points outside, and layer total",
+   "computed": 188,
+   "published": 188,
+   "ok": true
+  },
+  {
+   "check": "businesses-clothing-shoes: sum of segments plus points outside, and layer total",
+   "computed": 1033,
+   "published": 1033,
+   "ok": true
+  },
+  {
+   "check": "businesses-hair-beauty: sum of segments plus points outside, and layer total",
+   "computed": 1365,
+   "published": 1365,
+   "ok": true
+  },
+  {
+   "check": "businesses-health-care: sum of segments plus points outside, and layer total",
+   "computed": 856,
+   "published": 856,
+   "ok": true
+  },
+  {
+   "check": "businesses-hardware-stores: sum of segments plus points outside, and layer total",
+   "computed": 552,
+   "published": 552,
+   "ok": true
+  },
+  {
+   "check": "businesses-vehicle-repair: sum of segments plus points outside, and layer total",
+   "computed": 1184,
+   "published": 1184,
+   "ok": true
+  },
+  {
+   "check": "businesses-fuel-stations: sum of segments plus points outside, and layer total",
+   "computed": 121,
+   "published": 121,
+   "ok": true
+  },
+  {
+   "check": "businesses-banks-payments: sum of segments plus points outside, and layer total",
+   "computed": 326,
+   "published": 326,
+   "ok": true
+  }
+ ]
+}

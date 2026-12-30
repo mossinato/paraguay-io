@@ -13,6 +13,11 @@
    "palette": "teal"
   },
   {
+   "id": "socioeconomic-level",
+   "label": "Socioeconomic level",
+   "palette": "teal"
+  },
+  {
    "id": "income-poverty",
    "label": "Income and poverty",
    "palette": "purple"
@@ -57,7 +62,9 @@
   "census": "Census count, or a rate or median computed from census counts",
   "model_estimate": "Statistical model estimate, such as small-area estimation",
   "survey_estimate": "Direct estimate from a sample survey",
-  "projection": "Population projection"
+  "projection": "Population projection",
+  "classification": "Ordered classes assigned by the source from several measures",
+  "point_count": "Count of the approximate locations the source publishes"
  },
  "missing_reasons": {
   "uninhabited": "No resident population",
