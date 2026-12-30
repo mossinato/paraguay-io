@@ -30,6 +30,10 @@ import {
   type MapLayerDefinition,
 } from "@/lib/layers";
 import {
+  FACILITY_LAYER_IDS,
+  formatFacilityPopupHtml,
+} from "@/lib/public-facilities";
+import {
   ROAD_CASING_WIDTH,
   ROAD_LINE_WIDTH,
   ROAD_NETWORK_CASING_LAYER_ID,
@@ -472,7 +476,6 @@ export function AsuncionMap({
       const html = format(feature.properties);
       popupRef.current = new Popup({
         closeButton: true,
-        // MapLibre picks the side that fits only if the popup is under two thirds of the map.
         maxWidth: `${Math.min(280, Math.floor(container.clientWidth * 0.6))}px`,
       })
         .setLngLat(event.lngLat)
@@ -485,6 +488,11 @@ export function AsuncionMap({
     const onCommunityClick = (event: MapLayerMouseEvent): void => {
       event.preventDefault();
       showPopup(event, formatIndigenousCommunityPopupHtml);
+    };
+    const onFacilityClick = (event: MapLayerMouseEvent): void => {
+      event.preventDefault();
+      const layerId = event.features?.[0]?.layer.id ?? "";
+      showPopup(event, (properties) => formatFacilityPopupHtml(layerId, properties));
     };
 
     map.on("load", () => {
@@ -551,6 +559,10 @@ export function AsuncionMap({
       map.on("click", INDIGENOUS_COMMUNITIES_FILL_ID, onCommunityClick);
       map.on("mouseenter", INDIGENOUS_COMMUNITIES_FILL_ID, showPointerCursor);
       map.on("mouseleave", INDIGENOUS_COMMUNITIES_FILL_ID, updateCursorOnLeave);
+      // Points come after every area, for the same reason.
+      map.on("click", FACILITY_LAYER_IDS, onFacilityClick);
+      map.on("mouseenter", FACILITY_LAYER_IDS, showPointerCursor);
+      map.on("mouseleave", FACILITY_LAYER_IDS, updateCursorOnLeave);
 
       void Promise.all(
         overlayLayers.map(async (layer) => {
@@ -599,6 +611,9 @@ export function AsuncionMap({
       map.off("click", INDIGENOUS_COMMUNITIES_FILL_ID, onCommunityClick);
       map.off("mouseenter", INDIGENOUS_COMMUNITIES_FILL_ID, showPointerCursor);
       map.off("mouseleave", INDIGENOUS_COMMUNITIES_FILL_ID, updateCursorOnLeave);
+      map.off("click", FACILITY_LAYER_IDS, onFacilityClick);
+      map.off("mouseenter", FACILITY_LAYER_IDS, showPointerCursor);
+      map.off("mouseleave", FACILITY_LAYER_IDS, updateCursorOnLeave);
       popupRef.current?.remove();
       setLoadedMap(null);
       map.remove();

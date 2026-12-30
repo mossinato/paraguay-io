@@ -56,6 +56,11 @@
    "id": "economy",
    "label": "Businesses and economy",
    "palette": "brown"
+  },
+  {
+   "id": "mobility",
+   "label": "Daily trips",
+   "palette": "purple"
   }
  ],
  "bases": {
@@ -74,7 +79,9 @@
   "small_count": "Hidden to protect small numbers",
   "outside_sample": "Not covered by the survey sample",
   "not_applicable": "Not defined for this area",
-  "unmatched": "Source row could not be matched to this area"
+  "unmatched": "Source row could not be matched to this area",
+  "not_listed": "Not a separate district in this source",
+  "small_sample": "Too few survey cases to publish"
  },
  "geographies": [
   {

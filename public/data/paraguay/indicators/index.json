@@ -56,6 +56,11 @@
    "id": "economy",
    "label": "Businesses and economy",
    "palette": "brown"
+  },
+  {
+   "id": "mobility",
+   "label": "Daily trips",
+   "palette": "purple"
   }
  ],
  "bases": {
@@ -74,7 +79,9 @@
   "small_count": "Hidden to protect small numbers",
   "outside_sample": "Not covered by the survey sample",
   "not_applicable": "Not defined for this area",
-  "unmatched": "Source row could not be matched to this area"
+  "unmatched": "Source row could not be matched to this area",
+  "not_listed": "Not a separate district in this source",
+  "small_sample": "Too few survey cases to publish"
  },
  "geographies": [
   {
@@ -3929,6 +3936,809 @@
    },
    "warning": "Leaves out the 4.9% of the country's residents whose birthplace was not reported.",
    "path": "values/district/born-in-district.json"
+  },
+  {
+   "format_version": 1,
+   "id": "revenue-2010",
+   "label": "Revenue: all sectors (2010)",
+   "description": "Income from goods and services supplied in 2010 by businesses in industry, commerce, and services, in billions (thousand millions) of guaraníes.",
+   "theme": "economy",
+   "group": "Business revenue, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "billion_guaranies",
+   "unit_suffix": " billion PYG",
+   "decimals": 2,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/assets/documento/f590eCEN2011_DIST_CUADRO_6.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "92df52bc1c26094c51727dbb7b314c3aa8afe3db94b36c64797ac0043113a579"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Amounts of 2010, not adjusted for inflation.",
+    "A few large companies can make up most of a district's revenue.",
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     6,
+     22.6,
+     91,
+     352.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 240997,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/revenue-2010.json"
+  },
+  {
+   "format_version": 1,
+   "id": "revenue-2010-commerce",
+   "label": "Revenue: commerce (2010)",
+   "description": "Income from goods and services supplied in 2010 by businesses in commerce, in billions (thousand millions) of guaraníes.",
+   "theme": "economy",
+   "group": "Business revenue, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "billion_guaranies",
+   "unit_suffix": " billion PYG",
+   "decimals": 2,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/assets/documento/f590eCEN2011_DIST_CUADRO_6.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "92df52bc1c26094c51727dbb7b314c3aa8afe3db94b36c64797ac0043113a579"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Amounts of 2010, not adjusted for inflation.",
+    "A few large companies can make up most of a district's revenue.",
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "INE withholds sectors with very few businesses to protect them.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     5.1,
+     15.9,
+     63.2,
+     265.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 136084,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/revenue-2010-commerce.json"
+  },
+  {
+   "format_version": 1,
+   "id": "revenue-2010-industry",
+   "label": "Revenue: industry (2010)",
+   "description": "Income from goods and services supplied in 2010 by businesses in industry, in billions (thousand millions) of guaraníes.",
+   "theme": "economy",
+   "group": "Business revenue, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "billion_guaranies",
+   "unit_suffix": " billion PYG",
+   "decimals": 2,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/assets/documento/f590eCEN2011_DIST_CUADRO_6.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "92df52bc1c26094c51727dbb7b314c3aa8afe3db94b36c64797ac0043113a579"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Amounts of 2010, not adjusted for inflation.",
+    "A few large companies can make up most of a district's revenue.",
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "INE withholds sectors with very few businesses to protect them.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     0.5,
+     1.7,
+     10.7,
+     83.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 48950,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/revenue-2010-industry.json"
+  },
+  {
+   "format_version": 1,
+   "id": "revenue-2010-services",
+   "label": "Revenue: services (2010)",
+   "description": "Income from goods and services supplied in 2010 by businesses in services, in billions (thousand millions) of guaraníes.",
+   "theme": "economy",
+   "group": "Business revenue, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "billion_guaranies",
+   "unit_suffix": " billion PYG",
+   "decimals": 2,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/assets/documento/f590eCEN2011_DIST_CUADRO_6.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "92df52bc1c26094c51727dbb7b314c3aa8afe3db94b36c64797ac0043113a579"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Amounts of 2010, not adjusted for inflation.",
+    "A few large companies can make up most of a district's revenue.",
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "INE withholds sectors with very few businesses to protect them.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     1.2,
+     3.1,
+     11.9,
+     42.5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 55962,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/revenue-2010-services.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-2010",
+   "label": "Businesses: all sectors (2010)",
+   "description": "Economic units in industry, commerce, and services in 2010.",
+   "theme": "economy",
+   "group": "Number of businesses, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/assets/documento/21177CEN2011_DIST_CUADRO_5.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "3af8be1124a3eef21c8187b16c42dc6abc8b7ec5dfbe6e7d13f010c5ad4cbf1c"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     70,
+     130,
+     290,
+     700
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 224242,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/businesses-2010.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-2010-commerce",
+   "label": "Businesses: commerce (2010)",
+   "description": "Economic units in commerce in 2010.",
+   "theme": "economy",
+   "group": "Number of businesses, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/assets/documento/21177CEN2011_DIST_CUADRO_5.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "3af8be1124a3eef21c8187b16c42dc6abc8b7ec5dfbe6e7d13f010c5ad4cbf1c"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "INE withholds sectors with very few businesses to protect them.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     50,
+     90,
+     180,
+     450
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 122503,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/businesses-2010-commerce.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-2010-industry",
+   "label": "Businesses: industry (2010)",
+   "description": "Economic units in industry in 2010.",
+   "theme": "economy",
+   "group": "Number of businesses, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/assets/documento/21177CEN2011_DIST_CUADRO_5.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "3af8be1124a3eef21c8187b16c42dc6abc8b7ec5dfbe6e7d13f010c5ad4cbf1c"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "INE withholds sectors with very few businesses to protect them.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     10,
+     20,
+     40,
+     100
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 24704,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/businesses-2010-industry.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-2010-services",
+   "label": "Businesses: services (2010)",
+   "description": "Economic units in services in 2010.",
+   "theme": "economy",
+   "group": "Number of businesses, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/assets/documento/21177CEN2011_DIST_CUADRO_5.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "3af8be1124a3eef21c8187b16c42dc6abc8b7ec5dfbe6e7d13f010c5ad4cbf1c"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "INE withholds sectors with very few businesses to protect them.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     20,
+     40,
+     90,
+     220
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 77035,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/businesses-2010-services.json"
+  },
+  {
+   "format_version": 1,
+   "id": "workers-2010",
+   "label": "Workers: all sectors (2010)",
+   "description": "People who worked in businesses in industry, commerce, and services, on average over 2010, counted where the business is.",
+   "theme": "economy",
+   "group": "Workers, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "workers",
+   "unit_suffix": " workers",
+   "decimals": 0,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/assets/documento/21177CEN2011_DIST_CUADRO_5.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "3af8be1124a3eef21c8187b16c42dc6abc8b7ec5dfbe6e7d13f010c5ad4cbf1c"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts workers at the business, not the residents of the district.",
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     140,
+     310,
+     740,
+     1920
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 799153,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/workers-2010.json"
+  },
+  {
+   "format_version": 1,
+   "id": "workers-2010-commerce",
+   "label": "Workers: commerce (2010)",
+   "description": "People who worked in businesses in commerce, on average over 2010, counted where the business is.",
+   "theme": "economy",
+   "group": "Workers, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "workers",
+   "unit_suffix": " workers",
+   "decimals": 0,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/assets/documento/21177CEN2011_DIST_CUADRO_5.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "3af8be1124a3eef21c8187b16c42dc6abc8b7ec5dfbe6e7d13f010c5ad4cbf1c"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts workers at the business, not the residents of the district.",
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "INE withholds sectors with very few businesses to protect them.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     100,
+     180,
+     440,
+     960
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 347058,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/workers-2010-commerce.json"
+  },
+  {
+   "format_version": 1,
+   "id": "workers-2010-industry",
+   "label": "Workers: industry (2010)",
+   "description": "People who worked in businesses in industry, on average over 2010, counted where the business is.",
+   "theme": "economy",
+   "group": "Workers, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "workers",
+   "unit_suffix": " workers",
+   "decimals": 0,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/assets/documento/21177CEN2011_DIST_CUADRO_5.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "3af8be1124a3eef21c8187b16c42dc6abc8b7ec5dfbe6e7d13f010c5ad4cbf1c"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts workers at the business, not the residents of the district.",
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "INE withholds sectors with very few businesses to protect them.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     20,
+     50,
+     130,
+     440
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 152764,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/workers-2010-industry.json"
+  },
+  {
+   "format_version": 1,
+   "id": "workers-2010-services",
+   "label": "Workers: services (2010)",
+   "description": "People who worked in businesses in services, on average over 2010, counted where the business is.",
+   "theme": "economy",
+   "group": "Workers, 2010",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "workers",
+   "unit_suffix": " workers",
+   "decimals": 0,
+   "year": 2010,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Económico Nacional 2011",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/assets/documento/21177CEN2011_DIST_CUADRO_5.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/20/censo-economico-nacional",
+    "last_modified": "2019-10-03",
+    "sha256": "3af8be1124a3eef21c8187b16c42dc6abc8b7ec5dfbe6e7d13f010c5ad4cbf1c"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts workers at the business, not the residents of the district.",
+    "The census lists 238 of today's 263 districts. The other 25 have no figure. Click one to see which districts included its area in 2010.",
+    "INE withholds sectors with very few businesses to protect them.",
+    "Counts businesses with a fixed place in industry, commerce, and services. Farming, public administration, and political, union, and religious organizations are left out.",
+    "Construction and finance are counted once per company, not once per branch."
+   ],
+   "classification": {
+    "breaks": [
+     40,
+     110,
+     230,
+     720
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 299331,
+    "note": "Total of the whole country, not an average district."
+   },
+   "warning": "Reference year 2010. Use it as dated context, not as today's economy.",
+   "path": "values/district/workers-2010-services.json"
+  },
+  {
+   "format_version": 1,
+   "id": "share-from-other-districts-2021",
+   "label": "Share of arriving trips from other districts (2021)",
+   "description": "Of the trips that end in the district on one working day, except those going back home, the share that starts in another district.",
+   "theme": "mobility",
+   "group": "Trips on a working day, 2021",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2021,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta de Movilidad del Área Metropolitana de Asunción 2021",
+    "table": "Viaje.csv (trip file)",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/3bb46-FORMATO-CSV-AMA2021.rar",
+    "publication_url": "https://www.ine.gov.py/microdato/encuesta-de-movilidad-del-area-metropolitana-de-asuncion-ama-2021",
+    "last_modified": "2023-08-07",
+    "sha256": "afeeef5d161fc903c9484f6f1b3d8a8c810e68a65942ecfb86bbe63ff4e2d969"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Each household was asked about one day, Tuesday to Saturday, from September to November 2021.",
+    "Residents aged 4 and over of the urban areas of the 11 districts were asked. Trips by people who live elsewhere, such as commuters from Itauguá, are missing.",
+    "A trip counts at its destination. Going back home is left out, because it says where people live and not where they go.",
+    "Asunción, Capiatá, Limpio, and Luque have two or three survey zones. INE prints their borders only as a picture, so the zones are joined into the district.",
+    "INE prints no margin of error by district. This one was computed from the sample design. INE calls an estimate unreliable when its coefficient of variation is above 20%. Figures from fewer than 30 sampled trips are not shown."
+   ],
+   "classification": {
+    "breaks": [
+     26,
+     34,
+     44
+    ]
+   },
+   "reference": {
+    "label": "The 11 districts",
+    "value": 36.4,
+    "note": "All sampled districts together."
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "warning": "One working day in late 2021, during the recovery from the pandemic. Counts only residents of these 11 districts.",
+   "path": "values/district/share-from-other-districts-2021.json"
+  },
+  {
+   "format_version": 1,
+   "id": "trips-arriving-2021",
+   "label": "Trips arriving on a working day (2021)",
+   "description": "Trips that end in the district on one working day, for any reason except going back home.",
+   "theme": "mobility",
+   "group": "Trips on a working day, 2021",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "trips",
+   "unit_suffix": " trips",
+   "decimals": 0,
+   "year": 2021,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta de Movilidad del Área Metropolitana de Asunción 2021",
+    "table": "Viaje.csv (trip file)",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/3bb46-FORMATO-CSV-AMA2021.rar",
+    "publication_url": "https://www.ine.gov.py/microdato/encuesta-de-movilidad-del-area-metropolitana-de-asuncion-ama-2021",
+    "last_modified": "2023-08-07",
+    "sha256": "afeeef5d161fc903c9484f6f1b3d8a8c810e68a65942ecfb86bbe63ff4e2d969"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "A row appears only with at least 30 sampled trips and a coefficient of variation of at most 20%.",
+    "Each household was asked about one day, Tuesday to Saturday, from September to November 2021.",
+    "Residents aged 4 and over of the urban areas of the 11 districts were asked. Trips by people who live elsewhere, such as commuters from Itauguá, are missing.",
+    "A trip counts at its destination. Going back home is left out, because it says where people live and not where they go.",
+    "Asunción, Capiatá, Limpio, and Luque have two or three survey zones. INE prints their borders only as a picture, so the zones are joined into the district.",
+    "INE prints no margin of error by district. This one was computed from the sample design. INE calls an estimate unreliable when its coefficient of variation is above 20%. Figures from fewer than 30 sampled trips are not shown."
+   ],
+   "classification": {
+    "breaks": [
+     53000,
+     71000,
+     110000
+    ]
+   },
+   "reference": {
+    "label": "The 11 districts",
+    "value": 1259805,
+    "note": "All sampled districts together."
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "warning": "One working day in late 2021, during the recovery from the pandemic. Counts only residents of these 11 districts.",
+   "path": "values/district/trips-arriving-2021.json"
+  },
+  {
+   "format_version": 1,
+   "id": "trips-arriving-work-2021",
+   "label": "Trips arriving for work (2021)",
+   "description": "Trips to a workplace in the district on one working day.",
+   "theme": "mobility",
+   "group": "Trips on a working day, 2021",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "trips",
+   "unit_suffix": " trips",
+   "decimals": 0,
+   "year": 2021,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta de Movilidad del Área Metropolitana de Asunción 2021",
+    "table": "Viaje.csv (trip file)",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/3bb46-FORMATO-CSV-AMA2021.rar",
+    "publication_url": "https://www.ine.gov.py/microdato/encuesta-de-movilidad-del-area-metropolitana-de-asuncion-ama-2021",
+    "last_modified": "2023-08-07",
+    "sha256": "afeeef5d161fc903c9484f6f1b3d8a8c810e68a65942ecfb86bbe63ff4e2d969"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Each household was asked about one day, Tuesday to Saturday, from September to November 2021.",
+    "Residents aged 4 and over of the urban areas of the 11 districts were asked. Trips by people who live elsewhere, such as commuters from Itauguá, are missing.",
+    "A trip counts at its destination. Going back home is left out, because it says where people live and not where they go.",
+    "Asunción, Capiatá, Limpio, and Luque have two or three survey zones. INE prints their borders only as a picture, so the zones are joined into the district.",
+    "INE prints no margin of error by district. This one was computed from the sample design. INE calls an estimate unreliable when its coefficient of variation is above 20%. Figures from fewer than 30 sampled trips are not shown."
+   ],
+   "classification": {
+    "breaks": [
+     26000,
+     34000,
+     53000
+    ]
+   },
+   "reference": {
+    "label": "The 11 districts",
+    "value": 643827,
+    "note": "All sampled districts together."
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "warning": "One working day in late 2021, during the recovery from the pandemic. Counts only residents of these 11 districts.",
+   "path": "values/district/trips-arriving-work-2021.json"
+  },
+  {
+   "format_version": 1,
+   "id": "trips-from-other-districts-2021",
+   "label": "Trips arriving from other districts (2021)",
+   "description": "Trips that start in another district and end in this one on one working day, for any reason except going back home.",
+   "theme": "mobility",
+   "group": "Trips on a working day, 2021",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "trips",
+   "unit_suffix": " trips",
+   "decimals": 0,
+   "year": 2021,
+   "basis": "survey_estimate",
+   "source": {
+    "name": "INE, Encuesta de Movilidad del Área Metropolitana de Asunción 2021",
+    "table": "Viaje.csv (trip file)",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/dataset/AMA-2021/2021/3bb46-FORMATO-CSV-AMA2021.rar",
+    "publication_url": "https://www.ine.gov.py/microdato/encuesta-de-movilidad-del-area-metropolitana-de-asuncion-ama-2021",
+    "last_modified": "2023-08-07",
+    "sha256": "afeeef5d161fc903c9484f6f1b3d8a8c810e68a65942ecfb86bbe63ff4e2d969"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "A row appears only with at least 30 sampled trips and a coefficient of variation of at most 20%.",
+    "Each household was asked about one day, Tuesday to Saturday, from September to November 2021.",
+    "Residents aged 4 and over of the urban areas of the 11 districts were asked. Trips by people who live elsewhere, such as commuters from Itauguá, are missing.",
+    "A trip counts at its destination. Going back home is left out, because it says where people live and not where they go.",
+    "Asunción, Capiatá, Limpio, and Luque have two or three survey zones. INE prints their borders only as a picture, so the zones are joined into the district.",
+    "INE prints no margin of error by district. This one was computed from the sample design. INE calls an estimate unreliable when its coefficient of variation is above 20%. Figures from fewer than 30 sampled trips are not shown."
+   ],
+   "classification": {
+    "breaks": [
+     16000,
+     18000,
+     50000
+    ]
+   },
+   "reference": {
+    "label": "The 11 districts",
+    "value": 458660,
+    "note": "All sampled districts together."
+   },
+   "interval_label": "95% confidence interval",
+   "reliability": {
+    "detail": "variation",
+    "limit": 20,
+    "label": "Low reliability (INE limit: 20%)"
+   },
+   "warning": "One working day in late 2021, during the recovery from the pandemic. Counts only residents of these 11 districts.",
+   "path": "values/district/trips-from-other-districts-2021.json"
   },
   {
    "format_version": 1,

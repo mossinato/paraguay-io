@@ -86,6 +86,7 @@
       "label": "Yby Yaú",
       "table_names": [
         "YBY YAÚ",
+        "Yby Ya'ú",
         "Yby Yaú"
       ]
     },
@@ -97,7 +98,8 @@
       "table_names": [
         "AZOTE'Y",
         "Azote Y",
-        "Azote'y"
+        "Azote'y",
+        "Azotey"
       ]
     },
     {
@@ -167,6 +169,7 @@
       "label": "San Pedro del Ycuamandyyú",
       "table_names": [
         "SAN PEDRO DEL YCUAMANDYYÚ",
+        "San Pedro",
         "San Pedro del Ycuamandyyú"
       ]
     },
@@ -298,7 +301,8 @@
       "label": "General Francisco Isidoro Resquín",
       "table_names": [
         "GENERAL FRANCISCO ISIDORO RESQUÍN",
-        "General Francisco Isidoro Resquín"
+        "General Francisco Isidoro Resquín",
+        "General Isidoro Resquín"
       ]
     },
     {
@@ -318,7 +322,8 @@
       "label": "Guajayvi",
       "table_names": [
         "GUAJAYVI",
-        "Guajayvi"
+        "Guajayvi",
+        "Guayaibí"
       ]
     },
     {
@@ -348,7 +353,8 @@
       "label": "Yrybucua",
       "table_names": [
         "YRYBUCUA",
-        "Yrybucua"
+        "Yrybucua",
+        "Yrybucuá"
       ]
     },
     {
@@ -650,6 +656,7 @@
       "official_name": "INDEPENDENCIA",
       "label": "Independencia",
       "table_names": [
+        "Colonia Independencia",
         "INDEPENDENCIA",
         "Independencia"
       ]
@@ -741,7 +748,8 @@
       "label": "Doctor Bottrell",
       "table_names": [
         "DOCTOR BOTTRELL",
-        "Doctor Bottrell"
+        "Doctor Bottrell",
+        "Dr. Bottrell"
       ]
     },
     {
@@ -925,7 +933,8 @@
       "label": "Mariscal Francisco Solano López",
       "table_names": [
         "MARISCAL FRANCISCO SOLANO LÓPEZ",
-        "Mariscal Francisco Solano López"
+        "Mariscal Francisco Solano López",
+        "Mcal. Francisco Solano López"
       ]
     },
     {
@@ -967,7 +976,8 @@
       "label": "Vaquería",
       "table_names": [
         "VAQUERÍA",
-        "Vaquería"
+        "Vaquería",
+        "Vaquería (Ex San Blas)"
       ]
     },
     {
@@ -1028,6 +1038,7 @@
       "table_names": [
         "DR. MOISÉS S. BERTONI",
         "Doctor Moisés S. Bertoni",
+        "Dr. Moisés Bertoni",
         "Dr. Moisés S. Bertoni"
       ]
     },
@@ -1079,6 +1090,7 @@
       "official_name": "YEGROS",
       "label": "Yegros",
       "table_names": [
+        "Fulgencio Yegros",
         "YEGROS",
         "Yegros"
       ]
@@ -1261,7 +1273,8 @@
       "label": "José Leandro Oviedo",
       "table_names": [
         "JOSÉ LEANDRO OVIEDO",
-        "José Leandro Oviedo"
+        "José Leandro Oviedo",
+        "Leandro Oviedo"
       ]
     },
     {
@@ -1281,7 +1294,8 @@
       "label": "Mayor Julio Dionisio Otaño",
       "table_names": [
         "MAYOR JULIO DIONISIO OTAÑO",
-        "Mayor Julio Dionisio Otaño"
+        "Mayor Julio Dionisio Otaño",
+        "Mayor Otaño"
       ]
     },
     {
@@ -1624,7 +1638,8 @@
       "table_names": [
         "ROQUE GONZALEZ DE SANTA CRUZ",
         "Roque Gonzalez de Santa Cruz",
-        "Roque González de Santa Cruz"
+        "Roque González de Santa Cruz",
+        "San Roque González de Sta. Cruz"
       ]
     },
     {
@@ -1634,6 +1649,7 @@
       "label": "Sapucái",
       "table_names": [
         "SAPUCÁI",
+        "Sapucai",
         "Sapucái"
       ]
     },
@@ -1645,7 +1661,8 @@
       "table_names": [
         "TEBICUARY-MÍ",
         "Tebicuary-Mí",
-        "Tebicuary-mí"
+        "Tebicuary-mí",
+        "Tebicuarymí"
       ]
     },
     {
@@ -1675,6 +1692,7 @@
       "label": "Ybytymí",
       "table_names": [
         "YBYTYMÍ",
+        "Ybytimí",
         "Ybytymí"
       ]
     },
@@ -2150,6 +2168,7 @@
       "label": "Gral. José Eduvigis Díaz",
       "table_names": [
         "GRAL. JOSÉ EDUVIGIS DÍAZ",
+        "General José Eduvigis Díaz",
         "Gral. José Eduvigis Díaz"
       ]
     },
@@ -2202,6 +2221,7 @@
       "label": "Mayor José Dejesús Martínez",
       "table_names": [
         "MAYOR JOSÉ DEJESÚS MARTÍNEZ",
+        "Mayor José D. Martínez",
         "Mayor José Dejesús Martínez"
       ]
     },
@@ -2353,6 +2373,7 @@
       "official_name": "VILLA CURUGUATY",
       "label": "Villa Curuguaty",
       "table_names": [
+        "Curuguaty",
         "VILLA CURUGUATY",
         "Villa Curuguaty"
       ]
@@ -2364,6 +2385,7 @@
       "label": "Villa Ygatimí",
       "table_names": [
         "VILLA YGATIMÍ",
+        "Villa Igatimí",
         "Villa Ygatimí"
       ]
     },
@@ -2395,7 +2417,8 @@
       "table_names": [
         "FRANCISCO CABALLERO ALVAREZ",
         "Francisco Caballero Alvarez",
-        "Francisco Caballero Álvarez"
+        "Francisco Caballero Álvarez",
+        "General Francisco C. Alvarez"
       ]
     },
     {
@@ -2416,6 +2439,7 @@
       "label": "La Paloma del Espíritu Santo",
       "table_names": [
         "LA PALOMA DEL ESPÍRITU SANTO",
+        "La Paloma",
         "La Paloma del Espíritu Santo"
       ]
     },
@@ -2436,7 +2460,8 @@
       "label": "Yasy Cañy",
       "table_names": [
         "YASY CAÑY",
-        "Yasy Cañy"
+        "Yasy Cañy",
+        "Yasy Kañy"
       ]
     },
     {
@@ -2526,7 +2551,8 @@
       "label": "Nanawa",
       "table_names": [
         "NANAWA",
-        "Nanawa"
+        "Nanawa",
+        "Nanawa (Ex Puerto Elsa)"
       ]
     },
     {
@@ -2557,7 +2583,8 @@
       "label": "Teniente Esteban Martínez",
       "table_names": [
         "TENIENTE ESTEBAN MARTÍNEZ",
-        "Teniente Esteban Martínez"
+        "Teniente Esteban Martínez",
+        "Tte. Esteban Martínez"
       ]
     },
     {
@@ -2597,7 +2624,8 @@
       "label": "Mariscal José Félix Estigarribia",
       "table_names": [
         "MARISCAL JOSÉ FÉLIX ESTIGARRIBIA",
-        "Mariscal José Félix Estigarribia"
+        "Mariscal José Félix Estigarribia",
+        "Mcal. José Félix Estigarribia"
       ]
     },
     {
@@ -2646,6 +2674,7 @@
       "official_name": "PUERTO CASADO",
       "label": "Puerto Casado",
       "table_names": [
+        "La Victoria (Ex Puerto Casado)",
         "PUERTO CASADO",
         "Puerto Casado"
       ]

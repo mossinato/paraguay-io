@@ -49,6 +49,7 @@ THEMES: tuple[dict[str, str], ...] = (
     {"id": "migration", "label": "Migration", "palette": "blue"},
     {"id": "language-ethnicity", "label": "Language and ethnicity", "palette": "green"},
     {"id": "economy", "label": "Businesses and economy", "palette": "brown"},
+    {"id": "mobility", "label": "Daily trips", "palette": "purple"},
 )
 
 # Groups listed first inside a theme. The others follow in alphabetical order.
@@ -72,6 +73,10 @@ UNITS: dict[str, str] = {
     "guaranies": " PYG",
     "index": "",
     "businesses": "",
+    "workers": " workers",
+    "billion_guaranies": " billion PYG",
+    "trips": " trips",
+    "sampled_trips": "",
     "hectares": " ha",
     "dwellings_per_hectare": " dwellings per ha",
     # An ordered class. The UI prints the class label instead of the number.
@@ -96,6 +101,8 @@ MISSING_REASONS: dict[str, str] = {
     "outside_sample": "Not covered by the survey sample",
     "not_applicable": "Not defined for this area",
     "unmatched": "Source row could not be matched to this area",
+    "not_listed": "Not a separate district in this source",
+    "small_sample": "Too few survey cases to publish",
 }
 
 # Rates and means over fewer people, households, or dwellings are hidden.

@@ -88,6 +88,18 @@ Never publish zero for missing data. Use `null` and one reason:
 | `outside_sample` | The survey does not cover the area, such as Boquerón and Alto Paraguay in the EPHC |
 | `not_applicable` | The measure is not defined, such as an average over an empty group |
 | `unmatched` | The source row could not be joined |
+| `not_listed` | The source has no row for the area because it was not a separate district in that source. Say in `area_notes` where it was counted |
+| `small_sample` | A survey covers the area, but with too few cases for an estimate |
+
+## Data older than today's districts
+
+The map draws the 263 districts of 2022. A source from before that has fewer, because Paraguay kept creating districts out of older ones. Never copy, split, or estimate the old value for the new district.
+
+[`scripts/crosswalks/later_districts.json`](../scripts/crosswalks/later_districts.json) lists the 25 districts that are not in the 2011 economic census, the districts their area came from, and 3 districts whose boundary moved without a new district. `python scripts/later_districts.py` checks the list against INE's 2012 and 2022 boundaries. For a source from the same period:
+
+- Give the new district `null` and the reason `not_listed`.
+- Keep the value of the older district as published. It covers the older, larger area.
+- Pass `census_area_notes(LaterDistricts.load(), labels)` as `area_notes`, so the popup of both says so.
 
 ## Rates
 

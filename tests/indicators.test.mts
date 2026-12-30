@@ -272,6 +272,26 @@ test("the popup escapes names and shows the parent area", () => {
   assert.match(html, /Concepción/);
 });
 
+test("the popup explains an area whose boundary changed, with or without a value", () => {
+  const businesses = indicatorSchema.parse(
+    readJson(join(DATA, "paraguay/indicators/values/district/businesses-2010.json")),
+  );
+  const popup = (code: string) =>
+    indicatorPopupHtml({ code, name: "X", parent: null }, businesses, {
+      not_listed: "Not a separate district in this source",
+    });
+  assert.match(popup("0112"), /No data/);
+  assert.match(popup("0112"), /Its area was counted in Horqueta/);
+  assert.match(popup("0103"), /covers a larger area, with land now in Arroyito/);
+  assert.match(popup("0103"), /Reference year 2010/);
+  assert.doesNotMatch(popup("1101"), /area was|larger area/);
+  assert.match(popup("1412"), /Its area was counted in Corpus Christi and Villa Curuguaty/);
+  assert.doesNotMatch(popup("1412"), /Katuet/);
+  assert.match(popup("1416"), /Nueva Esperanza/);
+  assert.doesNotMatch(popup("1416"), /Katuet/);
+  assert.doesNotMatch(popup("1408"), /larger area|Ybyraroban/);
+});
+
 test("the popup shows the note of the area and of an approximate position", () => {
   const geography: IndicatorGeography = {
     ...districts,

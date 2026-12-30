@@ -328,7 +328,7 @@ export function indicatorPopupHtml(
     const detailValue = detail.values[area.code];
     if (detailValue !== null && detailValue !== undefined) {
       // The label already says who is counted.
-      const suffix = ["people", "dwellings"].includes(detail.unit)
+      const suffix = ["people", "dwellings", "workers", "trips"].includes(detail.unit)
         ? ""
         : detail.unit_suffix;
       rows.push(row(detail.label, formatValue(detailValue, { ...detail, unit_suffix: suffix })));
