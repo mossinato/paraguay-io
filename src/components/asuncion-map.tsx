@@ -13,6 +13,7 @@ import {
 import "maplibre-gl/dist/maplibre-gl.css";
 
 import { IndicatorOverlay } from "@/components/indicator-overlay";
+import { PointOverlay } from "@/components/point-overlay";
 import { PopulationLegend } from "@/components/population-legend";
 import { RoadSurfaceLegend } from "@/components/road-surface-legend";
 import {
@@ -28,7 +29,6 @@ import {
   type LayerVisibility,
   type MapLayerDefinition,
 } from "@/lib/layers";
-import { popupMaxWidth } from "@/lib/popup-width";
 import {
   FACILITY_LAYER_IDS,
   formatFacilityPopupHtml,
@@ -69,6 +69,14 @@ import {
   populationSubLayerIds,
 } from "@/lib/population-choropleth";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
+import {
+  POINT_LAYER_IDS,
+  businessAt,
+  type BusinessFilter,
+  type PointLayerId,
+  type PointsMeta,
+} from "@/lib/point-layers";
+import { keepPopupInView } from "@/lib/map-popup";
 
 setWorkerUrl(MAPLIBRE_WORKER_URL);
 
@@ -361,6 +369,10 @@ type AsuncionMapProps = {
   activeIndicator: ActiveIndicator | null;
   onClearIndicator: () => void;
   onIndicatorError: () => void;
+  businessFilter: BusinessFilter;
+  /** Point layers whose location file is on this server. */
+  availablePoints: readonly PointLayerId[];
+  pointsMeta: PointsMeta | null;
 };
 
 export function AsuncionMap({
@@ -368,6 +380,9 @@ export function AsuncionMap({
   activeIndicator,
   onClearIndicator,
   onIndicatorError,
+  businessFilter,
+  availablePoints,
+  pointsMeta,
 }: AsuncionMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -379,8 +394,10 @@ export function AsuncionMap({
     SATELLITE_FALLBACK_CAPTURE_DATE,
   );
   const [loadedMap, setLoadedMap] = useState<MapLibreMap | null>(null);
-  const roadsOn = Boolean(visibility[ROAD_NETWORK_LAYER_ID]);
+  // Kept here so that a closed legend stays closed for the next indicator.
+  const [legendOpen, setLegendOpen] = useState(true);
   const satelliteOn = Boolean(visibility[SATELLITE_LAYER_ID]);
+  const roadsOn = Boolean(visibility[ROAD_NETWORK_LAYER_ID]);
 
   useEffect(() => {
     visibilityRef.current = visibility;
@@ -450,7 +467,7 @@ export function AsuncionMap({
       format: (properties: GeoJSON.GeoJsonProperties) => string,
     ): void => {
       const feature = event.features?.[0];
-      if (!feature?.properties) {
+      if (!feature?.properties || businessAt(map, event.point)) {
         return;
       }
 
@@ -459,11 +476,12 @@ export function AsuncionMap({
       const html = format(feature.properties);
       popupRef.current = new Popup({
         closeButton: true,
-        maxWidth: popupMaxWidth(container),
+        maxWidth: `${Math.min(280, Math.floor(container.clientWidth * 0.6))}px`,
       })
         .setLngLat(event.lngLat)
         .setHTML(html)
         .addTo(map);
+      keepPopupInView(map, popupRef.current);
     };
     const onPopulationClick = (event: MapLayerMouseEvent): void =>
       showPopup(event, formatPopulationPopupHtml);
@@ -631,27 +649,50 @@ export function AsuncionMap({
   }, [loadedMap, indicatorShown]);
 
   return (
-    <div className="relative h-full w-full">
-      <div ref={containerRef} className="h-full w-full" />
+    <div className="relative flex h-full w-full flex-col">
+      <div className="relative min-h-0 flex-1">
+        <div ref={containerRef} className="h-full w-full" />
+        <RoadSurfaceLegend visibility={visibility} />
+        <div
+          className={`pointer-events-none absolute left-3 top-14 z-10 space-y-2 text-[11px] leading-snug text-zinc-800 md:top-3 ${
+            roadsOn
+              ? "max-w-[min(18rem,calc(100%-12.5rem))]"
+              : "max-w-[min(18rem,calc(100%-4.5rem))]"
+          }`}
+        >
+          {satelliteOn ? (
+            <div className="rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 shadow-sm">
+              <p>Capture date {satelliteCaptureDate}</p>
+              <p>{SATELLITE_LICENSE_NOTICE}</p>
+            </div>
+          ) : null}
+          {loadedMap
+            ? POINT_LAYER_IDS.filter(
+                (id) => visibility[id] && availablePoints.includes(id),
+              ).map((id) => (
+                <PointOverlay
+                  key={id}
+                  map={loadedMap}
+                  layerId={id}
+                  filter={businessFilter}
+                  meta={pointsMeta}
+                />
+              ))
+            : null}
+        </div>
+      </div>
       <PopulationLegend
         visibility={visibility}
-        besideRoadLegend={roadsOn}
         onShowAllParaguay={showAllParaguay}
       />
-      <RoadSurfaceLegend visibility={visibility} />
-      {satelliteOn ? (
-        <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
-          <p>Capture date {satelliteCaptureDate}</p>
-          <p>{SATELLITE_LICENSE_NOTICE}</p>
-        </div>
-      ) : null}
       {loadedMap && activeIndicator ? (
         <IndicatorOverlay
           key={activeIndicator.key}
           map={loadedMap}
           active={activeIndicator}
           beforeLayerId={FLOOD_LAYER_ID}
-          besideRoadLegend={roadsOn}
+          legendOpen={legendOpen}
+          onToggleLegend={() => setLegendOpen((open) => !open)}
           onClear={onClearIndicator}
           onBoundaryError={onIndicatorError}
         />

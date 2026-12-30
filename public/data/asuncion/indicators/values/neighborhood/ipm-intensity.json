@@ -25,8 +25,10 @@
   "url": "https://www.ine.gov.py/microdatos/license.php"
  },
  "notes": [
+  "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
   "Census measure. It is not comparable with the yearly IPM from the household survey.",
-  "Based on few residents where the poverty rate (H) is low. Not defined in neighborhoods with no multidimensionally poor residents."
+  "The intensity is flagged where it describes fewer than 50 poor residents. INE does not publish that number. We estimate it as the rate (H) times the people the IPM covers, a base we infer from INE's published rates.",
+  "Not defined in neighborhoods with no multidimensionally poor residents."
  ],
  "classification": {
   "breaks": [
@@ -188,6 +190,89 @@
     "00001067": 5.7181,
     "00001068": 3.5219
    }
+  },
+  {
+   "id": "poor-residents",
+   "label": "Poor residents (our estimate)",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "values": {
+    "00001001": 34,
+    "00001002": 111,
+    "00001003": 54,
+    "00001004": 46,
+    "00001005": 12,
+    "00001006": 654,
+    "00001007": 612,
+    "00001008": 44,
+    "00001009": 3,
+    "00001010": 328,
+    "00001011": 172,
+    "00001012": 778,
+    "00001013": 33,
+    "00001014": 55,
+    "00001015": 67,
+    "00001016": 28,
+    "00001017": 36,
+    "00001018": 19,
+    "00001019": 30,
+    "00001020": 28,
+    "00001021": 113,
+    "00001022": 319,
+    "00001023": 58,
+    "00001024": 23,
+    "00001025": 17,
+    "00001026": 474,
+    "00001027": 1049,
+    "00001028": 84,
+    "00001029": 609,
+    "00001030": 139,
+    "00001031": 101,
+    "00001032": 99,
+    "00001033": 72,
+    "00001034": 19,
+    "00001035": 23,
+    "00001036": 16,
+    "00001037": 149,
+    "00001038": 33,
+    "00001039": 1,
+    "00001040": 7,
+    "00001041": 18,
+    "00001042": 11,
+    "00001043": 11,
+    "00001044": 5,
+    "00001045": 14,
+    "00001046": 2,
+    "00001047": 58,
+    "00001048": 106,
+    "00001049": 7,
+    "00001050": 539,
+    "00001051": 180,
+    "00001052": 128,
+    "00001053": 169,
+    "00001054": 97,
+    "00001055": 1,
+    "00001056": 2,
+    "00001057": 1,
+    "00001058": 0,
+    "00001059": 24,
+    "00001060": 14,
+    "00001061": 7,
+    "00001062": 10,
+    "00001063": 38,
+    "00001064": null,
+    "00001065": 142,
+    "00001066": 41,
+    "00001067": 557,
+    "00001068": 513
+   }
   }
- ]
+ ],
+ "reliability": {
+  "detail": "poor-residents",
+  "limit": 50,
+  "flag_when": "below",
+  "label": "Low reliability: fewer than 50 poor residents (our estimate)"
+ }
 }

@@ -116,7 +116,18 @@ export const MAP_LAYERS: readonly MapLayerDefinition[] = [
     dataUrl: "/data/paraguay/population_districts.geojson",
     defaultVisible: false,
   },
-  { id: "poi-commercial", label: "Commercial POIs", kind: "circle" },
+  {
+    id: "poi-commercial",
+    label: "Commercial POIs",
+    kind: "vector",
+    note: "Businesses in Asunción · INE Census 2022",
+  },
+  {
+    id: "occupied-dwellings",
+    label: "Occupied dwellings",
+    kind: "vector",
+    note: "Asunción, street level only · INE Census 2022",
+  },
   { id: "competitors", label: "Competitors", kind: "circle" },
   {
     id: "road-network",

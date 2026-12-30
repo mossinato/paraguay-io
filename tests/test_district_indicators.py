@@ -137,9 +137,7 @@ def test_report_covers_every_published_district_indicator() -> None:
 
 
 def test_population_equals_the_published_map_layer_and_the_census_total() -> None:
-    collection = json.loads(
-        (DATA_DIR / "population_districts.geojson").read_text(encoding="utf-8")
-    )
+    collection = json.loads((DATA_DIR / "population_districts.geojson").read_text(encoding="utf-8"))
     layer = {
         item["properties"]["department_code"] + item["properties"]["district_code"]: item[
             "properties"
@@ -166,12 +164,12 @@ def test_population_equals_the_published_map_layer_and_the_census_total() -> Non
         ("dwellings-piped-water", "0000", 95.3662),
         ("population-projection-2035", "1705", 5774),
         ("migration-arrivals", "0000", 76.7671),
-        ("born-in-district", "0114", 100 * 1524 / 2283),
+        ("born-in-district", "0114", 100 * 1524 / 2157),
+        ("school-attendance-6-14", "0000", 100 * 51243 / 52220),
+        ("illiteracy-rate", "0101", 100 * 1642 / 50463),
     ],
 )
-def test_values_match_the_source_tables(
-    indicator_id: str, code: str, expected: float
-) -> None:
+def test_values_match_the_source_tables(indicator_id: str, code: str, expected: float) -> None:
     assert published(indicator_id)["values"][code] == pytest.approx(expected, abs=1e-4)
 
 
@@ -186,9 +184,7 @@ def test_values_match_the_source_tables(
         ("average-years-of-schooling", 9.8211),
     ],
 )
-def test_reference_is_the_national_figure_ine_prints(
-    indicator_id: str, expected: float
-) -> None:
+def test_reference_is_the_national_figure_ine_prints(indicator_id: str, expected: float) -> None:
     assert published(indicator_id)["reference"]["value"] == pytest.approx(expected, abs=1e-4)
 
 
@@ -258,6 +254,130 @@ def test_national_projection_equals_the_sum_of_districts() -> None:
         indicator = published(f"population-projection-{year}")
         assert indicator["year"] == year
         assert sum(indicator["values"].values()) == indicator["reference"]["value"]
+
+
+# People without an answer
+
+DIVIDED_BY_ANSWERS = {
+    *(f"school-attendance-{group}" for group in ("6-plus", "6-14", "15-17", "18-plus")),
+    *(
+        f"education-level-{level}"
+        for level in ("none", "primary-cycles-1-2", "primary-cycle-3", "secondary", "tertiary")
+    ),
+    "illiteracy-rate",
+    "born-in-district",
+    "born-in-another-district",
+    "born-abroad",
+}
+
+
+@pytest.mark.parametrize("indicator_id", sorted(DIVIDED_BY_ANSWERS))
+def test_rates_divide_by_the_people_who_answered(indicator_id: str) -> None:
+    indicator = published(indicator_id)
+    missing, part, answered, everyone = (item["values"] for item in indicator["details"])
+    for code, value in indicator["values"].items():
+        if value is None:
+            continue
+        assert value == pytest.approx(100 * part[code] / answered[code], abs=1e-4)
+        share = 100 * (everyone[code] - answered[code]) / everyone[code]
+        assert missing[code] == pytest.approx(share, abs=1e-4)
+    assert indicator["reliability"]["detail"] == "not-reported"
+    assert indicator["reliability"]["limit"] == 10
+    assert "not reported" in indicator["warning"]
+
+
+def test_labor_force_keeps_the_published_denominator() -> None:
+    for area in ("", "-rural", "-urban"):
+        indicator = published(f"labor-force-participation-rate{area}")
+        items = {item["id"]: item["values"] for item in indicator["details"]}
+        assert "not-reported" in items
+        assert "reliability" not in indicator
+        for code, value in indicator["values"].items():
+            if value is not None:
+                expected = 100 * items["in"][code] / items["population"][code]
+                assert value == pytest.approx(expected, abs=1e-4)
+
+
+# Small numbers
+
+
+def hidden_areas(indicator_id: str) -> set[str]:
+    missing = published(indicator_id)["missing"]
+    return {code for code, reason in missing.items() if reason == "small_count"}
+
+
+def test_only_the_reviewed_districts_are_hidden() -> None:
+    files = (INDICATORS_DIR / "values" / "district").glob("*.json")
+    hidden = {path.stem: codes for path in files if (codes := hidden_areas(path.stem))}
+    attendance = {"0105", "1204", "1206", "1214"}
+    assert hidden == {
+        "school-attendance-15-17": attendance,
+        "school-attendance-18-plus": attendance,
+        "disability-hearing-5-plus": {"1415"},
+        "disability-self-care-5-plus": {"1415"},
+    }
+
+
+def test_no_published_rate_rests_on_a_small_base() -> None:
+    for indicator_id in DIVIDED_BY_ANSWERS:
+        answered = details(indicator_id)["reported"]
+        assert min(value for value in answered.values() if value is not None) >= export.MIN_BASE
+    for path in (INDICATORS_DIR / "values" / "district").glob("disability-*.json"):
+        items = details(path.stem)
+        cases = [value for value in items["people"].values() if value]
+        assert min(cases) >= export.MIN_CASES_SENSITIVE
+        bases = [value for value in items["population"].values() if value is not None]
+        assert min(bases) >= export.MIN_BASE_SENSITIVE
+
+
+def test_hidden_values_cannot_be_worked_out_from_totals() -> None:
+    for indicator_id in ("school-attendance-15-17", "school-attendance-18-plus"):
+        indicator = published(indicator_id)
+        value = indicator["reference"]["value"]
+        assert value == round(value, indicator["decimals"])
+        for item in indicator["details"]:
+            assert all(item["values"][code] is None for code in indicator["missing"])
+    for indicator_id in ("disability-hearing-5-plus", "disability-self-care-5-plus"):
+        assert published(indicator_id)["reference"] is None
+
+    national = [
+        check
+        for check in REPORT["checks"]
+        if check["check"].endswith("national total")
+        and any(f": {group}:" in check["check"] for group in ("15-17", "18-plus"))
+    ]
+    assert len(national) == 10
+    for check in national:
+        assert check["computed"] is None and check["published"] is None
+        assert check["withheld"] == "small_count"
+
+
+def test_question_leaves_out_people_without_an_answer() -> None:
+    question = export.Question(
+        "Attendance", "age group", "All", {"a": 100, "b": 300}, {"a": 20, "b": 0}
+    )
+    assert question.answered == {"a": 80, "b": 300}
+    assert question.national({"a": 40, "b": 150}) == 50
+    assert "Leaves out the 5.0%" in question.flags["warning"]
+
+
+# Notes
+
+
+def test_multidimensional_poverty_does_not_claim_to_cover_all_residents() -> None:
+    ids = ["ipm-incidence", "ipm-incidence-urban", "ipm-incidence-rural"]
+    for indicator_id in [*ids, *(f"deprivation-{item.id}" for item in DEPRIVATIONS)]:
+        indicator = published(indicator_id)
+        assert "people covered by INE's IPM" in indicator["description"]
+        assert any("collective dwellings" in note for note in indicator["notes"])
+        assert not any("all residents" in note.lower() for note in indicator["notes"])
+
+
+def test_unusual_districts_have_their_own_note() -> None:
+    for item in DEPRIVATIONS:
+        assert set(published(f"deprivation-{item.id}")["area_notes"]) == {"0508", "0902"}
+    for indicator_id in ("migration-departures", "migration-net"):
+        assert set(published(indicator_id)["area_notes"]) == {"1210"}
 
 
 # Manifest

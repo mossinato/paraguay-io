@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Popup,
   type ErrorEvent,
@@ -22,15 +22,17 @@ import {
   zoomIfFarOff,
   zoomToGeography,
 } from "@/lib/indicators/map-layers";
+import { businessAt } from "@/lib/point-layers";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 import { showPointerCursor, updateCursorOnLeave } from "@/lib/map-cursor";
-import { popupMaxWidth } from "@/lib/popup-width";
+import { keepPopupInView } from "@/lib/map-popup";
 
 type IndicatorOverlayProps = {
   map: MapLibreMap;
   active: ActiveIndicator;
   beforeLayerId: string;
-  besideRoadLegend: boolean;
+  legendOpen: boolean;
+  onToggleLegend: () => void;
   onClear: () => void;
   onBoundaryError: () => void;
 };
@@ -40,30 +42,38 @@ export function IndicatorOverlay({
   map,
   active,
   beforeLayerId,
-  besideRoadLegend,
+  legendOpen,
+  onToggleLegend,
   onClear,
   onBoundaryError,
 }: IndicatorOverlayProps) {
   const [selectedClass, setSelectedClass] = useState<number | null>(null);
+  const legendRef = useRef<HTMLElement | null>(null);
   const { geography } = active;
 
   useEffect(() => {
     let popup: Popup | null = null;
     const onClick = (event: MapLayerMouseEvent): void => {
       const feature = event.features?.[0];
-      // A layer drawn above the areas has already answered this click.
-      if (!feature || event.defaultPrevented) {
+      // A layer drawn above the areas answers this click instead.
+      if (!feature || event.defaultPrevented || businessAt(map, event.point)) {
         return;
       }
       const area = areaFromProperties(feature.properties, geography);
       // An open popup closes itself on every map click, so it cannot be reused.
       popup?.remove();
-      popup = new Popup({ closeButton: true, maxWidth: popupMaxWidth(map.getContainer()) })
+      popup = new Popup({ closeButton: true, maxWidth: "280px" })
         .setLngLat(event.lngLat)
         .setHTML(
-          indicatorPopupHtml(area, active.indicator, active.missingReasons),
+          indicatorPopupHtml(
+            area,
+            active.indicator,
+            active.missingReasons,
+            geography.code_note,
+          ),
         )
         .addTo(map);
+      keepPopupInView(map, popup);
     };
 
     addIndicatorLayers(map, active, beforeLayerId);
@@ -104,13 +114,21 @@ export function IndicatorOverlay({
     highlightClass(map, active, selectedClass);
   }, [map, active, selectedClass]);
 
+  const zoomToAreas = (): void => {
+    const legend = legendRef.current;
+    const floats = legend && getComputedStyle(legend).position === "absolute";
+    zoomToGeography(map, geography, floats ? legend.offsetWidth : 0);
+  };
+
   return (
     <IndicatorLegend
+      ref={legendRef}
       active={active}
-      besideRoadLegend={besideRoadLegend}
+      open={legendOpen}
+      onToggleOpen={onToggleLegend}
       selectedClass={selectedClass}
       onSelectClass={setSelectedClass}
-      onZoomToAreas={() => zoomToGeography(map, geography)}
+      onZoomToAreas={zoomToAreas}
       onClear={onClear}
     />
   );

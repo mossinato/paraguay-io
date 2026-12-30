@@ -1,0 +1,50 @@
+{
+ "source": {
+  "layer": "_asuncion___urbano",
+  "title": "Asunción",
+  "published": "2026-02-06",
+  "last_updated": "2026-02-09",
+  "license_mark": "public_domain",
+  "attribution": "Instituto Nacional de Estadística",
+  "description": "La estratificación del Marco Muestral consiste en agrupar las divisiones censales en conjuntos homogéneos según sus características socioeconómicas. Las características de cada división se obtienen a partir de la valiosa información recolectada en el Censo Nacional de Población y Viviendas 2022, referentes a indicadores sociodemográficos y de acceso a servicios, calidad de la vivienda y tenencia de bienes. Si bien su objetivo es mejorar la eficiencia de las muestras de viviendas que el INE utiliza para diferentes operativos estadísticos, posibilita una lectura más precisa de las desigualdades estructurales y territoriales.",
+  "retrieved": "2026-12-29",
+  "catalogue_url": "https://geonode.ine.gov.py/catalogue/#/dataset/828",
+  "wfs_url": "https://geonode.ine.gov.py/geoserver/wfs",
+  "wfs_parameters": {
+   "service": "WFS",
+   "version": "2.0.0",
+   "request": "GetFeature",
+   "typeNames": "geonode:_asuncion___urbano",
+   "outputFormat": "application/json",
+   "srsName": "EPSG:32721"
+  },
+  "features": 1480,
+  "records_sha256": "85982b41886d069f9cb05726165db05a1ff029c2b502ffc564ad031326111efa"
+ },
+ "publication_url": "https://portalgeoestad.ine.gov.py/",
+ "source_crs": "EPSG:32721",
+ "metric_crs": "EPSG:32721",
+ "publication_crs": "EPSG:4326",
+ "coordinate_decimal_places": 8,
+ "simplification": null,
+ "feature_count": 1480,
+ "geometry_type": "MultiPolygon",
+ "bbox": [
+  -57.6738579,
+  -25.380903,
+  -57.52480533,
+  -25.22463785
+ ],
+ "id": {
+  "property": "segment_id",
+  "note": "Created by Paraguay-io. The INE layer has no segment code, so this is not an INE id and cannot be looked up in INE tables.",
+  "format": "pyio-<INE neighborhood code>-<first 8 hex digits of a SHA-256>",
+  "method": "The hash covers the EPSG:32721 polygon rounded to 0.1 m. Each ring starts at its lowest vertex and runs in the direction that sorts first; holes and parts are sorted. A segment that INE redraws gets a new id."
+ },
+ "files": {
+  "census-segments.geojson": {
+   "bytes": 2422679,
+   "feature_count": 1480
+  }
+ }
+}

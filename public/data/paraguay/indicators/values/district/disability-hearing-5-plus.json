@@ -26,7 +26,8 @@
  },
  "notes": [
   "The denominator is residents aged 5 and over (education workbook, Cuadros 3 to 20.2). The Asunción neighborhood maps divide by residents of all ages, so their rates are lower and not comparable.",
-  "One person can have more than one type of disability."
+  "One person can have more than one type of disability.",
+  "Hidden where there are 1 to 4 cases, or fewer than 100 residents of that age."
  ],
  "classification": {
   "breaks": [
@@ -281,7 +282,7 @@
   "1412": 1.022,
   "1413": 0.7643,
   "1414": 0.5409,
-  "1415": 0.2443,
+  "1415": null,
   "1416": 2.0198,
   "1502": 1.3279,
   "1503": 1.6767,
@@ -302,7 +303,9 @@
   "1704": 0.8333,
   "1705": 1.2127
  },
- "missing": {},
+ "missing": {
+  "1415": "small_count"
+ },
  "details": [
   {
    "id": "people",
@@ -554,7 +557,7 @@
     "1412": 79,
     "1413": 84,
     "1414": 74,
-    "1415": 3,
+    "1415": null,
     "1416": 47,
     "1502": 268,
     "1503": 136,
@@ -826,7 +829,7 @@
     "1412": 7730,
     "1413": 10991,
     "1414": 13682,
-    "1415": 1228,
+    "1415": null,
     "1416": 2327,
     "1502": 20183,
     "1503": 8111,

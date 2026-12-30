@@ -6,7 +6,8 @@ import { z } from "zod";
  */
 export const INDICATOR_FORMAT_VERSION = 1;
 
-const areaCode = z.string().regex(/^\d+$/);
+/** Official codes are digits. Census segments have none, so they use our own id. */
+const areaCode = z.string().regex(/^(\d+|pyio-\d+-[0-9a-f]{8})$/);
 
 export const paletteSchema = z.enum([
   "blue",
@@ -26,18 +27,28 @@ export const themeSchema = z.object({
 export const geographySchema = z.object({
   id: z.string(),
   region_id: z.string(),
-  level: z.enum(["neighborhood", "district", "department"]),
+  level: z.enum(["neighborhood", "segment", "district", "department"]),
   label: z.string(),
   boundary_url: z.string().startsWith("/data/"),
   /** West, south, east, north of the whole boundary set. */
   bounds: z.tuple([z.number(), z.number(), z.number(), z.number()]),
   /** Joined in order to form the official area code. */
   code_properties: z.array(z.string()).min(1),
+  /** Set when the code is not an official one. Shown with the code. */
+  code_note: z.string().optional(),
   name_property: z.string(),
   parent_name_property: z.string().nullable(),
   area_count: z.number().int().positive(),
   /** Display names by code. Areas not listed use the boundary name. */
   area_names: z.record(areaCode, z.string()).nullable(),
+  /** Areas drawn as points because the boundary file has no polygon for them. */
+  point_areas: z
+    .object({
+      codes: z.array(areaCode).min(1),
+      legend: z.string(),
+      popup: z.string(),
+    })
+    .optional(),
 });
 
 export const basisSchema = z.enum([
@@ -45,6 +56,8 @@ export const basisSchema = z.enum([
   "model_estimate",
   "survey_estimate",
   "projection",
+  "classification",
+  "point_count",
 ]);
 
 const sourceSchema = z.object({
@@ -79,16 +92,37 @@ const metadataSchema = z.object({
   basis: basisSchema,
   source: sourceSchema,
   license: z.object({ name: z.string(), url: z.url() }),
+  /** A limit the reader must see without opening the notes. */
   notes: z.array(z.string()),
-  classification: z.object({ breaks: z.array(z.number()).min(1).max(6) }),
+  classification: z
+    .object({
+      breaks: z.array(z.number()).min(1).max(6),
+      /** Legend text by class, for ordered levels and whole counts. */
+      labels: z.array(z.string()).optional(),
+    })
+    .refine(
+      ({ breaks, labels }) => !labels || labels.length === breaks.length + 1,
+      "classification needs one label for each class",
+    ),
   reference: referenceSchema.nullable(),
   interval_label: z.string().optional(),
-  /** Flags areas whose value in the detail `detail` is above `limit`. */
+  /**
+   * Flags areas whose value in the detail `detail` is above `limit`, or below
+   * it. With `applies_to`, the flag is about that detail and not the mapped value.
+   */
   reliability: z
-    .object({ detail: z.string(), limit: z.number(), label: z.string() })
+    .object({
+      detail: z.string(),
+      limit: z.number(),
+      label: z.string(),
+      flag_when: z.enum(["above", "below"]).optional(),
+      applies_to: z.string().optional(),
+    })
     .optional(),
   /** Shown in the legend without opening the notes. */
   warning: z.string().optional(),
+  /** Short limits shown in the legend and in every popup, without a warning color. */
+  key_notes: z.array(z.string()).optional(),
 });
 
 export const indicatorSummarySchema = metadataSchema.extend({
@@ -101,9 +135,9 @@ const areaValues = z.record(areaCode, z.number().nullable());
 export const indicatorSchema = metadataSchema.extend({
   values: areaValues,
   missing: z.record(areaCode, z.string()),
-  /** What a reader must know about one area, such as a boundary that changed. */
-  area_notes: z.record(areaCode, z.string()).optional(),
   intervals: z.record(areaCode, z.tuple([z.number(), z.number()])).optional(),
+  /** Shown only in the popup of that area. */
+  area_notes: z.record(areaCode, z.string()).optional(),
   details: z
     .array(
       z.object({

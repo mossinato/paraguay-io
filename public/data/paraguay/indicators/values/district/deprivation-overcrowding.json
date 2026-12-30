@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "deprivation-overcrowding",
  "label": "Overcrowding",
- "description": "Share of residents living in a household with more than three people per bedroom.",
+ "description": "Share of the people covered by INE's IPM who live in a household with more than three people per bedroom.",
  "theme": "income-poverty",
  "group": "IPM deprivations: Housing and services",
  "geography": "paraguay-district",
@@ -25,7 +25,7 @@
   "url": "https://www.ine.gov.py/microdatos/license.php"
  },
  "notes": [
-  "Counts all residents, whether or not they are multidimensionally poor.",
+  "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
   "INE's district tables have no row for Asunción.",
   "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
  ],
@@ -579,5 +579,9 @@
     "1705": 16.1739
    }
   }
- ]
+ ],
+ "area_notes": {
+  "0508": "INE misprints the share that is deprived and multidimensionally poor here, so it is not shown.",
+  "0902": "INE misprints the share that is deprived and multidimensionally poor here, so it is not shown."
+ }
 }

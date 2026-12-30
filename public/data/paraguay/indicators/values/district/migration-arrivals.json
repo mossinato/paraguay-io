@@ -25,7 +25,8 @@
   "url": "https://www.ine.gov.py/microdatos/license.php"
  },
  "notes": [
-  "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included."
+  "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included.",
+  "Leaves out 793,888 of the country's 5,644,232 residents aged 5 and over (14.1%), who lived abroad in 2017 or whose residence was not reported."
  ],
  "classification": {
   "breaks": [

@@ -43,7 +43,7 @@ import argparse
 import json
 import os
 import sys
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -93,6 +93,26 @@ GEOGRAPHY = "paraguay-district"
 CENSUS_YEAR = 2022
 PROJECTION_YEARS = (2026, 2030, 2035)
 LIBRARY = "Publicaciones/Biblioteca/documento"
+
+# Share of people without an answer, in percent, that gets a warning.
+NOT_REPORTED_LIMIT = 10
+
+# docs/INDICATOR_FORMAT.md, "Small numbers".
+MIN_BASE = 50
+MIN_BASE_SENSITIVE = 100
+MIN_CASES_SENSITIVE = 5
+SMALL_COUNT = "small_count"
+
+IPM_COVERAGE = (
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, "
+    "and homeless people."
+)
+UNKNOWN_TREATMENT_NOTE = "INE does not state how missing answers are treated."
+# Mayor José Dejesús Martínez. INE prints three times the rate of any other district.
+EXTREME_DEPARTURES = "1210"
+ZERO_CLASS_NOTE = (
+    "The class that contains zero holds districts that gain residents and districts that lose them."
+)
 
 WORKBOOKS: dict[str, Workbook] = {
     "population": ASUNCION_WORKBOOKS["population"],
@@ -231,9 +251,7 @@ def check_tables(tables: Tables, report: Report) -> None:
     )
     add_table_checks(report, tables.migration, ("stayed", "in", "out", "net"))
     # The national row also counts people whose department was not reported.
-    add_table_checks(
-        report, tables.migration, ("residents_2017", "residents_2022"), national=False
-    )
+    add_table_checks(report, tables.migration, ("residents_2017", "residents_2022"), national=False)
 
     add_parts_check(report, tables.population, "total", AREAS)
     add_parts_check(report, tables.by_sex, "total", ("men", "women"))
@@ -243,9 +261,7 @@ def check_tables(tables: Tables, report: Report) -> None:
     add_parts_check(report, tables.heads, "total", ("men", "women"))
     add_parts_check(report, tables.dwelling_type, "total", list(Reader.DWELLING_TYPES))
     add_parts_check(report, tables.education, "total", list(Reader.EDUCATION_LEVELS))
-    add_parts_check(
-        report, tables.birthplace, "total", ("here", "elsewhere", "abroad", "unknown")
-    )
+    add_parts_check(report, tables.birthplace, "total", ("here", "elsewhere", "abroad", "unknown"))
     states = ("attending", "before", "never", "unknown")
     for group in ("all", "6-14", "15-17", "18-plus"):
         add_parts_check(
@@ -348,6 +364,115 @@ def country(value: Value, **extra: Any) -> dict[str, Any] | None:
     return None if value is None else {"label": "Paraguay", "value": rounded(value), **extra}
 
 
+def without(values: Mapping[str, Value], hidden: Collection[str]) -> Series:
+    return {code: None if code in hidden else value for code, value in values.items()}
+
+
+@dataclass(frozen=True)
+class Question:
+    """A census question some people did not answer. Rates divide by those who did."""
+
+    subject: str
+    people: str
+    whole: str
+    total: Series
+    unknown: Series
+
+    @property
+    def answered(self) -> Series:
+        return {code: (self.total[code] or 0) - (self.unknown[code] or 0) for code in self.total}
+
+    def national(self, part: Series) -> Value:
+        """Rate of the country. The districts add up to INE's national counts."""
+        return share(sum_of(part), sum_of(self.answered))
+
+    def details(self, part: dict[str, Any]) -> list[dict[str, Any]]:
+        missing = shares(self.unknown, self.total)
+        return [
+            rate_detail("not-reported", f"{self.subject} not reported", missing),
+            part,
+            detail("reported", f"{self.subject} reported", self.answered),
+            detail("population", self.whole, self.total),
+        ]
+
+    @property
+    def flags(self) -> dict[str, Any]:
+        missing = share(sum_of(self.unknown), sum_of(self.total)) or 0
+        return {
+            "reliability": {
+                "detail": "not-reported",
+                "limit": NOT_REPORTED_LIMIT,
+                "label": (
+                    f"{self.subject} not reported for over {NOT_REPORTED_LIMIT}% of "
+                    f"{'the ' if self.people == 'age group' else ''}{self.people}"
+                ),
+            },
+            "warning": (
+                f"Leaves out the {missing:.1f}% of the country's {self.people} whose "
+                f"{self.subject.lower()} was not reported."
+            ),
+        }
+
+    @property
+    def note(self) -> str:
+        return (
+            f"Where many people did not report {self.subject.lower()}, the rate describes only "
+            "the others, who may differ."
+        )
+
+
+def sum_of(values: Mapping[str, Value]) -> float:
+    return sum(value or 0 for value in values.values())
+
+
+def small_bases(bases: Mapping[str, Value]) -> set[str]:
+    return {code for code, base in bases.items() if base and base < MIN_BASE}
+
+
+def small_attendance_groups(attendance: Table) -> dict[str, set[str]]:
+    """Districts to hide in each age group.
+
+    The base for ages 15 to 17 is the count aged 15 and over minus the count aged
+    18 and over, and the attendance counts for all ages give the rest. So where 15
+    to 17 is hidden, 18 and over is hidden too.
+    """
+    hidden = {
+        group: small_bases(attendance_question(attendance, group).answered)
+        for group in ATTENDANCE_GROUPS
+    }
+    if any(codes for group, codes in hidden.items() if group != "15-17"):
+        raise SourceTableError("An age group without a rule for hiding it has a small base.")
+    return {**hidden, "18-plus": hidden["15-17"]}
+
+
+def small_disability_counts(cases: Series, population: Series) -> set[str]:
+    return {
+        code
+        for code, count in cases.items()
+        if 0 < (population[code] or 0) < MIN_BASE_SENSITIVE
+        or 0 < (count or 0) < MIN_CASES_SENSITIVE
+    }
+
+
+# Column prefix in the attendance table -> ages.
+ATTENDANCE_GROUPS = {
+    "6-14": "ages 6 to 14",
+    "15-17": "ages 15 to 17",
+    "18-plus": "ages 18 and over",
+    "all": "ages 6 and over",
+}
+
+
+def attendance_question(attendance: Table, group: str) -> Question:
+    return Question(
+        "Attendance",
+        "age group",
+        "Whole age group",
+        attendance.column(f"{group}:total"),
+        attendance.column(f"{group}:unknown"),
+    )
+
+
 class IndicatorList:
     """Collect indicators, filling the fields every district indicator shares."""
 
@@ -370,11 +495,25 @@ class IndicatorList:
         reasons: Mapping[str, str] | None = None,
         breaks: list[float | int] | None = None,
         break_decimals: int | None = None,
+        hidden: Collection[str] = (),
         **extra: Any,
     ) -> None:
-        """Null values get ``reason`` unless ``reasons`` names another one."""
+        """Null values get ``reason`` unless ``reasons`` names another one.
+
+        Areas in ``hidden`` lose their value and every detail. The reference is
+        rounded then, because an exact total minus the visible counts would give
+        the hidden ones.
+        """
         workbook, table = source
-        series = published(values)
+        series = published(without(values, hidden))
+        if hidden:
+            reasons = {**(reasons or {}), **dict.fromkeys(hidden, SMALL_COUNT)}
+            extra["details"] = [
+                {**item, "values": without(item["values"], hidden)} for item in extra["details"]
+            ]
+            if extra.get("reference"):
+                value = rounded(extra["reference"]["value"], decimals)
+                extra["reference"] = {**extra["reference"], "value": value}
         places = min(decimals, 1) if break_decimals is None else break_decimals
         self.items.append(
             build_indicator(
@@ -561,7 +700,11 @@ def add_projections(out: IndicatorList, tables: Tables) -> None:
         year=last,
         reference=country(change(table.total(str(first)), table.total(str(last)))),
         details=[details[first], details[last]],
-        notes=[not_census, "Below zero means that INE projects fewer residents."],
+        notes=[
+            not_census,
+            "Below zero means that INE projects fewer residents.",
+            ZERO_CLASS_NOTE,
+        ],
         **shared,
     )
 
@@ -699,7 +842,12 @@ def add_housing(out: IndicatorList, tables: Tables) -> None:
         ("house", "house", "Houses", "that are houses"),
         ("rancho", "rancho", "Ranchos", "that INE classifies as ranchos"),
         ("apartment", "apartment", "Apartments", "that are apartments"),
-        ("rented_room", "rented-room", "Rented rooms", "that are rented rooms in a shared building"),
+        (
+            "rented_room",
+            "rented-room",
+            "Rented rooms",
+            "that are rented rooms in a shared building",
+        ),
         ("improvised", "improvised", "Improvised dwellings", "that are improvised"),
     ):
         add_dwelling_share(
@@ -718,39 +866,31 @@ def add_housing(out: IndicatorList, tables: Tables) -> None:
 def add_education(out: IndicatorList, tables: Tables) -> None:
     attendance = tables.attendance
     source = ("education-annex", "Cuadros A04 to A21")
-    unknown_note = (
-        "The denominator is the published total, which includes people whose attendance was not "
-        "reported. A high not-reported share lowers the rate."
-    )
-    for group, column, ages in (
-        ("6-14", "6-14", "ages 6 to 14"),
-        ("15-17", "15-17", "ages 15 to 17"),
-        ("18-plus", "18-plus", "ages 18 and over"),
-        ("6-plus", "all", "ages 6 and over"),
-    ):
-        total = attendance.column(f"{column}:total")
+    hidden = small_attendance_groups(attendance)
+    hidden_notes = {
+        "15-17": f"Hidden where fewer than {MIN_BASE} people answered.",
+        "18-plus": (
+            "Hidden in the districts where ages 15 to 17 is hidden for small numbers. "
+            "Otherwise those could be worked out by subtraction."
+        ),
+    }
+    for column, ages in ATTENDANCE_GROUPS.items():
+        question = attendance_question(attendance, column)
         attending = attendance.column(f"{column}:attending")
-        unknown = attendance.column(f"{column}:unknown")
         out.add(
-            f"school-attendance-{group}",
+            f"school-attendance-{'6-plus' if column == 'all' else column}",
             f"School attendance, {ages}",
             f"Residents {ages.replace('ages', 'aged')} who attend a formal school or "
-            "university, as a share of all residents in that age group.",
-            shares(attending, total),
+            "university, as a share of those whose attendance was reported.",
+            shares(attending, question.answered),
             theme="education",
             group="School attendance",
             source=source,
-            reference=country(
-                share(attendance.total(f"{column}:attending"), attendance.total(f"{column}:total"))
-            ),
-            details=[
-                detail("attending", "Attending", attending),
-                detail("population", "Age group", total),
-                rate_detail(
-                    "not-reported", "Attendance not reported", shares(unknown, total)
-                ),
-            ],
-            notes=[unknown_note],
+            reference=country(question.national(attending)),
+            details=question.details(detail("attending", "Attending", attending)),
+            notes=[question.note, *([hidden_notes[column]] if hidden[column] else [])],
+            hidden=hidden[column],
+            **question.flags,
         )
     unknown, total = attendance.column("all:unknown"), attendance.column("all:total")
     out.add(
@@ -769,7 +909,13 @@ def add_education(out: IndicatorList, tables: Tables) -> None:
     )
 
     levels = tables.education
-    total = levels.column("total")
+    question = Question(
+        "Education level",
+        "age group",
+        "Whole age group",
+        levels.column("total"),
+        levels.column("unknown"),
+    )
     for column, slug, label, meaning in (
         ("none", "none", "No schooling", "with no level of education"),
         (
@@ -795,56 +941,52 @@ def add_education(out: IndicatorList, tables: Tables) -> None:
         out.add(
             f"education-level-{slug}",
             f"Education level: {label}",
-            f"Residents aged 5 and over {meaning}, as a share of all residents of that age.",
-            shares(levels.column(column), total),
+            f"Residents aged 5 and over {meaning}, as a share of those whose level was reported.",
+            shares(levels.column(column), question.answered),
             theme="education",
             group="Education level, ages 5 and over",
             source=("education", "Cuadros 3 to 20.2"),
-            reference=country(share(levels.total(column), levels.total("total"))),
-            details=[
-                detail("people", label, levels.column(column)),
-                detail("population", "Aged 5 and over", total),
-                rate_detail(
-                    "not-reported", "Level not reported", shares(levels.column("unknown"), total)
-                ),
-            ],
+            reference=country(question.national(levels.column(column))),
+            details=question.details(detail("people", label, levels.column(column))),
             notes=[
+                question.note,
                 (
                     "Includes children and young people still in school, so districts with many "
                     "children show lower levels."
-                )
+                ),
             ],
+            **question.flags,
         )
 
     literacy = tables.literacy
-    adults = literacy.column("total")
+    illiterate = literacy.column("illiterate")
+    question = Question(
+        "Literacy",
+        "age group",
+        "Whole age group",
+        literacy.column("total"),
+        literacy.column("unknown"),
+    )
     source = ("education", "Cuadros 3.2 to 20.3")
     out.add(
         "illiteracy-rate",
         "Illiteracy, ages 15 and over",
-        "Residents aged 15 and over who cannot read and write, as a share of all residents of "
-        "that age.",
-        shares(literacy.column("illiterate"), adults),
+        "Residents aged 15 and over who cannot read and write, as a share of those whose "
+        "literacy was reported.",
+        shares(illiterate, question.answered),
         theme="education",
         group="Literacy and years of schooling",
         source=source,
-        reference=country(share(literacy.total("illiterate"), literacy.total("total"))),
-        details=[
-            detail("illiterate", "Cannot read and write", literacy.column("illiterate")),
-            detail("population", "Aged 15 and over", adults),
-            rate_detail(
-                "not-reported",
-                "Literacy not reported",
-                shares(literacy.column("unknown"), adults),
-            ),
-        ],
+        reference=country(question.national(illiterate)),
+        details=question.details(detail("illiterate", "Cannot read and write", illiterate)),
         notes=[
-            "The denominator includes people whose literacy was not reported.",
+            question.note,
             (
                 "This is INE's count of people who cannot read and write. INE also publishes a "
                 "different measure, adults who did not complete the second grade."
             ),
         ],
+        **question.flags,
     )
     out.add(
         "average-years-of-schooling",
@@ -880,6 +1022,11 @@ def add_labor(out: IndicatorList, tables: Tables) -> None:
         counts = [
             detail("in", "In the labor force", labor.column(f"{area}:in")),
             detail("population", "Aged 15 and over", labor.column(f"{area}:total")),
+            rate_detail(
+                "not-reported",
+                "Activity not reported",
+                shares(labor.column(f"{area}:unknown"), labor.column(f"{area}:total")),
+            ),
         ]
         others = (
             [
@@ -915,7 +1062,18 @@ def add_labor(out: IndicatorList, tables: Tables) -> None:
 
 def add_migration(out: IndicatorList, tables: Tables) -> None:
     births = tables.birthplace
-    total = births.column("total")
+    question = Question(
+        "Birthplace",
+        "residents",
+        "Residents in the table",
+        births.column("total"),
+        births.column("unknown"),
+    )
+    residents = tables.population.column("total")
+    gaps = {
+        code: 100 * ((question.total[code] or 0) / (residents[code] or 1) - 1)
+        for code in question.total
+    }
     for column, slug, label, meaning in (
         ("here", "born-in-district", "Born in this district", "born in the district"),
         (
@@ -929,26 +1087,21 @@ def add_migration(out: IndicatorList, tables: Tables) -> None:
         out.add(
             slug,
             label,
-            f"Residents {meaning}, as a share of residents in INE's birthplace table.",
-            shares(births.column(column), total),
+            f"Residents {meaning}, as a share of those whose birthplace was reported.",
+            shares(births.column(column), question.answered),
             theme="migration",
             group="Place of birth",
             source=("migration", "Cuadros 7.1 to 24.1"),
-            details=[
-                detail("people", label, births.column(column)),
-                detail("residents", "Residents in the table", total),
-                rate_detail(
-                    "not-reported",
-                    "Birthplace not reported",
-                    shares(births.column("unknown"), total),
+            details=question.details(detail("people", label, births.column(column))),
+            notes=[
+                question.note,
+                (
+                    "The totals of INE's birthplace table differ from the census population: from "
+                    f"{-min(gaps.values()):.1f}% lower to {max(gaps.values()):.1f}% higher, "
+                    "depending on the district."
                 ),
             ],
-            notes=[
-                (
-                    "The table leaves out people whose district of residence was not reported, so "
-                    "its totals are slightly lower than the census population."
-                )
-            ],
+            **question.flags,
         )
 
     moves = tables.migration
@@ -957,9 +1110,7 @@ def add_migration(out: IndicatorList, tables: Tables) -> None:
 
     def per_thousand(column: str) -> Series:
         return {
-            code: migration_rate(
-                value or 0, residents_2017[code] or 0, residents_2022[code] or 0
-            )
+            code: migration_rate(value or 0, residents_2017[code] or 0, residents_2022[code] or 0)
             for code, value in moves.column(column).items()
         }
 
@@ -972,6 +1123,20 @@ def add_migration(out: IndicatorList, tables: Tables) -> None:
         "per 1,000 residents aged 5 and over. The denominator is the average of the residents in "
         "2017 and 2022."
     )
+    everyone = tables.education.total("total") or 0
+    left_out = everyone - (moves.total("residents_2022") or 0)
+    coverage_note = (
+        f"Leaves out {left_out:,.0f} of the country's {everyone:,.0f} residents aged 5 and over "
+        f"({100 * left_out / everyone:.1f}%), who lived abroad in 2017 or whose residence was not "
+        "reported."
+    )
+    departures_note = {
+        EXTREME_DEPARTURES: (
+            f"INE counts {moves.column('out')[EXTREME_DEPARTURES]:,.0f} departures from this "
+            f"district, against {residents_2017[EXTREME_DEPARTURES]:,.0f} residents in 2017. No "
+            "other district comes close. We show the figure as INE prints it."
+        )
+    }
     for column, slug, label, meaning, national in (
         (
             "in",
@@ -1022,12 +1187,14 @@ def add_migration(out: IndicatorList, tables: Tables) -> None:
                     "Counts only moves between departments. Moves between districts of the same "
                     "department and moves abroad are not included."
                 ),
+                coverage_note,
                 *(
-                    ["Below zero means that more people left than arrived."]
+                    ["Below zero means that more people left than arrived.", ZERO_CLASS_NOTE]
                     if column == "net"
                     else []
                 ),
             ],
+            area_notes=None if column == "in" else departures_note,
         )
 
 
@@ -1050,9 +1217,15 @@ def add_disability(out: IndicatorList, tables: Tables) -> None:
         ]
         if column != "any":
             notes.append("One person can have more than one type of disability.")
-        nationwide = disability.national[disability.columns.index(column)] if (
-            disability.national
-        ) else None
+        hidden = small_disability_counts(disability.column(column), population)
+        if hidden:
+            notes.append(
+                f"Hidden where there are 1 to {MIN_CASES_SENSITIVE - 1} cases, or fewer than "
+                f"{MIN_BASE_SENSITIVE} residents of that age."
+            )
+        nationwide = (
+            disability.national[disability.columns.index(column)] if disability.national else None
+        )
         out.add(
             f"disability-{column}-5-plus",
             f"{label}, ages 5 and over",
@@ -1067,6 +1240,7 @@ def add_disability(out: IndicatorList, tables: Tables) -> None:
                 detail("population", "Aged 5 and over", population),
             ],
             notes=notes,
+            hidden=hidden,
         )
 
 
@@ -1108,15 +1282,14 @@ def add_basic_needs(out: IndicatorList, tables: Tables) -> None:
                 households,
                 rate_detail("any", "At least one unsatisfied need", needs.column("any")),
             ],
+            notes=[UNKNOWN_TREATMENT_NOTE] if column == "housing-quality" else [],
             **shared,
         )
 
 
 def add_monetary_poverty(out: IndicatorList, tables: Tables) -> None:
     rate, low, high = (tables.poverty.column(item) for item in ("rate", "low", "high"))
-    synthetic = {
-        code: 1 if code[:2] in SYNTHETIC_DEPARTMENTS else 0 for code in rate
-    }
+    synthetic = {code: 1 if code[:2] in SYNTHETIC_DEPARTMENTS else 0 for code in rate}
     out.add(
         "monetary-poverty-rate",
         "Monetary poverty rate",
@@ -1128,13 +1301,9 @@ def add_monetary_poverty(out: IndicatorList, tables: Tables) -> None:
         decimals=2,
         basis="model_estimate",
         breaks=POVERTY_BREAKS,
-        intervals={
-            code: [rounded(low[code] or 0), rounded(high[code] or 0)] for code in rate
-        },
+        intervals={code: [rounded(low[code] or 0), rounded(high[code] or 0)] for code in rate},
         interval_label="Confidence limits",
-        details=[
-            detail("synthetic", "Synthetic estimate (1 = yes, 0 = no)", synthetic, "index")
-        ],
+        details=[detail("synthetic", "Synthetic estimate (1 = yes, 0 = no)", synthetic, "index")],
         # INE publishes no coefficient of variation here, only this distinction.
         reliability={
             "detail": "synthetic",
@@ -1154,10 +1323,7 @@ def add_monetary_poverty(out: IndicatorList, tables: Tables) -> None:
                 "INE calls the rates of all eight districts of Boquerón and Alto Paraguay "
                 "synthetic. It publishes no coefficient of variation for any district."
             ),
-            (
-                "Compare the confidence limits before ranking districts. INE publishes some lower "
-                "limits below zero; read those as zero."
-            ),
+            "Compare the confidence limits before ranking districts.",
             "Excludes the indigenous population.",
         ],
     )
@@ -1173,7 +1339,10 @@ def add_multidimensional_poverty(out: IndicatorList, tables: Tables) -> None:
     intensity, index = column("A:all"), column("M:all")
     incidence_with_capital = {**rates["all"], CAPITAL: CITY_IPM_INCIDENCE}
     capital_missing = {CAPITAL: "not_published"}
-    ipm_note = "Census measure. It is not comparable with the yearly IPM from the household survey."
+    ipm_notes = [
+        IPM_COVERAGE,
+        "Census measure. It is not comparable with the yearly IPM from the household survey.",
+    ]
     capital_note = "INE's district tables have no row for Asunción."
     shared: dict[str, Any] = {
         "theme": "income-poverty",
@@ -1190,7 +1359,7 @@ def add_multidimensional_poverty(out: IndicatorList, tables: Tables) -> None:
     out.add(
         "ipm-incidence",
         "Multidimensional poverty rate (H)",
-        f"Share of residents {meaning}.",
+        f"Share of the people covered by INE's IPM {meaning}.",
         incidence_with_capital,
         source=("ipm", "Cuadro 1"),
         breaks=breaks,
@@ -1201,7 +1370,7 @@ def add_multidimensional_poverty(out: IndicatorList, tables: Tables) -> None:
             index_detail,
         ],
         notes=[
-            ipm_note,
+            *ipm_notes,
             (
                 f"{capital_note} Its {CITY_IPM_INCIDENCE}% "
                 "is the rounded figure in INE's methodology report (Tabla 3), for the same measure."
@@ -1210,22 +1379,33 @@ def add_multidimensional_poverty(out: IndicatorList, tables: Tables) -> None:
         **shared,
     )
     for number, area in enumerate(AREAS):
+        no_area = any(rate is None for code, rate in rates[area].items() if code != CAPITAL)
         out.add(
             f"ipm-incidence-{area}",
             f"Multidimensional poverty rate (H), {area} areas",
-            f"Share of residents of {area} areas {meaning}.",
+            f"Share of the people covered by INE's IPM in {area} areas {meaning}.",
             rates[area],
             source=("ipm", "Cuadro 1"),
             breaks=breaks,
             details=[
                 incidence_detail,
-                rate_detail(AREAS[1 - number], f"{AREAS[1 - number].title()} areas",
-                            rates[AREAS[1 - number]]),
+                rate_detail(
+                    AREAS[1 - number],
+                    f"{AREAS[1 - number].title()} areas",
+                    rates[AREAS[1 - number]],
+                ),
             ],
             notes=[
-                ipm_note,
+                *ipm_notes,
                 capital_note,
-                f"No data where INE prints no {area} rate because the district has no {area} area.",
+                *(
+                    [
+                        f"No data where INE prints no {area} rate because the district has no "
+                        f"{area} area."
+                    ]
+                    if no_area
+                    else []
+                ),
                 "Same classes as the map of the whole district.",
             ],
             **shared,
@@ -1242,7 +1422,7 @@ def add_multidimensional_poverty(out: IndicatorList, tables: Tables) -> None:
             rate_detail("rural", "Rural areas", column("A:rural")),
         ],
         notes=[
-            ipm_note,
+            *ipm_notes,
             capital_note,
             "Based on few residents where the poverty rate (H) is low.",
         ],
@@ -1260,7 +1440,7 @@ def add_multidimensional_poverty(out: IndicatorList, tables: Tables) -> None:
             rate_detail("urban", "Urban areas", column("M:urban")),
             rate_detail("rural", "Rural areas", column("M:rural")),
         ],
-        notes=[ipm_note, capital_note],
+        notes=[*ipm_notes, capital_note],
         **shared,
     )
 
@@ -1272,7 +1452,7 @@ def add_multidimensional_poverty(out: IndicatorList, tables: Tables) -> None:
         out.add(
             f"deprivation-{item.id}",
             item.label,
-            f"Share of residents living in a household {item.description}.",
+            f"Share of the people covered by INE's IPM who live in a household {item.description}.",
             everyone,
             theme="income-poverty",
             group=f"IPM deprivations: {item.dimension}",
@@ -1282,7 +1462,10 @@ def add_multidimensional_poverty(out: IndicatorList, tables: Tables) -> None:
                 detail("also-poor", "Deprived and multidimensionally poor", poor, "percent", 2)
             ],
             notes=[
-                "Counts all residents, whether or not they are multidimensionally poor.",
+                (
+                    "Counts everyone the IPM covers, whether or not they are multidimensionally "
+                    f"poor. {IPM_COVERAGE}"
+                ),
                 capital_note,
                 (
                     "INE misprints the rates of residents who are also poor in three districts. "
@@ -1290,7 +1473,16 @@ def add_multidimensional_poverty(out: IndicatorList, tables: Tables) -> None:
                     "Acahay and Nueva Londres show none."
                 ),
                 *item.notes,
+                *([UNKNOWN_TREATMENT_NOTE] if item.id == "dwelling-materials" else []),
             ],
+            area_notes={
+                code: (
+                    "INE misprints the share that is deprived and multidimensionally poor here, "
+                    "so it is not shown."
+                )
+                for code, rate in poor.items()
+                if rate is None and code != CAPITAL
+            },
         )
 
 
@@ -1316,6 +1508,22 @@ def build_indicators(
     if len(set(ids)) != len(ids):
         raise SourceTableError("Two indicators share an id.")
     return out.items
+
+
+def publishable_checks(checks: Iterable[Mapping[str, Any]], tables: Tables) -> list[dict[str, Any]]:
+    """Leave out national totals that would give the sum of hidden counts."""
+    table = tables.attendance
+    withheld = {
+        f"{table.name}: {column}, sum of departments and national total"
+        for column in table.columns
+        if small_attendance_groups(table)[column.split(":")[0]]
+    }
+    return [
+        {**check, "computed": None, "published": None, "withheld": SMALL_COUNT}
+        if check["check"] in withheld
+        else dict(check)
+        for check in checks
+    ]
 
 
 def source_corrections(labels: Mapping[str, str]) -> list[dict[str, str]]:
@@ -1390,7 +1598,7 @@ def export_indicators(*, download_dir: Path, allow_network: bool) -> dict[str, A
         ],
         "source_corrections": source_corrections(codes.labels),
         "joins": report.joins,
-        "checks": report.checks,
+        "checks": publishable_checks(report.checks, tables),
     }
     write_json(indicators_dir(REGION_ID) / "reports" / "ine-district-tables.json", summary)
 

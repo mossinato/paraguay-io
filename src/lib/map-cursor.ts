@@ -2,6 +2,7 @@ import type { Map as MapLibreMap, MapLayerMouseEvent } from "maplibre-gl";
 
 import { INDICATOR_CLICK_LAYER_IDS } from "@/lib/indicators/map-layers";
 import { INDIGENOUS_COMMUNITIES_FILL_ID } from "@/lib/indigenous-communities";
+import { BUSINESSES_LAYER_ID } from "@/lib/point-layers";
 import { POPULATION_CLICK_LAYER_IDS } from "@/lib/population-choropleth";
 import { FACILITY_LAYER_IDS } from "@/lib/public-facilities";
 
@@ -10,6 +11,7 @@ const CLICKABLE_LAYER_IDS = [
   ...INDICATOR_CLICK_LAYER_IDS,
   INDIGENOUS_COMMUNITIES_FILL_ID,
   ...FACILITY_LAYER_IDS,
+  BUSINESSES_LAYER_ID,
 ];
 
 export function showPointerCursor(event: MapLayerMouseEvent): void {

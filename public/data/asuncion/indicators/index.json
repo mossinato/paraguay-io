@@ -13,6 +13,11 @@
    "palette": "teal"
   },
   {
+   "id": "socioeconomic-level",
+   "label": "Socioeconomic level",
+   "palette": "teal"
+  },
+  {
    "id": "income-poverty",
    "label": "Income and poverty",
    "palette": "purple"
@@ -62,7 +67,9 @@
   "census": "Census count, or a rate or median computed from census counts",
   "model_estimate": "Statistical model estimate, such as small-area estimation",
   "survey_estimate": "Direct estimate from a sample survey",
-  "projection": "Population projection"
+  "projection": "Population projection",
+  "classification": "Ordered classes assigned by the source from several measures",
+  "point_count": "Count of the approximate locations the source publishes"
  },
  "missing_reasons": {
   "uninhabited": "No resident population",
@@ -159,6 +166,27 @@
     "00001067": "Botánico",
     "00001068": "Zeballos Cué"
    },
+   "bounds": [
+    -57.674,
+    -25.381,
+    -57.524,
+    -25.224
+   ]
+  },
+  {
+   "id": "asuncion-segment",
+   "region_id": "asuncion",
+   "level": "segment",
+   "label": "Asunción census segments",
+   "boundary_url": "/data/asuncion/census-segments.geojson",
+   "code_properties": [
+    "segment_id"
+   ],
+   "code_note": "Paraguay-io id, not an INE code",
+   "name_property": "name",
+   "parent_name_property": "neighborhood",
+   "area_count": 1480,
+   "area_names": null,
    "bounds": [
     -57.674,
     -25.381,
@@ -337,6 +365,129 @@
     "value": 91.7861
    },
    "path": "values/neighborhood/sex-ratio.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-aged-0-14",
+   "label": "Residents aged 0 to 14",
+   "description": "Residents aged 0 to 14, as a share of all residents.",
+   "theme": "population",
+   "group": "Age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, POB4 / POB1"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     15,
+     16.7,
+     18.2,
+     21.3
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 19.1738
+   },
+   "path": "values/neighborhood/population-aged-0-14.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-aged-15-64",
+   "label": "Residents aged 15 to 64",
+   "description": "Residents aged 15 to 64, as a share of all residents.",
+   "theme": "population",
+   "group": "Age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, POB5 / POB1"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     67.3,
+     68.1,
+     68.9,
+     70.1
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 68.6925
+   },
+   "path": "values/neighborhood/population-aged-15-64.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-aged-65-plus",
+   "label": "Residents aged 65 and over",
+   "description": "Residents aged 65 and over, as a share of all residents.",
+   "theme": "population",
+   "group": "Age groups",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, POB6 / POB1"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     10.5,
+     12.8,
+     13.8,
+     15.2
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 12.1337
+   },
+   "path": "values/neighborhood/population-aged-65-plus.json"
   },
   {
    "format_version": 1,
@@ -745,6 +896,47 @@
   },
   {
    "format_version": 1,
+   "id": "households-headed-by-women",
+   "label": "Households headed by women",
+   "description": "Households whose head is a woman, as a share of private households. The head is the person aged 14 or over whom the household names.",
+   "theme": "households",
+   "group": "Household head",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG12 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     40.3,
+     42.1,
+     43.9,
+     45.7
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 44.054
+   },
+   "path": "values/neighborhood/households-headed-by-women.json"
+  },
+  {
+   "format_version": 1,
    "id": "households-6-plus-members",
    "label": "Households with 6 or more members",
    "description": "Households with at least six members, as a share of all households, including those in collective dwellings.",
@@ -787,6 +979,216 @@
     "note": "The Asunción figure is computed from the same table."
    },
    "path": "values/neighborhood/households-6-plus-members.json"
+  },
+  {
+   "format_version": 1,
+   "id": "composite-households",
+   "label": "Households with non-relatives",
+   "description": "Households with a family and people not related to the head (composite), as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG10 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     2.8,
+     3.4,
+     3.8,
+     4.6
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 3.7225,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/composite-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "extended-households",
+   "label": "Extended-family households",
+   "description": "Households with a family and other relatives, such as grandparents or nephews, as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG9 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     24,
+     28,
+     32,
+     35.3
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 30.5605,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/extended-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nuclear-complete-households",
+   "label": "Couples, with or without children",
+   "description": "Households of a couple, with or without their children, and nobody else (nuclear complete), as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG7 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     33.2,
+     35.3,
+     38.4,
+     41
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 36.4975,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/nuclear-complete-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nuclear-incomplete-households",
+   "label": "Single-parent households",
+   "description": "Households of one parent and unmarried children, and nobody else (nuclear incomplete), as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG8 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     9.4,
+     10.4,
+     11,
+     11.6
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 10.9654,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/nuclear-incomplete-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "one-person-households",
+   "label": "One-person households",
+   "description": "Households of one person living alone, as a share of private households.",
+   "theme": "households",
+   "group": "Household type",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, HOG6 / HOG11 + HOG12"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     14.5,
+     16.9,
+     19.1,
+     21.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 18.254,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/one-person-households.json"
   },
   {
    "format_version": 1,
@@ -973,527 +1375,6 @@
   },
   {
    "format_version": 1,
-   "id": "deprivation-delayed-schooling",
-   "label": "Delayed schooling",
-   "description": "Share of residents living in a household with a student aged 8 to 19 who is two or more years behind the expected grade.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Education",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     3.5,
-     3.9,
-     4.6,
-     6.3
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-delayed-schooling.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-incomplete-schooling",
-   "label": "Incomplete compulsory schooling or illiteracy",
-   "description": "Share of residents living in a household where no member has reached the minimum schooling INE sets for their age.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Education",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     0.4,
-     0.8,
-     1,
-     3.5
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-incomplete-schooling.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-school-non-attendance",
-   "label": "Children out of school",
-   "description": "Share of residents living in a household with at least one child aged 6 to 17 who is not enrolled in school.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Education",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     0.6,
-     0.7,
-     1.1,
-     2.1
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-school-non-attendance.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-improved-sanitation",
-   "label": "No improved sanitation",
-   "description": "Share of residents living in a household without a toilet connected to a sewer, septic tank, or cesspit.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Environment",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     0.1,
-     0.4,
-     1,
-     4.6
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-improved-sanitation.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-improved-water",
-   "label": "No improved water",
-   "description": "Share of residents living in a household without water from a network or an artesian well.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Environment",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     0.2,
-     0.4,
-     0.6,
-     0.9
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-improved-water.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-solid-cooking-fuel",
-   "label": "Charcoal or firewood for cooking",
-   "description": "Share of residents living in a household that cooks with charcoal or firewood.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Environment",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     1.3,
-     3,
-     4.5,
-     8.6
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-solid-cooking-fuel.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-dwelling-materials",
-   "label": "Inadequate dwelling materials",
-   "description": "Share of residents living in a household with inadequate walls or roof, or a dirt floor.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Housing and services",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     2.4,
-     3,
-     3.6,
-     5.2
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-dwelling-materials.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-overcrowding",
-   "label": "Overcrowding",
-   "description": "Share of residents living in a household with more than three people per bedroom.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Housing and services",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     2.1,
-     4.4,
-     5.8,
-     8.6
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-overcrowding.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-waste-disposal",
-   "label": "Inadequate garbage disposal",
-   "description": "Share of residents living in a household that burns, buries, or dumps its garbage.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Housing and services",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     1.4,
-     1.9,
-     3.1,
-     9.2
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-waste-disposal.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-child-work",
-   "label": "Work by people aged 10 to 17",
-   "description": "Share of residents living in a household where a child aged 10 to 13 works, or one aged 14 to 17 works and does not study.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Work and social security",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     2.3,
-     3.2,
-     3.9,
-     5.7
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-child-work.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-dependency-per-earner",
-   "label": "High dependency per income earner",
-   "description": "Share of residents living in a household with more than three people for each income earner.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Work and social security",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     7.1,
-     8.3,
-     9.8,
-     12.9
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-dependency-per-earner.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-no-income-earner",
-   "label": "No income earner in the household",
-   "description": "Share of residents living in a household with no member who works or receives a pension or property income.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Work and social security",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor."
-   ],
-   "classification": {
-    "breaks": [
-     1.1,
-     1.3,
-     1.5,
-     2
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-no-income-earner.json"
-  },
-  {
-   "format_version": 1,
-   "id": "deprivation-no-pension",
-   "label": "Member aged 65 or over without a pension",
-   "description": "Share of residents living in a household with a member aged 65 or over who has no retirement pension.",
-   "theme": "income-poverty",
-   "group": "IPM deprivations: Work and social security",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro 6",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
-    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
-    "last_modified": "2026-08-10",
-    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "Counts all residents, whether or not they are multidimensionally poor.",
-    "The census does not record non-contributory pensions, so people who receive only those count as without a pension."
-   ],
-   "classification": {
-    "breaks": [
-     23.5,
-     27.8,
-     29.5,
-     30.7
-    ]
-   },
-   "reference": null,
-   "path": "values/neighborhood/deprivation-no-pension.json"
-  },
-  {
-   "format_version": 1,
    "id": "monetary-poverty-rate",
    "label": "Monetary poverty rate",
    "description": "Estimated share of residents whose household income is below the poverty line.",
@@ -1520,8 +1401,8 @@
    },
    "notes": [
     "Estimate, not a count. INE models it from the 2022 census and the 2023 household survey (EPHC). Classes are the ranges INE publishes.",
-    "Compare the confidence limits before ranking neighborhoods. INE publishes some lower limits below zero; read those as zero.",
-    "Excludes the indigenous population."
+    "Compare the confidence limits before ranking neighborhoods. INE publishes some lower limits below zero, which the model allows; read those as zero.",
+    "Leaves out the indigenous population, people in collective dwellings, and people without a dwelling."
    ],
    "classification": {
     "breaks": [
@@ -1546,7 +1427,7 @@
    "format_version": 1,
    "id": "ipm-incidence",
    "label": "Multidimensional poverty rate (H)",
-   "description": "Share of residents whose household is deprived in at least 26% of the weighted census indicators.",
+   "description": "Share of the people covered by INE's IPM whose household is deprived in at least 26% of the weighted census indicators.",
    "theme": "income-poverty",
    "group": "Multidimensional poverty (IPM)",
    "geography": "asuncion-neighborhood",
@@ -1569,7 +1450,9 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Census measure. It is not comparable with the yearly IPM from the household survey."
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "Census measure. It is not comparable with the yearly IPM from the household survey.",
+    "The intensity is flagged where it describes fewer than 50 poor residents. INE does not publish that number. We estimate it as the rate (H) times the people the IPM covers, a base we infer from INE's published rates."
    ],
    "classification": {
     "breaks": [
@@ -1583,6 +1466,13 @@
     "label": "Asunción",
     "value": 2.5,
     "note": "Rounded figure from the INE methodology report."
+   },
+   "reliability": {
+    "detail": "poor-residents",
+    "limit": 50,
+    "flag_when": "below",
+    "label": "Low reliability: fewer than 50 poor residents (our estimate)",
+    "applies_to": "intensity"
    },
    "path": "values/neighborhood/ipm-incidence.json"
   },
@@ -1613,7 +1503,9 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
-    "Census measure. It is not comparable with the yearly IPM from the household survey."
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "Census measure. It is not comparable with the yearly IPM from the household survey.",
+    "The intensity is flagged where it describes fewer than 50 poor residents. INE does not publish that number. We estimate it as the rate (H) times the people the IPM covers, a base we infer from INE's published rates."
    ],
    "classification": {
     "breaks": [
@@ -1624,6 +1516,13 @@
     ]
    },
    "reference": null,
+   "reliability": {
+    "detail": "poor-residents",
+    "limit": 50,
+    "flag_when": "below",
+    "label": "Low reliability: fewer than 50 poor residents (our estimate)",
+    "applies_to": "intensity"
+   },
    "path": "values/neighborhood/ipm-index.json"
   },
   {
@@ -1653,8 +1552,10 @@
     "url": "https://www.ine.gov.py/microdatos/license.php"
    },
    "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
     "Census measure. It is not comparable with the yearly IPM from the household survey.",
-    "Based on few residents where the poverty rate (H) is low. Not defined in neighborhoods with no multidimensionally poor residents."
+    "The intensity is flagged where it describes fewer than 50 poor residents. INE does not publish that number. We estimate it as the rate (H) times the people the IPM covers, a base we infer from INE's published rates.",
+    "Not defined in neighborhoods with no multidimensionally poor residents."
    ],
    "classification": {
     "breaks": [
@@ -1665,7 +1566,534 @@
     ]
    },
    "reference": null,
+   "reliability": {
+    "detail": "poor-residents",
+    "limit": 50,
+    "flag_when": "below",
+    "label": "Low reliability: fewer than 50 poor residents (our estimate)"
+   },
    "path": "values/neighborhood/ipm-intensity.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-delayed-schooling",
+   "label": "Delayed schooling",
+   "description": "Share of the people covered by INE's IPM who live in a household with a student aged 8 to 19 who is two or more years behind the expected grade.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Education",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     3.5,
+     3.9,
+     4.6,
+     6.3
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-delayed-schooling.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-incomplete-schooling",
+   "label": "Incomplete compulsory schooling or illiteracy",
+   "description": "Share of the people covered by INE's IPM who live in a household where no member has reached the minimum schooling INE sets for their age.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Education",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     0.4,
+     0.8,
+     1,
+     3.5
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-incomplete-schooling.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-school-non-attendance",
+   "label": "Children out of school",
+   "description": "Share of the people covered by INE's IPM who live in a household with at least one child aged 6 to 17 who is not enrolled in school.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Education",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     0.6,
+     0.7,
+     1.1,
+     2.1
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-school-non-attendance.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-improved-sanitation",
+   "label": "No improved sanitation",
+   "description": "Share of the people covered by INE's IPM who live in a household without a toilet connected to a sewer, septic tank, or cesspit.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Environment",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     0.4,
+     1,
+     4.6
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-improved-sanitation.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-improved-water",
+   "label": "No improved water",
+   "description": "Share of the people covered by INE's IPM who live in a household without water from a network or an artesian well.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Environment",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     0.2,
+     0.4,
+     0.6,
+     0.9
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-improved-water.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-solid-cooking-fuel",
+   "label": "Charcoal or firewood for cooking",
+   "description": "Share of the people covered by INE's IPM who live in a household that cooks with charcoal or firewood.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Environment",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     1.3,
+     3,
+     4.5,
+     8.6
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-solid-cooking-fuel.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-dwelling-materials",
+   "label": "Inadequate dwelling materials",
+   "description": "Share of the people covered by INE's IPM who live in a household with inadequate walls or roof, or a dirt floor.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Housing and services",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     2.4,
+     3,
+     3.6,
+     5.2
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-dwelling-materials.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-overcrowding",
+   "label": "Overcrowding",
+   "description": "Share of the people covered by INE's IPM who live in a household with more than three people per bedroom.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Housing and services",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     2.1,
+     4.4,
+     5.8,
+     8.6
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-overcrowding.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-waste-disposal",
+   "label": "Inadequate garbage disposal",
+   "description": "Share of the people covered by INE's IPM who live in a household that burns, buries, or dumps its garbage.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Housing and services",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     1.4,
+     1.9,
+     3.1,
+     9.2
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-waste-disposal.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-child-work",
+   "label": "Work by people aged 10 to 17",
+   "description": "Share of the people covered by INE's IPM who live in a household where a child aged 10 to 13 works, or one aged 14 to 17 works and does not study.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Work and social security",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     2.3,
+     3.2,
+     3.9,
+     5.7
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-child-work.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-dependency-per-earner",
+   "label": "High dependency per income earner",
+   "description": "Share of the people covered by INE's IPM who live in a household with more than three people for each income earner.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Work and social security",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     7.1,
+     8.3,
+     9.8,
+     12.9
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-dependency-per-earner.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-no-income-earner",
+   "label": "No income earner in the household",
+   "description": "Share of the people covered by INE's IPM who live in a household with no member who works or receives a pension or property income.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Work and social security",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
+   ],
+   "classification": {
+    "breaks": [
+     1.1,
+     1.3,
+     1.5,
+     2
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-no-income-earner.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-no-pension",
+   "label": "Member aged 65 or over without a pension",
+   "description": "Share of the people covered by INE's IPM who live in a household with a member aged 65 or over who has no retirement pension.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Work and social security",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 6",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "The census does not record non-contributory pensions, so people who receive only those count as without a pension."
+   ],
+   "classification": {
+    "breaks": [
+     23.5,
+     27.8,
+     29.5,
+     30.7
+    ]
+   },
+   "reference": null,
+   "path": "values/neighborhood/deprivation-no-pension.json"
   },
   {
    "format_version": 1,
@@ -1893,6 +2321,202 @@
     "note": "The Asunción figure is computed from the same table."
    },
    "path": "values/neighborhood/nbi-subsistence.json"
+  },
+  {
+   "format_version": 1,
+   "id": "school-attendance-15-17",
+   "label": "School attendance, ages 15 to 17",
+   "description": "Residents aged 15 to 17 who attend a formal school or university, as a share of those whose attendance was reported.",
+   "theme": "education",
+   "group": "School attendance",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro A04",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
+    "last_modified": "2025-07-21",
+    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report attendance, the rate describes only the rest of the age group, who may differ."
+   ],
+   "classification": {
+    "breaks": [
+     93.3,
+     96.6,
+     97.3,
+     98.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 95.3692
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.3% of the city's age group whose attendance was not reported.",
+   "path": "values/neighborhood/school-attendance-15-17.json"
+  },
+  {
+   "format_version": 1,
+   "id": "school-attendance-18-plus",
+   "label": "School attendance, ages 18 and over",
+   "description": "Residents aged 18 and over who attend a formal school or university, as a share of those whose attendance was reported.",
+   "theme": "education",
+   "group": "School attendance",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro A04",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
+    "last_modified": "2025-07-21",
+    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report attendance, the rate describes only the rest of the age group, who may differ."
+   ],
+   "classification": {
+    "breaks": [
+     12,
+     13.5,
+     14.4,
+     15.3
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 13.5694
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 7.5% of the city's age group whose attendance was not reported.",
+   "path": "values/neighborhood/school-attendance-18-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "school-attendance-6-14",
+   "label": "School attendance, ages 6 to 14",
+   "description": "Residents aged 6 to 14 who attend a formal school or university, as a share of those whose attendance was reported.",
+   "theme": "education",
+   "group": "School attendance",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro A04",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
+    "last_modified": "2025-07-21",
+    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report attendance, the rate describes only the rest of the age group, who may differ."
+   ],
+   "classification": {
+    "breaks": [
+     97.6,
+     98,
+     98.7,
+     99
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 98.1291
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 7.3% of the city's age group whose attendance was not reported.",
+   "path": "values/neighborhood/school-attendance-6-14.json"
+  },
+  {
+   "format_version": 1,
+   "id": "school-attendance-6-plus",
+   "label": "School attendance, ages 6 and over",
+   "description": "Residents aged 6 and over who attend a formal school or university, as a share of those whose attendance was reported.",
+   "theme": "education",
+   "group": "School attendance",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro A04",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
+    "last_modified": "2025-07-21",
+    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report attendance, the rate describes only the rest of the age group, who may differ."
+   ],
+   "classification": {
+    "breaks": [
+     26.3,
+     27.1,
+     28.1,
+     29.7
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 28.1072
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 7.5% of the city's age group whose attendance was not reported.",
+   "path": "values/neighborhood/school-attendance-6-plus.json"
   },
   {
    "format_version": 1,
@@ -2125,178 +2749,6 @@
   },
   {
    "format_version": 1,
-   "id": "school-attendance-15-17",
-   "label": "School attendance, ages 15 to 17",
-   "description": "Residents aged 15 to 17 who attend a formal school or university, as a share of all residents in that age group.",
-   "theme": "education",
-   "group": "School attendance",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro A04",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
-    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
-    "last_modified": "2025-07-21",
-    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "The denominator is the published total, which includes people whose attendance was not reported. A high not-reported share lowers the rate."
-   ],
-   "classification": {
-    "breaks": [
-     82.6,
-     87.4,
-     91.2,
-     93.6
-    ]
-   },
-   "reference": {
-    "label": "Asunción",
-    "value": 87.4383
-   },
-   "path": "values/neighborhood/school-attendance-15-17.json"
-  },
-  {
-   "format_version": 1,
-   "id": "school-attendance-18-plus",
-   "label": "School attendance, ages 18 and over",
-   "description": "Residents aged 18 and over who attend a formal school or university, as a share of all residents in that age group.",
-   "theme": "education",
-   "group": "School attendance",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro A04",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
-    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
-    "last_modified": "2025-07-21",
-    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "The denominator is the published total, which includes people whose attendance was not reported. A high not-reported share lowers the rate."
-   ],
-   "classification": {
-    "breaks": [
-     10.7,
-     12.4,
-     13.4,
-     14.1
-    ]
-   },
-   "reference": {
-    "label": "Asunción",
-    "value": 12.5563
-   },
-   "path": "values/neighborhood/school-attendance-18-plus.json"
-  },
-  {
-   "format_version": 1,
-   "id": "school-attendance-6-14",
-   "label": "School attendance, ages 6 to 14",
-   "description": "Residents aged 6 to 14 who attend a formal school or university, as a share of all residents in that age group.",
-   "theme": "education",
-   "group": "School attendance",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro A04",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
-    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
-    "last_modified": "2025-07-21",
-    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "The denominator is the published total, which includes people whose attendance was not reported. A high not-reported share lowers the rate."
-   ],
-   "classification": {
-    "breaks": [
-     88.4,
-     90.4,
-     93.2,
-     94.5
-    ]
-   },
-   "reference": {
-    "label": "Asunción",
-    "value": 90.9418
-   },
-   "path": "values/neighborhood/school-attendance-6-14.json"
-  },
-  {
-   "format_version": 1,
-   "id": "school-attendance-6-plus",
-   "label": "School attendance, ages 6 and over",
-   "description": "Residents aged 6 and over who attend a formal school or university, as a share of all residents in that age group.",
-   "theme": "education",
-   "group": "School attendance",
-   "geography": "asuncion-neighborhood",
-   "geography_level": "neighborhood",
-   "unit": "percent",
-   "unit_suffix": "%",
-   "decimals": 1,
-   "year": 2022,
-   "basis": "census",
-   "source": {
-    "name": "INE, Censo Nacional de Población y Viviendas 2022",
-    "table": "Cuadro A04",
-    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
-    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
-    "last_modified": "2025-07-21",
-    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
-   },
-   "license": {
-    "name": "INE Licencia de Uso de la Información Pública",
-    "url": "https://www.ine.gov.py/microdatos/license.php"
-   },
-   "notes": [
-    "The denominator is the published total, which includes people whose attendance was not reported. A high not-reported share lowers the rate."
-   ],
-   "classification": {
-    "breaks": [
-     24.4,
-     25.2,
-     25.9,
-     27.5
-    ]
-   },
-   "reference": {
-    "label": "Asunción",
-    "value": 26.0039
-   },
-   "path": "values/neighborhood/school-attendance-6-plus.json"
-  },
-  {
-   "format_version": 1,
    "id": "disability-any",
    "label": "Any disability, share of all residents",
    "description": "Residents aged 5 and over who cannot move, see, hear, or care for themselves, or do so with great difficulty, as a share of residents of all ages.",
@@ -2514,6 +2966,1580 @@
     "value": 2.9002
    },
    "path": "values/neighborhood/disability-visual.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-air-conditioner",
+   "label": "Homes with an air conditioner",
+   "description": "Occupied private dwellings with an air conditioner, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV59 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     76,
+     81.9,
+     85.8,
+     91.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 81.0872
+   },
+   "path": "values/neighborhood/dwellings-with-air-conditioner.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-clothes-dryer",
+   "label": "Homes with a clothes dryer",
+   "description": "Occupied private dwellings with a clothes dryer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV50 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     32,
+     35,
+     38.1,
+     48.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 38.4212
+   },
+   "path": "values/neighborhood/dwellings-with-clothes-dryer.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-electric-shower",
+   "label": "Homes with an electric shower",
+   "description": "Occupied private dwellings with an electric shower, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV51 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     62,
+     69.6,
+     75.2,
+     80.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 72.4204
+   },
+   "path": "values/neighborhood/dwellings-with-electric-shower.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-microwave",
+   "label": "Homes with a microwave",
+   "description": "Occupied private dwellings with a microwave oven, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV58 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     61.1,
+     66.4,
+     72.2,
+     79.7
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 66.2758
+   },
+   "path": "values/neighborhood/dwellings-with-microwave.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-washing-machine",
+   "label": "Homes with a washing machine",
+   "description": "Occupied private dwellings with an automatic washing machine, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV49 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     74.2,
+     79.6,
+     83.1,
+     87.2
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 79.199
+   },
+   "path": "values/neighborhood/dwellings-with-washing-machine.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-water-heater",
+   "label": "Homes with a water heater",
+   "description": "Occupied private dwellings with a tank water heater (termocalefón), as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Appliances",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV52 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     27.1,
+     36.4,
+     46,
+     66.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 41.7446
+   },
+   "path": "values/neighborhood/dwellings-with-water-heater.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-cooking-with-electricity",
+   "label": "Homes that cook mainly with electricity",
+   "description": "Occupied private dwellings whose main cooking fuel is electricity, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Cooking fuel",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV64 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that do not cook or did not answer stay in the denominator.",
+    "Charcoal and firewood are mapped under Income and poverty."
+   ],
+   "classification": {
+    "breaks": [
+     23.5,
+     25.6,
+     30.8,
+     36.1
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 30.0233,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-cooking-with-electricity.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-cooking-with-gas",
+   "label": "Homes that cook mainly with gas",
+   "description": "Occupied private dwellings whose main cooking fuel is gas, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Cooking fuel",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV62 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that do not cook or did not answer stay in the denominator.",
+    "Charcoal and firewood are mapped under Income and poverty."
+   ],
+   "classification": {
+    "breaks": [
+     51.9,
+     61.1,
+     65.3,
+     69.8
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 59.5774,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-cooking-with-gas.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-brick-floors",
+   "label": "Homes with brick floors",
+   "description": "Occupied private dwellings with a brick floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV26 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     3.8,
+     5.5,
+     6.7,
+     7.5
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 6.3408,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-brick-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-cement-floors",
+   "label": "Homes with cement floors",
+   "description": "Occupied private dwellings with a cement floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV28 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     2.3,
+     4.6,
+     9,
+     19
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 12.8743,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-cement-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-dirt-floors",
+   "label": "Homes with dirt floors",
+   "description": "Occupied private dwellings with a dirt floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV25 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     1.2,
+     2,
+     2.7,
+     4.7
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 3.9874,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-dirt-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-porcelain-stone-floors",
+   "label": "Homes with porcelain, marble, or granite floors",
+   "description": "Occupied private dwellings with a porcelain tile, marble, or granite floor, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV29 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     4.1,
+     7.7,
+     12.4,
+     19.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 10.3948,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-porcelain-stone-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-tile-floors",
+   "label": "Homes with tile floors",
+   "description": "Occupied private dwellings with a floor of common, mosaic, or ceramic tile, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Floor material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV27 / VIV25 to VIV33"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     56.6,
+     65,
+     70.4,
+     72
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 64.0034,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-tile-floors.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-on-owned-lot",
+   "label": "Homes on an owned lot",
+   "description": "Occupied private dwellings on a lot that is owned outright, as a share of those that reported the lot's tenure.",
+   "theme": "housing",
+   "group": "Lot tenure",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV66 / VIV66 to VIV73"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The census asks about the lot, not the building.",
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     47.1,
+     55.8,
+     58.5,
+     61.8
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 54.4392,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-on-owned-lot.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-on-public-land",
+   "label": "Homes on state or municipal land",
+   "description": "Occupied private dwellings on a lot that is state or municipal land, as a share of those that reported the lot's tenure.",
+   "theme": "housing",
+   "group": "Lot tenure",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV69 / VIV66 to VIV73"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The census asks about the lot, not the building.",
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     0.5,
+     1.6,
+     6.2,
+     17.8
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 11.3235,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-on-public-land.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-on-rented-lot",
+   "label": "Homes on a rented lot",
+   "description": "Occupied private dwellings on a lot that is rented, as a share of those that reported the lot's tenure.",
+   "theme": "housing",
+   "group": "Lot tenure",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV70 / VIV66 to VIV73"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The census asks about the lot, not the building.",
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     15.4,
+     27.1,
+     30.3,
+     35.8
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 27.1615,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-on-rented-lot.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-clay-tile-roof",
+   "label": "Homes with clay tile roofs",
+   "description": "Occupied private dwellings with a clay tile roof, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV34 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     56.7,
+     67.3,
+     73.3,
+     77.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 64.7733,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-clay-tile-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-concrete-roof",
+   "label": "Homes with concrete slab roofs",
+   "description": "Occupied private dwellings with a roof of reinforced concrete, slab, or vault, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV39 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     8.3,
+     13.4,
+     16.2,
+     24
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 16.5144,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-concrete-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-fiber-cement-roof",
+   "label": "Homes with fiber cement roofs",
+   "description": "Occupied private dwellings with a roof of fiber cement or similar sheets (eternit), as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV36 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     1.1,
+     1.6,
+     2.1,
+     4.8
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 4.0926,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-fiber-cement-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-zinc-roof",
+   "label": "Homes with zinc sheet roofs",
+   "description": "Occupied private dwellings with a zinc sheet roof, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Roof material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV37 / VIV34 to VIV43"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     3,
+     4.8,
+     7.3,
+     15.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 11.5656,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-zinc-roof.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-electricity",
+   "label": "Homes with electricity",
+   "description": "Occupied private dwellings with electric power, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Services",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV4 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     99.7,
+     99.8,
+     99.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 99.7997
+   },
+   "path": "values/neighborhood/dwellings-with-electricity.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-garbage-collection",
+   "label": "Homes with garbage collection",
+   "description": "Occupied private dwellings with public or private garbage (trash) collection, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Services",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV7 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     87.3,
+     92.2,
+     95,
+     96.5
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 89.8772
+   },
+   "path": "values/neighborhood/dwellings-with-garbage-collection.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-piped-water",
+   "label": "Homes with piped water",
+   "description": "Occupied private dwellings with piped water from a public, community, or private network, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Services",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV5 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     93.8,
+     95.3,
+     96.2,
+     97.1
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 95.3662
+   },
+   "path": "values/neighborhood/dwellings-with-piped-water.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-sewer",
+   "label": "Homes connected to a sewer",
+   "description": "Occupied private dwellings with a bathroom that drains to the public sewer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Services",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV6 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     59.5,
+     79.5,
+     86.5,
+     91.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 71.6423,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-sewer.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-computer",
+   "label": "Homes with a computer",
+   "description": "Occupied private dwellings with a desktop or laptop computer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV46 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     47.3,
+     59.6,
+     67.2,
+     77.5
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 57.4188
+   },
+   "path": "values/neighborhood/dwellings-with-computer.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-flat-screen-tv",
+   "label": "Homes with a flat-screen TV",
+   "description": "Occupied private dwellings with a flat-screen television, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV45 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     77.8,
+     83.6,
+     87.6,
+     90
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 83.8505
+   },
+   "path": "values/neighborhood/dwellings-with-flat-screen-tv.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-internet",
+   "label": "Homes with internet",
+   "description": "Occupied private dwellings with an internet connection, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV48 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     75.2,
+     81.5,
+     86.3,
+     90.7
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 79.2359
+   },
+   "path": "values/neighborhood/dwellings-with-internet.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-smartphone",
+   "label": "Homes with a smartphone",
+   "description": "Occupied private dwellings with a touchscreen mobile phone, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV44 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     88,
+     92.4,
+     93.6,
+     95.2
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 91.9588
+   },
+   "path": "values/neighborhood/dwellings-with-smartphone.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-tablet",
+   "label": "Homes with a tablet",
+   "description": "Occupied private dwellings with a tablet or similar device, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV47 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     21.7,
+     28.9,
+     33.8,
+     46.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 29.816
+   },
+   "path": "values/neighborhood/dwellings-with-tablet.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-any-car-or-truck",
+   "label": "Homes with a car, pickup, or truck",
+   "description": "Occupied private dwellings with at least one car, pickup, or truck, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV57 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     49.5,
+     59.4,
+     66.8,
+     78.2
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 59.7584
+   },
+   "path": "values/neighborhood/dwellings-with-any-car-or-truck.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-car",
+   "label": "Homes with a car",
+   "description": "Occupied private dwellings with a car (automóvil), as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV54 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Pickups and trucks are counted separately.",
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     44.4,
+     53.4,
+     60,
+     69.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 53.241,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-car.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-motorcycle",
+   "label": "Homes with a motorcycle",
+   "description": "Occupied private dwellings with a motorcycle, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV53 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     12.8,
+     15,
+     17.8,
+     26.4
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 20.4112
+   },
+   "path": "values/neighborhood/dwellings-with-motorcycle.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-pickup",
+   "label": "Homes with a pickup",
+   "description": "Occupied private dwellings with a pickup (camioneta), as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV56 / VIV2"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Cars and trucks are counted separately.",
+    "The layer counts only homes that have it. Homes that did not answer cannot be told apart from homes without it."
+   ],
+   "classification": {
+    "breaks": [
+     15.2,
+     20.5,
+     26.3,
+     38.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 23.7431,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-pickup.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-brick-walls",
+   "label": "Homes with brick walls",
+   "description": "Occupied private dwellings with brick outer walls, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Wall material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV15 / VIV15 to VIV24"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     88.5,
+     93.5,
+     95.8,
+     96.9
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 92.3778,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-brick-walls.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-cement-block-walls",
+   "label": "Homes with cement block walls",
+   "description": "Occupied private dwellings with cement block outer walls, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Wall material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV19 / VIV15 to VIV24"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2.1,
+     3.1,
+     6
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 3.6249,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-cement-block-walls.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-with-wood-walls",
+   "label": "Homes with wood walls",
+   "description": "Occupied private dwellings with wood outer walls, as a share of those that reported the material.",
+   "theme": "housing",
+   "group": "Wall material",
+   "geography": "asuncion-neighborhood",
+   "geography_level": "neighborhood",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+    "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+    "last_modified": "2026-03-25",
+    "sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde",
+    "table": "geoportal layer Barrios/Localidades con indicadores Censo 2022, VIV16 / VIV15 to VIV24"
+   },
+   "license": {
+    "name": "Public domain, as marked in the INE geoportal",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825"
+   },
+   "notes": [
+    "Homes that did not answer are left out of the rate. The popup shows their share of all occupied private dwellings."
+   ],
+   "classification": {
+    "breaks": [
+     0.1,
+     0.3,
+     0.9,
+     4.8
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 3.2027,
+    "note": "The Asunción figure comes from INE's district layer in the same geoportal. INE prints no table with it."
+   },
+   "path": "values/neighborhood/dwellings-with-wood-walls.json"
   },
   {
    "format_version": 1,
@@ -3266,6 +5292,1169 @@
     "note": "The Asunción figure is computed from the same table."
    },
    "path": "values/neighborhood/speaks-spanish.json"
+  },
+  {
+   "format_version": 1,
+   "id": "socioeconomic-level",
+   "label": "Socioeconomic level",
+   "description": "INE sorts the census segments of Asunción into four ordered groups by housing quality, services, durable goods, schooling, and economic dependency in the 2022 census. INE names them Bajo, Medio bajo, Medio alto, and Alto.",
+   "theme": "socioeconomic-level",
+   "group": null,
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "level",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "classification",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Asunción”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/828",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-09",
+    "sha256": "85982b41886d069f9cb05726165db05a1ff029c2b502ffc564ad031326111efa"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/828"
+   },
+   "notes": [
+    "INE made the groups to design survey samples. Each department was grouped on its own. Method: https://www.ine.gov.py/publication-single.php?codec=297",
+    "The level describes the segment as a whole. Households inside it can differ.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "Low",
+     "Lower middle",
+     "Upper middle",
+     "High"
+    ]
+   },
+   "reference": null,
+   "warning": "Levels are relative to Asunción. They are not income and cannot be compared with other departments.",
+   "key_notes": [
+    "The number of dwellings in the popup is counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/socioeconomic-level.json"
+  },
+  {
+   "format_version": 1,
+   "id": "occupied-dwelling-density",
+   "label": "Occupied dwellings per hectare",
+   "description": "Density of occupied private dwellings on the INE map: their number divided by the whole area of the segment, with its streets, parks, and water.",
+   "theme": "housing",
+   "group": "Occupied dwellings",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "dwellings_per_hectare",
+   "unit_suffix": " dwellings per ha",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Viviendas particulares ocupadas Asunción”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/887",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-09-10",
+    "sha256": "3da17dc210373cbae308244c98b8e8229162b006f3182adad275418541fc420c"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/887"
+   },
+   "notes": [
+    "Some segments are a single building, so their density is very high.",
+    "INE does not explain the gap. It differs by neighborhood, so the popup shows both totals for the neighborhood. They use the neighborhood INE recorded for each dwelling, which near a border can differ from the one of the segment.",
+    "Counts dwellings, not people. It leaves out dwellings of indigenous communities.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     10,
+     15,
+     20,
+     28
+    ]
+   },
+   "reference": null,
+   "warning": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/occupied-dwelling-density.json"
+  },
+  {
+   "format_version": 1,
+   "id": "occupied-dwellings",
+   "label": "Occupied dwellings",
+   "description": "Occupied private dwellings on the INE map, counted in each segment.",
+   "theme": "housing",
+   "group": "Occupied dwellings",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "dwellings",
+   "unit_suffix": " dwellings",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Viviendas particulares ocupadas Asunción”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/887",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-09-10",
+    "sha256": "3da17dc210373cbae308244c98b8e8229162b006f3182adad275418541fc420c"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/887"
+   },
+   "notes": [
+    "INE drew segments to hold a similar number of dwellings. Use the density to compare how built-up they are.",
+    "INE does not explain the gap. It differs by neighborhood, so the popup shows both totals for the neighborhood. They use the neighborhood INE recorded for each dwelling, which near a border can differ from the one of the segment.",
+    "Counts dwellings, not people. It leaves out dwellings of indigenous communities.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     85,
+     91,
+     95,
+     99
+    ],
+    "labels": [
+     "Under 85",
+     "85 to 90",
+     "91 to 94",
+     "95 to 98",
+     "99 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 135899,
+    "note": "The city total includes 1 outside every segment."
+   },
+   "warning": "The INE map has 135,899 occupied dwellings in Asunción. The 2022 census counted 129,806, so the map shows 4.7% more.",
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/occupied-dwellings.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-total",
+   "label": "All businesses",
+   "description": "Economic units on the INE map, counted in each segment: commerce, services, and industry.",
+   "theme": "economy",
+   "group": null,
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     7,
+     12,
+     21
+    ],
+    "labels": [
+     "None",
+     "1 to 6",
+     "7 to 11",
+     "12 to 20",
+     "21 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 21041,
+    "note": "The city total includes 49 outside every segment."
+   },
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-total.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-commerce",
+   "label": "Commerce",
+   "description": "Economic units that INE files under “Comercio”, counted in each segment.",
+   "theme": "economy",
+   "group": "By sector",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     4,
+     7,
+     12
+    ],
+    "labels": [
+     "None",
+     "1 to 3",
+     "4 to 6",
+     "7 to 11",
+     "12 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 11397,
+    "note": "The city total includes 11 outside every segment."
+   },
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-commerce.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-industry",
+   "label": "Industry",
+   "description": "Economic units that INE files under “Industria”, counted in each segment.",
+   "theme": "economy",
+   "group": "By sector",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3",
+     "4 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 734
+   },
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-industry.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-services",
+   "label": "Services",
+   "description": "Economic units that INE files under “Servicio”, counted in each segment.",
+   "theme": "economy",
+   "group": "By sector",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     4,
+     7,
+     12
+    ],
+    "labels": [
+     "None",
+     "1 to 3",
+     "4 to 6",
+     "7 to 11",
+     "12 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 8910,
+    "note": "The city total includes 38 outside every segment."
+   },
+   "key_notes": [
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-services.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-bakeries",
+   "label": "Bakeries and pastry shops",
+   "description": "Bakeries, confectioners, pastry shops, and chipa shops.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 188
+   },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-bakeries.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-banks-payments",
+   "label": "Banks, credit, and bill payment",
+   "description": "Banks, lenders, financial service firms, currency exchange, and bill payment points. Pawnshops are not counted.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3",
+     "4 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 326
+   },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-banks-payments.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-cafes-bars",
+   "label": "Cafés, bars, and ice cream shops",
+   "description": "Cafés, bars, pubs, breweries, juice bars, and ice cream shops.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3",
+     "4 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 417,
+    "note": "The city total includes 2 outside every segment."
+   },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-cafes-bars.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-clothing-shoes",
+   "label": "Clothing and shoe shops",
+   "description": "Shops that sell clothes, shoes, uniforms, or bags. Factories, tailors, and rental are not counted.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3 to 4",
+     "5 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 1033
+   },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-clothing-shoes.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-fuel-stations",
+   "label": "Fuel stations",
+   "description": "Service stations and fuel sales.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 121
+   },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-fuel-stations.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-grocery-shops",
+   "label": "Grocery shops and minimarkets",
+   "description": "Neighborhood grocery shops (despensas), minimarkets, self-service shops, and fresh food shops such as butchers and greengrocers.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3 to 4",
+     "5 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 2520
+   },
+   "warning": "Drinks shops recorded only as \"BODEGA\" (406 in the city) are not counted.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-grocery-shops.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-hair-beauty",
+   "label": "Hair and beauty",
+   "description": "Hairdressers, barbers, beauty salons, nail salons, and spas.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3",
+     "4 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 1365,
+    "note": "The city total includes 2 outside every segment."
+   },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-hair-beauty.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-hardware-stores",
+   "label": "Hardware and building supplies",
+   "description": "Hardware, paint, electrical, and building material shops.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3",
+     "4 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 552
+   },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-hardware-stores.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-health-care",
+   "label": "Medical and dental practices",
+   "description": "Private practices, clinics, medical laboratories, and therapists.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3",
+     "4 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 856,
+    "note": "The city total includes 1 outside every segment."
+   },
+   "warning": "Not a list of public health facilities. Businesses recorded only as \"CONSULTORIO\" or \"LABORATORIO\" are not counted.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-health-care.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-pharmacies",
+   "label": "Pharmacies",
+   "description": "Pharmacies and compounding laboratories. Drug makers, importers, and distributors are not counted.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3 to 4",
+     "5 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 333,
+    "note": "The city total includes 1 outside every segment."
+   },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-pharmacies.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-restaurants",
+   "label": "Restaurants",
+   "description": "Restaurants, dining rooms (comedores), pizzerias, and burger, grill, and sandwich (lomito) places.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3",
+     "4 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 880,
+    "note": "The city total includes 2 outside every segment."
+   },
+   "warning": "Snack bars, takeaway food, cafés, and bars have their own groups.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-restaurants.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-snack-bars",
+   "label": "Snack bars and takeaway food",
+   "description": "Snack bars (copetines) and businesses that sell prepared meals, empanadas, or minutas.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3",
+     "4 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 770
+   },
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-snack-bars.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-supermarkets",
+   "label": "Supermarkets",
+   "description": "Businesses recorded as supermarkets or hypermarkets.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 127
+   },
+   "warning": "Minimarkets and self-service shops are counted under grocery shops.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-supermarkets.json"
+  },
+  {
+   "format_version": 1,
+   "id": "businesses-vehicle-repair",
+   "label": "Vehicle repair and tires",
+   "description": "Mechanics, body shops, tire shops, and oil change centers for cars and motorcycles.",
+   "theme": "economy",
+   "group": "Selected activities",
+   "geography": "asuncion-segment",
+   "geography_level": "segment",
+   "unit": "businesses",
+   "unit_suffix": "",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "point_count",
+   "source": {
+    "name": "INE, Portal Geoestadístico",
+    "table": "layer “Unidades económicas”",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+    "publication_url": "https://portalgeoestad.ine.gov.py/",
+    "last_modified": "2026-02-25",
+    "sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+   },
+   "license": {
+    "name": "Marked “public domain” in the INE catalogue",
+    "url": "https://geonode.ine.gov.py/catalogue/#/dataset/865"
+   },
+   "notes": [
+    "INE records the activity as free text. We grouped the spellings by hand. Businesses in no group do something else, or the text is too vague.",
+    "INE listed these places during the 2022 census. A zero means that the list has none in the segment. It does not show later openings or closures.",
+    "Segments are INE census divisions of about 100 dwellings. INE publishes no segment code, so the id shown is ours."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "labels": [
+     "None",
+     "1",
+     "2",
+     "3 to 4",
+     "5 or more"
+    ]
+   },
+   "reference": {
+    "label": "Asunción",
+    "value": 1184
+   },
+   "warning": "386 businesses in the city are recorded only as \"TALLER\" (workshop) and are not counted, so this is a low count.",
+   "key_notes": [
+    "49.3% of all businesses in Asunción (10,369) are in none of our 14 activity groups.",
+    "Counted from approximate locations. INE allows only statistical use of them."
+   ],
+   "path": "values/segment/businesses-vehicle-repair.json"
   }
  ]
 }

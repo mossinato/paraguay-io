@@ -24,7 +24,9 @@
   "name": "INE Licencia de Uso de la Información Pública",
   "url": "https://www.ine.gov.py/microdatos/license.php"
  },
- "notes": [],
+ "notes": [
+  "INE does not state how missing answers are treated."
+ ],
  "classification": {
   "breaks": [
    4.2,

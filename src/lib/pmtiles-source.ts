@@ -1,4 +1,5 @@
-import { FetchSource, type RangeResponse } from "pmtiles";
+import { addProtocol } from "maplibre-gl";
+import { FetchSource, PMTiles, Protocol, type RangeResponse } from "pmtiles";
 
 type SharedRequest = {
   response: Promise<RangeResponse>;
@@ -82,4 +83,21 @@ export class SharedRangeSource extends FetchSource {
       this.pending.delete(key);
     }
   }
+}
+
+let protocol: Protocol | undefined;
+
+/**
+ * Source URL for a PMTiles file. MapLibre keeps one handler per protocol, so every
+ * layer must come through here: a second `addProtocol` would drop these sources.
+ */
+export function pmtilesSourceUrl(url: string): string {
+  if (!protocol) {
+    protocol = new Protocol();
+    addProtocol("pmtiles", protocol.tile);
+  }
+  if (!protocol.get(url)) {
+    protocol.add(new PMTiles(new SharedRangeSource(url)));
+  }
+  return `pmtiles://${url}`;
 }

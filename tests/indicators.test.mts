@@ -15,8 +15,11 @@ import {
   classIndexOf,
   classLabels,
   classifyAreas,
+  formatIndicatorValue,
   formatValue,
+  hasWholeValues,
   indicatorPopupHtml,
+  legendLabels,
   unreliableAreas,
 } from "../src/lib/indicators/choropleth.ts";
 import {
@@ -158,6 +161,21 @@ test("small values are not shown as zero", () => {
   ]);
 });
 
+test("classes of whole values do not share a limit", () => {
+  assert.deepEqual(classLabels([31, 34, 35, 37], " years", true), [
+    "Under 31",
+    "31 to 33",
+    "34",
+    "35 to 36",
+    "37 or more",
+  ]);
+  const medianAge = indicatorSchema.parse(
+    readJson(join(asuncion, "values/neighborhood/median-age.json")),
+  );
+  assert.equal(hasWholeValues(medianAge), true);
+  assert.equal(hasWholeValues(poverty), false);
+});
+
 test("the popup shows the estimate, its limits, source, and year", () => {
   const area = areaFromProperties(
     { clave_bar: "00001026", name: "BANCO SAN MIGUEL" },
@@ -168,6 +186,34 @@ test("the popup shows the estimate, its limits, source, and year", () => {
   assert.match(html, /42\.53%/);
   assert.match(html, /Confidence limits:<\/span> 33\.36% to 51\.71%/);
   assert.match(html, /Estimate, 2022\. INE/);
+  assert.doesNotMatch(html, /read it as 0%/);
+});
+
+test("the popup explains a lower limit below zero", () => {
+  const recoleta = { code: "00001041", name: "Recoleta", parent: null };
+  const html = indicatorPopupHtml(recoleta, poverty, {});
+  assert.match(html, /-0\.15% to 0\.43%/);
+  assert.match(html, /read it as 0%/);
+});
+
+test("the flag sits under the popup row it is about", () => {
+  const read = (id: string) =>
+    indicatorSchema.parse(
+      readJson(join(asuncion, `values/neighborhood/${id}.json`)),
+    );
+  const popup = (code: string, id: string) =>
+    indicatorPopupHtml({ code, name: "A", parent: null }, read(id), {});
+  const flag = "Low reliability: fewer than 50 poor residents (our estimate)";
+  // San Blás has 41 poor residents, Banco San Miguel more than 50, Manorá none.
+  for (const id of ["ipm-incidence", "ipm-index", "ipm-intensity"]) {
+    assert.ok(popup("00001066", id).includes(flag), id);
+    assert.ok(!popup("00001026", id).includes(flag), id);
+    assert.ok(!popup("00001058", id).includes(flag), id);
+  }
+  const rate = popup("00001066", "ipm-incidence");
+  assert.ok(rate.indexOf("Average intensity") < rate.indexOf(flag));
+  assert.ok(rate.indexOf(flag) < rate.indexOf("IPM (H × A)"));
+  assert.equal(unreliableAreas(read("ipm-intensity")).length, 35);
 });
 
 test("the popup of an area without a value gives the reason, not zero", () => {
@@ -239,4 +285,104 @@ test("the popup explains an area whose boundary changed, with or without a value
   assert.match(popup("0103"), /covers a larger area, with land now in Arroyito/);
   assert.match(popup("0103"), /Reference year 2010/);
   assert.doesNotMatch(popup("1101"), /area was|larger area/);
+  assert.match(popup("1412"), /Its area was counted in Corpus Christi and Villa Curuguaty/);
+  assert.doesNotMatch(popup("1412"), /Katuet/);
+  assert.match(popup("1416"), /Nueva Esperanza/);
+  assert.doesNotMatch(popup("1416"), /Katuet/);
+  assert.doesNotMatch(popup("1408"), /larger area|Ybyraroban/);
+});
+
+test("the popup shows the note of the area and of an approximate position", () => {
+  const geography: IndicatorGeography = {
+    ...districts,
+    point_areas: {
+      codes: ["0102"],
+      legend: "Circles are approximate.",
+      popup: "The position is approximate.",
+    },
+  };
+  const indicator: Indicator = {
+    ...districtIndicator,
+    area_notes: { "0101": "Misprinted <here>." },
+  };
+  const html = (district_code: string) =>
+    indicatorPopupHtml(
+      areaFromProperties(
+        { department_code: "01", district_code, district_name: "A" },
+        geography,
+      ),
+      indicator,
+      {},
+    );
+  assert.match(html("01"), /Misprinted &lt;here&gt;\./);
+  assert.doesNotMatch(html("01"), /approximate/);
+  assert.match(html("02"), /The position is approximate\./);
+  assert.doesNotMatch(html("02"), /Misprinted/);
+});
+
+const level = indicatorSchema.parse(
+  readJson(join(asuncion, "values/segment/socioeconomic-level.json")),
+);
+const segments = indicatorIndexSchema
+  .parse(readJson(join(asuncion, "index.json")))
+  .geographies.find(({ id }) => id === "asuncion-segment")!;
+
+test("every census segment gets the color of its level", () => {
+  const boundary = readJson(
+    join(DATA, "asuncion/census-segments.geojson"),
+  ) as GeoJSON.FeatureCollection;
+  const colors = classColors("teal", 4);
+  const paint = areaColorExpression(segments, classifyAreas(level), colors);
+  assert.equal(boundary.features.length, 1480);
+  for (const { properties } of boundary.features) {
+    const value = level.values[properties!.segment_id]!;
+    assert.equal(evaluate(paint, properties!), colors[value - 1]);
+  }
+});
+
+test("a level shows its name, never its number", () => {
+  assert.deepEqual(legendLabels(level), [
+    "Low",
+    "Lower middle",
+    "Upper middle",
+    "High",
+  ]);
+  assert.equal(formatIndicatorValue(1, level), "Low");
+  assert.equal(formatIndicatorValue(4, level), "High");
+});
+
+test("the segment popup shows the warning and says whose id it is", () => {
+  const [code] = Object.keys(level.values);
+  const area = areaFromProperties(
+    { segment_id: code, name: "Census segment", neighborhood: "Sajonia" },
+    segments,
+  );
+  const html = indicatorPopupHtml(area, level, {}, segments.code_note);
+  assert.match(html, /Sajonia/);
+  assert.match(html, /relative to Asunción/);
+  assert.match(html, /not income/);
+  assert.ok(html.includes(`${code} (Paraguay-io id, not an INE code)`));
+});
+
+test("popups show the key notes, and an area note only for its area", () => {
+  const dwellings = indicatorSchema.parse(
+    readJson(join(asuncion, "values/segment/occupied-dwellings.json")),
+  );
+  const popup = (code: string) =>
+    indicatorPopupHtml({ code, name: "Census segment", parent: null }, dwellings, {});
+  const [explained] = Object.keys(dwellings.area_notes!);
+  const other = Object.keys(dwellings.values).find((code) => code !== explained)!;
+  assert.match(popup(explained), /There are no totals for Ñu Guasú/);
+  assert.doesNotMatch(popup(other), /There are no totals/);
+  for (const code of [explained, other]) {
+    assert.match(popup(code), /approximate locations/);
+  }
+});
+
+test("classes need one label each", () => {
+  const broken = {
+    ...level,
+    classification: { breaks: [2, 3, 4], labels: ["Low", "High"] },
+  };
+  assert.equal(indicatorSchema.safeParse(broken).success, false);
 });

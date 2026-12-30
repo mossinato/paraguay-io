@@ -27,7 +27,7 @@
  "notes": [
   "Estimate, not a count. INE models it from the 2022 census and the 2023 household survey (EPHC). Classes are the ranges INE publishes.",
   "INE calls the rates of all eight districts of Boquerón and Alto Paraguay synthetic. It publishes no coefficient of variation for any district.",
-  "Compare the confidence limits before ranking districts. INE publishes some lower limits below zero; read those as zero.",
+  "Compare the confidence limits before ranking districts.",
   "Excludes the indigenous population."
  ],
  "classification": {
