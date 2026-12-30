@@ -72,15 +72,34 @@ export function formatValue(
   return `${text}${suffix}`;
 }
 
-export function classLabels(breaks: number[], suffix: string): string[] {
+/** True when every value is a whole number, such as a count or a median age. */
+export function hasWholeValues({ values, classification }: Indicator): boolean {
+  return [...Object.values(values), ...classification.breaks].every(
+    (value) => value === null || Number.isInteger(value),
+  );
+}
+
+/**
+ * Whole values get labels that do not share a limit: "34", "35 to 36". Other
+ * values can fall anywhere between two breaks, so their labels share it.
+ */
+export function classLabels(
+  breaks: number[],
+  suffix: string,
+  wholeValues = false,
+): string[] {
   const unit = suffix === "%" ? "%" : "";
   const text = (value: number) =>
     new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 }).format(value);
+  const range = (lower: number, upper: number) => {
+    const last = wholeValues ? upper - 1 : upper;
+    return last === lower
+      ? `${text(lower)}${unit}`
+      : `${text(lower)} to ${text(last)}${unit}`;
+  };
   return [
     `Under ${text(breaks[0])}${unit}`,
-    ...breaks
-      .slice(1)
-      .map((upper, index) => `${text(breaks[index])} to ${text(upper)}${unit}`),
+    ...breaks.slice(1).map((upper, index) => range(breaks[index], upper)),
     `${text(breaks[breaks.length - 1])}${unit} or more`,
   ];
 }
@@ -99,7 +118,7 @@ export function classifyAreas(indicator: Indicator): IndicatorClasses {
   return { byClass, noData };
 }
 
-/** Areas whose estimate is above the reliability limit the source sets. */
+/** Areas on the wrong side of the reliability limit. */
 export function unreliableAreas({
   reliability,
   details,
@@ -108,11 +127,21 @@ export function unreliableAreas({
   if (!reliability) {
     return [];
   }
-  const measure = details?.find(({ id }) => id === reliability.detail)?.values;
-  return Object.keys(values).filter(
-    (code) =>
-      values[code] !== null && (measure?.[code] ?? 0) > reliability.limit,
-  );
+  const valuesOf = (detailId: string) =>
+    details?.find(({ id }) => id === detailId)?.values ?? {};
+  const measure = valuesOf(reliability.detail);
+  const flagged = reliability.applies_to
+    ? valuesOf(reliability.applies_to)
+    : values;
+  return Object.keys(values).filter((code) => {
+    const measured = measure[code] ?? null;
+    if ((flagged[code] ?? null) === null || measured === null) {
+      return false;
+    }
+    return reliability.flag_when === "below"
+      ? measured < reliability.limit
+      : measured > reliability.limit;
+  });
 }
 
 /** Identify a clicked boundary feature by its official code. */
@@ -202,6 +231,18 @@ export function formatRange(
   return `${formatValue(lower, format)} to ${formatValue(upper, format)}`;
 }
 
+/** A model can put the lower limit of a share below zero, which no share can be. */
+function hasImpossibleLimit(
+  [lower]: [number, number],
+  { unit, values }: Indicator,
+): boolean {
+  return (
+    unit === "percent" &&
+    lower < 0 &&
+    Object.values(values).every((value) => value === null || value >= 0)
+  );
+}
+
 export function indicatorPopupHtml(
   area: Area,
   indicator: Indicator,
@@ -219,6 +260,12 @@ export function indicatorPopupHtml(
     );
   }
 
+  const { reliability } = indicator;
+  const flag =
+    reliability && unreliableAreas(indicator).includes(area.code)
+      ? `<p style="margin:0.25rem 0;font-size:0.8125rem;line-height:1.35;font-weight:600;color:#92400e">${escapeHtml(reliability.label)}</p>`
+      : "";
+
   const value = indicator.values[area.code] ?? null;
   if (value === null) {
     const reason = missingReasons[indicator.missing[area.code]] ?? "Not available";
@@ -231,10 +278,8 @@ export function indicatorPopupHtml(
     rows.push(
       `<p style="margin:0.35rem 0 0.25rem;font-size:0.8125rem;line-height:1.35"><span ${muted}>${escapeHtml(indicator.label)}</span><br /><strong style="font-size:1.125rem">${escapeHtml(formatValue(value, indicator))}</strong>${estimate}</p>`,
     );
-    if (indicator.reliability && unreliableAreas(indicator).includes(area.code)) {
-      rows.push(
-        `<p style="margin:0.25rem 0;font-size:0.8125rem;line-height:1.35;font-weight:600;color:#92400e">${escapeHtml(indicator.reliability.label)}</p>`,
-      );
+    if (!reliability?.applies_to) {
+      rows.push(flag);
     }
     const interval = indicator.intervals?.[area.code];
     if (interval) {
@@ -244,6 +289,11 @@ export function indicatorPopupHtml(
           formatRange(interval, indicator),
         ),
       );
+      if (hasImpossibleLimit(interval, indicator)) {
+        rows.push(
+          `<p style="margin:0.25rem 0;font-size:0.75rem;line-height:1.35;color:#52525b">The estimate is uncertain enough that its lower limit falls below zero. A share cannot be negative, so read it as 0%.</p>`,
+        );
+      }
     }
   }
 
@@ -253,6 +303,9 @@ export function indicatorPopupHtml(
       // The label already says who is counted.
       const suffix = detail.unit === "people" ? "" : detail.unit_suffix;
       rows.push(row(detail.label, formatValue(detailValue, { ...detail, unit_suffix: suffix })));
+      if (detail.id === reliability?.applies_to) {
+        rows.push(flag);
+      }
     }
   }
   if (indicator.reference) {

@@ -16,6 +16,7 @@ import {
   classLabels,
   classifyAreas,
   formatValue,
+  hasWholeValues,
   indicatorPopupHtml,
   unreliableAreas,
 } from "../src/lib/indicators/choropleth.ts";
@@ -158,6 +159,21 @@ test("small values are not shown as zero", () => {
   ]);
 });
 
+test("classes of whole values do not share a limit", () => {
+  assert.deepEqual(classLabels([31, 34, 35, 37], " years", true), [
+    "Under 31",
+    "31 to 33",
+    "34",
+    "35 to 36",
+    "37 or more",
+  ]);
+  const medianAge = indicatorSchema.parse(
+    readJson(join(asuncion, "values/neighborhood/median-age.json")),
+  );
+  assert.equal(hasWholeValues(medianAge), true);
+  assert.equal(hasWholeValues(poverty), false);
+});
+
 test("the popup shows the estimate, its limits, source, and year", () => {
   const area = areaFromProperties(
     { clave_bar: "00001026", name: "BANCO SAN MIGUEL" },
@@ -168,6 +184,34 @@ test("the popup shows the estimate, its limits, source, and year", () => {
   assert.match(html, /42\.53%/);
   assert.match(html, /Confidence limits:<\/span> 33\.36% to 51\.71%/);
   assert.match(html, /Estimate, 2022\. INE/);
+  assert.doesNotMatch(html, /read it as 0%/);
+});
+
+test("the popup explains a lower limit below zero", () => {
+  const recoleta = { code: "00001041", name: "Recoleta", parent: null };
+  const html = indicatorPopupHtml(recoleta, poverty, {});
+  assert.match(html, /-0\.15% to 0\.43%/);
+  assert.match(html, /read it as 0%/);
+});
+
+test("the flag sits under the popup row it is about", () => {
+  const read = (id: string) =>
+    indicatorSchema.parse(
+      readJson(join(asuncion, `values/neighborhood/${id}.json`)),
+    );
+  const popup = (code: string, id: string) =>
+    indicatorPopupHtml({ code, name: "A", parent: null }, read(id), {});
+  const flag = "Low reliability: fewer than 50 poor residents (our estimate)";
+  // San Blás has 41 poor residents, Banco San Miguel more than 50, Manorá none.
+  for (const id of ["ipm-incidence", "ipm-index", "ipm-intensity"]) {
+    assert.ok(popup("00001066", id).includes(flag), id);
+    assert.ok(!popup("00001026", id).includes(flag), id);
+    assert.ok(!popup("00001058", id).includes(flag), id);
+  }
+  const rate = popup("00001066", "ipm-incidence");
+  assert.ok(rate.indexOf("Average intensity") < rate.indexOf(flag));
+  assert.ok(rate.indexOf(flag) < rate.indexOf("IPM (H × A)"));
+  assert.equal(unreliableAreas(read("ipm-intensity")).length, 35);
 });
 
 test("the popup of an area without a value gives the reason, not zero", () => {

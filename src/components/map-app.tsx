@@ -78,7 +78,7 @@ export function MapApp() {
         {mobileSidebarOpen ? null : (
           <button
             type="button"
-            className="absolute left-3 top-3 z-30 rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-800 shadow-sm md:hidden"
+            className="absolute left-3 top-3 z-10 rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-800 shadow-sm md:hidden"
             onClick={() => setMobileSidebarOpen(true)}
           >
             Show layers

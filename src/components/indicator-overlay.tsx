@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Popup,
   type ErrorEvent,
@@ -24,12 +24,14 @@ import {
 } from "@/lib/indicators/map-layers";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
 import { showPointerCursor, updateCursorOnLeave } from "@/lib/map-cursor";
+import { keepPopupInView } from "@/lib/map-popup";
 
 type IndicatorOverlayProps = {
   map: MapLibreMap;
   active: ActiveIndicator;
   beforeLayerId: string;
-  besideRoadLegend: boolean;
+  legendOpen: boolean;
+  onToggleLegend: () => void;
   onClear: () => void;
   onBoundaryError: () => void;
 };
@@ -39,11 +41,13 @@ export function IndicatorOverlay({
   map,
   active,
   beforeLayerId,
-  besideRoadLegend,
+  legendOpen,
+  onToggleLegend,
   onClear,
   onBoundaryError,
 }: IndicatorOverlayProps) {
   const [selectedClass, setSelectedClass] = useState<number | null>(null);
+  const legendRef = useRef<HTMLElement | null>(null);
   const { geography } = active;
 
   useEffect(() => {
@@ -63,6 +67,7 @@ export function IndicatorOverlay({
           indicatorPopupHtml(area, active.indicator, active.missingReasons),
         )
         .addTo(map);
+      keepPopupInView(map, popup);
     };
 
     addIndicatorLayers(map, active, beforeLayerId);
@@ -103,13 +108,21 @@ export function IndicatorOverlay({
     highlightClass(map, active, selectedClass);
   }, [map, active, selectedClass]);
 
+  const zoomToAreas = (): void => {
+    const legend = legendRef.current;
+    const floats = legend && getComputedStyle(legend).position === "absolute";
+    zoomToGeography(map, geography, floats ? legend.offsetWidth : 0);
+  };
+
   return (
     <IndicatorLegend
+      ref={legendRef}
       active={active}
-      besideRoadLegend={besideRoadLegend}
+      open={legendOpen}
+      onToggleOpen={onToggleLegend}
       selectedClass={selectedClass}
       onSelectClass={setSelectedClass}
-      onZoomToAreas={() => zoomToGeography(map, geography)}
+      onZoomToAreas={zoomToAreas}
       onClear={onClear}
     />
   );

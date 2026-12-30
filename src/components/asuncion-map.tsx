@@ -64,6 +64,7 @@ import {
   populationSubLayerIds,
 } from "@/lib/population-choropleth";
 import type { ActiveIndicator } from "@/lib/indicators/use-indicator-selection";
+import { keepPopupInView } from "@/lib/map-popup";
 
 setWorkerUrl(MAPLIBRE_WORKER_URL);
 
@@ -374,7 +375,8 @@ export function AsuncionMap({
     SATELLITE_FALLBACK_CAPTURE_DATE,
   );
   const [loadedMap, setLoadedMap] = useState<MapLibreMap | null>(null);
-  const roadsOn = Boolean(visibility[ROAD_NETWORK_LAYER_ID]);
+  // Kept here so that a closed legend stays closed for the next indicator.
+  const [legendOpen, setLegendOpen] = useState(true);
   const satelliteOn = Boolean(visibility[SATELLITE_LAYER_ID]);
 
   useEffect(() => {
@@ -460,6 +462,7 @@ export function AsuncionMap({
         .setLngLat(event.lngLat)
         .setHTML(html)
         .addTo(map);
+      keepPopupInView(map, popupRef.current);
     };
     const onPopulationClick = (event: MapLayerMouseEvent): void =>
       showPopup(event, formatPopulationPopupHtml);
@@ -615,27 +618,29 @@ export function AsuncionMap({
   }, [loadedMap, indicatorShown]);
 
   return (
-    <div className="relative h-full w-full">
-      <div ref={containerRef} className="h-full w-full" />
+    <div className="relative flex h-full w-full flex-col">
+      <div className="relative min-h-0 flex-1">
+        <div ref={containerRef} className="h-full w-full" />
+        <RoadSurfaceLegend visibility={visibility} />
+        {satelliteOn ? (
+          <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
+            <p>Capture date {satelliteCaptureDate}</p>
+            <p>{SATELLITE_LICENSE_NOTICE}</p>
+          </div>
+        ) : null}
+      </div>
       <PopulationLegend
         visibility={visibility}
-        besideRoadLegend={roadsOn}
         onShowAllParaguay={showAllParaguay}
       />
-      <RoadSurfaceLegend visibility={visibility} />
-      {satelliteOn ? (
-        <div className="pointer-events-none absolute left-3 top-14 z-10 max-w-[min(18rem,calc(100%-1.5rem))] rounded-md border border-zinc-200 bg-white/95 px-2 py-1.5 text-[11px] leading-snug text-zinc-800 shadow-sm md:top-3">
-          <p>Capture date {satelliteCaptureDate}</p>
-          <p>{SATELLITE_LICENSE_NOTICE}</p>
-        </div>
-      ) : null}
       {loadedMap && activeIndicator ? (
         <IndicatorOverlay
           key={activeIndicator.key}
           map={loadedMap}
           active={activeIndicator}
           beforeLayerId={FLOOD_LAYER_ID}
-          besideRoadLegend={roadsOn}
+          legendOpen={legendOpen}
+          onToggleLegend={() => setLegendOpen((open) => !open)}
           onClear={onClearIndicator}
           onBoundaryError={onIndicatorError}
         />

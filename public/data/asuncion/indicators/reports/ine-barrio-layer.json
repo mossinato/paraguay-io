@@ -1,0 +1,361 @@
+{
+ "geography": "asuncion-neighborhood",
+ "areas": 68,
+ "indicators": [
+  "population-aged-0-14",
+  "population-aged-15-64",
+  "population-aged-65-plus",
+  "one-person-households",
+  "nuclear-complete-households",
+  "nuclear-incomplete-households",
+  "extended-households",
+  "composite-households",
+  "households-headed-by-women",
+  "dwellings-with-brick-walls",
+  "dwellings-with-wood-walls",
+  "dwellings-with-cement-block-walls",
+  "dwellings-with-dirt-floors",
+  "dwellings-with-brick-floors",
+  "dwellings-with-tile-floors",
+  "dwellings-with-cement-floors",
+  "dwellings-with-porcelain-stone-floors",
+  "dwellings-with-clay-tile-roof",
+  "dwellings-with-fiber-cement-roof",
+  "dwellings-with-zinc-roof",
+  "dwellings-with-concrete-roof",
+  "dwellings-cooking-with-gas",
+  "dwellings-cooking-with-electricity",
+  "dwellings-on-owned-lot",
+  "dwellings-on-rented-lot",
+  "dwellings-on-public-land",
+  "dwellings-with-piped-water",
+  "dwellings-with-sewer",
+  "dwellings-with-garbage-collection",
+  "dwellings-with-electricity",
+  "dwellings-with-internet",
+  "dwellings-with-computer",
+  "dwellings-with-tablet",
+  "dwellings-with-smartphone",
+  "dwellings-with-flat-screen-tv",
+  "dwellings-with-washing-machine",
+  "dwellings-with-clothes-dryer",
+  "dwellings-with-electric-shower",
+  "dwellings-with-water-heater",
+  "dwellings-with-microwave",
+  "dwellings-with-air-conditioner",
+  "dwellings-with-any-car-or-truck",
+  "dwellings-with-car",
+  "dwellings-with-pickup",
+  "dwellings-with-motorcycle"
+ ],
+ "license": {
+  "name": "Public domain, as marked in the INE geoportal",
+  "url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+  "use_note": "INE's catalog marks this layer as public domain, credited to Instituto Nacional de Estadística, and lists no other constraint. The note 'exclusively for statistical purposes' is on INE's dwelling and economic-unit point layers, not on this one."
+ },
+ "sources": [
+  {
+   "title": "Barrios/Localidades con indicadores Censo 2022",
+   "url": "https://geonode.ine.gov.py/datasets/geonode:barloc_absoluto_16_12_25/dataset_download",
+   "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/825",
+   "license": "public_domain",
+   "attribution": "Instituto Nacional de Estadística",
+   "published": "2025-12-17",
+   "last_modified": "2026-03-25",
+   "retrieved": "2026-12-29",
+   "attribute_records_sha256": "2fc1d11505d5aee564550b7578160482ffc5ddbcfffc040e9c869a1f1405ffde"
+  },
+  {
+   "title": "Distritos con indicadores Censo 2022",
+   "url": "https://geonode.ine.gov.py/datasets/geonode:distritos_con_indicadores_censo_2022_2/dataset_download",
+   "publication_url": "https://geonode.ine.gov.py/catalogue/#/dataset/878",
+   "license": "public_domain",
+   "attribution": "Instituto Nacional de Estadística",
+   "published": "2026-08-13",
+   "last_modified": "2026-08-13",
+   "retrieved": "2026-12-29",
+   "attribute_records_sha256": "85c8c381167fce7d797e85c3dd79f86e241b4711a6f07b95df1edeaf4a76a621"
+  },
+  {
+   "url": "https://portalgeoestad.ine.gov.py/geoportal/Diccionario_de_Variables.xlsx",
+   "retrieved": "2026-12-29",
+   "sha256": "89713d2830e5fad8b6deb9a6cc7f58aeb35aa67a9c4f4c550a3efe1f75640177"
+  },
+  {
+   "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+   "retrieved": "2026-12-29",
+   "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+  },
+  {
+   "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+   "retrieved": "2026-12-29",
+   "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+  }
+ ],
+ "join": {
+  "rows": 68,
+  "matched": 68,
+  "layer_codes_without_boundary": [],
+  "boundaries_without_row": [],
+  "rows_without_values": []
+ },
+ "minimum_base": 50,
+ "areas_without_data": {
+  "uninhabited": [
+   "00001064"
+  ]
+ },
+ "districts_with_other_totals": {},
+ "checks": [
+  {
+   "check": "Barrios where age groups add up to residents",
+   "computed": 68,
+   "published": 68,
+   "ok": true
+  },
+  {
+   "check": "Barrios where household types add up to households by head",
+   "computed": 68,
+   "published": 68,
+   "ok": true
+  },
+  {
+   "check": "Barrios where the walls answers fit in dwellings",
+   "computed": 68,
+   "published": 68,
+   "ok": true
+  },
+  {
+   "check": "Barrios where the floors answers fit in dwellings",
+   "computed": 68,
+   "published": 68,
+   "ok": true
+  },
+  {
+   "check": "Barrios where the roofs answers fit in dwellings",
+   "computed": 68,
+   "published": 68,
+   "ok": true
+  },
+  {
+   "check": "Barrios where the cooking fuel answers fit in dwellings",
+   "computed": 68,
+   "published": 68,
+   "ok": true
+  },
+  {
+   "check": "Barrios where the lot tenure answers fit in dwellings",
+   "computed": 68,
+   "published": 68,
+   "ok": true
+  },
+  {
+   "check": "Districts with barrios in the layer",
+   "computed": [
+    "0000"
+   ],
+   "published": [
+    "0000"
+   ],
+   "ok": true
+  },
+  {
+   "check": "Districts where a sum of barrios differs from INE's district layer (75 counts each)",
+   "computed": [],
+   "published": [],
+   "ok": true
+  },
+  {
+   "check": "Cuadro A3, Asunción: sum of barrios and city",
+   "computed": 462241,
+   "published": 462241,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.3, Total: sum of barrios and city",
+   "computed": 133620,
+   "published": 133620,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.3, Hombres: sum of barrios and city",
+   "computed": 74755,
+   "published": 74755,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.2, Total de viviendas: sum of barrios and city",
+   "computed": 129806,
+   "published": 129806,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.2, Desagüe sanitario (b): sum of barrios and city",
+   "computed": 121447,
+   "published": 121447,
+   "ok": true
+  },
+  {
+   "check": "Cuadro A3, 0 - 14 años: sum of barrios and city",
+   "computed": 88629,
+   "published": 88629,
+   "ok": true
+  },
+  {
+   "check": "Cuadro A3, 15 - 64 años: sum of barrios and city",
+   "computed": 317525,
+   "published": 317525,
+   "ok": true
+  },
+  {
+   "check": "Cuadro A3, 65 años y más: sum of barrios and city",
+   "computed": 56087,
+   "published": 56087,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.3, Mujeres: sum of barrios and city",
+   "computed": 58865,
+   "published": 58865,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.2, Agua corriente (a): sum of barrios and city",
+   "computed": 123791,
+   "published": 123791,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.2, Recolección de basuras (c): sum of barrios and city",
+   "computed": 116666,
+   "published": 116666,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.2, Energía eléctrica: sum of barrios and city",
+   "computed": 129546,
+   "published": 129546,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.4, Conexión a Internet: sum of barrios and city",
+   "computed": 102853,
+   "published": 102853,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.4, Computadora o notebook: sum of barrios and city",
+   "computed": 74533,
+   "published": 74533,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.4, Tablet o similares: sum of barrios and city",
+   "computed": 38703,
+   "published": 38703,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.4, Teléfono celular con pantalla táctil: sum of barrios and city",
+   "computed": 119368,
+   "published": 119368,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.4, Televisor con pantalla plana: sum of barrios and city",
+   "computed": 108843,
+   "published": 108843,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.5, Lavarropa automática: sum of barrios and city",
+   "computed": 102805,
+   "published": 102805,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.5, Secarropa: sum of barrios and city",
+   "computed": 49873,
+   "published": 49873,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.5, Ducha eléctrica: sum of barrios and city",
+   "computed": 94006,
+   "published": 94006,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.5, Termocalefón: sum of barrios and city",
+   "computed": 54187,
+   "published": 54187,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.5, Microondas: sum of barrios and city",
+   "computed": 86030,
+   "published": 86030,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.5, Acondicionador de aire: sum of barrios and city",
+   "computed": 105256,
+   "published": 105256,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.5, Automóvil, camión o camioneta: sum of barrios and city",
+   "computed": 77570,
+   "published": 77570,
+   "ok": true
+  },
+  {
+   "check": "Cuadro 2.5, Motocicleta: sum of barrios and city",
+   "computed": 26495,
+   "published": 26495,
+   "ok": true
+  }
+ ],
+ "variables_left_out": [
+  {
+   "variables": "VIV1, VIV3",
+   "reason": "Counts of all and collective dwellings. Not a rate."
+  },
+  {
+   "variables": "VIV8",
+   "reason": "Shown as a detail. Close to the published 'No improved sanitation' rate."
+  },
+  {
+   "variables": "VIV9 to VIV14",
+   "reason": "Dwelling type. Not requested."
+  },
+  {
+   "variables": "VIV17, VIV18, VIV20 to VIV24, VIV30 to VIV33, VIV35, VIV38, VIV40 to VIV43, VIV65, VIV67, VIV68, VIV71 to VIV73",
+   "reason": "Fewer than 3% of Asunción's dwellings."
+  },
+  {
+   "variables": "VIV55",
+   "reason": "Shown as a detail."
+  },
+  {
+   "variables": "VIV60",
+   "reason": "Dwellings with none of 'these goods'. INE does not list which goods."
+  },
+  {
+   "variables": "VIV61, VIV63",
+   "reason": "Shown as a detail. Already published as charcoal or firewood."
+  },
+  {
+   "variables": "HOG1 to HOG5",
+   "reason": "Bedrooms. Not requested; HOG1 also leaves out households without a dwelling."
+  },
+  {
+   "variables": "POB2, POB3, POB7, POB10",
+   "reason": "Sex and median age are already published."
+  },
+  {
+   "variables": "POB8, POB9",
+   "reason": "Ratios of the three published age groups."
+  }
+ ]
+}

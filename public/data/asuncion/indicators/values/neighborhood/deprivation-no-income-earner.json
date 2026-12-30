@@ -2,7 +2,7 @@
  "format_version": 1,
  "id": "deprivation-no-income-earner",
  "label": "No income earner in the household",
- "description": "Share of residents living in a household with no member who works or receives a pension or property income.",
+ "description": "Share of the people covered by INE's IPM who live in a household with no member who works or receives a pension or property income.",
  "theme": "income-poverty",
  "group": "IPM deprivations: Work and social security",
  "geography": "asuncion-neighborhood",
@@ -25,7 +25,7 @@
   "url": "https://www.ine.gov.py/microdatos/license.php"
  },
  "notes": [
-  "Counts all residents, whether or not they are multidimensionally poor."
+  "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people."
  ],
  "classification": {
   "breaks": [

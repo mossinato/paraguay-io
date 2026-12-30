@@ -83,9 +83,18 @@ const metadataSchema = z.object({
   classification: z.object({ breaks: z.array(z.number()).min(1).max(6) }),
   reference: referenceSchema.nullable(),
   interval_label: z.string().optional(),
-  /** Flags areas whose value in the detail `detail` is above `limit`. */
+  /**
+   * Flags areas whose value in the detail `detail` is above `limit`, or below
+   * it. With `applies_to`, the flag is about that detail and not the mapped value.
+   */
   reliability: z
-    .object({ detail: z.string(), limit: z.number(), label: z.string() })
+    .object({
+      detail: z.string(),
+      limit: z.number(),
+      label: z.string(),
+      flag_when: z.enum(["above", "below"]).optional(),
+      applies_to: z.string().optional(),
+    })
     .optional(),
   /** Shown in the legend without opening the notes. */
   warning: z.string().optional(),

@@ -56,6 +56,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from asuncion_manifest import upsert_manifest_layer  # noqa: E402
 from indicator_format import (  # noqa: E402
+    MIN_RATE_BASE,
     area_codes,
     build_indicator,
     indicators_dir,
@@ -295,6 +296,24 @@ DEPRIVATIONS: tuple[Deprivation, ...] = (
 # 66. Multiplied by 100 they reproduce its published IPM.
 CENSORED_RATE_AS_FRACTION = frozenset({"00001001"})
 IPM_IDENTITY_TOLERANCE = 0.0005
+# INE prints the deprivation rates with five decimals, in percent.
+PRINTED_RATE_ERROR = 0.51e-5
+
+IPM_COVERAGE = (
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, "
+    "and homeless people."
+)
+# INE publishes the intensity itself, so hiding it here would protect nobody.
+# It is flagged instead of getting the reason ``small_count``.
+INTENSITY_FLAG: dict[str, Any] = {
+    "detail": "poor-residents",
+    "limit": MIN_RATE_BASE,
+    "flag_when": "below",
+    "label": f"Low reliability: fewer than {MIN_RATE_BASE} poor residents (our estimate)",
+}
+
+# Share of an age group without an answer, in percent, that gets a warning.
+NOT_REPORTED_LIMIT = 10
 
 
 class SourceTableError(ValueError):
@@ -416,6 +435,7 @@ class Tables:
     poverty_city: tuple[float, float, float]
     ipm: dict[str, tuple[float, float, float]]
     deprivations: dict[str, dict[str, tuple[float, float]]]
+    ipm_covered: dict[str, int]
     population: dict[str, tuple[int, int, int, float]]
     population_city: tuple[int, int, int, float]
     attendance: dict[str, dict[str, tuple[int, int, int, int, int]]]
@@ -541,6 +561,19 @@ def parse_deprivations(
         ok=largest_gap < IPM_IDENTITY_TOLERANCE,
     )
     return result
+
+
+def covered_people(rates: Sequence[float], residents: int) -> int:
+    """People covered by the IPM, which INE does not publish.
+
+    Every printed rate is a whole number of people over the same base. The
+    smallest base up to ``residents`` that makes all of them whole is taken.
+    """
+    for base in range(1, residents + 1):
+        tolerance = base * PRINTED_RATE_ERROR / 100
+        if all(abs(rate * base / 100 - round(rate * base / 100)) <= tolerance for rate in rates):
+            return base
+    raise SourceTableError(f"No base up to {residents} fits the published IPM rates.")
 
 
 def parse_population(
@@ -683,16 +716,22 @@ def parse_tables(
     attendance, attendance_city = parse_attendance(sheets["education"], join, report)
     disability, disability_city = parse_disability(sheets["disability"], join, report)
 
-    # The IPM table prints no city row. INE states 2.5% in its methodology
-    # report. Resident counts stand in for the unpublished IPM denominators.
-    approximate = sum(ipm[code][0] * population[code][0] for code in ipm) / sum(
-        population[code][0] for code in ipm
-    )
+    # The IPM table prints no city row. INE states 2.5% in its methodology report.
+    covered = {
+        code: covered_people(
+            [ipm[code][0], *(rate for pair in rates.values() for rate in pair)],
+            population[code][0],
+        )
+        for code, rates in deprivations.items()
+    }
+    poor = sum(poor_residents(ipm[code][0], covered[code]) for code in ipm)
+    incidence = 100 * poor / sum(covered.values())
     report.check(
-        "Multidimensional poverty: resident-weighted incidence and city rate",
-        computed=round(approximate, 2),
+        f"Multidimensional poverty: {poor} poor of {sum(covered.values())} covered people "
+        "(both inferred from the rates) and city rate",
+        computed=round(incidence, 2),
         published=CITY_IPM_INCIDENCE,
-        ok=abs(approximate - CITY_IPM_INCIDENCE) < 0.1,
+        ok=round(incidence, 1) == CITY_IPM_INCIDENCE,
     )
     weighted = sum(poverty[code][0] * population[code][0] for code in poverty) / sum(
         population[code][0] for code in poverty
@@ -719,6 +758,7 @@ def parse_tables(
         poverty_city=poverty_city,
         ipm=ipm,
         deprivations=deprivations,
+        ipm_covered=covered,
         population=population,
         population_city=population_city,
         attendance=attendance,
@@ -726,6 +766,10 @@ def parse_tables(
         disability=disability,
         disability_city=disability_city,
     )
+
+
+def poor_residents(incidence: float, covered: int) -> int:
+    return round(incidence * covered / 100)
 
 
 def percent(part: float, whole: float) -> float | int:
@@ -859,26 +903,47 @@ def build_indicators(
             ),
             (
                 "Compare the confidence limits before ranking neighborhoods. INE publishes "
-                "some lower limits below zero; read those as zero."
+                "some lower limits below zero, which the model allows; read those as zero."
             ),
-            "Excludes the indigenous population.",
+            (
+                "Leaves out the indigenous population, people in collective dwellings, and "
+                "people without a dwelling."
+            ),
         ],
     )
 
     ipm = tables.ipm
     ipm_source = source("ipm", "Cuadro 4")
     no_poor = {code: "not_applicable" for code, values in ipm.items() if values[0] == 0}
-    ipm_note = "Census measure. It is not comparable with the yearly IPM from the household survey."
+    ipm_notes = [
+        IPM_COVERAGE,
+        "Census measure. It is not comparable with the yearly IPM from the household survey.",
+    ]
+    flag_note = (
+        f"The intensity is flagged where it describes fewer than {MIN_RATE_BASE} poor residents. "
+        "INE does not publish that number. We estimate it as the rate (H) times the people the "
+        "IPM covers, a base we infer from INE's published rates."
+    )
 
     def intensity(code: str) -> float | int | None:
         return None if code in no_poor else rounded(ipm[code][1])
+
+    intensity_detail = detail("intensity", "Average intensity (A)", "percent", 1, intensity)
+    poor_detail = detail(
+        "poor-residents",
+        "Poor residents (our estimate)",
+        "people",
+        0,
+        lambda code: poor_residents(ipm[code][0], tables.ipm_covered[code]),
+    )
+    intensity_row_flag = {**INTENSITY_FLAG, "applies_to": "intensity"}
 
     add(
         indicator_id="ipm-incidence",
         label="Multidimensional poverty rate (H)",
         description=(
-            "Share of residents whose household is deprived in at least 26% of the "
-            "weighted census indicators."
+            "Share of the people covered by INE's IPM whose household is deprived in at least "
+            "26% of the weighted census indicators."
         ),
         theme="income-poverty",
         group="Multidimensional poverty (IPM)",
@@ -890,12 +955,14 @@ def build_indicators(
             CITY_IPM_INCIDENCE, note="Rounded figure from the INE methodology report."
         ),
         details=[
-            detail("intensity", "Average intensity (A)", "percent", 1, intensity),
+            intensity_detail,
             detail(
                 "index", "IPM (H × A)", "percent", 2, lambda code: rounded(ipm[code][2])
             ),
+            poor_detail,
         ],
-        notes=[ipm_note],
+        reliability=intensity_row_flag,
+        notes=[*ipm_notes, flag_note],
     )
     add(
         indicator_id="ipm-intensity",
@@ -911,12 +978,11 @@ def build_indicators(
         values=series(intensity),
         missing=no_poor,
         notes=[
-            ipm_note,
-            (
-                "Based on few residents where the poverty rate (H) is low. Not defined in "
-                "neighborhoods with no multidimensionally poor residents."
-            ),
+            *ipm_notes,
+            flag_note,
+            "Not defined in neighborhoods with no multidimensionally poor residents.",
         ],
+        reliability=INTENSITY_FLAG,
         details=[
             detail(
                 "incidence",
@@ -924,7 +990,8 @@ def build_indicators(
                 "percent",
                 2,
                 lambda code: rounded(ipm[code][0]),
-            )
+            ),
+            poor_detail,
         ],
     )
     add(
@@ -937,7 +1004,8 @@ def build_indicators(
         decimals=2,
         source=ipm_source,
         values=series(lambda code: rounded(ipm[code][2])),
-        notes=[ipm_note],
+        notes=[*ipm_notes, flag_note],
+        reliability=intensity_row_flag,
         details=[
             detail(
                 "incidence",
@@ -946,7 +1014,8 @@ def build_indicators(
                 2,
                 lambda code: rounded(ipm[code][0]),
             ),
-            detail("intensity", "Average intensity (A)", "percent", 1, intensity),
+            intensity_detail,
+            poor_detail,
         ],
     )
 
@@ -957,7 +1026,10 @@ def build_indicators(
         add(
             indicator_id=f"deprivation-{item.id}",
             label=item.label,
-            description=(f"Share of residents living in a household {item.description}."),
+            description=(
+                "Share of the people covered by INE's IPM who live in a household "
+                f"{item.description}."
+            ),
             theme="income-poverty",
             group=f"IPM deprivations: {item.dimension}",
             unit="percent",
@@ -974,7 +1046,10 @@ def build_indicators(
                 )
             ],
             notes=[
-                "Counts all residents, whether or not they are multidimensionally poor.",
+                (
+                    "Counts everyone the IPM covers, whether or not they are "
+                    f"multidimensionally poor. {IPM_COVERAGE}"
+                ),
                 *item.notes,
             ],
         )
@@ -984,10 +1059,11 @@ def build_indicators(
     def attendance_count(group: str, index: int) -> Callable[[str], int]:
         return lambda code: attendance[code][group][index]
 
-    def attendance_share(group: str, index: int) -> Callable[[str], float | int]:
-        return lambda code: percent(
-            attendance[code][group][index], attendance[code][group][0]
-        )
+    def answered(counts: tuple[int, int, int, int, int]) -> int:
+        return counts[0] - counts[4]
+
+    def not_reported_share(group: str) -> Callable[[str], float | int]:
+        return lambda code: percent(attendance[code][group][4], attendance[code][group][0])
 
     education_source = source("education", "Cuadro A04")
     for group, ages in (
@@ -1002,30 +1078,52 @@ def build_indicators(
             label=f"School attendance, {ages}",
             description=(
                 f"Residents {ages.replace('ages', 'aged')} who attend a formal school or "
-                "university, as a share of all residents in that age group."
+                "university, as a share of those whose attendance was reported."
             ),
             theme="education",
             group="School attendance",
             unit="percent",
             decimals=1,
             source=education_source,
-            values=series(attendance_share(group, 1)),
-            reference=city(percent(published[1], published[0])),
+            values=series(
+                lambda code, group=group: percent(
+                    attendance[code][group][1], answered(attendance[code][group])
+                )
+            ),
+            reference=city(percent(published[1], answered(published))),
             details=[
-                detail("attending", "Attending", "people", 0, attendance_count(group, 1)),
-                detail("population", "Age group", "people", 0, attendance_count(group, 0)),
                 detail(
                     "not-reported",
                     "Attendance not reported",
                     "percent",
                     1,
-                    attendance_share(group, 4),
+                    not_reported_share(group),
+                ),
+                detail("attending", "Attending", "people", 0, attendance_count(group, 1)),
+                detail(
+                    "reported",
+                    "Attendance reported",
+                    "people",
+                    0,
+                    lambda code, group=group: answered(attendance[code][group]),
+                ),
+                detail(
+                    "population", "Whole age group", "people", 0, attendance_count(group, 0)
                 ),
             ],
+            reliability={
+                "detail": "not-reported",
+                "limit": NOT_REPORTED_LIMIT,
+                "label": f"Attendance not reported for over {NOT_REPORTED_LIMIT}% of the age group",
+            },
+            warning=(
+                f"Leaves out the {percent(published[4], published[0]):.1f}% of the city's age "
+                "group whose attendance was not reported."
+            ),
             notes=[
                 (
-                    "The denominator is the published total, which includes people whose "
-                    "attendance was not reported. A high not-reported share lowers the rate."
+                    "Where many people did not report attendance, the rate describes only the "
+                    "rest of the age group, who may differ."
                 )
             ],
         )
@@ -1039,7 +1137,7 @@ def build_indicators(
         unit="percent",
         decimals=1,
         source=education_source,
-        values=series(attendance_share("6-plus", 4)),
+        values=series(not_reported_share("6-plus")),
         reference=city(percent(published[4], published[0])),
         details=[
             detail(
@@ -1204,6 +1302,14 @@ def export_indicators(*, download_dir: Path, allow_network: bool) -> dict[str, A
             for indicator in indicators
             for code, reason in indicator["missing"].items()
         ],
+        "ipm_covered_people": {
+            "note": (
+                "INE does not publish these bases. Each is the smallest number of people that "
+                "turns every published IPM and deprivation rate of the neighborhood into "
+                "whole people."
+            ),
+            "by_code": dict(sorted(tables.ipm_covered.items())),
+        },
         "source_corrections": [
             {
                 "code": code,
