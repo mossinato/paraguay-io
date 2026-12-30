@@ -70,6 +70,7 @@ Each entry in `GEOGRAPHIES` names the boundary file, the properties that form th
 
 - `bounds`: west, south, east, north of the boundaries. The map uses it to zoom.
 - `area_names`: display names by code, read from the reviewed crosswalk named in the registry, or `null` to use the names in the boundary file.
+- `point_areas`: codes of the areas the boundary file draws as a point, with a sentence for the legend and one for the popup. The sentences come from `POINT_NOTES`. The index leaves the entry out when every area is a polygon.
 
 The map joins values to boundaries by code in the map style, so the page never needs the features themselves. To serve a geography as vector tiles, keep the code properties in the tiles and return a vector source from `boundarySource` in [`src/lib/indicators/map-layers.ts`](../src/lib/indicators/map-layers.ts). The picker, legend, popup, and colors stay the same. `area_codes` and `boundary_bounds` in `indicator_format.py` read GeoJSON, so a tiled geography also needs its code list and bounds there.
 
@@ -123,6 +124,7 @@ A hidden value must not be recoverable:
 - Leave every `details` entry of that area `null`. Validation rejects the file otherwise.
 - Round `reference` to the displayed decimals. The exact total minus the visible counts would give the sum of the hidden ones.
 - Compute the class breaks from the visible values only.
+- Check the other indicators. If a hidden count is a total minus groups that stay visible, hide one more group. In `export_district_indicators.py`, ages 18 and over is hidden wherever ages 15 to 17 is.
 - Do not write the hidden numbers, or a total that gives them, in a report or note.
 
 [`scripts/redatam/indicators.py`](../scripts/redatam/indicators.py) applies the rule to the REDATAM tables.

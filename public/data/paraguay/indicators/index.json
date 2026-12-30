@@ -78,6 +78,39 @@
  },
  "geographies": [
   {
+   "id": "paraguay-district",
+   "region_id": "paraguay",
+   "level": "district",
+   "label": "Districts of Paraguay",
+   "boundary_url": "/data/paraguay/population_districts.geojson",
+   "code_properties": [
+    "department_code",
+    "district_code"
+   ],
+   "name_property": "district_name",
+   "parent_name_property": "department_name",
+   "area_count": 263,
+   "area_names": null,
+   "bounds": [
+    -62.645,
+    -27.592,
+    -54.258,
+    -19.287
+   ],
+   "point_areas": {
+    "legend": "Circles are newer districts. Their position is approximate, and their area is colored as the district they were split from.",
+    "popup": "The circle's position is approximate. On this map, the district's area is colored as the district it was split from.",
+    "codes": [
+     "0112",
+     "0113",
+     "0114",
+     "0221",
+     "0222",
+     "0918"
+    ]
+   }
+  },
+  {
    "id": "paraguay-department",
    "region_id": "paraguay",
    "level": "department",
@@ -99,6 +132,3804 @@
   }
  ],
  "indicators": [
+  {
+   "format_version": 1,
+   "id": "median-age",
+   "label": "Median age",
+   "description": "Age that splits the residents into two halves of equal size.",
+   "theme": "population",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "years",
+   "unit_suffix": " years",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 1.1 to 1.18",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     27,
+     28,
+     30,
+     33
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 29
+   },
+   "path": "values/district/median-age.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-total",
+   "label": "Residents",
+   "description": "People counted in the census, all ages.",
+   "theme": "population",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro A1",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "A count, not a density: large districts can hold more people."
+   ],
+   "classification": {
+    "breaks": [
+     4000,
+     7000,
+     12000,
+     23000
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 6109903
+   },
+   "path": "values/district/population-total.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-urban-share",
+   "label": "Urban population",
+   "description": "Residents of urban areas, as a share of all residents.",
+   "theme": "population",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro A1",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     17,
+     29,
+     43,
+     63
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 68.988
+   },
+   "path": "values/district/population-urban-share.json"
+  },
+  {
+   "format_version": 1,
+   "id": "sex-ratio",
+   "label": "Men per 100 women",
+   "description": "Number of male residents for every 100 female residents.",
+   "theme": "population",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "men_per_100_women",
+   "unit_suffix": " men per 100 women",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 1.1 to 1.18",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     100,
+     103,
+     105,
+     108
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 100.1784
+   },
+   "path": "values/district/sex-ratio.json"
+  },
+  {
+   "format_version": 1,
+   "id": "age-0-14-share",
+   "label": "Ages 0 to 14",
+   "description": "Residents aged 0 to 14, as a share of all residents.",
+   "theme": "population",
+   "group": "Age groups",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A3 to A20",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     22.5,
+     24.7,
+     26.8,
+     29.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 25.0254
+   },
+   "path": "values/district/age-0-14-share.json"
+  },
+  {
+   "format_version": 1,
+   "id": "age-15-64-share",
+   "label": "Ages 15 to 64",
+   "description": "Residents aged 15 to 64, as a share of all residents.",
+   "theme": "population",
+   "group": "Age groups",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A3 to A20",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     61.9,
+     63,
+     64.6,
+     66.5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 66.4039
+   },
+   "path": "values/district/age-15-64-share.json"
+  },
+  {
+   "format_version": 1,
+   "id": "age-65-plus-share",
+   "label": "Ages 65 and over",
+   "description": "Residents aged 65 and over, as a share of all residents.",
+   "theme": "population",
+   "group": "Age groups",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A3 to A20",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     6.5,
+     8.3,
+     10.5,
+     13.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 8.5707
+   },
+   "path": "values/district/age-65-plus-share.json"
+  },
+  {
+   "format_version": 1,
+   "id": "age-0-14-share-rural",
+   "label": "Ages 0 to 14, rural areas",
+   "description": "Residents of rural areas aged 0 to 14, as a share of all residents of rural areas.",
+   "theme": "population",
+   "group": "Age groups, urban and rural",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A3 to A20",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "No data where the census counted no residents in rural areas.",
+    "Same classes as the map of the whole district."
+   ],
+   "classification": {
+    "breaks": [
+     22.5,
+     24.7,
+     26.8,
+     29.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 27.482
+   },
+   "path": "values/district/age-0-14-share-rural.json"
+  },
+  {
+   "format_version": 1,
+   "id": "age-0-14-share-urban",
+   "label": "Ages 0 to 14, urban areas",
+   "description": "Residents of urban areas aged 0 to 14, as a share of all residents of urban areas.",
+   "theme": "population",
+   "group": "Age groups, urban and rural",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A3 to A20",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "No data where the census counted no residents in urban areas.",
+    "Same classes as the map of the whole district."
+   ],
+   "classification": {
+    "breaks": [
+     22.5,
+     24.7,
+     26.8,
+     29.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 23.9211
+   },
+   "path": "values/district/age-0-14-share-urban.json"
+  },
+  {
+   "format_version": 1,
+   "id": "age-65-plus-share-rural",
+   "label": "Ages 65 and over, rural areas",
+   "description": "Residents of rural areas aged 65 and over, as a share of all residents of rural areas.",
+   "theme": "population",
+   "group": "Age groups, urban and rural",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A3 to A20",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "No data where the census counted no residents in rural areas.",
+    "Same classes as the map of the whole district."
+   ],
+   "classification": {
+    "breaks": [
+     6.5,
+     8.3,
+     10.5,
+     13.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 9.4055
+   },
+   "path": "values/district/age-65-plus-share-rural.json"
+  },
+  {
+   "format_version": 1,
+   "id": "age-65-plus-share-urban",
+   "label": "Ages 65 and over, urban areas",
+   "description": "Residents of urban areas aged 65 and over, as a share of all residents of urban areas.",
+   "theme": "population",
+   "group": "Age groups, urban and rural",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A3 to A20",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Estructura%20de%20la%20poblacion%20por%20edad%20y%20sexo_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/2/poblacion",
+    "last_modified": "2024-09-03",
+    "sha256": "206a1f134dddba6de444e12dfe9c22a7734c581e850d710f05925aebbf89dda2"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "No data where the census counted no residents in urban areas.",
+    "Same classes as the map of the whole district."
+   ],
+   "classification": {
+    "breaks": [
+     6.5,
+     8.3,
+     10.5,
+     13.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 8.1954
+   },
+   "path": "values/district/age-65-plus-share-urban.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-projection-2026",
+   "label": "Projected residents, 2026",
+   "description": "Residents INE projects for the middle of 2026, all ages.",
+   "theme": "population",
+   "group": "Projections (2025 revision)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "year": 2026,
+   "basis": "projection",
+   "source": {
+    "name": "INE, Estimaciones y proyecciones de la población distrital, revisión 2025",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/284/Estimaciones%20y%20proyecciones%20Distrital.%20Revisi%C3%B3n%202025.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=284",
+    "last_modified": "2025-07-01",
+    "sha256": "38f43b4b8041bb2c2ee136bdd2554073d09087fbd38991f93902d8800a1f7387"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Projection, not a census count. INE's estimate in this series for mid-2022 is 6,284,020 residents, and the 2022 census counted 6,109,903. Do not subtract one from the other.",
+    "All projection years use the same classes."
+   ],
+   "classification": {
+    "breaks": [
+     5000,
+     7000,
+     13000,
+     25000
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 6460159
+   },
+   "path": "values/district/population-projection-2026.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-projection-2030",
+   "label": "Projected residents, 2030",
+   "description": "Residents INE projects for the middle of 2030, all ages.",
+   "theme": "population",
+   "group": "Projections (2025 revision)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "year": 2030,
+   "basis": "projection",
+   "source": {
+    "name": "INE, Estimaciones y proyecciones de la población distrital, revisión 2025",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/284/Estimaciones%20y%20proyecciones%20Distrital.%20Revisi%C3%B3n%202025.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=284",
+    "last_modified": "2025-07-01",
+    "sha256": "38f43b4b8041bb2c2ee136bdd2554073d09087fbd38991f93902d8800a1f7387"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Projection, not a census count. INE's estimate in this series for mid-2022 is 6,284,020 residents, and the 2022 census counted 6,109,903. Do not subtract one from the other.",
+    "All projection years use the same classes."
+   ],
+   "classification": {
+    "breaks": [
+     5000,
+     7000,
+     13000,
+     25000
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 6618731
+   },
+   "path": "values/district/population-projection-2030.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-projection-2035",
+   "label": "Projected residents, 2035",
+   "description": "Residents INE projects for the middle of 2035, all ages.",
+   "theme": "population",
+   "group": "Projections (2025 revision)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "people",
+   "unit_suffix": " people",
+   "decimals": 0,
+   "year": 2035,
+   "basis": "projection",
+   "source": {
+    "name": "INE, Estimaciones y proyecciones de la población distrital, revisión 2025",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/284/Estimaciones%20y%20proyecciones%20Distrital.%20Revisi%C3%B3n%202025.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=284",
+    "last_modified": "2025-07-01",
+    "sha256": "38f43b4b8041bb2c2ee136bdd2554073d09087fbd38991f93902d8800a1f7387"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Projection, not a census count. INE's estimate in this series for mid-2022 is 6,284,020 residents, and the 2022 census counted 6,109,903. Do not subtract one from the other.",
+    "All projection years use the same classes."
+   ],
+   "classification": {
+    "breaks": [
+     5000,
+     7000,
+     13000,
+     25000
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 6788357
+   },
+   "path": "values/district/population-projection-2035.json"
+  },
+  {
+   "format_version": 1,
+   "id": "population-projection-change-2026-2035",
+   "label": "Projected change in residents, 2026 to 2035",
+   "description": "Difference between the projections for 2035 and 2026, as a share of 2026.",
+   "theme": "population",
+   "group": "Projections (2025 revision)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2035,
+   "basis": "projection",
+   "source": {
+    "name": "INE, Estimaciones y proyecciones de la población distrital, revisión 2025",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/284/Estimaciones%20y%20proyecciones%20Distrital.%20Revisi%C3%B3n%202025.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=284",
+    "last_modified": "2025-07-01",
+    "sha256": "38f43b4b8041bb2c2ee136bdd2554073d09087fbd38991f93902d8800a1f7387"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Projection, not a census count. INE's estimate in this series for mid-2022 is 6,284,020 residents, and the 2022 census counted 6,109,903. Do not subtract one from the other.",
+    "Below zero means that INE projects fewer residents.",
+    "The class that contains zero holds districts that gain residents and districts that lose them."
+   ],
+   "classification": {
+    "breaks": [
+     -2.9,
+     0.7,
+     3.7,
+     7.2
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 5.0803
+   },
+   "path": "values/district/population-projection-change-2026-2035.json"
+  },
+  {
+   "format_version": 1,
+   "id": "female-headed-households",
+   "label": "Households headed by women",
+   "description": "Households whose head is a woman, as a share of all private households.",
+   "theme": "households",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.3 to 19.3",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     34.6,
+     37.8,
+     40.7,
+     43.5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 40.9594
+   },
+   "path": "values/district/female-headed-households.json"
+  },
+  {
+   "format_version": 1,
+   "id": "people-per-dwelling",
+   "label": "People per dwelling",
+   "description": "Average number of people in each occupied private dwelling.",
+   "theme": "households",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "people_per_dwelling",
+   "unit_suffix": " people per dwelling",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.2 to 19.2",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     3.1,
+     3.2,
+     3.3,
+     3.5
+    ]
+   },
+   "reference": null,
+   "path": "values/district/people-per-dwelling.json"
+  },
+  {
+   "format_version": 1,
+   "id": "monetary-poverty-rate",
+   "label": "Monetary poverty rate",
+   "description": "Estimated share of residents whose household income is below the poverty line.",
+   "theme": "income-poverty",
+   "group": "Monetary poverty",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 2,
+   "year": 2022,
+   "basis": "model_estimate",
+   "source": {
+    "name": "INE, Mapa de pobreza monetaria distrital (CNPV 2022 and EPHC 2023)",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/295/Cuadro-Incidencia-Pobreza_Monetaria_Distrital.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=295",
+    "last_modified": "2025-11-24",
+    "sha256": "f0c5d0e7bab62f470de535fc0845f2b28201f8bdf1b6659ec171d480859cbff9"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Estimate, not a count. INE models it from the 2022 census and the 2023 household survey (EPHC). Classes are the ranges INE publishes.",
+    "INE calls the rates of all eight districts of Boquerón and Alto Paraguay synthetic. It publishes no coefficient of variation for any district.",
+    "Compare the confidence limits before ranking districts.",
+    "Excludes the indigenous population."
+   ],
+   "classification": {
+    "breaks": [
+     5,
+     15,
+     25,
+     35
+    ]
+   },
+   "reference": null,
+   "interval_label": "Confidence limits",
+   "reliability": {
+    "detail": "synthetic",
+    "limit": 0,
+    "label": "Synthetic estimate, no survey sample"
+   },
+   "warning": "Boquerón and Alto Paraguay: rates come from the model alone, because the survey did not cover them. Read them with caution.",
+   "path": "values/district/monetary-poverty-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "ipm-incidence",
+   "label": "Multidimensional poverty rate (H)",
+   "description": "Share of the people covered by INE's IPM whose household is deprived in at least 26% of the weighted census indicators.",
+   "theme": "income-poverty",
+   "group": "Multidimensional poverty (IPM)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "Census measure. It is not comparable with the yearly IPM from the household survey.",
+    "INE's district tables have no row for Asunción. Its 2.5% is the rounded figure in INE's methodology report (Tabla 3), for the same measure."
+   ],
+   "classification": {
+    "breaks": [
+     13.2,
+     24,
+     32.6,
+     40.1
+    ]
+   },
+   "reference": null,
+   "path": "values/district/ipm-incidence.json"
+  },
+  {
+   "format_version": 1,
+   "id": "ipm-incidence-rural",
+   "label": "Multidimensional poverty rate (H), rural areas",
+   "description": "Share of the people covered by INE's IPM in rural areas whose household is deprived in at least 26% of the weighted census indicators.",
+   "theme": "income-poverty",
+   "group": "Multidimensional poverty (IPM)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "Census measure. It is not comparable with the yearly IPM from the household survey.",
+    "INE's district tables have no row for Asunción.",
+    "No data where INE prints no rural rate because the district has no rural area.",
+    "Same classes as the map of the whole district."
+   ],
+   "classification": {
+    "breaks": [
+     13.2,
+     24,
+     32.6,
+     40.1
+    ]
+   },
+   "reference": null,
+   "path": "values/district/ipm-incidence-rural.json"
+  },
+  {
+   "format_version": 1,
+   "id": "ipm-incidence-urban",
+   "label": "Multidimensional poverty rate (H), urban areas",
+   "description": "Share of the people covered by INE's IPM in urban areas whose household is deprived in at least 26% of the weighted census indicators.",
+   "theme": "income-poverty",
+   "group": "Multidimensional poverty (IPM)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "Census measure. It is not comparable with the yearly IPM from the household survey.",
+    "INE's district tables have no row for Asunción.",
+    "Same classes as the map of the whole district."
+   ],
+   "classification": {
+    "breaks": [
+     13.2,
+     24,
+     32.6,
+     40.1
+    ]
+   },
+   "reference": null,
+   "path": "values/district/ipm-incidence-urban.json"
+  },
+  {
+   "format_version": 1,
+   "id": "ipm-index",
+   "label": "Multidimensional poverty index (IPM)",
+   "description": "Poverty rate (H) multiplied by its average intensity (A).",
+   "theme": "income-poverty",
+   "group": "Multidimensional poverty (IPM)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 3",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "Census measure. It is not comparable with the yearly IPM from the household survey.",
+    "INE's district tables have no row for Asunción."
+   ],
+   "classification": {
+    "breaks": [
+     4.9,
+     9.5,
+     12.7,
+     16.4
+    ]
+   },
+   "reference": null,
+   "path": "values/district/ipm-index.json"
+  },
+  {
+   "format_version": 1,
+   "id": "ipm-intensity",
+   "label": "Intensity of multidimensional poverty (A)",
+   "description": "Average share of weighted deprivations among multidimensionally poor residents.",
+   "theme": "income-poverty",
+   "group": "Multidimensional poverty (IPM)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 2",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "Census measure. It is not comparable with the yearly IPM from the household survey.",
+    "INE's district tables have no row for Asunción.",
+    "Based on few residents where the poverty rate (H) is low."
+   ],
+   "classification": {
+    "breaks": [
+     36.6,
+     38,
+     39.4,
+     41.4
+    ]
+   },
+   "reference": null,
+   "path": "values/district/ipm-intensity.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-delayed-schooling",
+   "label": "Delayed schooling",
+   "description": "Share of the people covered by INE's IPM who live in a household with a student aged 8 to 19 who is two or more years behind the expected grade.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Education",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     4.9,
+     6.2,
+     7.5,
+     9.2
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-delayed-schooling.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-incomplete-schooling",
+   "label": "Incomplete compulsory schooling or illiteracy",
+   "description": "Share of the people covered by INE's IPM who live in a household where no member has reached the minimum schooling INE sets for their age.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Education",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     7.2,
+     11,
+     15.2,
+     21.2
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-incomplete-schooling.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-school-non-attendance",
+   "label": "Children out of school",
+   "description": "Share of the people covered by INE's IPM who live in a household with at least one child aged 6 to 17 who is not enrolled in school.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Education",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     2.1,
+     3.1,
+     4.3,
+     6.8
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-school-non-attendance.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-improved-sanitation",
+   "label": "No improved sanitation",
+   "description": "Share of the people covered by INE's IPM who live in a household without a toilet connected to a sewer, septic tank, or cesspit.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Environment",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     5.6,
+     13.4,
+     23,
+     34.2
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-improved-sanitation.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-improved-water",
+   "label": "No improved water",
+   "description": "Share of the people covered by INE's IPM who live in a household without water from a network or an artesian well.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Environment",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     2.8,
+     5.4,
+     10.3,
+     25.5
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-improved-water.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-solid-cooking-fuel",
+   "label": "Charcoal or firewood for cooking",
+   "description": "Share of the people covered by INE's IPM who live in a household that cooks with charcoal or firewood.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Environment",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     26.5,
+     45.4,
+     57.5,
+     66.2
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-solid-cooking-fuel.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-dwelling-materials",
+   "label": "Inadequate dwelling materials",
+   "description": "Share of the people covered by INE's IPM who live in a household with inadequate walls or roof, or a dirt floor.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Housing and services",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none.",
+    "INE does not state how missing answers are treated."
+   ],
+   "classification": {
+    "breaks": [
+     8.5,
+     13.1,
+     19.2,
+     25.7
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-dwelling-materials.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-overcrowding",
+   "label": "Overcrowding",
+   "description": "Share of the people covered by INE's IPM who live in a household with more than three people per bedroom.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Housing and services",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     6.5,
+     8,
+     9.6,
+     12.8
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-overcrowding.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-waste-disposal",
+   "label": "Inadequate garbage disposal",
+   "description": "Share of the people covered by INE's IPM who live in a household that burns, buries, or dumps its garbage.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Housing and services",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     45.8,
+     66.8,
+     81.9,
+     92.3
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-waste-disposal.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-child-work",
+   "label": "Work by people aged 10 to 17",
+   "description": "Share of the people covered by INE's IPM who live in a household where a child aged 10 to 13 works, or one aged 14 to 17 works and does not study.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Work and social security",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     3.9,
+     5,
+     6.2,
+     8.1
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-child-work.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-dependency-per-earner",
+   "label": "High dependency per income earner",
+   "description": "Share of the people covered by INE's IPM who live in a household with more than three people for each income earner.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Work and social security",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     15.5,
+     18.2,
+     20.2,
+     24
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-dependency-per-earner.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-no-income-earner",
+   "label": "No income earner in the household",
+   "description": "Share of the people covered by INE's IPM who live in a household with no member who works or receives a pension or property income.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Work and social security",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none."
+   ],
+   "classification": {
+    "breaks": [
+     3,
+     4,
+     5,
+     6.3
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-no-income-earner.json"
+  },
+  {
+   "format_version": 1,
+   "id": "deprivation-no-pension",
+   "label": "Member aged 65 or over without a pension",
+   "description": "Share of the people covered by INE's IPM who live in a household with a member aged 65 or over who has no retirement pension.",
+   "theme": "income-poverty",
+   "group": "IPM deprivations: Work and social security",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 5",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/330/ANEXO%20IPM%20CNPV_2022_INE.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=330",
+    "last_modified": "2026-08-10",
+    "sha256": "ee77249e75d8e93bb186535ede434b5a6870dd97b183b6a3f9ee2f35d0cb85e1"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts everyone the IPM covers, whether or not they are multidimensionally poor. The IPM leaves out people in collective dwellings, domestic staff and their relatives, and homeless people.",
+    "INE's district tables have no row for Asunción.",
+    "INE misprints the rates of residents who are also poor in three districts. Caapucú shows the rates printed under Acahay, which reproduce Caapucú's IPM. Acahay and Nueva Londres show none.",
+    "The census does not record non-contributory pensions, so people who receive only those count as without a pension."
+   ],
+   "classification": {
+    "breaks": [
+     15,
+     18.4,
+     21.6,
+     25
+    ]
+   },
+   "reference": null,
+   "path": "values/district/deprivation-no-pension.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nbi-any",
+   "label": "At least one unsatisfied basic need",
+   "description": "Households with one or more unsatisfied basic needs, as a share of all households.",
+   "theme": "income-poverty",
+   "group": "Unsatisfied basic needs (NBI)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/262/Paraguay.Hogares_por_Necesidades_Basicas_Insatisfechas%28NBI%29.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=262",
+    "last_modified": "2024-12-13",
+    "sha256": "2c6b4524f5fc12abd8980d615ba92e0563f83b9e01c50a70a24d58d37b14a694"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "A household can lack more than one need, so the parts add up to more."
+   ],
+   "classification": {
+    "breaks": [
+     26.2,
+     30.8,
+     35.7,
+     41.7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 28.3366
+   },
+   "path": "values/district/nbi-any.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nbi-education",
+   "label": "Unsatisfied need: Access to education",
+   "description": "Households with an unsatisfied basic need in access to education, as a share of all households.",
+   "theme": "income-poverty",
+   "group": "Unsatisfied basic needs (NBI)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/262/Paraguay.Hogares_por_Necesidades_Basicas_Insatisfechas%28NBI%29.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=262",
+    "last_modified": "2024-12-13",
+    "sha256": "2c6b4524f5fc12abd8980d615ba92e0563f83b9e01c50a70a24d58d37b14a694"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     9.6,
+     12.1,
+     14.4,
+     17.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 10.5528
+   },
+   "path": "values/district/nbi-education.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nbi-housing-quality",
+   "label": "Unsatisfied need: Housing quality",
+   "description": "Households with an unsatisfied basic need in dwelling quality, as a share of all households.",
+   "theme": "income-poverty",
+   "group": "Unsatisfied basic needs (NBI)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/262/Paraguay.Hogares_por_Necesidades_Basicas_Insatisfechas%28NBI%29.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=262",
+    "last_modified": "2024-12-13",
+    "sha256": "2c6b4524f5fc12abd8980d615ba92e0563f83b9e01c50a70a24d58d37b14a694"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "INE does not state how missing answers are treated."
+   ],
+   "classification": {
+    "breaks": [
+     4.2,
+     5.4,
+     6.8,
+     9.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 6.3829
+   },
+   "path": "values/district/nbi-housing-quality.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nbi-sanitation",
+   "label": "Unsatisfied need: Sanitation",
+   "description": "Households with an unsatisfied basic need in sanitation, as a share of all households.",
+   "theme": "income-poverty",
+   "group": "Unsatisfied basic needs (NBI)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/262/Paraguay.Hogares_por_Necesidades_Basicas_Insatisfechas%28NBI%29.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=262",
+    "last_modified": "2024-12-13",
+    "sha256": "2c6b4524f5fc12abd8980d615ba92e0563f83b9e01c50a70a24d58d37b14a694"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     6.1,
+     8.8,
+     12.7,
+     19.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 10.4446
+   },
+   "path": "values/district/nbi-sanitation.json"
+  },
+  {
+   "format_version": 1,
+   "id": "nbi-subsistence",
+   "label": "Unsatisfied need: Capacity to subsist",
+   "description": "Households with an unsatisfied basic need in capacity to subsist, as a share of all households.",
+   "theme": "income-poverty",
+   "group": "Unsatisfied basic needs (NBI)",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadro 1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/262/Paraguay.Hogares_por_Necesidades_Basicas_Insatisfechas%28NBI%29.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=262",
+    "last_modified": "2024-12-13",
+    "sha256": "2c6b4524f5fc12abd8980d615ba92e0563f83b9e01c50a70a24d58d37b14a694"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     7.5,
+     9.6,
+     11.1,
+     13.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 8.3076
+   },
+   "path": "values/district/nbi-subsistence.json"
+  },
+  {
+   "format_version": 1,
+   "id": "school-attendance-15-17",
+   "label": "School attendance, ages 15 to 17",
+   "description": "Residents aged 15 to 17 who attend a formal school or university, as a share of those whose attendance was reported.",
+   "theme": "education",
+   "group": "School attendance",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A04 to A21",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
+    "last_modified": "2025-07-21",
+    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report attendance, the rate describes only the others, who may differ.",
+    "Hidden where fewer than 50 people answered."
+   ],
+   "classification": {
+    "breaks": [
+     81,
+     86.5,
+     90.3,
+     93.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 89.4
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 6.2% of the country's age group whose attendance was not reported.",
+   "path": "values/district/school-attendance-15-17.json"
+  },
+  {
+   "format_version": 1,
+   "id": "school-attendance-18-plus",
+   "label": "School attendance, ages 18 and over",
+   "description": "Residents aged 18 and over who attend a formal school or university, as a share of those whose attendance was reported.",
+   "theme": "education",
+   "group": "School attendance",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A04 to A21",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
+    "last_modified": "2025-07-21",
+    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report attendance, the rate describes only the others, who may differ.",
+    "Hidden in the districts where ages 15 to 17 is hidden for small numbers. Otherwise those could be worked out by subtraction."
+   ],
+   "classification": {
+    "breaks": [
+     6.9,
+     8,
+     9,
+     10.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 11.1
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 6.3% of the country's age group whose attendance was not reported.",
+   "path": "values/district/school-attendance-18-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "school-attendance-6-14",
+   "label": "School attendance, ages 6 to 14",
+   "description": "Residents aged 6 to 14 who attend a formal school or university, as a share of those whose attendance was reported.",
+   "theme": "education",
+   "group": "School attendance",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A04 to A21",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
+    "last_modified": "2025-07-21",
+    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report attendance, the rate describes only the others, who may differ."
+   ],
+   "classification": {
+    "breaks": [
+     96.5,
+     98,
+     98.6,
+     99
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 97.6467
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 5.5% of the country's age group whose attendance was not reported.",
+   "path": "values/district/school-attendance-6-14.json"
+  },
+  {
+   "format_version": 1,
+   "id": "school-attendance-6-plus",
+   "label": "School attendance, ages 6 and over",
+   "description": "Residents aged 6 and over who attend a formal school or university, as a share of those whose attendance was reported.",
+   "theme": "education",
+   "group": "School attendance",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A04 to A21",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
+    "last_modified": "2025-07-21",
+    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report attendance, the rate describes only the others, who may differ."
+   ],
+   "classification": {
+    "breaks": [
+     27,
+     29.1,
+     30.4,
+     32.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 30.4991
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Attendance not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 6.1% of the country's age group whose attendance was not reported.",
+   "path": "values/district/school-attendance-6-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "school-attendance-not-reported",
+   "label": "Attendance not reported, ages 6 and over",
+   "description": "Residents aged 6 and over whose school attendance was not reported.",
+   "theme": "education",
+   "group": "Data quality",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros A04 to A21",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/ANEXOS%20DE%20EDUCACION%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publicacion/6/educacion",
+    "last_modified": "2025-07-21",
+    "sha256": "56bff1f9b318d4d06834f4e67662f494693cdb6a48dd950c67e443f93a4d329d"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     1.8,
+     3,
+     4.2,
+     6.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 6.1443
+   },
+   "path": "values/district/school-attendance-not-reported.json"
+  },
+  {
+   "format_version": 1,
+   "id": "education-level-none",
+   "label": "Education level: No schooling",
+   "description": "Residents aged 5 and over with no level of education, as a share of those whose level was reported.",
+   "theme": "education",
+   "group": "Education level, ages 5 and over",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 3 to 20.2",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/Cuadros%20%20Educaci%C3%B3n_CNPV%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=268",
+    "last_modified": "2025-07-21",
+    "sha256": "61d35fc7bd1549d8d5abf9f7af517f0afc058c2b7b8dc5f64c65d0401381de1e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
+    "Includes children and young people still in school, so districts with many children show lower levels."
+   ],
+   "classification": {
+    "breaks": [
+     2.8,
+     3.7,
+     4.7,
+     6.1
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 3.3969
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
+   "path": "values/district/education-level-none.json"
+  },
+  {
+   "format_version": 1,
+   "id": "education-level-primary-cycle-3",
+   "label": "Education level: Primary, 3rd cycle",
+   "description": "Residents aged 5 and over whose education level is the 3rd cycle of primary (grades 7 to 9), as a share of those whose level was reported.",
+   "theme": "education",
+   "group": "Education level, ages 5 and over",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 3 to 20.2",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/Cuadros%20%20Educaci%C3%B3n_CNPV%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=268",
+    "last_modified": "2025-07-21",
+    "sha256": "61d35fc7bd1549d8d5abf9f7af517f0afc058c2b7b8dc5f64c65d0401381de1e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
+    "Includes children and young people still in school, so districts with many children show lower levels."
+   ],
+   "classification": {
+    "breaks": [
+     12.1,
+     13.4,
+     14.5,
+     15.8
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 13.7465
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
+   "path": "values/district/education-level-primary-cycle-3.json"
+  },
+  {
+   "format_version": 1,
+   "id": "education-level-primary-cycles-1-2",
+   "label": "Education level: Primary, 1st and 2nd cycle",
+   "description": "Residents aged 5 and over whose education level is the 1st or 2nd cycle of primary (grades 1 to 6), as a share of those whose level was reported.",
+   "theme": "education",
+   "group": "Education level, ages 5 and over",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 3 to 20.2",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/Cuadros%20%20Educaci%C3%B3n_CNPV%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=268",
+    "last_modified": "2025-07-21",
+    "sha256": "61d35fc7bd1549d8d5abf9f7af517f0afc058c2b7b8dc5f64c65d0401381de1e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
+    "Includes children and young people still in school, so districts with many children show lower levels."
+   ],
+   "classification": {
+    "breaks": [
+     38.5,
+     44.1,
+     47.4,
+     50.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 35.3003
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
+   "path": "values/district/education-level-primary-cycles-1-2.json"
+  },
+  {
+   "format_version": 1,
+   "id": "education-level-secondary",
+   "label": "Education level: Secondary",
+   "description": "Residents aged 5 and over whose education level is secondary, as a share of those whose level was reported.",
+   "theme": "education",
+   "group": "Education level, ages 5 and over",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 3 to 20.2",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/Cuadros%20%20Educaci%C3%B3n_CNPV%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=268",
+    "last_modified": "2025-07-21",
+    "sha256": "61d35fc7bd1549d8d5abf9f7af517f0afc058c2b7b8dc5f64c65d0401381de1e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
+    "Includes children and young people still in school, so districts with many children show lower levels."
+   ],
+   "classification": {
+    "breaks": [
+     16.6,
+     18.9,
+     20.9,
+     24.5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 24.6296
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
+   "path": "values/district/education-level-secondary.json"
+  },
+  {
+   "format_version": 1,
+   "id": "education-level-tertiary",
+   "label": "Education level: Tertiary",
+   "description": "Residents aged 5 and over whose education level is tertiary, at a university or elsewhere, as a share of those whose level was reported.",
+   "theme": "education",
+   "group": "Education level, ages 5 and over",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 3 to 20.2",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/Cuadros%20%20Educaci%C3%B3n_CNPV%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=268",
+    "last_modified": "2025-07-21",
+    "sha256": "61d35fc7bd1549d8d5abf9f7af517f0afc058c2b7b8dc5f64c65d0401381de1e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report education level, the rate describes only the others, who may differ.",
+    "Includes children and young people still in school, so districts with many children show lower levels."
+   ],
+   "classification": {
+    "breaks": [
+     8,
+     10.8,
+     12.9,
+     16.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 19.279
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Education level not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 8.4% of the country's age group whose education level was not reported.",
+   "path": "values/district/education-level-tertiary.json"
+  },
+  {
+   "format_version": 1,
+   "id": "average-years-of-schooling",
+   "label": "Average years of schooling",
+   "description": "Average years of schooling of residents aged 15 and over.",
+   "theme": "education",
+   "group": "Literacy and years of schooling",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "years",
+   "unit_suffix": " years",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 3.2 to 20.3",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/Cuadros%20%20Educaci%C3%B3n_CNPV%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=268",
+    "last_modified": "2025-07-21",
+    "sha256": "61d35fc7bd1549d8d5abf9f7af517f0afc058c2b7b8dc5f64c65d0401381de1e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     7.4,
+     8,
+     8.5,
+     9.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 9.8211
+   },
+   "path": "values/district/average-years-of-schooling.json"
+  },
+  {
+   "format_version": 1,
+   "id": "illiteracy-rate",
+   "label": "Illiteracy, ages 15 and over",
+   "description": "Residents aged 15 and over who cannot read and write, as a share of those whose literacy was reported.",
+   "theme": "education",
+   "group": "Literacy and years of schooling",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 3.2 to 20.3",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/268/Cuadros%20%20Educaci%C3%B3n_CNPV%202022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=268",
+    "last_modified": "2025-07-21",
+    "sha256": "61d35fc7bd1549d8d5abf9f7af517f0afc058c2b7b8dc5f64c65d0401381de1e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report literacy, the rate describes only the others, who may differ.",
+    "This is INE's count of people who cannot read and write. INE also publishes a different measure, adults who did not complete the second grade."
+   ],
+   "classification": {
+    "breaks": [
+     3.9,
+     5.3,
+     6.5,
+     8.2
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 3.8908
+   },
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Literacy not reported for over 10% of the age group"
+   },
+   "warning": "Leaves out the 6.1% of the country's age group whose literacy was not reported.",
+   "path": "values/district/illiteracy-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "disability-any-5-plus",
+   "label": "Any disability, ages 5 and over",
+   "description": "Residents aged 5 and over who cannot move, see, hear, or care for themselves, or do so with great difficulty, as a share of all residents of that age.",
+   "theme": "disability",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2 to 36",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/263/CUADROS%20DE%20DISCAPACIDAD_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=263",
+    "last_modified": "2025-07-21",
+    "sha256": "da08c8953668107fe5f42efe7ddf5aa9f8d1768be9fac16e7e1f4dd2c2e3af45"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The denominator is residents aged 5 and over (education workbook, Cuadros 3 to 20.2). The Asunción neighborhood maps divide by residents of all ages, so their rates are lower and not comparable."
+   ],
+   "classification": {
+    "breaks": [
+     4.3,
+     5.1,
+     5.8,
+     7
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 5.3123
+   },
+   "path": "values/district/disability-any-5-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "disability-hearing-5-plus",
+   "label": "Hearing disability, ages 5 and over",
+   "description": "Residents aged 5 and over who cannot hear, or do so with great difficulty, as a share of all residents of that age.",
+   "theme": "disability",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2 to 36",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/263/CUADROS%20DE%20DISCAPACIDAD_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=263",
+    "last_modified": "2025-07-21",
+    "sha256": "da08c8953668107fe5f42efe7ddf5aa9f8d1768be9fac16e7e1f4dd2c2e3af45"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The denominator is residents aged 5 and over (education workbook, Cuadros 3 to 20.2). The Asunción neighborhood maps divide by residents of all ages, so their rates are lower and not comparable.",
+    "One person can have more than one type of disability.",
+    "Hidden where there are 1 to 4 cases, or fewer than 100 residents of that age."
+   ],
+   "classification": {
+    "breaks": [
+     1,
+     1.2,
+     1.4,
+     1.7
+    ]
+   },
+   "reference": null,
+   "path": "values/district/disability-hearing-5-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "disability-motor-5-plus",
+   "label": "Motor disability, ages 5 and over",
+   "description": "Residents aged 5 and over who cannot move, or do so with great difficulty, as a share of all residents of that age.",
+   "theme": "disability",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2 to 36",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/263/CUADROS%20DE%20DISCAPACIDAD_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=263",
+    "last_modified": "2025-07-21",
+    "sha256": "da08c8953668107fe5f42efe7ddf5aa9f8d1768be9fac16e7e1f4dd2c2e3af45"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The denominator is residents aged 5 and over (education workbook, Cuadros 3 to 20.2). The Asunción neighborhood maps divide by residents of all ages, so their rates are lower and not comparable.",
+    "One person can have more than one type of disability."
+   ],
+   "classification": {
+    "breaks": [
+     2.2,
+     2.8,
+     3.3,
+     4.1
+    ]
+   },
+   "reference": null,
+   "path": "values/district/disability-motor-5-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "disability-self-care-5-plus",
+   "label": "Self-care disability, ages 5 and over",
+   "description": "Residents aged 5 and over who cannot care for themselves, or do so with great difficulty, as a share of all residents of that age.",
+   "theme": "disability",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2 to 36",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/263/CUADROS%20DE%20DISCAPACIDAD_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=263",
+    "last_modified": "2025-07-21",
+    "sha256": "da08c8953668107fe5f42efe7ddf5aa9f8d1768be9fac16e7e1f4dd2c2e3af45"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The denominator is residents aged 5 and over (education workbook, Cuadros 3 to 20.2). The Asunción neighborhood maps divide by residents of all ages, so their rates are lower and not comparable.",
+    "One person can have more than one type of disability.",
+    "Hidden where there are 1 to 4 cases, or fewer than 100 residents of that age."
+   ],
+   "classification": {
+    "breaks": [
+     1.1,
+     1.3,
+     1.6,
+     1.8
+    ]
+   },
+   "reference": null,
+   "path": "values/district/disability-self-care-5-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "disability-visual-5-plus",
+   "label": "Visual disability, ages 5 and over",
+   "description": "Residents aged 5 and over who cannot see, or do so with great difficulty, as a share of all residents of that age.",
+   "theme": "disability",
+   "group": null,
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2 to 36",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/263/CUADROS%20DE%20DISCAPACIDAD_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=263",
+    "last_modified": "2025-07-21",
+    "sha256": "da08c8953668107fe5f42efe7ddf5aa9f8d1768be9fac16e7e1f4dd2c2e3af45"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "The denominator is residents aged 5 and over (education workbook, Cuadros 3 to 20.2). The Asunción neighborhood maps divide by residents of all ages, so their rates are lower and not comparable.",
+    "One person can have more than one type of disability."
+   ],
+   "classification": {
+    "breaks": [
+     2.4,
+     2.9,
+     3.3,
+     3.9
+    ]
+   },
+   "reference": null,
+   "path": "values/district/disability-visual-5-plus.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-electricity",
+   "label": "Electricity",
+   "description": "Occupied private dwellings with electricity, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Basic services",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.2 to 19.2",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     96.8,
+     98.5,
+     99,
+     99.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 98.6152
+   },
+   "path": "values/district/dwellings-electricity.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-piped-water",
+   "label": "Piped water",
+   "description": "Occupied private dwellings with running water from a network, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Basic services",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.2 to 19.2",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts water from ESSAP, SENASA, and community or private networks."
+   ],
+   "classification": {
+    "breaks": [
+     61,
+     76.4,
+     86.5,
+     92.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 79.2528
+   },
+   "path": "values/district/dwellings-piped-water.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-sanitation",
+   "label": "Sanitation",
+   "description": "Occupied private dwellings with a sewer connection or a cesspit, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Basic services",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.2 to 19.2",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "INE counts the public sewer and cesspits, with or without a septic chamber. It is not the share connected to a sewer."
+   ],
+   "classification": {
+    "breaks": [
+     63.9,
+     74.3,
+     83.8,
+     91.6
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 85.7436
+   },
+   "path": "values/district/dwellings-sanitation.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-waste-collection",
+   "label": "Waste collection",
+   "description": "Occupied private dwellings with garbage collection, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Basic services",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.2 to 19.2",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts public and private collection."
+   ],
+   "classification": {
+    "breaks": [
+     7.6,
+     18,
+     31.3,
+     51.9
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 55.2002
+   },
+   "path": "values/district/dwellings-waste-collection.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwelling-type-apartment",
+   "label": "Apartments",
+   "description": "Occupied private dwellings that are apartments, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Dwelling type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.1 to 19.1",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     0.1,
+     0.5,
+     1,
+     3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 2.5235
+   },
+   "path": "values/district/dwelling-type-apartment.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwelling-type-house",
+   "label": "Houses",
+   "description": "Occupied private dwellings that are houses, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Dwelling type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.1 to 19.1",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     76.4,
+     82,
+     86.2,
+     89.5
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwelling-type-house.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwelling-type-improvised",
+   "label": "Improvised dwellings",
+   "description": "Occupied private dwellings that are improvised, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Dwelling type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.1 to 19.1",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     0.1,
+     0.2,
+     0.6
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwelling-type-improvised.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwelling-type-rancho",
+   "label": "Ranchos",
+   "description": "Occupied private dwellings that INE classifies as ranchos, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Dwelling type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.1 to 19.1",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     6.2,
+     10.3,
+     15.3,
+     21.7
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwelling-type-rancho.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwelling-type-rented-room",
+   "label": "Rented rooms",
+   "description": "Occupied private dwellings that are rented rooms in a shared building, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Dwelling type",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.1 to 19.1",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     0.3,
+     0.6,
+     1.2,
+     3.2
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 3.9102
+   },
+   "path": "values/district/dwelling-type-rented-room.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-computer",
+   "label": "Computer",
+   "description": "Occupied private dwellings with a desktop or laptop computer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.4 to 19.4",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     9.5,
+     12.4,
+     16.4,
+     24.3
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-computer.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-flat-screen-tv",
+   "label": "Flat-screen TV",
+   "description": "Occupied private dwellings with a flat-screen television, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.4 to 19.4",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     50.4,
+     57.6,
+     63.2,
+     69.9
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-flat-screen-tv.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-internet",
+   "label": "Internet connection",
+   "description": "Occupied private dwellings with an internet connection, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.4 to 19.4",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     26.7,
+     37,
+     45.8,
+     58.4
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-internet.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-smartphone",
+   "label": "Smartphone",
+   "description": "Occupied private dwellings with a touchscreen mobile phone, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.4 to 19.4",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     74.6,
+     78.3,
+     82.4,
+     87
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-smartphone.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-tablet",
+   "label": "Tablet",
+   "description": "Occupied private dwellings with a tablet or similar device, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Technology",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.4 to 19.4",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     2.4,
+     3.5,
+     4.9,
+     8.3
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-tablet.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-air-conditioner",
+   "label": "Air conditioner",
+   "description": "Occupied private dwellings with an air conditioner, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.5 to 19.5",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     24.1,
+     31.6,
+     40.3,
+     53.7
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-air-conditioner.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-car",
+   "label": "Car or truck",
+   "description": "Occupied private dwellings with a car, pickup, or truck, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.5 to 19.5",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     20.1,
+     25,
+     31.6,
+     42.4
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-car.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-dryer",
+   "label": "Clothes dryer",
+   "description": "Occupied private dwellings with a clothes dryer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.5 to 19.5",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     19.8,
+     25,
+     30.5,
+     39.9
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-dryer.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-electric-shower",
+   "label": "Electric shower",
+   "description": "Occupied private dwellings with an electric shower, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.5 to 19.5",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     46.7,
+     52.2,
+     60.8,
+     70.3
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-electric-shower.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-microwave",
+   "label": "Microwave oven",
+   "description": "Occupied private dwellings with a microwave oven, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.5 to 19.5",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     12.2,
+     16.7,
+     22.2,
+     31
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-microwave.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-motorcycle",
+   "label": "Motorcycle",
+   "description": "Occupied private dwellings with a motorcycle, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.5 to 19.5",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     54.2,
+     58.9,
+     62.6,
+     66.7
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-motorcycle.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-washing-machine",
+   "label": "Washing machine",
+   "description": "Occupied private dwellings with an automatic washer, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.5 to 19.5",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     42.9,
+     50.8,
+     56.6,
+     63.8
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-washing-machine.json"
+  },
+  {
+   "format_version": 1,
+   "id": "dwellings-water-heater",
+   "label": "Water heater",
+   "description": "Occupied private dwellings with a tank water heater, as a share of all occupied private dwellings.",
+   "theme": "housing",
+   "group": "Vehicles and appliances",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 2.5 to 19.5",
+    "url": "https://www.ine.gov.py/censo2022/documentos/Resultados%20finales_Caracterizacion%20de%20viviendas%20y%20hogar_2022.xlsx",
+    "publication_url": "https://www.ine.gov.py/censo2022/",
+    "last_modified": "2024-09-03",
+    "sha256": "d6b826f12d994534cb2a7f7726594ef9017788e9e11d0fdd67bae2d53ec43615"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [],
+   "classification": {
+    "breaks": [
+     9.9,
+     12.9,
+     15.9,
+     19.4
+    ]
+   },
+   "reference": null,
+   "path": "values/district/dwellings-water-heater.json"
+  },
+  {
+   "format_version": 1,
+   "id": "labor-force-participation-rate",
+   "label": "Labor force participation",
+   "description": "Residents aged 15 and over who work or look for work, as a share of all residents of that age.",
+   "theme": "employment",
+   "group": "Labor force, 2022 census",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 4.1 to 21.1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/281/Datos%20de%20%20Actividad%20Laboral.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=281",
+    "last_modified": "2025-07-21",
+    "sha256": "ff132ed93f8fdb811b76f7f8d994de31095d92c0e1aaf1e3137f2ccd03f67255"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Census figure. Do not compare it with the rates of the household survey (EPHC), a different source.",
+    "The denominator includes people whose activity was not reported, as INE does."
+   ],
+   "classification": {
+    "breaks": [
+     52.2,
+     56.4,
+     60.9,
+     66.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 66.0468
+   },
+   "path": "values/district/labor-force-participation-rate.json"
+  },
+  {
+   "format_version": 1,
+   "id": "labor-force-participation-rate-rural",
+   "label": "Labor force participation, rural areas",
+   "description": "Residents of rural areas aged 15 and over who work or look for work, as a share of all residents of rural areas of that age.",
+   "theme": "employment",
+   "group": "Labor force, 2022 census",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 4.1 to 21.1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/281/Datos%20de%20%20Actividad%20Laboral.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=281",
+    "last_modified": "2025-07-21",
+    "sha256": "ff132ed93f8fdb811b76f7f8d994de31095d92c0e1aaf1e3137f2ccd03f67255"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Census figure. Do not compare it with the rates of the household survey (EPHC), a different source.",
+    "The denominator includes people whose activity was not reported, as INE does.",
+    "No data where the census counted no residents aged 15 and over in rural areas.",
+    "Same classes as the map of the whole district."
+   ],
+   "classification": {
+    "breaks": [
+     52.2,
+     56.4,
+     60.9,
+     66.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 55.5212
+   },
+   "path": "values/district/labor-force-participation-rate-rural.json"
+  },
+  {
+   "format_version": 1,
+   "id": "labor-force-participation-rate-urban",
+   "label": "Labor force participation, urban areas",
+   "description": "Residents of urban areas aged 15 and over who work or look for work, as a share of all residents of urban areas of that age.",
+   "theme": "employment",
+   "group": "Labor force, 2022 census",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 4.1 to 21.1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/281/Datos%20de%20%20Actividad%20Laboral.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=281",
+    "last_modified": "2025-07-21",
+    "sha256": "ff132ed93f8fdb811b76f7f8d994de31095d92c0e1aaf1e3137f2ccd03f67255"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Census figure. Do not compare it with the rates of the household survey (EPHC), a different source.",
+    "The denominator includes people whose activity was not reported, as INE does.",
+    "No data where the census counted no residents aged 15 and over in urban areas.",
+    "Same classes as the map of the whole district."
+   ],
+   "classification": {
+    "breaks": [
+     52.2,
+     56.4,
+     60.9,
+     66.3
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 70.5569
+   },
+   "path": "values/district/labor-force-participation-rate-urban.json"
+  },
+  {
+   "format_version": 1,
+   "id": "migration-arrivals",
+   "label": "Arrivals from other departments, 2017 to 2022",
+   "description": "People who lived in another department in 2017 and in this district in 2022, per 1,000 residents aged 5 and over. The denominator is the average of the residents in 2017 and 2022.",
+   "theme": "migration",
+   "group": "Migration between departments",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "per_thousand",
+   "unit_suffix": " per 1,000 residents",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 7.2 to 24.2",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/279/Cuadros_de_Migracion.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=279",
+    "last_modified": "2025-07-21",
+    "sha256": "8e7d162140cf83ce5d83515cd670adc281d857cca785ec5005d0c03483a4c32e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included.",
+    "Leaves out 793,888 of the country's 5,644,232 residents aged 5 and over (14.1%), who lived abroad in 2017 or whose residence was not reported."
+   ],
+   "classification": {
+    "breaks": [
+     25.4,
+     33,
+     41.6,
+     56.4
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 46.8233
+   },
+   "path": "values/district/migration-arrivals.json"
+  },
+  {
+   "format_version": 1,
+   "id": "migration-departures",
+   "label": "Departures to other departments, 2017 to 2022",
+   "description": "People who lived in this district in 2017 and in another department in 2022, per 1,000 residents aged 5 and over. The denominator is the average of the residents in 2017 and 2022.",
+   "theme": "migration",
+   "group": "Migration between departments",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "per_thousand",
+   "unit_suffix": " per 1,000 residents",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 7.2 to 24.2",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/279/Cuadros_de_Migracion.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=279",
+    "last_modified": "2025-07-21",
+    "sha256": "8e7d162140cf83ce5d83515cd670adc281d857cca785ec5005d0c03483a4c32e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included.",
+    "Leaves out 793,888 of the country's 5,644,232 residents aged 5 and over (14.1%), who lived abroad in 2017 or whose residence was not reported."
+   ],
+   "classification": {
+    "breaks": [
+     21.3,
+     29.6,
+     41.6,
+     55.5
+    ]
+   },
+   "reference": {
+    "label": "Paraguay",
+    "value": 46.8233
+   },
+   "path": "values/district/migration-departures.json"
+  },
+  {
+   "format_version": 1,
+   "id": "migration-net",
+   "label": "Net migration between departments, 2017 to 2022",
+   "description": "Arrivals minus departures, per 1,000 residents aged 5 and over. The denominator is the average of the residents in 2017 and 2022.",
+   "theme": "migration",
+   "group": "Migration between departments",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "per_thousand",
+   "unit_suffix": " per 1,000 residents",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 7.2 to 24.2",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/279/Cuadros_de_Migracion.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=279",
+    "last_modified": "2025-07-21",
+    "sha256": "8e7d162140cf83ce5d83515cd670adc281d857cca785ec5005d0c03483a4c32e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Counts only moves between departments. Moves between districts of the same department and moves abroad are not included.",
+    "Leaves out 793,888 of the country's 5,644,232 residents aged 5 and over (14.1%), who lived abroad in 2017 or whose residence was not reported.",
+    "Below zero means that more people left than arrived.",
+    "The class that contains zero holds districts that gain residents and districts that lose them."
+   ],
+   "classification": {
+    "breaks": [
+     -13.3,
+     -3.9,
+     6.7,
+     21.8
+    ]
+   },
+   "reference": null,
+   "path": "values/district/migration-net.json"
+  },
+  {
+   "format_version": 1,
+   "id": "born-abroad",
+   "label": "Born abroad",
+   "description": "Residents born in another country, as a share of those whose birthplace was reported.",
+   "theme": "migration",
+   "group": "Place of birth",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 7.1 to 24.1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/279/Cuadros_de_Migracion.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=279",
+    "last_modified": "2025-07-21",
+    "sha256": "8e7d162140cf83ce5d83515cd670adc281d857cca785ec5005d0c03483a4c32e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report birthplace, the rate describes only the others, who may differ.",
+    "The totals of INE's birthplace table differ from the census population: from 12.8% lower to 1.7% higher, depending on the district."
+   ],
+   "classification": {
+    "breaks": [
+     1.1,
+     1.5,
+     2.1,
+     3.3
+    ]
+   },
+   "reference": null,
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Birthplace not reported for over 10% of residents"
+   },
+   "warning": "Leaves out the 4.9% of the country's residents whose birthplace was not reported.",
+   "path": "values/district/born-abroad.json"
+  },
+  {
+   "format_version": 1,
+   "id": "born-in-another-district",
+   "label": "Born in another district",
+   "description": "Residents born in another district of Paraguay, as a share of those whose birthplace was reported.",
+   "theme": "migration",
+   "group": "Place of birth",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 7.1 to 24.1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/279/Cuadros_de_Migracion.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=279",
+    "last_modified": "2025-07-21",
+    "sha256": "8e7d162140cf83ce5d83515cd670adc281d857cca785ec5005d0c03483a4c32e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report birthplace, the rate describes only the others, who may differ.",
+    "The totals of INE's birthplace table differ from the census population: from 12.8% lower to 1.7% higher, depending on the district."
+   ],
+   "classification": {
+    "breaks": [
+     16.8,
+     21.8,
+     28.5,
+     35.3
+    ]
+   },
+   "reference": null,
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Birthplace not reported for over 10% of residents"
+   },
+   "warning": "Leaves out the 4.9% of the country's residents whose birthplace was not reported.",
+   "path": "values/district/born-in-another-district.json"
+  },
+  {
+   "format_version": 1,
+   "id": "born-in-district",
+   "label": "Born in this district",
+   "description": "Residents born in the district, as a share of those whose birthplace was reported.",
+   "theme": "migration",
+   "group": "Place of birth",
+   "geography": "paraguay-district",
+   "geography_level": "district",
+   "unit": "percent",
+   "unit_suffix": "%",
+   "decimals": 1,
+   "year": 2022,
+   "basis": "census",
+   "source": {
+    "name": "INE, Censo Nacional de Población y Viviendas 2022",
+    "table": "Cuadros 7.1 to 24.1",
+    "url": "https://www.ine.gov.py/Publicaciones/Biblioteca/documento/279/Cuadros_de_Migracion.xlsx",
+    "publication_url": "https://www.ine.gov.py/publication-single.php?codec=279",
+    "last_modified": "2025-07-21",
+    "sha256": "8e7d162140cf83ce5d83515cd670adc281d857cca785ec5005d0c03483a4c32e"
+   },
+   "license": {
+    "name": "INE Licencia de Uso de la Información Pública",
+    "url": "https://www.ine.gov.py/microdatos/license.php"
+   },
+   "notes": [
+    "Where many people did not report birthplace, the rate describes only the others, who may differ.",
+    "The totals of INE's birthplace table differ from the census population: from 12.8% lower to 1.7% higher, depending on the district."
+   ],
+   "classification": {
+    "breaks": [
+     60.3,
+     69.2,
+     76.4,
+     81.1
+    ]
+   },
+   "reference": null,
+   "reliability": {
+    "detail": "not-reported",
+    "limit": 10,
+    "label": "Birthplace not reported for over 10% of residents"
+   },
+   "warning": "Leaves out the 4.9% of the country's residents whose birthplace was not reported.",
+   "path": "values/district/born-in-district.json"
+  },
   {
    "format_version": 1,
    "id": "extreme-poverty-rate",

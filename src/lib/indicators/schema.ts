@@ -41,6 +41,14 @@ export const geographySchema = z.object({
   area_count: z.number().int().positive(),
   /** Display names by code. Areas not listed use the boundary name. */
   area_names: z.record(areaCode, z.string()).nullable(),
+  /** Areas drawn as points because the boundary file has no polygon for them. */
+  point_areas: z
+    .object({
+      codes: z.array(areaCode).min(1),
+      legend: z.string(),
+      popup: z.string(),
+    })
+    .optional(),
 });
 
 export const basisSchema = z.enum([

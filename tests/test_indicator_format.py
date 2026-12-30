@@ -119,9 +119,7 @@ def test_a_detail_must_not_reveal_a_hidden_value() -> None:
 
 def reliable_indicator(**rule: Any) -> dict[str, Any]:
     measure = {code: None if code == CODES[0] else 25.0 for code in CODES}
-    details = [
-        {"id": "cv", "label": "CV", "unit": "percent", "decimals": 1, "values": measure}
-    ]
+    details = [{"id": "cv", "label": "CV", "unit": "percent", "decimals": 1, "values": measure}]
     base = {"detail": "cv", "limit": 20, "label": "Low reliability"}
     return make_indicator(details=details, reliability={**base, **rule})
 
@@ -200,6 +198,35 @@ def test_bad_notes_are_rejected(fields: dict[str, Any], problem: str) -> None:
 def test_empty_warning_is_rejected() -> None:
     with pytest.raises(fmt.IndicatorFormatError, match="warning is empty"):
         make_indicator(warning="")
+
+
+def test_area_notes_name_known_areas_and_stay_out_of_the_index(tmp_path: Path) -> None:
+    indicator = make_indicator(area_notes={CODES[1]: "Misprinted in the source."})
+    assert indicator["area_notes"] == {CODES[1]: "Misprinted in the source."}
+    entry = fmt.publish_indicators("paraguay", [indicator], base_dir=tmp_path)["indicators"][0]
+    assert "area_notes" not in entry
+    with pytest.raises(fmt.IndicatorFormatError, match="area_notes has unknown area 99"):
+        make_indicator(area_notes={"99": "Text."})
+    with pytest.raises(fmt.IndicatorFormatError, match="the note of area"):
+        make_indicator(area_notes={CODES[1]: " "})
+
+
+def test_index_explains_the_areas_drawn_as_points(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    index = json.loads((fmt.PUBLIC_DATA_DIR / "paraguay/indicators/index.json").read_text("utf-8"))
+    points = {item["id"]: item.get("point_areas") for item in index["geographies"]}
+    expected = fmt.point_area_codes("paraguay-district")
+    assert (points["paraguay-district"] or {}).get("codes", []) == expected
+    assert points["paraguay-department"] is None
+
+    boundary = json.loads(fmt.boundary_path("paraguay-district").read_text("utf-8"))
+    for feature in boundary["features"]:
+        feature["geometry"] = {"type": "Polygon", "coordinates": []}
+    path = tmp_path / "districts.geojson"
+    path.write_text(json.dumps(boundary), encoding="utf-8")
+    monkeypatch.setattr(fmt, "boundary_path", lambda _geography_id: path)
+    assert fmt.point_area_codes("paraguay-district") == []
 
 
 def test_quantile_breaks_split_evenly_and_collapse_repeats() -> None:

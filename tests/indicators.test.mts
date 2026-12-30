@@ -272,6 +272,34 @@ test("the popup escapes names and shows the parent area", () => {
   assert.match(html, /Concepción/);
 });
 
+test("the popup shows the note of the area and of an approximate position", () => {
+  const geography: IndicatorGeography = {
+    ...districts,
+    point_areas: {
+      codes: ["0102"],
+      legend: "Circles are approximate.",
+      popup: "The position is approximate.",
+    },
+  };
+  const indicator: Indicator = {
+    ...districtIndicator,
+    area_notes: { "0101": "Misprinted <here>." },
+  };
+  const html = (district_code: string) =>
+    indicatorPopupHtml(
+      areaFromProperties(
+        { department_code: "01", district_code, district_name: "A" },
+        geography,
+      ),
+      indicator,
+      {},
+    );
+  assert.match(html("01"), /Misprinted &lt;here&gt;\./);
+  assert.doesNotMatch(html("01"), /approximate/);
+  assert.match(html("02"), /The position is approximate\./);
+  assert.doesNotMatch(html("02"), /Misprinted/);
+});
+
 const level = indicatorSchema.parse(
   readJson(join(asuncion, "values/segment/socioeconomic-level.json")),
 );

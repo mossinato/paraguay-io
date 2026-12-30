@@ -150,6 +150,11 @@ export function IndicatorLegend({
               );
             })}
           </ul>
+          {geography.point_areas ? (
+            <p className="mt-2 text-[11px] leading-snug text-zinc-600">
+              {geography.point_areas.legend}
+            </p>
+          ) : null}
           {reference ? (
             <p className="mt-2">
               {reference.label} overall:{" "}

@@ -29,7 +29,13 @@ export const BASIS_LABELS: Record<IndicatorBasis, string> = {
   point_count: "Point count",
 };
 
-export type Area = { code: string; name: string; parent: string | null };
+export type Area = {
+  code: string;
+  name: string;
+  parent: string | null;
+  /** Said about the area in every indicator, such as an approximate position. */
+  note?: string;
+};
 
 /** Area codes in each class, in legend order, and the codes without a value. */
 export type IndicatorClasses = { byClass: string[][]; noData: string[] };
@@ -169,6 +175,7 @@ export function areaFromProperties(
 ): Area {
   const text = (key: string) => String(properties?.[key] ?? "");
   const code = geography.code_properties.map(text).join("");
+  const points = geography.point_areas;
   return {
     code,
     name:
@@ -176,6 +183,7 @@ export function areaFromProperties(
     parent: geography.parent_name_property
       ? text(geography.parent_name_property)
       : null,
+    ...(points?.codes.includes(code) ? { note: points.popup } : {}),
   };
 }
 
@@ -340,7 +348,7 @@ export function indicatorPopupHtml(
   const small = (text: string) =>
     `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(text)}</p>`;
   const areaNote = indicator.area_notes?.[area.code];
-  for (const note of [areaNote, indicator.warning, ...(indicator.key_notes ?? [])]) {
+  for (const note of [areaNote, area.note, indicator.warning, ...(indicator.key_notes ?? [])]) {
     if (note) {
       rows.push(small(note));
     }
