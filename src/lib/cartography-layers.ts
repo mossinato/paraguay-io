@@ -1,9 +1,4 @@
-import {
-  addProtocol,
-  type LayerSpecification,
-  type Map as MapLibreMap,
-} from "maplibre-gl";
-import { PMTiles, Protocol } from "pmtiles";
+import type { LayerSpecification, Map as MapLibreMap } from "maplibre-gl";
 
 import {
   INDIGENOUS_COMMUNITIES_ATTRIBUTION,
@@ -15,7 +10,7 @@ import {
   type CartographyLayerId,
   type LayerVisibility,
 } from "@/lib/layers";
-import { SharedRangeSource } from "@/lib/pmtiles-source";
+import { pmtilesSourceUrl } from "@/lib/pmtiles-source";
 
 const ATTRIBUTION =
   '<a href="https://www.ine.gov.py/microdatos/cartografia-digital-2022.php" target="_blank" rel="noreferrer">INE Cartografía Digital 2022</a>';
@@ -190,16 +185,6 @@ const DRAW_ORDER: readonly CartographyLayerId[] = [
   "ine-district-cities",
 ];
 
-let protocol: Protocol | undefined;
-
-function pmtilesProtocol(): Protocol {
-  if (!protocol) {
-    protocol = new Protocol();
-    addProtocol("pmtiles", protocol.tile);
-  }
-  return protocol;
-}
-
 /**
  * Add the national INE layers, all hidden. MapLibre requests tiles only while a
  * layer of that source is visible and in its zoom range, so nothing large loads
@@ -211,11 +196,9 @@ export function addCartographyLayers(map: MapLibreMap, beforeId?: string): void 
       continue;
     }
     if (dataUrl.endsWith(".pmtiles")) {
-      const url = `${window.location.origin}${dataUrl}`;
-      pmtilesProtocol().add(new PMTiles(new SharedRangeSource(url)));
       map.addSource(id, {
         type: "vector",
-        url: `pmtiles://${url}`,
+        url: pmtilesSourceUrl(`${window.location.origin}${dataUrl}`),
         attribution: OTHER_ATTRIBUTIONS[id] ?? ATTRIBUTION,
         ...(JOIN_KEYS[id] ? { promoteId: JOIN_KEYS[id] } : {}),
       });

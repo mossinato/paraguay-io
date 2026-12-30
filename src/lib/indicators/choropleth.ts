@@ -25,6 +25,8 @@ export const BASIS_LABELS: Record<IndicatorBasis, string> = {
   model_estimate: "Estimate",
   survey_estimate: "Survey estimate",
   projection: "Projection",
+  classification: "Classification",
+  point_count: "Point count",
 };
 
 export type Area = {
@@ -78,17 +80,52 @@ export function formatValue(
   return `${text}${suffix}`;
 }
 
-export function classLabels(breaks: number[], suffix: string): string[] {
+/** True when every value is a whole number, such as a count or a median age. */
+export function hasWholeValues({ values, classification }: Indicator): boolean {
+  return [...Object.values(values), ...classification.breaks].every(
+    (value) => value === null || Number.isInteger(value),
+  );
+}
+
+/**
+ * Whole values get labels that do not share a limit: "34", "35 to 36". Other
+ * values can fall anywhere between two breaks, so their labels share it.
+ */
+export function classLabels(
+  breaks: number[],
+  suffix: string,
+  wholeValues = false,
+): string[] {
   const unit = suffix === "%" ? "%" : "";
   const text = (value: number) =>
     new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 }).format(value);
+  const range = (lower: number, upper: number) => {
+    const last = wholeValues ? upper - 1 : upper;
+    return last === lower
+      ? `${text(lower)}${unit}`
+      : `${text(lower)} to ${text(last)}${unit}`;
+  };
   return [
     `Under ${text(breaks[0])}${unit}`,
-    ...breaks
-      .slice(1)
-      .map((upper, index) => `${text(breaks[index])} to ${text(upper)}${unit}`),
+    ...breaks.slice(1).map((upper, index) => range(breaks[index], upper)),
     `${text(breaks[breaks.length - 1])}${unit} or more`,
   ];
+}
+
+export function legendLabels(indicator: Indicator): string[] {
+  const { breaks, labels } = indicator.classification;
+  return (
+    labels ?? classLabels(breaks, indicator.unit_suffix, hasWholeValues(indicator))
+  );
+}
+
+/** An ordered level has no meaningful number, so its class label is shown. */
+export function formatIndicatorValue(value: number, indicator: Indicator): string {
+  if (indicator.unit === "level") {
+    const { breaks } = indicator.classification;
+    return legendLabels(indicator)[classIndexOf(value, breaks)];
+  }
+  return formatValue(value, indicator);
 }
 
 export function classifyAreas(indicator: Indicator): IndicatorClasses {
@@ -105,7 +142,7 @@ export function classifyAreas(indicator: Indicator): IndicatorClasses {
   return { byClass, noData };
 }
 
-/** Areas whose estimate is above the reliability limit the source sets. */
+/** Areas on the wrong side of the reliability limit. */
 export function unreliableAreas({
   reliability,
   details,
@@ -114,11 +151,21 @@ export function unreliableAreas({
   if (!reliability) {
     return [];
   }
-  const measure = details?.find(({ id }) => id === reliability.detail)?.values;
-  return Object.keys(values).filter(
-    (code) =>
-      values[code] !== null && (measure?.[code] ?? 0) > reliability.limit,
-  );
+  const valuesOf = (detailId: string) =>
+    details?.find(({ id }) => id === detailId)?.values ?? {};
+  const measure = valuesOf(reliability.detail);
+  const flagged = reliability.applies_to
+    ? valuesOf(reliability.applies_to)
+    : values;
+  return Object.keys(values).filter((code) => {
+    const measured = measure[code] ?? null;
+    if ((flagged[code] ?? null) === null || measured === null) {
+      return false;
+    }
+    return reliability.flag_when === "below"
+      ? measured < reliability.limit
+      : measured > reliability.limit;
+  });
 }
 
 /** Identify a clicked boundary feature by its official code. */
@@ -210,10 +257,23 @@ export function formatRange(
   return `${formatValue(lower, format)} to ${formatValue(upper, format)}`;
 }
 
+/** A model can put the lower limit of a share below zero, which no share can be. */
+function hasImpossibleLimit(
+  [lower]: [number, number],
+  { unit, values }: Indicator,
+): boolean {
+  return (
+    unit === "percent" &&
+    lower < 0 &&
+    Object.values(values).every((value) => value === null || value >= 0)
+  );
+}
+
 export function indicatorPopupHtml(
   area: Area,
   indicator: Indicator,
   missingReasons: Record<string, string>,
+  codeNote?: string,
 ): string {
   const muted = 'style="color:#52525b"';
   const row = (label: string, text: string) =>
@@ -227,6 +287,12 @@ export function indicatorPopupHtml(
     );
   }
 
+  const { reliability } = indicator;
+  const flag =
+    reliability && unreliableAreas(indicator).includes(area.code)
+      ? `<p style="margin:0.25rem 0;font-size:0.8125rem;line-height:1.35;font-weight:600;color:#92400e">${escapeHtml(reliability.label)}</p>`
+      : "";
+
   const value = indicator.values[area.code] ?? null;
   if (value === null) {
     const reason = missingReasons[indicator.missing[area.code]] ?? "Not available";
@@ -237,12 +303,10 @@ export function indicatorPopupHtml(
         ? ""
         : ` <span ${muted}>${escapeHtml(BASIS_LABELS[indicator.basis])}</span>`;
     rows.push(
-      `<p style="margin:0.35rem 0 0.25rem;font-size:0.8125rem;line-height:1.35"><span ${muted}>${escapeHtml(indicator.label)}</span><br /><strong style="font-size:1.125rem">${escapeHtml(formatValue(value, indicator))}</strong>${estimate}</p>`,
+      `<p style="margin:0.35rem 0 0.25rem;font-size:0.8125rem;line-height:1.35"><span ${muted}>${escapeHtml(indicator.label)}</span><br /><strong style="font-size:1.125rem">${escapeHtml(formatIndicatorValue(value, indicator))}</strong>${estimate}</p>`,
     );
-    if (indicator.reliability && unreliableAreas(indicator).includes(area.code)) {
-      rows.push(
-        `<p style="margin:0.25rem 0;font-size:0.8125rem;line-height:1.35;font-weight:600;color:#92400e">${escapeHtml(indicator.reliability.label)}</p>`,
-      );
+    if (!reliability?.applies_to) {
+      rows.push(flag);
     }
     const interval = indicator.intervals?.[area.code];
     if (interval) {
@@ -252,6 +316,11 @@ export function indicatorPopupHtml(
           formatRange(interval, indicator),
         ),
       );
+      if (hasImpossibleLimit(interval, indicator)) {
+        rows.push(
+          `<p style="margin:0.25rem 0;font-size:0.75rem;line-height:1.35;color:#52525b">The estimate is uncertain enough that its lower limit falls below zero. A share cannot be negative, so read it as 0%.</p>`,
+        );
+      }
     }
   }
 
@@ -259,27 +328,38 @@ export function indicatorPopupHtml(
     const detailValue = detail.values[area.code];
     if (detailValue !== null && detailValue !== undefined) {
       // The label already says who is counted.
-      const suffix = detail.unit === "people" ? "" : detail.unit_suffix;
+      const suffix = ["people", "dwellings"].includes(detail.unit)
+        ? ""
+        : detail.unit_suffix;
       rows.push(row(detail.label, formatValue(detailValue, { ...detail, unit_suffix: suffix })));
+      if (detail.id === reliability?.applies_to) {
+        rows.push(flag);
+      }
     }
   }
   if (indicator.reference) {
     rows.push(
       row(
         `${indicator.reference.label} overall`,
-        formatValue(indicator.reference.value, indicator),
+        formatIndicatorValue(indicator.reference.value, indicator),
       ),
     );
   }
-  for (const note of [indicator.area_notes?.[area.code], area.note]) {
+  const small = (text: string) =>
+    `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(text)}</p>`;
+  const areaNote = indicator.area_notes?.[area.code];
+  for (const note of [areaNote, area.note, indicator.warning, ...(indicator.key_notes ?? [])]) {
     if (note) {
-      rows.push(
-        `<p style="margin:0.35rem 0 0;font-size:0.75rem;line-height:1.35;color:#3f3f46">${escapeHtml(note)}</p>`,
-      );
+      rows.push(small(note));
     }
   }
   rows.push(
-    `<p style="margin:0.4rem 0 0;font-size:0.6875rem;line-height:1.35;color:#52525b">${escapeHtml(`${BASIS_LABELS[indicator.basis]}, ${indicator.year}. ${indicator.source.name}, ${indicator.source.table}.`)}</p>`,
+    small(
+      `${BASIS_LABELS[indicator.basis]}, ${indicator.year}. ${indicator.source.name}, ${indicator.source.table}.`,
+    ),
   );
+  if (codeNote) {
+    rows.push(small(`${area.code} (${codeNote})`));
+  }
   return rows.join("");
 }

@@ -1,0 +1,206 @@
+{
+ "year": 2022,
+ "source_name": "INE, Portal Geoestadístico",
+ "publication_url": "https://portalgeoestad.ine.gov.py/",
+ "use_note": "Las ubicaciones son aproximadas y su uso es exclusivo para fines estadísticos.",
+ "location_accuracy": "approximate",
+ "businesses": {
+  "count": 21041,
+  "activity_withheld": 7,
+  "sectors": [
+   {
+    "id": "commerce",
+    "label": "Commerce"
+   },
+   {
+    "id": "services",
+    "label": "Services"
+   },
+   {
+    "id": "industry",
+    "label": "Industry"
+   }
+  ],
+  "groups": [
+   {
+    "id": "pharmacies",
+    "label": "Pharmacies"
+   },
+   {
+    "id": "supermarkets",
+    "label": "Supermarkets"
+   },
+   {
+    "id": "grocery-shops",
+    "label": "Grocery shops and minimarkets"
+   },
+   {
+    "id": "restaurants",
+    "label": "Restaurants"
+   },
+   {
+    "id": "snack-bars",
+    "label": "Snack bars and takeaway food"
+   },
+   {
+    "id": "cafes-bars",
+    "label": "Cafés, bars, and ice cream shops"
+   },
+   {
+    "id": "bakeries",
+    "label": "Bakeries and pastry shops"
+   },
+   {
+    "id": "clothing-shoes",
+    "label": "Clothing and shoe shops"
+   },
+   {
+    "id": "hair-beauty",
+    "label": "Hair and beauty"
+   },
+   {
+    "id": "health-care",
+    "label": "Medical and dental practices"
+   },
+   {
+    "id": "hardware-stores",
+    "label": "Hardware and building supplies"
+   },
+   {
+    "id": "vehicle-repair",
+    "label": "Vehicle repair and tires"
+   },
+   {
+    "id": "fuel-stations",
+    "label": "Fuel stations"
+   },
+   {
+    "id": "banks-payments",
+    "label": "Banks, credit, and bill payment"
+   },
+   {
+    "id": "other",
+    "label": "Other or unclear activity"
+   }
+  ],
+  "counts": {
+   "commerce": {
+    "pharmacies": 327,
+    "supermarkets": 127,
+    "grocery-shops": 2520,
+    "restaurants": 879,
+    "snack-bars": 770,
+    "cafes-bars": 413,
+    "bakeries": 102,
+    "clothing-shoes": 1029,
+    "hair-beauty": 3,
+    "health-care": 1,
+    "hardware-stores": 551,
+    "vehicle-repair": 18,
+    "fuel-stations": 121,
+    "banks-payments": 5,
+    "other": 4531
+   },
+   "services": {
+    "pharmacies": 4,
+    "supermarkets": 0,
+    "grocery-shops": 0,
+    "restaurants": 1,
+    "snack-bars": 0,
+    "cafes-bars": 3,
+    "bakeries": 1,
+    "clothing-shoes": 3,
+    "hair-beauty": 1362,
+    "health-care": 855,
+    "hardware-stores": 0,
+    "vehicle-repair": 1165,
+    "fuel-stations": 0,
+    "banks-payments": 321,
+    "other": 5195
+   },
+   "industry": {
+    "pharmacies": 2,
+    "supermarkets": 0,
+    "grocery-shops": 0,
+    "restaurants": 0,
+    "snack-bars": 0,
+    "cafes-bars": 1,
+    "bakeries": 85,
+    "clothing-shoes": 1,
+    "hair-beauty": 0,
+    "health-care": 0,
+    "hardware-stores": 1,
+    "vehicle-repair": 1,
+    "fuel-stations": 0,
+    "banks-payments": 0,
+    "other": 643
+   }
+  },
+  "tiles": {
+   "path": "points/businesses.pmtiles",
+   "tile_layer": "businesses",
+   "points": 21041,
+   "min_zoom": 10,
+   "max_zoom": 14,
+   "largest_tile_bytes": 143796,
+   "bytes": 964583
+  },
+  "source": {
+   "layer": "unidades_economicas_py_2022_40053f49c67dcde596eda4cd59b19430",
+   "title": "Unidades económicas",
+   "published": "2026-02-25",
+   "last_updated": "2026-02-25",
+   "license_mark": "public_domain",
+   "attribution": "Instituto Nacional de Estadística",
+   "description": "La capa Unidades económicas fue elaborada en el marco del Censo Nacional de Población y Viviendas 2022 para que sirva de soporte a las tareas de campo y para la representación de resultados estadísticos de los diversos operativos generados por el INE. Las ubicaciones son aproximadas y su uso es exclusivo para fines estadísticos",
+   "retrieved": "2026-12-29",
+   "catalogue_url": "https://geonode.ine.gov.py/catalogue/#/dataset/865",
+   "wfs_url": "https://geonode.ine.gov.py/geoserver/wfs",
+   "wfs_parameters": {
+    "service": "WFS",
+    "version": "2.0.0",
+    "request": "GetFeature",
+    "typeNames": "geonode:unidades_economicas_py_2022_40053f49c67dcde596eda4cd59b19430",
+    "outputFormat": "application/json",
+    "srsName": "EPSG:32721",
+    "cql_filter": "dpto='00' OR BBOX(geometry,432175,7192719,447147,7210055)"
+   },
+   "features": 41384,
+   "records_sha256": "2d88d3497d3267ac57c7d6d336ea08ee04826eb8ef99c3dfdfa0ba4914d76fb6"
+  }
+ },
+ "dwellings": {
+  "count": 135899,
+  "tiles": {
+   "path": "points/dwellings.pmtiles",
+   "tile_layer": "dwellings",
+   "points": 135899,
+   "min_zoom": 14,
+   "max_zoom": 14,
+   "largest_tile_bytes": 43649,
+   "bytes": 569446
+  },
+  "source": {
+   "layer": "viviendas_asuncion",
+   "title": "Viviendas particulares ocupadas Asunción",
+   "published": "2026-09-09",
+   "last_updated": "2026-09-10",
+   "license_mark": "public_domain",
+   "attribution": "Instituto Nacional de Estadística",
+   "description": "La capa Viviendas particulares ocupadas fue elaborada en el marco del Censo Nacional de Población y Viviendas 2022 para que sirva de soporte a las tareas de campo y para la representación de resultados estadísticos de los diversos operativos generados por el INE. Las ubicaciones son aproximadas y su uso es exclusivo para fines estadísticos. No incluye viviendas de comunidades indígenas.",
+   "retrieved": "2026-12-29",
+   "catalogue_url": "https://geonode.ine.gov.py/catalogue/#/dataset/887",
+   "wfs_url": "https://geonode.ine.gov.py/geoserver/wfs",
+   "wfs_parameters": {
+    "service": "WFS",
+    "version": "2.0.0",
+    "request": "GetFeature",
+    "typeNames": "geonode:viviendas_asuncion",
+    "outputFormat": "application/json",
+    "srsName": "EPSG:32721"
+   },
+   "features": 135899,
+   "records_sha256": "3da17dc210373cbae308244c98b8e8229162b006f3182adad275418541fc420c"
+  }
+ }
+}

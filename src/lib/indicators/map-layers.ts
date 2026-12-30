@@ -1,4 +1,5 @@
 import type {
+  ExpressionSpecification,
   FilterSpecification,
   LayerSpecification,
   Map as MapLibreMap,
@@ -22,6 +23,19 @@ const POLYGONS: FilterSpecification = [
 ];
 // Six districts have no INE polygon and are published as points.
 const POINTS: FilterSpecification = ["==", ["geometry-type"], "Point"];
+
+// At city zoom a full-width outline would hide the color of small segments.
+const SEGMENT_OUTLINE_WIDTH: ExpressionSpecification = [
+  "interpolate",
+  ["linear"],
+  ["zoom"],
+  11,
+  0.1,
+  14,
+  0.5,
+  16,
+  1,
+];
 
 type BoundarySource = { source: SourceSpecification; sourceLayer?: string };
 
@@ -68,7 +82,11 @@ export function addIndicatorLayers(
       id: OUTLINE_LAYER_ID,
       type: "line",
       filter: POLYGONS,
-      paint: { "line-color": "#3f3f46", "line-width": 0.75 },
+      paint: {
+        "line-color": "#3f3f46",
+        "line-width":
+          geography.level === "segment" ? SEGMENT_OUTLINE_WIDTH : 0.75,
+      },
     },
     {
       ...shared,
@@ -112,11 +130,16 @@ export function highlightClass(
   map.setPaintProperty(POINTS_LAYER_ID, "circle-opacity", opacity);
 }
 
+/** `coveredLeft` is the width in pixels that a floating legend takes. */
 export function zoomToGeography(
   map: MapLibreMap,
   { bounds }: IndicatorGeography,
+  coveredLeft = 0,
 ): void {
-  map.fitBounds(bounds, { padding: 40, duration: 800 });
+  map.fitBounds(bounds, {
+    padding: { top: 40, right: 40, bottom: 40, left: 40 + coveredLeft },
+    duration: 800,
+  });
 }
 
 /**

@@ -18,6 +18,7 @@ import itertools
 import json
 import math
 import re
+from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
@@ -33,12 +34,13 @@ INE_LICENSE = {
     "url": "https://www.ine.gov.py/microdatos/license.php",
 }
 
-GEOGRAPHY_LEVELS = ("neighborhood", "district", "department")
+GEOGRAPHY_LEVELS = ("neighborhood", "segment", "district", "department")
 
 # Order here is the order of the groups in the picker.
 THEMES: tuple[dict[str, str], ...] = (
     {"id": "population", "label": "Population and age", "palette": "blue"},
     {"id": "households", "label": "Households and children", "palette": "teal"},
+    {"id": "socioeconomic-level", "label": "Socioeconomic level", "palette": "teal"},
     {"id": "income-poverty", "label": "Income and poverty", "palette": "purple"},
     {"id": "education", "label": "Education", "palette": "green"},
     {"id": "disability", "label": "Disability", "palette": "orange"},
@@ -48,6 +50,12 @@ THEMES: tuple[dict[str, str], ...] = (
     {"id": "language-ethnicity", "label": "Language and ethnicity", "palette": "green"},
     {"id": "economy", "label": "Businesses and economy", "palette": "brown"},
 )
+
+# Groups listed first inside a theme. The others follow in alphabetical order.
+LEADING_GROUPS: dict[str, tuple[str, ...]] = {
+    "income-poverty": ("Monetary poverty", "Multidimensional poverty (IPM)"),
+    "education": ("School attendance",),
+}
 
 # Unit id -> suffix printed directly after a formatted value.
 UNITS: dict[str, str] = {
@@ -63,6 +71,11 @@ UNITS: dict[str, str] = {
     "per_thousand": " per 1,000 residents",
     "guaranies": " PYG",
     "index": "",
+    "businesses": "",
+    "hectares": " ha",
+    "dwellings_per_hectare": " dwellings per ha",
+    # An ordered class. The UI prints the class label instead of the number.
+    "level": "",
 }
 
 BASES: dict[str, str] = {
@@ -70,6 +83,8 @@ BASES: dict[str, str] = {
     "model_estimate": "Statistical model estimate, such as small-area estimation",
     "survey_estimate": "Direct estimate from a sample survey",
     "projection": "Population projection",
+    "classification": "Ordered classes assigned by the source from several measures",
+    "point_count": "Count of the approximate locations the source publishes",
 }
 
 MISSING_REASONS: dict[str, str] = {
@@ -83,6 +98,11 @@ MISSING_REASONS: dict[str, str] = {
     "unmatched": "Source row could not be matched to this area",
 }
 
+# Rates and means over fewer people, households, or dwellings are hidden.
+MIN_RATE_BASE = 50
+
+# ``code_note`` is optional. Set it when the code is not an official one; the
+# popup prints the code and this note.
 # ``area_names`` is an optional file under ``scripts/crosswalks/`` whose labels
 # replace the boundary names in the UI. The index publishes them by code.
 GEOGRAPHIES: dict[str, dict[str, Any]] = {
@@ -97,6 +117,19 @@ GEOGRAPHIES: dict[str, dict[str, Any]] = {
         "parent_name_property": None,
         "area_count": 68,
         "area_names": "asuncion_neighborhoods.json",
+    },
+    "asuncion-segment": {
+        "id": "asuncion-segment",
+        "region_id": "asuncion",
+        "level": "segment",
+        "label": "Asunción census segments",
+        "boundary_url": "/data/asuncion/census-segments.geojson",
+        "code_properties": ["segment_id"],
+        "code_note": "Paraguay-io id, not an INE code",
+        "name_property": "name",
+        "parent_name_property": "neighborhood",
+        "area_count": 1480,
+        "area_names": None,
     },
     "paraguay-district": {
         "id": "paraguay-district",
@@ -167,6 +200,7 @@ OPTIONAL_FIELDS = (
     "details",
     "reliability",
     "warning",
+    "key_notes",
     "area_notes",
 )
 SOURCE_FIELDS = ("name", "table", "url", "publication_url", "last_modified", "sha256")
@@ -227,6 +261,38 @@ def rounded(value: float, places: int = 4) -> float | int:
     return int(result) if result.is_integer() else result
 
 
+def small_count_areas(
+    bases: Mapping[str, int | None],
+    parents: Mapping[str, str],
+    *,
+    minimum: int = MIN_RATE_BASE,
+) -> set[str]:
+    """Areas whose rate must be hidden, with the reason ``small_count``.
+
+    ``bases`` holds each denominator. An area under ``minimum`` is hidden. If the
+    hidden areas of one parent (such as a district) could be worked out from the
+    parent total minus the visible areas, the next smallest areas are hidden too,
+    until at least two areas with ``minimum`` cases between them are hidden.
+    Empty areas have nothing to hide and do not count as cover.
+    """
+    families: dict[str, list[tuple[int, str]]] = {}
+    for code, base in bases.items():
+        if base:
+            families.setdefault(parents[code], []).append((base, code))
+    hidden: set[str] = set()
+    for members in families.values():
+        members.sort()
+        taken = sum(base < minimum for base, _ in members)
+        if not taken:
+            continue
+        while taken < len(members) and (
+            taken < 2 or sum(base for base, _ in members[:taken]) < minimum
+        ):
+            taken += 1
+        hidden.update(code for _, code in members[:taken])
+    return hidden
+
+
 def quantile_breaks(
     values: Iterable[float | None], *, classes: int = 5, decimals: int = 1
 ) -> list[float | int]:
@@ -252,6 +318,38 @@ def quantile_breaks(
     return breaks
 
 
+def count_breaks(values: Iterable[int], *, classes: int = 5) -> list[float | int]:
+    """Whole-number breaks for counts. Areas with zero get a class of their own.
+
+    Quantiles of small counts repeat, so this walks up the counts instead and
+    closes a class once it holds its share of the areas that are left. No class
+    is empty.
+    """
+    counts = Counter(values)
+    breaks: list[float | int] = [1] if counts.pop(0, 0) else []
+    open_classes = classes - len(breaks)
+    left = counts.total()
+    held = 0
+    for count, areas in sorted(counts.items()):
+        if open_classes > 1 and held and held >= left / open_classes:
+            breaks.append(count)
+            left -= held
+            held = 0
+            open_classes -= 1
+        held += areas
+    return breaks or [1]
+
+
+def count_labels(breaks: Iterable[float | int]) -> list[str]:
+    """Legend text for whole counts, such as ``None``, ``1``, ``2 to 4``, ``5 or more``."""
+    bounds = [int(item) for item in breaks]
+    labels = ["None" if bounds[0] == 1 else f"Under {bounds[0]:,}"]
+    for low, following in itertools.pairwise(bounds):
+        high = following - 1
+        labels.append(f"{low:,}" if low == high else f"{low:,} to {high:,}")
+    return [*labels, f"{bounds[-1]:,} or more"]
+
+
 def build_indicator(
     *,
     indicator_id: str,
@@ -267,6 +365,7 @@ def build_indicator(
     values: Mapping[str, float | int | None],
     missing: Mapping[str, str],
     breaks: list[float | int],
+    class_labels: Iterable[str] | None = None,
     group: str | None = None,
     notes: Iterable[str] = (),
     reference: Mapping[str, Any] | None = None,
@@ -275,6 +374,7 @@ def build_indicator(
     details: Iterable[Mapping[str, Any]] = (),
     reliability: Mapping[str, Any] | None = None,
     warning: str | None = None,
+    key_notes: Iterable[str] = (),
     area_notes: Mapping[str, str] | None = None,
     license_info: Mapping[str, str] = INE_LICENSE,
 ) -> dict[str, Any]:
@@ -305,6 +405,8 @@ def build_indicator(
         "values": {code: values[code] for code in sorted(values)},
         "missing": {code: missing[code] for code in sorted(missing)},
     }
+    if class_labels is not None:
+        indicator["classification"]["labels"] = list(class_labels)
     if intervals:
         indicator["interval_label"] = interval_label
         indicator["intervals"] = {code: intervals[code] for code in sorted(intervals)}
@@ -325,6 +427,9 @@ def build_indicator(
         indicator["reliability"] = dict(reliability)
     if warning is not None:
         indicator["warning"] = warning
+    key_note_list = list(key_notes)
+    if key_note_list:
+        indicator["key_notes"] = key_note_list
     if area_notes:
         indicator["area_notes"] = {code: area_notes[code] for code in sorted(area_notes)}
     validate_indicator(indicator)
@@ -333,9 +438,12 @@ def build_indicator(
 
 def _reliability_problems(indicator: Mapping[str, Any]) -> list[str]:
     rule = indicator["reliability"]
-    if set(rule) != {"detail", "limit", "label"}:
-        return ["reliability needs exactly detail, limit, and label"]
+    required = {"detail", "limit", "label"}
+    if not required <= set(rule) <= required | {"flag_when", "applies_to"}:
+        return ["reliability needs detail, limit, and label; accepts only flag_when and applies_to"]
     problems: list[str] = []
+    if rule.get("flag_when", "above") not in ("above", "below"):
+        problems.append("reliability flag_when must be above or below")
     if not _is_number(rule["limit"]):
         problems.append("reliability limit must be a number")
     if not str(rule["label"]).strip():
@@ -343,11 +451,14 @@ def _reliability_problems(indicator: Mapping[str, Any]) -> list[str]:
     measures = {detail["id"]: detail["values"] for detail in indicator.get("details", [])}
     if rule["detail"] not in measures:
         return [*problems, f"reliability names unknown detail {rule['detail']!r}"]
+    target = rule.get("applies_to")
+    if target is not None and target not in measures:
+        return [*problems, f"reliability applies to unknown detail {target!r}"]
     # An area without the measure would look reliable, so a gap is an error.
     measure = measures[rule["detail"]]
     problems.extend(
         f"{code} has a value but no reliability measure"
-        for code, value in indicator["values"].items()
+        for code, value in (indicator["values"] if target is None else measures[target]).items()
         if value is not None and measure.get(code) is None
     )
     return problems
@@ -405,6 +516,12 @@ def validate_indicator(
         problems.append("classification breaks must increase")
     if len(breaks) + 1 > MAX_CLASSES:
         problems.append(f"at most {MAX_CLASSES} classes are supported")
+    labels = indicator["classification"].get("labels")
+    if labels is None:
+        if indicator["unit"] == "level":
+            problems.append("the unit 'level' needs classification labels")
+    elif len(labels) != len(breaks) + 1 or not all(str(label).strip() for label in labels):
+        problems.append("classification needs one label for each class")
 
     values = indicator["values"]
     missing = indicator["missing"]
@@ -455,11 +572,13 @@ def validate_indicator(
         problems.extend(_reliability_problems(indicator))
     if "warning" in indicator and not str(indicator["warning"]).strip():
         problems.append("warning is empty")
+    if not all(str(note).strip() for note in indicator.get("key_notes", [])):
+        problems.append("a key note is empty")
     for code, note in indicator.get("area_notes", {}).items():
-        if code not in values:
-            problems.append(f"area_notes lists unknown area {code}")
+        if code not in indicator["values"]:
+            problems.append(f"area_notes has unknown area {code}")
         if not str(note).strip():
-            problems.append(f"area note of {code} is empty")
+            problems.append(f"the note of area {code} is empty")
 
     if problems:
         raise IndicatorFormatError(f"{name}: " + "; ".join(problems))
@@ -481,6 +600,13 @@ def write_json(path: Path, payload: Any) -> None:
 
 def _theme_rank(theme_id: str) -> int:
     return [theme["id"] for theme in THEMES].index(theme_id)
+
+
+def _group_rank(theme_id: str, group: str | None) -> tuple[int, str]:
+    if group is None:
+        return -1, ""
+    leading = LEADING_GROUPS.get(theme_id, ())
+    return (leading.index(group) if group in leading else len(leading)), group
 
 
 def _positions(coordinates: Any) -> Iterator[tuple[float, float]]:
@@ -546,7 +672,7 @@ def build_index(region_id: str, *, base_dir: Path | None = None) -> dict[str, An
         key=lambda entry: (
             GEOGRAPHY_LEVELS.index(entry["geography_level"]),
             _theme_rank(entry["theme"]),
-            entry["group"] or "",
+            _group_rank(entry["theme"], entry["group"]),
             entry["id"],
         )
     )

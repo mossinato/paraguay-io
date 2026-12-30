@@ -1,6 +1,6 @@
 # Indicator format
 
-One format covers every statistical indicator the map can color: neighborhoods, districts, and departments, from published tables, REDATAM, surveys, or projections. The map picker, legend, and popup read only this format, so a new indicator needs no UI code.
+One format covers every statistical indicator the map can color: neighborhoods, census segments, districts, and departments, from published tables, REDATAM, surveys, or projections. The map picker, legend, and popup read only this format, so a new indicator needs no UI code.
 
 - Python side: [`scripts/indicator_format.py`](../scripts/indicator_format.py) holds the registries, validation, and publication.
 - TypeScript side: [`src/lib/indicators/schema.ts`](../src/lib/indicators/schema.ts) holds the matching Zod schema and types.
@@ -29,35 +29,40 @@ The browser loads `index.json` once and loads an indicator file only when someon
 | `theme` | Theme id from `THEMES` |
 | `group` | Optional heading inside the theme, or `null` |
 | `geography` | Geography id from `GEOGRAPHIES`. It names the boundary file and its code properties. |
-| `geography_level` | `neighborhood`, `district`, or `department` |
+| `geography_level` | `neighborhood`, `segment`, `district`, or `department` |
 | `unit`, `unit_suffix` | Unit id from `UNITS` and the text printed after a value |
 | `decimals` | Decimals shown in the UI. Values may be stored with more. |
 | `year` | Reference year of the data |
-| `basis` | `census`, `model_estimate`, `survey_estimate`, or `projection` |
+| `basis` | `census`, `model_estimate`, `survey_estimate`, `projection`, `classification` (ordered classes the source assigned), or `point_count` (locations counted by area) |
 | `source` | `name`, `table`, `url` (the file), `publication_url` (the page), `last_modified` (HTTP date of the file, `YYYY-MM-DD`, or an empty string), `sha256` of the file |
 | `license` | `name` and `url` |
 | `notes` | Limits a reader must know. Shown in the legend. |
 | `classification.breaks` | Increasing lower bounds of classes 2 to n. A value equal to a break belongs to the higher class. At most 6 breaks. |
-| `reference` | Published total for the parent area: `label`, `value`, and optional `interval` and `note`. `null` when the source publishes none. |
-| `values` | Official code to number or `null`. **Every area in the boundary file must be listed.** |
-| `missing` | Official code to a reason id, for exactly the areas whose value is `null` |
+| `classification.labels` | Optional legend text, one per class. Required for the unit `level`, where the UI prints the class label and never the number. Use `count_labels` for whole counts. |
+| `reference` | The source's figure for the parent area: `label`, `value`, and optional `interval` and `note`. Say in `note` when it does not come from a printed table. `null` when the source gives none. |
+| `values` | Area code to number or `null`. **Every area in the boundary file must be listed.** |
+| `missing` | Area code to a reason id, for exactly the areas whose value is `null` |
 | `intervals`, `interval_label` | Lower and upper limits by code. Required for `model_estimate`. |
 | `details` | Extra popup rows, each with `id`, `label`, `unit`, `unit_suffix`, `decimals`, and `values`. Use them for numerators, denominators, and companion figures. |
-| `reliability` | Optional. `detail` (id of the detail that measures precision, such as a coefficient of variation), `limit`, and `label`. The popup shows `label` for each area above `limit`, and the legend counts those areas. Every area with a value needs the measure. |
-| `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared. The legend shows it without opening the notes. |
-| `area_notes` | Optional. Official code to one sentence about that area only, such as a figure the source misprints. The popup shows it. |
+| `reliability` | Optional. `detail` (id of the detail that measures precision, such as a coefficient of variation), `limit`, and `label`. The popup shows `label` for each area above `limit`, and the legend counts those areas. Every area with a value needs the measure. Two optional keys: `flag_when: "below"` flags areas under `limit` instead, such as a number of cases, and `applies_to` names the detail the flag is about when that is not the mapped value. The popup then shows `label` under that row, and the legend leaves it out. |
+| `warning` | Optional. One short sentence a reader must see before using the map, such as a year that cannot be compared. The legend shows it without opening the notes, and the popup repeats it. |
+| `key_notes` | Optional. Short limits that always show in the legend and in every popup, in plain text. Use it for a limit of the data, such as approximate locations, and `warning` for a comparison the reader must not make. |
+| `area_notes` | Optional. A sentence by area code, shown only in the popup of that area. Use it to explain something missing there. Every code must be in `values`. |
 
-## Official codes
+## Area codes
 
 Keys are strings with leading zeros.
 
 | Geography id | Key | Example |
 | --- | --- | --- |
 | `asuncion-neighborhood` | INE `CLAVE_BAR`: department, district, area, neighborhood | `00001001` |
+| `asuncion-segment` | `segment_id`, an id made by this project | `pyio-064-6f79e493` |
 | `paraguay-district` | department and district | `0101` |
 | `paraguay-department` | department | `01` |
 
 Join on codes. When a source table has only names, list every printed spelling in a reviewed file under `scripts/crosswalks/` and fail on any other spelling. Do not match by similarity.
+
+INE publishes no code for census segments. `segment_id` joins the INE neighborhood code and a hash of the polygon, so it survives a new download but changes when INE redraws the segment. It cannot be looked up in INE tables. A geography whose code is not official sets `code_note`, which the popup prints next to the code. The exact method is in `public/data/asuncion/census-segments.meta.json`.
 
 ## Geographies
 
@@ -87,6 +92,24 @@ Never publish zero for missing data. Use `null` and one reason:
 ## Rates
 
 Use the denominator the source publishes for that table, and publish the numerator and denominator as `details`. If the table counts people or homes that did not answer, leave them out of the denominator, publish their share as a detail, and use `reliability` to flag areas where it is high. Otherwise the map mostly shows where answers are missing. When non-answers cannot be told apart from a "no", say so in `notes`. If a table has counts but no denominator, say in `label` and `description` which other denominator is used.
+
+## Small numbers
+
+Hide every rate or mean whose denominator is under 50 people, households, or dwellings (`MIN_RATE_BASE`), with the reason `small_count`. Use `suppressed` only when the source withheld the value.
+
+A hidden value must not be recoverable:
+
+- Leave every `details` entry of that area `null`. Validation rejects the file otherwise.
+- Choose the areas with `small_count_areas(bases, parents)`. It also hides the next smallest areas of a district when one hidden area could be worked out from the district total minus the others.
+- Use the same `bases` for every indicator with the same denominator, so that one file does not show what another hides.
+
+### Exception: intensity of multidimensional poverty
+
+`ipm-intensity` is an average over poor residents only, and 35 Asunción neighborhoods have fewer than 50 of them. INE publishes these values itself, so hiding them would protect nobody. They stay visible with a `reliability` flag, also where the popups of `ipm-incidence` and `ipm-index` show the intensity.
+
+INE does not publish the number of poor residents, so the UI calls it our estimate. It is the rate (H) times the people the IPM covers. That base is not published either: `covered_people` in `scripts/export_asuncion_indicators.py` infers it as the smallest number of people that turns all 27 published rates of the neighborhood into whole people. The inferred bases add up to 374,184 of 462,241 residents and give a city rate of 2.47%, against the 2.5% INE states.
+
+Do not extend this exception to figures INE does not publish.
 
 ## Small numbers
 
@@ -133,5 +156,5 @@ publish_indicators("paraguay", [indicator])
 1. Write an export script under `scripts/` that builds indicators with `build_indicator`. It validates each one and raises with every problem found.
 2. Call `publish_indicators(region_id, indicators)`. It writes only the indicators passed in, then rebuilds the index, so exports do not overwrite each other.
 3. The map already reads the indexes of `asuncion` and `paraguay`. For another region, add its `index.json` URL to `INDICATOR_INDEX_URLS` in `src/lib/indicators/data.ts`. For the first indicators of a region, add the index to the region manifest as `export_asuncion_indicators.py` does.
-4. A new theme, unit, geography, or missing reason is one entry in `scripts/indicator_format.py`. A new palette also needs its colors in `src/lib/indicators/choropleth.ts`.
+4. A new theme, unit, geography, or missing reason is one entry in `scripts/indicator_format.py`. List a group in `LEADING_GROUPS` to show it before the others in its theme. A new palette also needs its colors in `src/lib/indicators/choropleth.ts`.
 5. Run `uv run pytest` and `pnpm test`. Both check every published indicator file.

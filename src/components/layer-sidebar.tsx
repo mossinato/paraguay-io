@@ -1,12 +1,18 @@
 "use client";
 
+import { PointLayerPanel } from "@/components/point-layer-panel";
 import { IndicatorPicker } from "@/components/indicator-picker";
 import type { IndicatorSelection } from "@/lib/indicators/use-indicator-selection";
 import { MAP_LAYERS, type LayerVisibility } from "@/lib/layers";
+import { isPointLayerId, type BusinessFilter } from "@/lib/point-layers";
+import type { PointLayers } from "@/lib/use-point-layers";
 
 type LayerSidebarProps = {
   visibility: LayerVisibility;
   indicators: IndicatorSelection;
+  points: PointLayers;
+  businessFilter: BusinessFilter;
+  onBusinessFilter: (filter: BusinessFilter) => void;
   onToggle: (layerId: string) => void;
   onClose: () => void;
 };
@@ -14,6 +20,9 @@ type LayerSidebarProps = {
 export function LayerSidebar({
   visibility,
   indicators,
+  points,
+  businessFilter,
+  onBusinessFilter,
   onToggle,
   onClose,
 }: LayerSidebarProps) {
@@ -62,6 +71,14 @@ export function LayerSidebar({
                     ) : null}
                   </span>
                 </label>
+                {checked && isPointLayerId(layer.id) ? (
+                  <PointLayerPanel
+                    layerId={layer.id}
+                    points={points}
+                    filter={businessFilter}
+                    onFilter={onBusinessFilter}
+                  />
+                ) : null}
               </li>
             );
           })}

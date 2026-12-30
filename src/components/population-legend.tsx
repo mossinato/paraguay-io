@@ -1,5 +1,6 @@
 "use client";
 
+import { LEGEND_PANEL_CLASS } from "@/components/legend-panel";
 import {
   DENSITY_BREAKS,
   DENSITY_COLORS,
@@ -10,14 +11,11 @@ import type { LayerVisibility } from "@/lib/layers";
 
 type PopulationLegendProps = {
   visibility: LayerVisibility;
-  /** Leave room for the road surface legend in the opposite corner. */
-  besideRoadLegend: boolean;
   onShowAllParaguay: () => void;
 };
 
 export function PopulationLegend({
   visibility,
-  besideRoadLegend,
   onShowAllParaguay,
 }: PopulationLegendProps) {
   const departmentsOn = Boolean(visibility[POPULATION_DEPARTMENTS_LAYER_ID]);
@@ -28,13 +26,7 @@ export function PopulationLegend({
   }
 
   return (
-    <div
-      className={`pointer-events-auto absolute bottom-4 left-4 z-10 rounded-lg border border-zinc-200 bg-white/95 p-3 text-xs text-zinc-800 shadow-md backdrop-blur-sm ${
-        besideRoadLegend
-          ? "max-w-[min(20rem,calc(100%-12.5rem))]"
-          : "max-w-xs"
-      }`}
-    >
+    <div className={`${LEGEND_PANEL_CLASS} lg:max-w-xs`}>
       <p className="font-medium text-zinc-900">
         Residents per km² (2022 census)
       </p>
