@@ -10,7 +10,8 @@ This script recomputes the evidence for that file from two INE cartographies,
 2012 and 2022. It fails when a listed share is off by more than one point, and
 when a district changed hands without being listed. Districts that INE had
 already added by 2012 are not in this check: their origin was read from the
-district maps of INE's Atlas Censal 2002, as the file states.
+district maps of INE's Atlas Censal 2002, or from the creation law when that
+law names the districts the new one was taken from, as the file states.
 
 Both country archives are large (150 MB and 110 MB) and are cached under
 ``data/interim/ine-districts/`` (gitignored). Needs ``unrar`` on ``PATH``::
@@ -170,7 +171,10 @@ def check_crosswalk(
         }
         item = listed.get(code)
         expected = (item or {}).get("shares_2012", {})
-        if code in in_2012 and item is not None and item.get("evidence") == "atlas-2002":
+        if code in in_2012 and item is not None and item.get("evidence") in {
+            "atlas-2002",
+            "creation-law",
+        }:
             continue
         if set(moved) != set(expected):
             problems.append(f"{code}: the maps show {moved}, the file lists {expected}")

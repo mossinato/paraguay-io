@@ -106,6 +106,25 @@ def test_the_map_check_reports_a_transfer_the_file_does_not_list() -> None:
     assert problems[0].startswith("0101")
 
 
+def test_ybyrarobana_and_laurel_were_not_counted_in_katuete() -> None:
+    labels = DistrictCodes.load().labels
+    notes = later_districts.census_area_notes(LATER, labels)
+    assert LATER.origins["1412"] == ("1402", "1403")
+    assert LATER.origins["1416"] == ("1402", "1403", "1410")
+    assert "1412" not in LATER.heirs().get("1408", [])
+    assert "1416" not in LATER.heirs().get("1408", [])
+    assert notes["1412"] == "Its area was counted in Corpus Christi and Villa Curuguaty."
+    assert notes["1416"] == (
+        "Its area was counted in Corpus Christi, Villa Curuguaty and Nueva Esperanza."
+    )
+    assert "1408" not in notes
+    for item in ALL:
+        assert item["area_notes"]["1412"] == notes["1412"]
+        assert item["area_notes"]["1416"] == notes["1416"]
+        assert "1408" not in item["area_notes"]
+        assert item["values"]["1408"] is not None
+
+
 def test_notes_join_names_into_a_sentence() -> None:
     assert later_districts.join_words(["A"]) == "A"
     assert later_districts.join_words(["A", "B", "C"]) == "A, B and C"

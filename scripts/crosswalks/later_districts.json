@@ -11,7 +11,7 @@
       ]
     },
     "atlas-2002": {
-      "method": "INE had already added the district by 2012. Its origin was read by eye from the district maps of the Atlas Censal del Paraguay 2002. For the four districts with more than one possible origin, the maps were placed on the 2012 polygons by their printed coordinate grid.",
+      "method": "INE had already added the district by 2012. Its origin was read by eye from the district maps of the Atlas Censal del Paraguay 2002. For the four districts with more than one possible origin, the maps were placed on the 2012 polygons by their printed coordinate grid. Where a creation law names the districts the new district was taken from, that law is used instead.",
       "sources": [
         "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/4%20Atlas%20Concepcion%20censo.pdf",
         "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/5%20Atlas%20San%20Pedro%20censo.pdf",
@@ -20,6 +20,13 @@
         "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/13%20Atlas%20Alto%20Parana%20censo.pdf",
         "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/16%20Atlas%20Amambay%20censo.pdf",
         "https://www.ine.gov.py/Publicaciones/Biblioteca/Atlas%20Censal%20del%20Paraguay/17%20Atlas%20Canindeyu%20censo.pdf"
+      ]
+    },
+    "creation-law": {
+      "method": "The creation law names the districts the new district was taken from. A neighbor named only along the boundary is not an origin.",
+      "sources": [
+        "https://www.bacn.gov.py/leyes-paraguayas/3867/ley-n-4571-crea-el-municipio-ybyrarobana-en-el-xiv-departamento-canindeyu-y-una-municipalidad-con-asiento-en-el-pueblo-de-ybyrarobana-y-modifica-los-limites-del-distrito-de-corpus-christi",
+        "https://www.bacn.gov.py/leyes-paraguayas/9124/ley-n-6498-crea-el-municipio-de-laurel-en-el-xiv-departamento-canindeyu-y-una-municipalidad-con-asiento-en-el-pueblo-de-laurel-y-modifica-los-limites-de-los-distritos-de-ybyrarobana-y-nueva-esperanza"
       ]
     }
   },
@@ -191,10 +198,10 @@
       "name": "Ybyrarobaná",
       "origins": [
         "1402",
-        "1403",
-        "1408"
+        "1403"
       ],
-      "evidence": "atlas-2002"
+      "evidence": "creation-law",
+      "law": "https://www.bacn.gov.py/leyes-paraguayas/3867/ley-n-4571-crea-el-municipio-ybyrarobana-en-el-xiv-departamento-canindeyu-y-una-municipalidad-con-asiento-en-el-pueblo-de-ybyrarobana-y-modifica-los-limites-del-distrito-de-corpus-christi"
     },
     {
       "code": "1413",
@@ -234,14 +241,14 @@
       "origins": [
         "1402",
         "1403",
-        "1408",
         "1410"
       ],
       "evidence": "maps-2012-2022",
       "shares_2012": {
         "1410": 75.7,
         "1412": 24.3
-      }
+      },
+      "law": "https://www.bacn.gov.py/leyes-paraguayas/9124/ley-n-6498-crea-el-municipio-de-laurel-en-el-xiv-departamento-canindeyu-y-una-municipalidad-con-asiento-en-el-pueblo-de-laurel-y-modifica-los-limites-de-los-distritos-de-ybyrarobana-y-nueva-esperanza"
     },
     {
       "code": "1510",
